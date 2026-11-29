@@ -431,8 +431,36 @@ export default function EnforcementReportPage() {
           </p>
         </header>
 
+        {/* At a glance - scannable headline figures, all computed at build time */}
+        <dl className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
+          {[
+            { value: String(r.caseCount), label: "DOJ cases tracked" },
+            {
+              value: formatUsd(r.totalForfeituresUsd),
+              label: "Announced forfeitures",
+            },
+            {
+              value: String(r.umtbCount),
+              label: "Unlicensed-transmission cases",
+            },
+            { value: String(r.districts.length), label: "Federal districts" },
+          ].map((stat) => (
+            <div
+              key={stat.label}
+              className="rounded-xl border border-border bg-surface p-5"
+            >
+              <dd className="font-display text-3xl font-semibold leading-none tracking-tight">
+                {stat.value}
+              </dd>
+              <dt className="mt-2 text-xs font-medium leading-snug text-muted-2">
+                {stat.label}
+              </dt>
+            </div>
+          ))}
+        </dl>
+
         {/* Direct Answer - self-contained, extractable */}
-        <div className="mt-8 rounded-xl border border-accent/30 bg-surface p-6">
+        <div className="mt-6 rounded-xl border border-accent/30 bg-surface p-6">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">
             The short answer
           </p>
@@ -456,12 +484,7 @@ export default function EnforcementReportPage() {
           </p>
           <ul className="mt-3 space-y-2.5 text-sm leading-relaxed text-muted">
             <li>
-              The tracker holds {r.caseCount} DOJ-announced cryptocurrency
-              cases in Texas, {r.firstYear}&ndash;{nowYear}, with{" "}
-              {formatUsd(r.totalForfeituresUsd)} in announced forfeitures.
-              <C n={1} />
-            </li>
-            <li>
+              The {r.caseCount} tracked cases span {r.firstYear}&ndash;{nowYear};{" "}
               {r.peakYear.year} is the busiest completed year with{" "}
               {r.peakYear.cases} announced cases
               {r.currentYear
