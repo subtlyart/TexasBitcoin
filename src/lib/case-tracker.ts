@@ -92,10 +92,18 @@ export const trackerDerived = (() => {
     .filter((d): d is string => Boolean(d))
     .sort();
   const districtCounts = new Map<string, number>();
+  // The DOJ extractor rarely populates the per-case `statutes` field, so a
+  // literal "1960" statute match is near-empty and unrepresentative. The
+  // reliable signal for the unlicensed-money-transmission (§ 1960) offense is
+  // the theme tag, which is populated across the dataset.
   let sec1960Count = 0;
+  let unlicensedCount = 0;
   for (const c of trackedCases) {
     districtCounts.set(c.district, (districtCounts.get(c.district) ?? 0) + 1);
     if (c.statutes.some((s) => s.includes("1960"))) sec1960Count++;
+    if (c.themes.includes("unlicensed_money_transmitting_business")) {
+      unlicensedCount++;
+    }
   }
   const busiest = [...districtCounts.entries()].sort((a, b) => b[1] - a[1])[0];
   return {
@@ -104,6 +112,7 @@ export const trackerDerived = (() => {
     busiestDistrict: busiest?.[0] ?? "",
     busiestDistrictCount: busiest?.[1] ?? 0,
     sec1960Count,
+    unlicensedCount,
     lastUpdated: trackerStats.generated_at.slice(0, 10),
   };
 })();

@@ -173,50 +173,80 @@ export default function CaseTrackerPage() {
           </p>
         </header>
 
+        {/* At a glance — scannable headline figures, all computed at build time */}
+        <dl className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
+          {[
+            {
+              value: String(trackerStats.case_count),
+              label: "Federal cases tracked",
+            },
+            {
+              value: formatUsd(trackerStats.total_forfeitures_usd),
+              label: "Announced forfeitures",
+            },
+            {
+              value: String(trackerDerived.unlicensedCount),
+              label: "Unlicensed-transmission cases",
+            },
+            {
+              value: String(trackerStats.districts_active),
+              label: "Federal districts",
+            },
+          ].map((stat) => (
+            <div
+              key={stat.label}
+              className="rounded-xl border border-border bg-surface p-5"
+            >
+              <dd className="font-display text-3xl font-semibold leading-none tracking-tight">
+                {stat.value}
+              </dd>
+              <dt className="mt-2 text-xs font-medium leading-snug text-muted-2">
+                {stat.label}
+              </dt>
+            </div>
+          ))}
+        </dl>
+
         {/* Direct Answer — self-contained, extractable */}
-        <div className="mt-8 rounded-xl border border-accent/30 bg-surface p-6">
+        <div className="mt-6 rounded-xl border border-accent/30 bg-surface p-6">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">
             The short answer
           </p>
           <p className="mt-3 leading-relaxed">
-            Federal prosecutors in Texas have announced{" "}
-            {trackerStats.case_count} cryptocurrency and money-transmission
-            prosecutions since {trackerDerived.earliestYear}, with{" "}
-            {formatUsd(trackerStats.total_forfeitures_usd)} in announced
-            forfeitures across all four federal districts. The{" "}
-            {trackerDerived.busiestDistrict} leads in volume. Every case below
-            is sourced to its original Department of Justice press release.
+            Since {trackerDerived.earliestYear}, federal prosecutors across
+            Texas&apos;s four districts have announced {trackerStats.case_count}{" "}
+            cryptocurrency and money-transmission cases —{" "}
+            {trackerDerived.unlicensedCount} of them tagged for unlicensed money
+            transmission, the § 1960 offense at the center of this page. The{" "}
+            {trackerDerived.busiestDistrict} carries the most, and every case
+            below links straight to its original Department of Justice press
+            release.
           </p>
         </div>
 
-        {/* Key facts — one claim per sentence, each dated and sourced */}
+        {/* Key facts — each a claim the stat band above doesn't already carry */}
         <div className="mt-6 rounded-xl border border-border bg-surface p-6">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">
             Key facts
           </p>
           <ul className="mt-3 space-y-2.5 text-sm leading-relaxed text-muted">
             <li>
-              The dataset tracks {trackerStats.case_count} federal
-              prosecutions in Texas districts, from{" "}
-              {trackerDerived.earliestYear} through{" "}
-              {formatDate(trackerDerived.latestDate)}, each linked to its DOJ
-              press release.
+              Tracked cases span {trackerDerived.earliestYear} through{" "}
+              {formatDate(trackerDerived.latestDate)}, the most recent
+              announcement in the dataset.
             </li>
             <li>
-              Announced forfeitures across tracked cases total{" "}
-              {formatUsd(trackerStats.total_forfeitures_usd)}; the largest
-              single case is &ldquo;{largest.title}&rdquo; at{" "}
+              The {trackerDerived.busiestDistrict} leads with{" "}
+              {trackerDerived.busiestDistrictCount} cases; the single largest
+              forfeiture is &ldquo;{largest.title}&rdquo; at{" "}
               {formatUsd(largest.forfeiture_usd)}.
             </li>
             <li>
-              The {trackerDerived.busiestDistrict} accounts for{" "}
-              {trackerDerived.busiestDistrictCount} tracked cases — the most
-              of the four Texas federal districts.
-            </li>
-            <li>
-              Case data regenerates nightly from the Department of
-              Justice&apos;s public press-release archive; this build reflects
-              data generated {formatDate(trackerDerived.lastUpdated)}.
+              Every figure here — counts, forfeitures, districts, and dates — is
+              computed from the dataset at build time and regenerated nightly
+              from the DOJ&apos;s public press-release archive. This build
+              reflects data generated {formatDate(trackerDerived.lastUpdated)};
+              nothing is hand-maintained.
             </li>
           </ul>
         </div>
@@ -268,9 +298,9 @@ export default function CaseTrackerPage() {
 
         <div className="prose-tx mt-12">
           <p>
-            The rows above are the record; the reading of them - the
+            The rows above are the record; the reading of them — the
             acceleration curve, the forfeiture spikes, the charge mix, the
-            district map - lives in{" "}
+            district map — lives in{" "}
             <Link href="/texas-crypto-enforcement-report">
               the enforcement report
             </Link>
