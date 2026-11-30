@@ -62,7 +62,7 @@ export function SiteFooter() {
             qualified professional before making financial or legal decisions.
           </p>
           <p className="mt-3">
-            © {site.name}. Independent research, not affiliated with any
+            © TexasBitcoin.com. Independent research, not affiliated with any
             government agency, exchange, or mining company.
           </p>
         </div>
