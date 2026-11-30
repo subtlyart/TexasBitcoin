@@ -1,4 +1,6 @@
 import { ImageResponse } from "next/og";
+import { EditorialSocialCard } from "@/components/editorial-social-card";
+import { socialCardSize } from "@/lib/graphic-theme";
 import { site } from "@/lib/site";
 
 // Per-page Open Graph / social card, rendered on demand.
@@ -16,8 +18,6 @@ export const contentType = "image/png";
 
 const STAR_PATH =
   "M12 1.5l2.95 6.4 7.05.62-5.32 4.65 1.6 6.83L12 16.9 5.72 20.5l1.6-6.83L2 9.02l7.05-.62L12 1.5z";
-
-const SIZE = { width: 1200, height: 630 };
 
 // Scale the headline to the title length so long and short titles both sit
 // comfortably without overflowing the card.
@@ -44,6 +44,13 @@ export function GET(request: Request) {
   const title = rawTitle.slice(0, 160);
   const kicker = (searchParams.get("kicker") ?? "").trim().slice(0, 48);
   const stat = (searchParams.get("stat") ?? "").trim().slice(0, 48);
+  if (searchParams.get("variant") === "editorial") {
+    const snapshot = (searchParams.get("snapshot") ?? "").trim().slice(0, 32);
+    return new ImageResponse(
+      <EditorialSocialCard title={title || site.tagline} kicker={kicker} stat={stat} snapshot={snapshot} domain={site.domain} />,
+      socialCardSize,
+    );
+  }
   const accent = wingAccent(kicker);
 
   return new ImageResponse(
@@ -140,6 +147,6 @@ export function GET(request: Request) {
         </div>
       </div>
     ),
-    SIZE
+    socialCardSize
   );
 }

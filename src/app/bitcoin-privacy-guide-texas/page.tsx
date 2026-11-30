@@ -4,6 +4,7 @@ import Link from "next/link";
 import { site } from "@/lib/site";
 import { citations } from "@/lib/citation";
 import { ogImages } from "@/lib/og";
+import { BitcoinPrivacySchematic } from "@/components/bitcoin-privacy-schematic";
 import { GlossaryProse } from "@/components/glossary-prose";
 
 const pageUrl = `${site.url}/bitcoin-privacy-guide-texas`;
@@ -16,6 +17,7 @@ export const metadata: Metadata = {
   openGraph: {
     images: ogImages("Bitcoin Privacy in Practice: A Field Manual for Node Runners", {
       kicker: "The base layer",
+      variant: "editorial",
     }),
     type: "article",
     title: "Bitcoin Privacy in Practice: A Field Manual for Node Runners",
@@ -300,6 +302,8 @@ export default function BitcoinPrivacyGuidePage() {
             </li>
           </ul>
         </div>
+
+        <BitcoinPrivacySchematic date={LAST_VERIFIED} />
 
         <GlossaryProse className="prose-tx mt-12">
           <h2>Why isn&apos;t running your own node enough anymore?</h2>
