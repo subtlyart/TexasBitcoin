@@ -15,7 +15,7 @@ export function SiteHeader() {
           <span className="flex h-8 w-8 items-center justify-center rounded-md border border-foreground/10 bg-surface text-accent transition-colors group-hover:border-accent/40 sm:h-9 sm:w-9">
             <Monogram className="h-5 w-5 sm:h-[1.35rem] sm:w-[1.35rem]" />
           </span>
-          <span className="font-display text-base font-semibold tracking-tight sm:text-lg">
+          <span className="font-display text-base font-semibold tracking-tight max-[380px]:sr-only sm:text-lg">
             Texas<span className="text-accent">Bitcoin</span>
           </span>
         </Link>
