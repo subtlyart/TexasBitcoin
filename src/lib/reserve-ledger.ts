@@ -27,12 +27,21 @@ export interface LedgerAsset extends LedgerLink {
   summary: string;
 }
 
+export interface LedgerDated extends LedgerLink {
+  title: string;
+  summary: string;
+  last_verified: string;
+}
+
 export const ledger = data as unknown as {
+  office: LedgerDated & { date: string };
+  reporting: LedgerDated & { statute: string; due: string; status: "pending" | "published" | "late" };
   last_verified: string;
   comptroller: LedgerLink & { name: string; since: string; note: string };
   committee: LedgerLink & { note: string; members: { name: string; role: string }[] };
   funds: {
     appropriated_usd: number;
+    appropriation_note?: string;
     tranches: LedgerTranche[];
     appropriation_source_url: string;
     appropriation_source_label: string;

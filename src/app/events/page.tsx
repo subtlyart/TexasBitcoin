@@ -10,7 +10,9 @@ import {
   conferences,
   METROS,
   LAST_VERIFIED,
+  formatVerified,
   type Meetup,
+  type EventCategory,
 } from "@/lib/events";
 import { cities, cityPath } from "@/lib/cities";
 
@@ -27,6 +29,14 @@ export const metadata: Metadata = {
       "Every Bitcoin meetup and conference in Texas, curated and linked straight to the source. Free and open.",
     url: `${site.url}/events`,
   },
+};
+
+// Neutral, low-contrast badges: category and cadence, never ratings.
+const badge = "inline-flex items-center rounded-full border border-border px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider";
+const categoryTone: Record<EventCategory, string> = {
+  Community: "text-accent-soft",
+  Builders: "text-star",
+  Conference: "text-[#6f9e6a]",
 };
 
 const platformLabel: Record<Meetup["platform"], string> = {
@@ -133,13 +143,17 @@ export default function EventsPage() {
                 </h3>
                 <ArrowUpRight className="mt-1 h-4 w-4 shrink-0 text-muted-2 transition-colors group-hover:text-accent" />
               </div>
-              <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-2">
-                <span className="inline-flex items-center gap-1">
+              <div className="mt-2 flex flex-wrap items-center gap-1.5 text-xs text-muted-2">
+                <span className={`${badge} ${categoryTone[c.category]}`}>{c.category}</span>
+                <span className={`${badge} text-muted`}>{c.cadence}</span>
+                <span className="inline-flex items-center gap-1 pl-1">
                   <MapPin className="h-3 w-3" /> {c.location}
                 </span>
-                <span className="text-accent">{c.cadence}</span>
               </div>
               <p className="mt-3 text-sm leading-relaxed text-muted">{c.blurb}</p>
+              <p className="mt-auto pt-3 text-[11px] text-muted-2">
+                Verified {formatVerified(c.last_verified)} · organizer site
+              </p>
             </a>
           ))}
         </div>
@@ -207,11 +221,14 @@ export default function EventsPage() {
                       <p className="mt-1.5 text-sm leading-relaxed text-muted">
                         {m.focus}
                       </p>
-                      <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-2">
-                        <span className="text-accent">{m.cadence}</span>
-                        <span>· {platformLabel[m.platform]}</span>
-                        {m.bitcoinOnly && <span>· Bitcoin-focused</span>}
+                      <div className="mt-3 flex flex-wrap items-center gap-1.5 text-xs text-muted-2">
+                        <span className={`${badge} ${categoryTone[m.category]}`}>{m.category}</span>
+                        <span className={`${badge} text-muted`}>{m.cadence}</span>
+                        {m.bitcoin_only && <span className={`${badge} text-muted`}>Bitcoin-only</span>}
                       </div>
+                      <p className="mt-2 text-[11px] text-muted-2">
+                        {platformLabel[m.platform]} · verified {formatVerified(m.last_verified)}
+                      </p>
                     </a>
                   ))}
                 </div>

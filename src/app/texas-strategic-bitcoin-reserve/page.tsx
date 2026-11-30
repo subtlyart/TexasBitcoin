@@ -10,7 +10,6 @@ import { SourcePacket } from "@/components/source-packet";
 import {
   RESERVE_LAST_VERIFIED,
   reserveSources,
-  reserveStatus,
   reserveTimeline,
 } from "@/lib/reserve";
 import { GlossaryProse } from "@/components/glossary-prose";
@@ -458,33 +457,6 @@ export default function ReservePage() {
         </div>
 
         <ReserveClaimToKeysFigure />
-
-        {/* Status tracker — where the reserve stands right now */}
-        <section className="mt-10">
-          <div className="flex items-baseline justify-between gap-3">
-            <h2 className="font-display text-2xl font-semibold tracking-tight">
-              Reserve status
-            </h2>
-            <span className="text-xs text-muted-2">
-              As of {RESERVE_LAST_VERIFIED}
-            </span>
-          </div>
-          <dl className="mt-5 grid gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-2">
-            {reserveStatus.map((row) => (
-              <div key={row.label} className="bg-surface p-5">
-                <dt className="text-xs font-semibold uppercase tracking-[0.16em] text-accent">
-                  {row.label}
-                </dt>
-                <dd className="mt-1.5 text-sm leading-relaxed text-muted">
-                  {row.value}{" "}
-                  {row.sourceIds.map((n) => (
-                    <C key={n} n={n} />
-                  ))}
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </section>
 
         {/* Reserve timeline */}
         <section className="mt-10">

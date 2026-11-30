@@ -12,11 +12,26 @@
   "committee": {
     "note": "SB 21 gives the comptroller a seat; the other four were named May 28, 2026.",
     "members": [
-      { "name": "The Comptroller (Don Huffines)", "role": "Statutory seat" },
-      { "name": "Laurie Dotter", "role": "Member" },
-      { "name": "Jamie McAvity", "role": "Member (Cormint CEO)" },
-      { "name": "Carla Reyes", "role": "Member (SMU law professor)" },
-      { "name": "Gary Vecchiarelli", "role": "Member (CleanSpark CFO)" }
+      {
+        "name": "The Comptroller (Don Huffines)",
+        "role": "Statutory seat"
+      },
+      {
+        "name": "Laurie Dotter",
+        "role": "Member"
+      },
+      {
+        "name": "Jamie McAvity",
+        "role": "Member (Cormint CEO)"
+      },
+      {
+        "name": "Carla Reyes",
+        "role": "Member (SMU law professor)"
+      },
+      {
+        "name": "Gary Vecchiarelli",
+        "role": "Member (CleanSpark CFO)"
+      }
     ],
     "source_url": "https://comptroller.texas.gov/about/media-center/news/20260528-acting-texas-comptroller-kelly-hancock-names-strategic-bitcoin-reserve-advisory-committee-members-1778774749224",
     "source_label": "Texas Comptroller, advisory committee named (May 28, 2026)",
@@ -45,7 +60,8 @@
       }
     ],
     "appropriation_source_url": "https://www.texaspolicyresearch.com/texas-house-approves-sb-21-paving-way-for-state-run-bitcoin-reserve/",
-    "appropriation_source_label": "Texas Policy Research, the $10M appropriation"
+    "appropriation_source_label": "Texas Policy Research, the $10M appropriation",
+    "appropriation_note": "A $21 million Senate rider was trimmed to $10 million."
   },
   "stages": [
     {
@@ -124,5 +140,23 @@
         "last_verified": "2026-11-23"
       }
     ]
+  },
+  "office": {
+    "title": "Comptroller transition",
+    "date": "2026-08-01",
+    "summary": "Don Huffines sworn in after Kelly Hancock, who opened the custody search, resigned effective July 31. Under SB 21, custody of the reserve and the comptroller's committee seat pass with the office.",
+    "source_url": "https://comptroller.texas.gov/about/media-center/news/20260801-don-huffines-sworn-in-as-texas-comptroller-refuses-salary-calls-for-property-tax-relief-1785512488796",
+    "source_label": "Texas Comptroller (August 1, 2026)",
+    "last_verified": "2026-11-23"
+  },
+  "reporting": {
+    "title": "First biennial report",
+    "statute": "§ 403.708",
+    "due": "2026-12-31",
+    "status": "pending",
+    "summary": "The Comptroller must publish on its website, and submit to the Legislature, the reserve's holdings and estimated value, changes since the assets were first held, and actions taken to administer the fund. Due December 31 of each even-numbered year; none posted as of the last check.",
+    "source_url": "https://capitol.texas.gov/tlodocs/89R/billtext/html/SB00021F.htm",
+    "source_label": "SB 21 (89R) enrolled text, § 403.708",
+    "last_verified": "2026-11-23"
   }
 }

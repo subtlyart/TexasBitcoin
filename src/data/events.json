@@ -1,0 +1,154 @@
+{
+  "_doc": "The /events directory (and city hubs, flyers, /start-here counts). Schema in src/data/README.md; checked by `npm run validate`, links by `npm run check-links`. `url` is the organizer page where the next date lives; it is also the entry's source. Dates are never stored: cadence is qualitative.",
+  "last_verified": "2026-10-26",
+  "metros": [
+    "Austin",
+    "Dallas–Fort Worth",
+    "Houston",
+    "San Antonio"
+  ],
+  "meetups": [
+    {
+      "name": "Bitcoin Park Austin",
+      "metro": "Austin",
+      "category": "Community",
+      "cadence": "Monthly",
+      "platform": "Meetup",
+      "bitcoin_only": true,
+      "focus": "Austin's Bitcoin hub — regular socials, talks, and BitDevs-style sessions.",
+      "url": "https://www.meetup.com/bitcoin-park-austin/",
+      "source_url": "https://www.meetup.com/bitcoin-park-austin/",
+      "last_verified": "2026-10-26"
+    },
+    {
+      "name": "Austin Bitcoin Club",
+      "metro": "Austin",
+      "category": "Community",
+      "cadence": "Recurring",
+      "platform": "Web",
+      "bitcoin_only": true,
+      "focus": "Meetups, education, and events for Bitcoiners in Austin.",
+      "url": "https://www.austinbitcoinclub.com/",
+      "source_url": "https://www.austinbitcoinclub.com/",
+      "last_verified": "2026-10-26"
+    },
+    {
+      "name": "Bitcoin Builders Club",
+      "metro": "Austin",
+      "category": "Builders",
+      "cadence": "Monthly",
+      "platform": "Web",
+      "bitcoin_only": true,
+      "focus": "PlebLab's monthly Hack & Tell for devs, hackers, and founders building on Bitcoin in Austin.",
+      "url": "https://luma.com/pleblab",
+      "source_url": "https://luma.com/pleblab",
+      "last_verified": "2026-10-26"
+    },
+    {
+      "name": "Round Rock Bitcoiners",
+      "metro": "Austin",
+      "category": "Community",
+      "cadence": "Recurring",
+      "platform": "Web",
+      "bitcoin_only": true,
+      "focus": "Bitcoin meetup serving the Round Rock / north Austin area.",
+      "url": "https://roundrockbitcoiners.com/round-rock-bitcoin-meetup/",
+      "source_url": "https://roundrockbitcoiners.com/round-rock-bitcoin-meetup/",
+      "last_verified": "2026-10-26"
+    },
+    {
+      "name": "Dallas Bitcoiners",
+      "metro": "Dallas–Fort Worth",
+      "category": "Community",
+      "cadence": "Monthly",
+      "platform": "Meetup",
+      "bitcoin_only": true,
+      "focus": "Bitcoin-only — no altcoins or web3. Learning and networking.",
+      "url": "https://www.meetup.com/dallas-bitcoin-meetup-group/",
+      "source_url": "https://www.meetup.com/dallas-bitcoin-meetup-group/",
+      "last_verified": "2026-10-26"
+    },
+    {
+      "name": "Fort Bitcoin",
+      "metro": "Dallas–Fort Worth",
+      "category": "Community",
+      "cadence": "Recurring",
+      "platform": "Meetup",
+      "bitcoin_only": true,
+      "focus": "Fort Worth-area residents and businesses learning and discussing Bitcoin.",
+      "url": "https://www.meetup.com/fortbitcoin/",
+      "source_url": "https://www.meetup.com/fortbitcoin/",
+      "last_verified": "2026-10-26"
+    },
+    {
+      "name": "DTX Bitcoin Meetup",
+      "metro": "Dallas–Fort Worth",
+      "category": "Community",
+      "cadence": "Recurring",
+      "platform": "X",
+      "bitcoin_only": true,
+      "focus": "Meetups across Dallas & Fort Worth for Bitcoiners.",
+      "url": "https://x.com/dtxbitcoiners",
+      "source_url": "https://x.com/dtxbitcoiners",
+      "last_verified": "2026-10-26"
+    },
+    {
+      "name": "Frisco Bitcoin",
+      "metro": "Dallas–Fort Worth",
+      "category": "Community",
+      "cadence": "Weekly",
+      "platform": "Web",
+      "bitcoin_only": true,
+      "focus": "Weekly Bitcoin lunch on Preston Rd, Frisco — learn and network over a meal.",
+      "url": "https://luma.com/friscobitcoin",
+      "source_url": "https://luma.com/friscobitcoin",
+      "last_verified": "2026-10-26"
+    },
+    {
+      "name": "Houston Bitcoin Meetup Group",
+      "metro": "Houston",
+      "category": "Community",
+      "cadence": "Recurring",
+      "platform": "Meetup",
+      "bitcoin_only": true,
+      "focus": "From the newly curious to hardcore maximalists — learn and discuss.",
+      "url": "https://www.meetup.com/houston-bitcoin-meetup-group/",
+      "source_url": "https://www.meetup.com/houston-bitcoin-meetup-group/",
+      "last_verified": "2026-10-26"
+    },
+    {
+      "name": "San Antonio Bitcoin Developers",
+      "metro": "San Antonio",
+      "category": "Builders",
+      "cadence": "Recurring",
+      "platform": "Meetup",
+      "bitcoin_only": true,
+      "focus": "Open Socratic, Bitcoin-centric technical discussion.",
+      "url": "https://www.meetup.com/san-antonio-crypto-currency-meetup-group/",
+      "source_url": "https://www.meetup.com/san-antonio-crypto-currency-meetup-group/",
+      "last_verified": "2026-10-26"
+    }
+  ],
+  "conferences": [
+    {
+      "name": "BitBlockBoom",
+      "location": "Fort Worth, TX",
+      "category": "Conference",
+      "cadence": "Annual",
+      "blurb": "One of Texas's longest-running Bitcoin-only conferences — workshops, speakers, and socials. See the site for the current edition's dates.",
+      "url": "https://bitblockboom.com/",
+      "source_url": "https://bitblockboom.com/",
+      "last_verified": "2026-10-26"
+    },
+    {
+      "name": "North American Blockchain Summit (NABS)",
+      "location": "Arlington, TX",
+      "category": "Conference",
+      "cadence": "Held November 18–19, 2026",
+      "blurb": "The 2026 edition ran November 18–19 at the National Medal of Honor Museum in Arlington. Hosted by the Digital Infrastructure Network, formerly the Texas Blockchain Council, the successor to the Texas Blockchain Summit. C-suite leaders, policymakers, and operators on Bitcoin, mining, energy, and digital infrastructure. Check the organizer for the next edition.",
+      "url": "https://www.northamericanblockchainsummit.com/",
+      "source_url": "https://www.northamericanblockchainsummit.com/",
+      "last_verified": "2026-11-30"
+    }
+  ]
+}
