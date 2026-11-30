@@ -94,12 +94,8 @@ Internal notes in `SEAM.md`; do not explain it in page copy.
 - **Update reserve custody status:** edit `custodyStatus` and bump
   `CUSTODY_LAST_VERIFIED` in `src/lib/custody.ts`. The tracker and the custody
   watch page both read it.
-- **Add or update a meetup / conference:** edit `src/data/events.json`
-  (copy a neighbor). Meetups need `metro` (one of `metros`), `category`
-  (`Community` or `Builders`), a qualitative `cadence`, the organizer `url`
-  (also `source_url`), and `last_verified`. They show on `/events`, the city hub,
-  the flyer and `/start-here`. For a new city, add an entry to
-  `src/data/cities.json` (and the metro to `metros` if it has groups).
+- **Add or update a meetup / conference:** follow the [events curation checklist](#events-curation).
+
 - **Related reference block:** `src/data/related-reference.json`, keyed by page
   path. On-site links and glossary anchors are checked at build time.
 - **Add a glossary term:** add it to `terms` in `src/lib/glossary.ts`; to make it
@@ -109,6 +105,32 @@ Internal notes in `SEAM.md`; do not explain it in page copy.
 Checks: `npm run validate` (schemas; runs before every build and in CI) and
 `npm run check-links` (outbound sources and meetup links; weekly in
 `.github/workflows/link-check.yml`).
+
+## Events curation
+
+The [events directory](https://texasbitcoin.com/events) is free to browse.
+Local meetups come first. List active Bitcoin-focused series and use the
+Bitcoin-only label when the organizer explicitly limits the scope to Bitcoin.
+Include broader conferences when their Texas program has substantive Bitcoin
+coverage and describe the wider scope in the listing.
+
+1. Edit [events.json](src/data/events.json). For each meetup, verify recent
+   activity, format, focus, and approximate cadence from the organizer.
+   Set `url` to the public schedule or RSVP page, `source_url` to the evidence,
+   and `last_verified` to the day you checked it. Verify links signed out and
+   follow organizer announcements when a group changes platforms.
+2. Leave recurring dates and rotating venues with the organizer. If activity or
+   the preferred schedule is unclear, record the lead in the PR so it can be
+   restored when the organizer confirms it. A reachable page alone does not
+   establish that a series is still running.
+3. For conferences, use `confirmed` for organizer-confirmed dates, `window`
+   for an announced period without exact dates, and `past` after the edition
+   ends. Check dates, venue, and scope before changing status. Advance the
+   directory-wide `last_verified` after a full review.
+4. Run `npm run validate`, `npm run lint`, and `npm run build`. Review
+   `/events`, affected city hubs and flyers, and the regional counts on
+   `/start-here`. Run `npm run check-links` and manually review any organizer
+   pages that return a bot wall or timeout.
 
 ## Stack
 
@@ -120,7 +142,7 @@ eslint can load; typescript-eslint does not support 7.0.
 ## Develop
 
 ```bash
-npm install
+npm ci
 npm run dev      # http://localhost:3000
 npm run build    # production build
 npm run lint

@@ -1,36 +1,37 @@
 {
   "_doc": "The /events directory (and city hubs, flyers, /start-here counts). Schema in src/data/README.md; checked by `npm run validate`, links by `npm run check-links`. `url` is the organizer page where the next date lives; it is also the entry's source. Meetup cadence is qualitative. Conference listings can include organizer-confirmed dates.",
-  "last_verified": "2026-10-26",
+  "last_verified": "2026-11-30",
   "metros": [
     "Austin",
     "Dallas–Fort Worth",
     "Houston",
-    "San Antonio"
+    "San Antonio",
+    "East Texas"
   ],
   "meetups": [
     {
       "name": "Bitcoin Park Austin",
       "metro": "Austin",
       "category": "Community",
-      "cadence": "Monthly",
+      "cadence": "Recurring",
       "platform": "Meetup",
       "bitcoin_only": true,
-      "focus": "Austin's Bitcoin hub — regular socials, talks, and BitDevs-style sessions.",
+      "focus": "Bitcoin community calendar with coffee meetups, talks, and technical sessions. Also hosts Austin Bitcoin Club events.",
       "url": "https://www.meetup.com/bitcoin-park-austin/",
       "source_url": "https://www.meetup.com/bitcoin-park-austin/",
-      "last_verified": "2026-10-26"
+      "last_verified": "2026-11-30"
     },
     {
       "name": "Austin Bitcoin Club",
       "metro": "Austin",
       "category": "Community",
-      "cadence": "Recurring",
-      "platform": "Web",
+      "cadence": "Monthly",
+      "platform": "Meetup",
       "bitcoin_only": true,
-      "focus": "Meetups, education, and events for Bitcoiners in Austin.",
-      "url": "https://www.austinbitcoinclub.com/",
+      "focus": "Bitcoin education, panels, and networking. Look for the club event on Bitcoin Park Austin’s calendar.",
+      "url": "https://www.meetup.com/bitcoin-park-austin/events/",
       "source_url": "https://www.austinbitcoinclub.com/",
-      "last_verified": "2026-10-26"
+      "last_verified": "2026-11-30"
     },
     {
       "name": "Bitcoin Builders Club",
@@ -42,7 +43,7 @@
       "focus": "PlebLab's monthly Hack & Tell for devs, hackers, and founders building on Bitcoin in Austin.",
       "url": "https://luma.com/pleblab",
       "source_url": "https://luma.com/pleblab",
-      "last_verified": "2026-10-26"
+      "last_verified": "2026-11-30"
     },
     {
       "name": "Round Rock Bitcoiners",
@@ -51,10 +52,10 @@
       "cadence": "Recurring",
       "platform": "Web",
       "bitcoin_only": true,
-      "focus": "Bitcoin meetup serving the Round Rock / north Austin area.",
-      "url": "https://roundrockbitcoiners.com/round-rock-bitcoin-meetup/",
-      "source_url": "https://roundrockbitcoiners.com/round-rock-bitcoin-meetup/",
-      "last_verified": "2026-10-26"
+      "focus": "Bitcoin education and discussion over dinner. Venues rotate.",
+      "url": "https://www.satlantis.io/communities/1000068/round-rock-bitcoiners",
+      "source_url": "https://www.meetup.com/round-rock-bitcoin-node-runners/events/316848935/",
+      "last_verified": "2026-11-30"
     },
     {
       "name": "Dallas Bitcoiners",
@@ -66,7 +67,7 @@
       "focus": "Bitcoin-only — no altcoins or web3. Learning and networking.",
       "url": "https://www.meetup.com/dallas-bitcoin-meetup-group/",
       "source_url": "https://www.meetup.com/dallas-bitcoin-meetup-group/",
-      "last_verified": "2026-10-26"
+      "last_verified": "2026-11-30"
     },
     {
       "name": "Fort Bitcoin",
@@ -77,44 +78,20 @@
       "bitcoin_only": true,
       "focus": "Fort Worth-area residents and businesses learning and discussing Bitcoin.",
       "url": "https://www.meetup.com/fortbitcoin/",
-      "source_url": "https://www.meetup.com/fortbitcoin/",
-      "last_verified": "2026-10-26"
+      "source_url": "https://www.meetup.com/fortbitcoin/events/317357567/",
+      "last_verified": "2026-11-30"
     },
     {
-      "name": "DTX Bitcoin Meetup",
-      "metro": "Dallas–Fort Worth",
-      "category": "Community",
-      "cadence": "Recurring",
-      "platform": "X",
-      "bitcoin_only": true,
-      "focus": "Meetups across Dallas & Fort Worth for Bitcoiners.",
-      "url": "https://x.com/dtxbitcoiners",
-      "source_url": "https://x.com/dtxbitcoiners",
-      "last_verified": "2026-10-26"
-    },
-    {
-      "name": "Frisco Bitcoin",
-      "metro": "Dallas–Fort Worth",
-      "category": "Community",
-      "cadence": "Weekly",
-      "platform": "Web",
-      "bitcoin_only": true,
-      "focus": "Weekly Bitcoin lunch on Preston Rd, Frisco — learn and network over a meal.",
-      "url": "https://luma.com/friscobitcoin",
-      "source_url": "https://luma.com/friscobitcoin",
-      "last_verified": "2026-10-26"
-    },
-    {
-      "name": "Houston Bitcoin Meetup Group",
+      "name": "North Houston Bitcoin Club",
       "metro": "Houston",
       "category": "Community",
       "cadence": "Recurring",
       "platform": "Meetup",
       "bitcoin_only": true,
-      "focus": "From the newly curious to hardcore maximalists — learn and discuss.",
-      "url": "https://www.meetup.com/houston-bitcoin-meetup-group/",
-      "source_url": "https://www.meetup.com/houston-bitcoin-meetup-group/",
-      "last_verified": "2026-10-26"
+      "focus": "Newcomer-friendly Bitcoin discussions and socials in Tomball.",
+      "url": "https://www.meetup.com/north-houston-bitcoin-meetup/",
+      "source_url": "https://www.meetup.com/north-houston-bitcoin-meetup/events/317260261/",
+      "last_verified": "2026-11-30"
     },
     {
       "name": "San Antonio Bitcoin Developers",
@@ -122,22 +99,57 @@
       "category": "Builders",
       "cadence": "Recurring",
       "platform": "Meetup",
+      "bitcoin_only": false,
+      "focus": "Bitcoin-centric Socratic technical discussion that draws on ideas from other cryptocurrencies. Recent sessions were online.",
+      "url": "https://www.meetup.com/sabitdevs/",
+      "source_url": "https://www.meetup.com/sabitdevs/",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "name": "East Texas Bitcoin Community",
+      "metro": "East Texas",
+      "category": "Community",
+      "cadence": "Recurring",
+      "platform": "Web",
       "bitcoin_only": true,
-      "focus": "Open Socratic, Bitcoin-centric technical discussion.",
-      "url": "https://www.meetup.com/san-antonio-crypto-currency-meetup-group/",
-      "source_url": "https://www.meetup.com/san-antonio-crypto-currency-meetup-group/",
-      "last_verified": "2026-10-26"
+      "focus": "Longview meetups and casual coffee gatherings. See the organizer for current RSVP options.",
+      "url": "https://www.easttexasbitcoincommunity.com/pages/meetups.php",
+      "source_url": "https://www.easttexasbitcoincommunity.com/",
+      "last_verified": "2026-11-30"
     }
   ],
   "conferences": [
+    {
+      "name": "Mining Disrupt",
+      "location": "Irving, TX",
+      "category": "Conference",
+      "cadence": "March 22–24, 2027",
+      "status": "confirmed",
+      "blurb": "Bitcoin mining conference and expo at the Irving Convention Center at Las Colinas.",
+      "url": "https://miningdisrupt.com/bitcoin-mining-conference",
+      "source_url": "https://miningdisrupt.com/bitcoin-mining-conference",
+      "last_verified": "2026-11-30"
+    },
     {
       "name": "BitBlockBoom",
       "location": "Fort Worth, TX",
       "category": "Conference",
       "cadence": "April 1–4, 2027",
       "blurb": "One of Texas's longest-running Bitcoin-only conferences, with workshops, speakers, and socials.",
-      "url": "https://bitblockboom.com/",
+      "url": "https://www.bitblockboom.com/ticket",
       "source_url": "https://www.bitblockboom.com/ticket",
+      "last_verified": "2026-11-30",
+      "status": "confirmed"
+    },
+    {
+      "name": "BitBlockMine",
+      "location": "Check organizer for venue",
+      "category": "Conference",
+      "cadence": "Fall 2027 window",
+      "status": "window",
+      "blurb": "Bitcoin mining conference. Exact dates and venue are pending.",
+      "url": "https://www.bitblockmine.com/",
+      "source_url": "https://www.bitblockmine.com/",
       "last_verified": "2026-11-30"
     },
     {
@@ -145,10 +157,11 @@
       "location": "Arlington, TX",
       "category": "Conference",
       "cadence": "Held November 18–19, 2026",
-      "blurb": "The 2026 edition ran November 18–19 at the National Medal of Honor Museum in Arlington. Hosted by the Digital Infrastructure Network, formerly the Texas Blockchain Council, the successor to the Texas Blockchain Summit. C-suite leaders, policymakers, and operators on Bitcoin, mining, energy, and digital infrastructure. Check the organizer for the next edition.",
+      "blurb": "The Digital Infrastructure Network summit covered energy, AI, digital assets, and Bitcoin. Check the organizer for the next edition.",
       "url": "https://www.northamericanblockchainsummit.com/",
       "source_url": "https://www.northamericanblockchainsummit.com/",
-      "last_verified": "2026-11-30"
+      "last_verified": "2026-11-30",
+      "status": "past"
     }
   ]
 }
