@@ -464,6 +464,17 @@ export default function MiningMapPage() {
         {/* The map */}
         <div className="mt-10">
           <MiningMap />
+          <p className="mt-3 text-sm text-muted">
+            Where these sites sit is half the story; when they switch off is the
+            other.{" "}
+            <Link
+              href="/bitcoin-mining-ercot#curtailment-explorer"
+              className="underline decoration-accent/30 underline-offset-2 hover:text-accent-soft"
+            >
+              Try the mine-or-curtail explorer
+            </Link>
+            .
+          </p>
         </div>
 
         <GlossaryProse className="prose-tx mt-10">

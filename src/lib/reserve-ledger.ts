@@ -1,0 +1,59 @@
+// Typed access to src/data/reserve-ledger.json (the living ledger at the top
+// of /texas-strategic-bitcoin-reserve). The JSON is the editable record.
+import data from "@/data/reserve-ledger.json";
+
+export interface LedgerLink {
+  source_url: string;
+  source_label: string;
+}
+export interface LedgerStage extends LedgerLink {
+  id: string;
+  title: string;
+  date?: string;
+  state: "done" | "current" | "upcoming";
+  summary: string;
+  last_verified: string;
+}
+export interface LedgerTranche extends LedgerLink {
+  title: string;
+  date: string;
+  amount_usd: number;
+  summary: string;
+}
+export interface LedgerAsset extends LedgerLink {
+  name: string;
+  market_cap_usd: number;
+  as_of: string;
+  summary: string;
+}
+
+export const ledger = data as unknown as {
+  last_verified: string;
+  comptroller: LedgerLink & { name: string; since: string; note: string };
+  committee: LedgerLink & { note: string; members: { name: string; role: string }[] };
+  funds: {
+    appropriated_usd: number;
+    tranches: LedgerTranche[];
+    appropriation_source_url: string;
+    appropriation_source_label: string;
+  };
+  stages: LedgerStage[];
+  eligibility: {
+    floor_usd: number;
+    window_months: number;
+    rule: string;
+    rule_source_url: string;
+    rule_source_label: string;
+    assets: LedgerAsset[];
+  };
+};
+
+export const deployedUsd = ledger.funds.tranches.reduce((s, t) => s + t.amount_usd, 0);
+export const undeployedUsd = Math.max(0, ledger.funds.appropriated_usd - deployedUsd);
+
+export function usd(n: number): string {
+  if (n >= 1e12) return `$${+(n / 1e12).toFixed(2)} trillion`;
+  if (n >= 1e9) return `$${+(n / 1e9).toFixed(0)} billion`;
+  if (n >= 1e6) return `$${+(n / 1e6).toFixed(1)} million`;
+  return `$${n.toLocaleString("en-US")}`;
+}

@@ -29,8 +29,9 @@ const isHttpsUrl = (v) => {
 };
 const nonEmpty = (v) => typeof v === "string" && v.trim().length > 0;
 
-const SCHEMAS = {
-  "src/data/money-law.json": {
+const SCHEMAS = [
+  {
+    file: "src/data/money-law.json",
     list: "milestones",
     key: "id",
     required: ["id", "title", "date", "category", "status", "actor", "summary", "source_url", "source_label", "last_verified"],
@@ -42,7 +43,8 @@ const SCHEMAS = {
     urls: ["source_url"],
     sitePaths: ["related_href"],
   },
-  "src/data/cities.json": {
+  {
+    file: "src/data/cities.json",
     list: "cities",
     key: "slug",
     required: ["slug", "name", "region", "summary", "district_slug", "source_url", "source_label", "last_verified"],
@@ -54,11 +56,73 @@ const SCHEMAS = {
     urls: ["source_url"],
     slugs: ["slug"],
   },
-};
+  {
+    file: "src/data/reserve-ledger.json",
+    list: "stages",
+    key: "id",
+    required: ["id", "title", "state", "summary", "source_url", "source_label", "last_verified"],
+    enums: { state: ["done", "current", "upcoming"] },
+    dates: ["date", "last_verified"],
+    urls: ["source_url"],
+    check: (rows) =>
+      rows.filter((r) => r.state === "current").length === 1 ? [] : ["exactly one stage must have state \"current\""],
+  },
+  {
+    file: "src/data/reserve-ledger.json",
+    list: "funds.tranches",
+    key: "date",
+    required: ["title", "date", "summary", "source_url", "source_label", "last_verified"],
+    dates: ["date", "last_verified"],
+    urls: ["source_url"],
+    numbers: ["amount_usd"],
+  },
+  {
+    file: "src/data/reserve-ledger.json",
+    list: "eligibility.assets",
+    key: "name",
+    required: ["name", "as_of", "summary", "source_url", "source_label", "last_verified"],
+    dates: ["as_of", "last_verified"],
+    urls: ["source_url"],
+    numbers: ["market_cap_usd"],
+  },
+  {
+    file: "src/data/reserve-ledger.json",
+    list: "singletons",
+    key: "source_label",
+    required: ["source_url", "source_label", "last_verified"],
+    dates: ["last_verified"],
+    urls: ["source_url"],
+    pick: (d) => [d.comptroller, d.committee],
+  },
+  {
+    file: "src/data/grid-scenarios.json",
+    list: "constants",
+    key: "id",
+    required: ["id", "title", "unit", "summary", "source_url", "source_label", "last_verified"],
+    dates: ["last_verified"],
+    urls: ["source_url"],
+    check: (rows) =>
+      ["fleet_mw", "curtail_share", "eea", "offer_cap"]
+        .filter((id) => !rows.some((r) => r.id === id))
+        .map((id) => `missing constant "${id}" (the explorer needs it)`),
+  },
+  {
+    file: "src/data/grid-scenarios.json",
+    list: "scenarios",
+    key: "id",
+    required: ["id", "title", "summary", "source_url", "source_label", "last_verified"],
+    dates: ["last_verified"],
+    urls: ["source_url"],
+    numbers: ["price", "hashprice", "efficiency", "reserves"],
+  },
+];
 
 const today = new Date().toISOString().slice(0, 10);
 
-for (const [file, schema] of Object.entries(SCHEMAS)) {
+const get = (obj, path) => path.split(".").reduce((o, k) => o?.[k], obj);
+
+for (const schema of SCHEMAS) {
+  const file = schema.file;
   let data;
   try {
     data = JSON.parse(readFileSync(join(root, file), "utf8"));
@@ -67,7 +131,7 @@ for (const [file, schema] of Object.entries(SCHEMAS)) {
     continue;
   }
   if (!isIsoDate(data.last_verified)) errors.push(`${file}: top-level last_verified must be YYYY-MM-DD`);
-  const rows = data[schema.list];
+  const rows = schema.pick ? schema.pick(data) : get(data, schema.list);
   if (!Array.isArray(rows) || rows.length === 0) {
     errors.push(`${file}: "${schema.list}" must be a non-empty array`);
     continue;
@@ -91,12 +155,15 @@ for (const [file, schema] of Object.entries(SCHEMAS)) {
     for (const s of row.additional_sources ?? []) {
       if (!nonEmpty(s.label) || !isHttpsUrl(s.url)) errors.push(`${where}: each additional_sources item needs a label and an https:// url`);
     }
+    for (const f of schema.numbers ?? []) if (typeof row[f] !== "number" || !Number.isFinite(row[f]) || row[f] < 0) errors.push(`${where}: "${f}" must be a non-negative number`);
     if (row[schema.key] !== undefined) {
       if (seen.has(row[schema.key])) errors.push(`${where}: duplicate ${schema.key} "${row[schema.key]}"`);
       seen.add(row[schema.key]);
     }
   });
-  if (!errors.some((e) => e.startsWith(file))) console.log(`✓ ${file}: ${rows.length} entries`);
+  for (const msg of schema.check?.(rows) ?? []) errors.push(`${file} › ${schema.list}: ${msg}`);
+  if (!errors.some((e) => e.startsWith(`${file} › ${schema.list}`) || e.startsWith(`${file}:`)))
+    console.log(`✓ ${file} › ${schema.list}: ${rows.length} entries`);
 }
 
 if (errors.length) {

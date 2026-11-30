@@ -3,6 +3,7 @@ import { nav } from "@/lib/site";
 import { Monogram } from "./monogram";
 import { CommandPalette } from "./command-palette";
 import { ThemeToggle } from "./theme-toggle";
+import { LangToggle } from "./lang-toggle";
 
 export function SiteHeader() {
   return (
@@ -29,6 +30,7 @@ export function SiteHeader() {
             </Link>
           ))}
           <div className="ml-1 flex items-center gap-1 border-l border-border pl-2">
+            <LangToggle />
             <CommandPalette />
             <ThemeToggle />
           </div>

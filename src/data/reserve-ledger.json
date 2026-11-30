@@ -1,0 +1,128 @@
+{
+  "_doc": "Texas Strategic Bitcoin Reserve living ledger, rendered at the top of /texas-strategic-bitcoin-reserve. Schema in src/data/README.md; checked by `npm run validate`, outbound links by `npm run check-links`. When the custody contract is awarded, see the 5-line recipe in README.md.",
+  "last_verified": "2026-11-23",
+  "comptroller": {
+    "name": "Don Huffines",
+    "since": "2026-08-01",
+    "note": "Appointed after Kelly Hancock resigned effective July 31, 2026. Sarah Eckhardt led the November 3, 2026 comptroller race in unofficial returns; statewide canvass not yet certified.",
+    "source_url": "https://comptroller.texas.gov/about/media-center/news/20260801-don-huffines-sworn-in-as-texas-comptroller-refuses-salary-calls-for-property-tax-relief-1785512488796",
+    "source_label": "Texas Comptroller, Don Huffines sworn in (August 1, 2026)",
+    "last_verified": "2026-11-23"
+  },
+  "committee": {
+    "note": "SB 21 gives the comptroller a seat; the other four were named May 28, 2026.",
+    "members": [
+      { "name": "The Comptroller (Don Huffines)", "role": "Statutory seat" },
+      { "name": "Laurie Dotter", "role": "Member" },
+      { "name": "Jamie McAvity", "role": "Member (Cormint CEO)" },
+      { "name": "Carla Reyes", "role": "Member (SMU law professor)" },
+      { "name": "Gary Vecchiarelli", "role": "Member (CleanSpark CFO)" }
+    ],
+    "source_url": "https://comptroller.texas.gov/about/media-center/news/20260528-acting-texas-comptroller-kelly-hancock-names-strategic-bitcoin-reserve-advisory-committee-members-1778774749224",
+    "source_label": "Texas Comptroller, advisory committee named (May 28, 2026)",
+    "last_verified": "2026-11-23"
+  },
+  "funds": {
+    "appropriated_usd": 10000000,
+    "tranches": [
+      {
+        "title": "First IBIT purchase (placeholder)",
+        "date": "2025-11-20",
+        "amount_usd": 5000000,
+        "summary": "About $5 million of the iShares Bitcoin Trust at $51.8694 a share, with Bitcoin near $91,300.",
+        "source_url": "https://www.bondbuyer.com/news/texas-makes-first-purchase-for-states-bitcoin-reserve",
+        "source_label": "The Bond Buyer",
+        "last_verified": "2026-11-23"
+      },
+      {
+        "title": "Second IBIT purchase",
+        "date": "2025-12-15",
+        "amount_usd": 5000000,
+        "summary": "A second roughly $5 million of IBIT, bringing the position to the full $10 million appropriation.",
+        "source_url": "https://www.dallasnews.com/business/2026/03/02/texas-10m-bitcoin-investment-slips-into-the-red-amid-crypto-price-dive/",
+        "source_label": "Dallas Morning News (March 2, 2026)",
+        "last_verified": "2026-11-23"
+      }
+    ],
+    "appropriation_source_url": "https://www.texaspolicyresearch.com/texas-house-approves-sb-21-paving-way-for-state-run-bitcoin-reserve/",
+    "appropriation_source_label": "Texas Policy Research, the $10M appropriation"
+  },
+  "stages": [
+    {
+      "id": "enacted",
+      "title": "SB 21 enacted",
+      "date": "2025-06-20",
+      "state": "done",
+      "summary": "Signed and effective immediately.",
+      "source_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=SB21",
+      "source_label": "Texas Legislature Online, SB 21 history",
+      "last_verified": "2026-11-23"
+    },
+    {
+      "id": "etf",
+      "title": "ETF placeholder purchase",
+      "date": "2025-11-20",
+      "state": "done",
+      "summary": "IBIT shares held until a custodian is contracted; $10M by December 2025.",
+      "source_url": "https://www.bondbuyer.com/news/texas-makes-first-purchase-for-states-bitcoin-reserve",
+      "source_label": "The Bond Buyer",
+      "last_verified": "2026-11-23"
+    },
+    {
+      "id": "committee",
+      "title": "Advisory committee seated",
+      "date": "2026-05-28",
+      "state": "done",
+      "summary": "Four members named alongside the comptroller's statutory seat.",
+      "source_url": "https://comptroller.texas.gov/about/media-center/news/20260528-acting-texas-comptroller-kelly-hancock-names-strategic-bitcoin-reserve-advisory-committee-members-1778774749224",
+      "source_label": "Texas Comptroller",
+      "last_verified": "2026-11-23"
+    },
+    {
+      "id": "rfp",
+      "title": "Custody RFP closed, award pending",
+      "date": "2026-07-10",
+      "state": "current",
+      "summary": "RFP 908-26-1778WS closed July 10, 2026. The late-August execution target passed; no award posted as of November 23, 2026.",
+      "source_url": "https://www.txsmartbuy.gov/esbd/908-26-1778WS",
+      "source_label": "Texas SmartBuy ESBD, RFP 908-26-1778WS",
+      "last_verified": "2026-11-23"
+    },
+    {
+      "id": "direct",
+      "title": "Direct custody in the State's name",
+      "state": "upcoming",
+      "summary": "A contracted custodian holds Bitcoin in the State of Texas's name; the IBIT position converts within 60 days of contract execution.",
+      "source_url": "https://cointelegraph.com/news/texas-plans-shift-bitcoin-reserve-from-etf-to-direct-custody",
+      "source_label": "Cointelegraph (May 29, 2026)",
+      "last_verified": "2026-11-23"
+    }
+  ],
+  "eligibility": {
+    "floor_usd": 500000000000,
+    "window_months": 24,
+    "rule": "SB 21 admits only a cryptocurrency whose average market capitalization over the most recent 24 months is at least $500 billion.",
+    "rule_source_url": "https://capitol.texas.gov/tlodocs/89R/billtext/html/SB00021F.htm",
+    "rule_source_label": "SB 21 (89R) enrolled text",
+    "assets": [
+      {
+        "name": "Bitcoin",
+        "market_cap_usd": 2000000000000,
+        "as_of": "2025-10-10",
+        "summary": "About $2 trillion, roughly four times the floor.",
+        "source_url": "https://cointelegraph.com/news/texas-senator-crypto-reserve-bill-ether-next",
+        "source_label": "Cointelegraph (October 10, 2025)",
+        "last_verified": "2026-11-23"
+      },
+      {
+        "name": "Ether",
+        "market_cap_usd": 494000000000,
+        "as_of": "2025-10-10",
+        "summary": "About $494 billion that day, just under the floor. The test is a 24-month average, not a single day, so a brief run above $500 billion would not qualify it.",
+        "source_url": "https://cointelegraph.com/news/texas-senator-crypto-reserve-bill-ether-next",
+        "source_label": "Cointelegraph (October 10, 2025)",
+        "last_verified": "2026-11-23"
+      }
+    ]
+  }
+}

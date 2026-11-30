@@ -6,6 +6,8 @@ import { citations } from "@/lib/citation";
 import { ogImages } from "@/lib/og";
 import { ReadingRail } from "@/components/reading-rail";
 import { MobileReadingBar } from "@/components/mobile-reading-bar";
+import { CurtailmentExplorer } from "@/components/curtailment-explorer";
+import { gridScenarios, constant } from "@/lib/grid-scenarios";
 import { GlossaryProse } from "@/components/glossary-prose";
 
 // DISCRETION: sitemap-only, like the Exposure Map. Indexed and in llms.txt,
@@ -224,6 +226,25 @@ export default function ErcotMiningPage() {
             </li>
           </ul>
         </div>
+
+        {/* Interactive: src/data/grid-scenarios.json */}
+        <section id="curtailment-explorer" className="mt-12 scroll-mt-24" aria-labelledby="ce-title">
+          <h2 id="ce-title" className="font-display text-2xl font-semibold tracking-tight">
+            Mine or curtail? Try it
+          </h2>
+          <p className="mb-5 mt-2 max-w-2xl text-sm leading-relaxed text-muted">
+            Pick a scenario or move the sliders to see when a flexible mine
+            keeps running, when it hands its power back to Texas, and how much
+            comes back.
+          </p>
+          <CurtailmentExplorer
+            scenarios={gridScenarios}
+            fleet={constant("fleet_mw")}
+            share={constant("curtail_share")}
+            eea={constant("eea")}
+            cap={constant("offer_cap")}
+          />
+        </section>
 
         <GlossaryProse className="prose-tx mt-12">
           <h2>Why did Bitcoin mining move to the ERCOT grid?</h2>

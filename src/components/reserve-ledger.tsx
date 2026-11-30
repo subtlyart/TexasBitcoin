@@ -1,0 +1,145 @@
+import { Check, Circle, CircleDot } from "lucide-react";
+import { ledger, deployedUsd, undeployedUsd, usd } from "@/lib/reserve-ledger";
+import { formatIsoDate } from "@/lib/money-law";
+import { EligibilityChecker } from "@/components/eligibility-checker";
+
+const src = "text-accent-soft underline decoration-accent/30 underline-offset-2 hover:text-accent";
+
+function Src({ url, label }: { url: string; label: string }) {
+  return (
+    <a href={url} target="_blank" rel="noopener noreferrer" className={src}>
+      {label}
+    </a>
+  );
+}
+
+/** The reserve's living ledger: funds, custody stage, who sits where, and the eligibility test. */
+export function ReserveLedger() {
+  const { funds, stages, comptroller, committee, eligibility } = ledger;
+  const deployedPct = Math.min(100, (deployedUsd / funds.appropriated_usd) * 100);
+
+  return (
+    <section
+      id="reserve-ledger"
+      aria-labelledby="reserve-ledger-title"
+      className="mt-8 scroll-mt-24 rounded-2xl border border-accent/30 bg-surface p-5 sm:p-6"
+    >
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <h2 id="reserve-ledger-title" className="font-display text-xl font-semibold tracking-tight">
+          Reserve ledger
+        </h2>
+        <p className="text-xs text-muted-2">Verified {formatIsoDate(ledger.last_verified)}</p>
+      </div>
+
+      {/* Funds */}
+      <h3 className="mt-5 text-xs font-semibold uppercase tracking-[0.15em] text-accent">
+        Appropriation vs. deployment
+      </h3>
+      <dl className="mt-3 grid grid-cols-3 gap-px overflow-hidden rounded-xl border border-border bg-border text-center">
+        {[
+          ["Appropriated", usd(funds.appropriated_usd)],
+          ["Deployed (IBIT)", usd(deployedUsd)],
+          ["Undeployed", usd(undeployedUsd)],
+        ].map(([k, v]) => (
+          <div key={k} className="bg-surface-2/60 p-3">
+            <dt className="text-[11px] uppercase tracking-wider text-muted-2">{k}</dt>
+            <dd className="mt-1 font-display text-lg font-semibold tabular-nums">{v}</dd>
+          </div>
+        ))}
+      </dl>
+      <div className="mt-3 h-2 overflow-hidden rounded-full bg-surface-2" aria-hidden="true">
+        <div className="h-full bg-accent" style={{ width: `${deployedPct}%` }} />
+      </div>
+      <ul className="mt-3 space-y-1 text-xs leading-relaxed text-muted">
+        {funds.tranches.map((t) => (
+          <li key={t.date}>
+            <time dateTime={t.date} className="tabular-nums text-muted-2">{formatIsoDate(t.date)}</time>{" "}
+            · {usd(t.amount_usd)}: {t.summary} <Src url={t.source_url} label={t.source_label} />
+          </li>
+        ))}
+        <li>
+          Appropriation: <Src url={funds.appropriation_source_url} label={funds.appropriation_source_label} />
+        </li>
+      </ul>
+
+      {/* Custody stepper */}
+      <h3 className="mt-7 text-xs font-semibold uppercase tracking-[0.15em] text-accent">
+        Custody transition
+      </h3>
+      <ol className="mt-3 grid gap-3 sm:grid-cols-5">
+        {stages.map((s) => {
+          const Icon = s.state === "done" ? Check : s.state === "current" ? CircleDot : Circle;
+          return (
+            <li
+              key={s.id}
+              aria-current={s.state === "current" ? "step" : undefined}
+              className={`rounded-xl border p-3 text-xs ${
+                s.state === "current"
+                  ? "border-accent bg-accent/[0.07]"
+                  : s.state === "done"
+                    ? "border-border"
+                    : "border-dashed border-border opacity-80"
+              }`}
+            >
+              <div className="flex items-center gap-1.5">
+                <Icon
+                  className={`h-3.5 w-3.5 shrink-0 ${s.state === "upcoming" ? "text-muted-2" : "text-accent"}`}
+                  aria-hidden="true"
+                />
+                <span className="sr-only">
+                  {s.state === "done" ? "Done:" : s.state === "current" ? "Current stage:" : "Not yet:"}
+                </span>
+                <span className="font-semibold text-foreground">{s.title}</span>
+              </div>
+              <p className="mt-1 text-muted-2">{s.date ? formatIsoDate(s.date) : "Pending"}</p>
+              <p className="mt-1.5 leading-relaxed text-muted">{s.summary}</p>
+              <p className="mt-1.5">
+                <Src url={s.source_url} label={s.source_label} />
+              </p>
+            </li>
+          );
+        })}
+      </ol>
+
+      {/* People */}
+      <div className="mt-7 grid gap-6 sm:grid-cols-2">
+        <div>
+          <h3 className="text-xs font-semibold uppercase tracking-[0.15em] text-accent">Comptroller (custody)</h3>
+          <p className="mt-2 text-sm text-foreground">
+            {comptroller.name}, since {formatIsoDate(comptroller.since)}
+          </p>
+          <p className="mt-1 text-xs leading-relaxed text-muted">
+            {comptroller.note} <Src url={comptroller.source_url} label={comptroller.source_label} />
+          </p>
+        </div>
+        <div>
+          <h3 className="text-xs font-semibold uppercase tracking-[0.15em] text-accent">Advisory committee (5)</h3>
+          <ul className="mt-2 space-y-0.5 text-sm text-muted">
+            {committee.members.map((m) => (
+              <li key={m.name}>
+                <span className="text-foreground">{m.name}</span>{" "}
+                <span className="text-xs text-muted-2">· {m.role}</span>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-1 text-xs text-muted">
+            {committee.note} <Src url={committee.source_url} label={committee.source_label} />
+          </p>
+        </div>
+      </div>
+
+      {/* Eligibility */}
+      <h3 className="mt-7 text-xs font-semibold uppercase tracking-[0.15em] text-accent">
+        SB 21 eligibility check
+      </h3>
+      <p className="mb-4 mt-2 text-sm leading-relaxed text-muted">
+        {eligibility.rule} <Src url={eligibility.rule_source_url} label={eligibility.rule_source_label} />
+      </p>
+      <EligibilityChecker
+        assets={eligibility.assets}
+        floor={eligibility.floor_usd}
+        windowMonths={eligibility.window_months}
+      />
+    </section>
+  );
+}

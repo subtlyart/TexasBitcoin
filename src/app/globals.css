@@ -420,14 +420,14 @@ ol.flyer-list {
 .gloss {
   position: relative;
 }
-.prose-tx a.gloss-term {
+.prose-tx .gloss-term {
   color: inherit;
   text-decoration: underline dotted;
   text-decoration-color: color-mix(in srgb, var(--accent) 70%, transparent);
   text-underline-offset: 3px;
   cursor: help;
 }
-.prose-tx a.gloss-term:focus-visible {
+.prose-tx .gloss-term:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
   border-radius: 2px;
@@ -495,8 +495,9 @@ ol.flyer-list {
   font-weight: 600;
   color: var(--foreground);
 }
-.gloss-pop-more {
+.prose-tx .gloss-pop-more {
   display: block;
+  text-decoration: none;
   margin-top: 0.4rem;
   font-size: 0.72rem;
   color: var(--accent-soft);
@@ -508,7 +509,7 @@ ol.flyer-list {
   .gloss-pop {
     display: none !important;
   }
-  .prose-tx a.gloss-term {
+  .prose-tx .gloss-term {
     text-decoration: none;
   }
 }

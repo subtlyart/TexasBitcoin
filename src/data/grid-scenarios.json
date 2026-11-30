@@ -1,0 +1,88 @@
+{
+  "_doc": "Inputs for the ERCOT curtailment explorer on /bitcoin-mining-ercot. 'constants' are sourced figures the model uses; 'scenarios' are illustrative presets, each tied to a real event or rule it is modeled on. Schema in src/data/README.md.",
+  "last_verified": "2026-11-30",
+  "constants": [
+    {
+      "id": "fleet_mw",
+      "title": "Crypto-mining demand on ERCOT",
+      "value": 4600,
+      "unit": "MW",
+      "summary": "The market monitor's 2025 report puts crypto demand at about 4,600 MW.",
+      "source_url": "https://www.potomaceconomics.com/wp-content/uploads/2026/06/2025-State-of-the-Market-Report-for-ERCOT.pdf",
+      "source_label": "Potomac Economics, 2025 State of the Market report for ERCOT",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "curtail_share",
+      "title": "Share of load mines shed at peak",
+      "value": 0.915,
+      "unit": "fraction",
+      "summary": "In December 2022, registered large flexible loads cut from 1,530 MW to 130 MW (91.5%) at peak demand; most sites curtailed once prices passed $70 to $110 per MWh.",
+      "source_url": "https://www.ercot.com/files/docs/2023/03/27/December-2022-Cold-Weather-Operations-Public-Report.pdf",
+      "source_label": "ERCOT, December 2022 cold-weather operations report",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "eea",
+      "title": "Energy Emergency Alert thresholds",
+      "value": [
+        2500,
+        2000,
+        1500
+      ],
+      "unit": "MW of operating reserves",
+      "summary": "ERCOT declares EEA 1, 2 and 3 when operating reserves fall below 2,500, 2,000 and 1,500 MW.",
+      "source_url": "https://www.ercot.com/files/docs/2023/06/20/2026-Energy-Emergency-Alert-Overview.pdf",
+      "source_label": "ERCOT, 2026 Energy Emergency Alert overview",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "offer_cap",
+      "title": "High system-wide offer cap",
+      "value": 5000,
+      "unit": "$/MWh",
+      "summary": "The PUC set ERCOT's high offer cap at $5,000 per MWh from January 1, 2022, down from $9,000 during Winter Storm Uri.",
+      "source_url": "https://www.law.cornell.edu/regulations/texas/16-Tex-Admin-Code-SS-25-509",
+      "source_label": "16 Tex. Admin. Code § 25.509",
+      "last_verified": "2026-11-30"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "wind",
+      "title": "Normal wind surplus",
+      "summary": "A windy night: cheap power, plenty of reserves. Mines run.",
+      "price": 18,
+      "hashprice": 45,
+      "efficiency": 20,
+      "reserves": 9000,
+      "source_url": "https://www.potomaceconomics.com/wp-content/uploads/2026/06/2025-State-of-the-Market-Report-for-ERCOT.pdf",
+      "source_label": "Potomac Economics, ERCOT State of the Market",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "heatwave",
+      "title": "August peak heatwave",
+      "summary": "Modeled on August 2023, when Riot earned $31.7M in power and demand-response credits for shutting down. Replayed with today's fleet.",
+      "price": 2200,
+      "hashprice": 45,
+      "efficiency": 20,
+      "reserves": 2800,
+      "source_url": "https://www.riotplatforms.com/riot-announces-august-2023-production-and-operations-updates/",
+      "source_label": "Riot Platforms, August 2023 operations update",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "uri",
+      "title": "Winter Storm Uri stress",
+      "summary": "February 2021: prices pinned at the then-$9,000 cap and reserves in emergency territory, replayed with today's much larger mining fleet.",
+      "price": 9000,
+      "hashprice": 45,
+      "efficiency": 20,
+      "reserves": 1200,
+      "source_url": "https://www.eenews.net/articles/texas-slaps-down-9000-power-prices-after-blackout-chaos/",
+      "source_label": "E&E News, Texas slaps down $9,000 power prices",
+      "last_verified": "2026-11-30"
+    }
+  ]
+}

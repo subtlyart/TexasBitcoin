@@ -12,7 +12,8 @@
     "build": "next build --turbopack",
     "start": "next start",
     "lint": "eslint",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "check-links": "node scripts/check-links.mjs"
   },
   "dependencies": {
     "@types/qrcode": "1.5.5",

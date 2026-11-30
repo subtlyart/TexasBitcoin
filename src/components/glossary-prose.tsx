@@ -62,21 +62,20 @@ const INLINE_TAGS = new Set(["strong", "em", "b", "i", "span", "mark", "small"])
 function GlossaryTerm({ term, text }: { term: string; text: string }) {
   const slug = termSlug(term);
   const id = `gloss-${slug}`;
+  // The term itself is a focusable span (tabindex=0), so a tap or Tab opens
+  // the definition instead of navigating away. The popover stays open while
+  // focus moves into it, so its link to the full entry is reachable by keyboard.
   return (
     <span className="gloss">
-      <a
-        href={`/texas-bitcoin-glossary#${slug}`}
-        className="gloss-term"
-        aria-describedby={id}
-      >
+      <span tabIndex={0} className="gloss-term" aria-describedby={id}>
         {text}
-      </a>
-      <span role="tooltip" id={id} className="gloss-pop">
+      </span>
+      <span id={id} className="gloss-pop">
         <span className="gloss-pop-term">{term}</span>
-        {definitions.get(term)}
-        <span className="gloss-pop-more" aria-hidden="true">
-          Select the term for the full glossary entry
-        </span>
+        {definitions.get(term)}{" "}
+        <a href={`/texas-bitcoin-glossary#${slug}`} className="gloss-pop-more">
+          Full glossary entry →
+        </a>
       </span>
     </span>
   );
