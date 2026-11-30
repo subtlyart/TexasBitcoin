@@ -35,7 +35,7 @@ export const CATEGORY_BLURBS: Record<GlossaryCategory, string> = {
   basics: "What Bitcoin is, and the words you'll hear in the first five minutes.",
   grid: "How Texas power turned into the mining capital of the world.",
   law: "The Texas statutes and the federal line that decide what's allowed.",
-  frontier: "The newer tools being built on top of the base layer.",
+  frontier: "Tools built on Bitcoin and privacy techniques used by other networks.",
 };
 
 export interface Term {
@@ -314,6 +314,41 @@ export const terms: Term[] = [
       label: "the reserve's custody watch",
     },
   },
+  {
+    term: "Shielded pool",
+    category: "frontier",
+    definition:
+      "A part of Zcash’s ledger where value is recorded in encrypted notes. The network checks that payments are valid without exposing the private details of transfers within the pool.",
+    related: { href: "/zcash-privacy-coins-texas", label: "how Zcash shielding works" },
+  },
+  {
+    term: "Viewing key",
+    category: "frontier",
+    definition:
+      "A read-only key that reveals some private payment information without granting spending authority. What it reveals depends on the network and the type of key.",
+    related: { href: "/zcash-privacy-coins-texas", label: "viewing keys in Zcash and Monero" },
+  },
+  {
+    term: "Ring signature",
+    category: "frontier",
+    definition:
+      "A signature that proves one member of a group authorized an action while hiding which member signed. Monero uses ring signatures to obscure which of several possible outputs is being spent.",
+    related: { href: "/zcash-privacy-coins-texas", label: "how Monero obscures spent outputs" },
+  },
+  {
+    term: "CoinJoin",
+    category: "frontier",
+    definition:
+      "A shared Bitcoin transaction in which several people combine inputs and create new outputs. The public ledger still shows the transaction, but matching each participant’s inputs to their outputs becomes harder.",
+    related: { href: "/bitcoin-privacy-guide-texas", label: "CoinJoin in the Bitcoin privacy guide" },
+  },
+  {
+    term: "Silent Payments",
+    category: "frontier",
+    definition:
+      "A Bitcoin standard (BIP 352) that lets someone publish one reusable payment address. Senders derive a fresh on-chain destination for each payment, making it harder for observers to link payments to the same recipient.",
+    related: { href: "/bitcoin-privacy-guide-texas", label: "Silent Payments in the Bitcoin privacy guide" },
+  },
 ];
 
 // ── Inline glossary popovers ───────────────────────────────────────────────
@@ -344,6 +379,11 @@ export const GLOSSARY_MATCH: Record<string, string[]> = {
   "Taproot Assets": ["Taproot Assets"],
   Taproot: ["Taproot"],
   Stablecoin: ["stablecoin", "stablecoins"],
+  "Shielded pool": ["shielded pool", "shielded pools"],
+  "Viewing key": ["viewing key", "viewing keys", "view key", "view keys"],
+  "Ring signature": ["ring signature", "ring signatures"],
+  CoinJoin: ["CoinJoin", "CoinJoins"],
+  "Silent Payments": ["Silent Payments"],
 };
 
 /** Stable anchor id for a term on /texas-bitcoin-glossary. */

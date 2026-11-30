@@ -440,8 +440,8 @@ export default function BitcoinPrivacyGuidePage() {
             ZEC.<C n={13} /> The BTC deposit is public and solvers see both ends.
             Make sure ZEC lands in a shielded <strong>Ironwood</strong> address,
             let it sit, and do not unshield the same amount soon after. For how
-            Zcash and Monero privacy works, the 2026 Orchard flaw, and the Texas
-            Stock Exchange ETF filing, see{" "}
+            Zcash shielded pools and Monero ring signatures work, and how they
+            relate to the Texas Stock Exchange ETF filing, see{" "}
             <Link href="/zcash-privacy-coins-texas">Zcash, Monero and Texas</Link>.
           </p>
 
