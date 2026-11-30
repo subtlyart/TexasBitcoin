@@ -1,5 +1,5 @@
 {
-  "_doc": "The /events directory (and city hubs, flyers, /start-here counts). Schema in src/data/README.md; checked by `npm run validate`, links by `npm run check-links`. `url` is the organizer page where the next date lives; it is also the entry's source. Dates are never stored: cadence is qualitative.",
+  "_doc": "The /events directory (and city hubs, flyers, /start-here counts). Schema in src/data/README.md; checked by `npm run validate`, links by `npm run check-links`. `url` is the organizer page where the next date lives; it is also the entry's source. Meetup cadence is qualitative. Conference listings can include organizer-confirmed dates.",
   "last_verified": "2026-10-26",
   "metros": [
     "Austin",
@@ -134,11 +134,11 @@
       "name": "BitBlockBoom",
       "location": "Fort Worth, TX",
       "category": "Conference",
-      "cadence": "Annual",
-      "blurb": "One of Texas's longest-running Bitcoin-only conferences — workshops, speakers, and socials. See the site for the current edition's dates.",
+      "cadence": "April 1–4, 2027",
+      "blurb": "One of Texas's longest-running Bitcoin-only conferences, with workshops, speakers, and socials.",
       "url": "https://bitblockboom.com/",
-      "source_url": "https://bitblockboom.com/",
-      "last_verified": "2026-10-26"
+      "source_url": "https://www.bitblockboom.com/ticket",
+      "last_verified": "2026-11-30"
     },
     {
       "name": "North American Blockchain Summit (NABS)",

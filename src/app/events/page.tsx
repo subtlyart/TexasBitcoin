@@ -1,7 +1,7 @@
 import { jsonLd } from "@/lib/json-ld";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowUpRight, MapPin, CalendarDays } from "lucide-react";
+import { ArrowUpRight, MapPin } from "lucide-react";
 import { site } from "@/lib/site";
 import { ogImages } from "@/lib/og";
 import { LoneStar } from "@/components/lone-star";
@@ -12,7 +12,6 @@ import {
   LAST_VERIFIED,
   formatVerified,
   type Meetup,
-  type EventCategory,
 } from "@/lib/events";
 import { cities, cityPath } from "@/lib/cities";
 
@@ -33,16 +32,15 @@ export const metadata: Metadata = {
 
 // Neutral, low-contrast badges: category and cadence, never ratings.
 const badge = "inline-flex items-center rounded-full border border-border px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider";
-const categoryTone: Record<EventCategory, string> = {
+const categoryTone: Record<Meetup["category"], string> = {
   Community: "text-accent-soft",
   Builders: "text-star",
-  Conference: "text-[#6f9e6a]",
 };
 
-const platformLabel: Record<Meetup["platform"], string> = {
-  Meetup: "Meetup",
-  X: "X / Twitter",
-  Web: "Website",
+const organizerLinkLabel: Record<Meetup["platform"], string> = {
+  Meetup: "Organizer on Meetup",
+  X: "Organizer on X",
+  Web: "Organizer website",
 };
 
 export default function EventsPage() {
@@ -52,7 +50,7 @@ export default function EventsPage() {
     "@context": "https://schema.org",
     "@type": "ItemList",
     name: "Texas Bitcoin Events",
-    itemListElement: [...conferences, ...meetups].map((e, i) => ({
+    itemListElement: [...meetups, ...conferences].map((e, i) => ({
       "@type": "ListItem",
       position: i + 1,
       name: e.name,
@@ -70,7 +68,7 @@ export default function EventsPage() {
       {/* Hero */}
       <section className="relative overflow-hidden border-b border-border">
         <LoneStar className="pointer-events-none absolute -right-16 -top-20 h-80 w-80 text-accent/[0.05]" />
-        <div className="mx-auto max-w-6xl px-5 pb-14 pt-16 sm:pt-20">
+        <div className="mx-auto max-w-6xl px-5 pb-9 pt-12 sm:pt-16">
           <nav className="text-xs text-muted-2">
             <Link href="/" className="hover:text-accent-soft">
               Home
@@ -81,86 +79,32 @@ export default function EventsPage() {
             Texas Bitcoin Events
           </h1>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted">
-            The Bitcoin community shouldn&apos;t need a paid login to find its own
-            meetups. This is a free, open directory of the meetups and
-            conferences worth knowing across Texas — curated, and linked{" "}
-            <strong className="text-foreground">straight to the organizer</strong>,
-            where the next date always lives.
+            Find a local Bitcoin meetup across Texas. Check the organizer’s
+            page for the next date and details.
           </p>
-          <p className="mt-3 text-sm text-muted-2">
-            Verified {LAST_VERIFIED}. Cadence is approximate — always confirm the
-            next date and details at the organizer&apos;s link.
-          </p>
-        </div>
-      </section>
-
-      {/* City hubs: linkable per-city views with a printable flyer */}
-      <nav aria-label="City hubs" className="mx-auto max-w-6xl px-5 pt-10">
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">
-          City hubs
-        </p>
-        <ul className="mt-3 flex flex-wrap gap-2 text-sm">
-          {cities.map((c) => (
-            <li key={c.slug}>
-              <Link
-                href={cityPath(c)}
-                className="inline-flex rounded-full border border-border bg-surface px-3.5 py-1.5 font-medium text-muted transition-colors hover:border-accent/50 hover:text-foreground"
-              >
-                {c.name}
-              </Link>
-            </li>
-          ))}
-        </ul>
-        <p className="mt-2 text-xs text-muted-2">
-          Each hub has local context, a newcomer &amp; merchant quickstart, and a
-          one-page printable flyer with a QR code for organizers.
-        </p>
-      </nav>
-
-      {/* Conferences */}
-      <section className="mx-auto max-w-6xl px-5 py-14">
-        <div className="flex items-center gap-2 text-accent">
-          <CalendarDays className="h-5 w-5" strokeWidth={1.5} />
-          <h2 className="font-display text-2xl font-semibold tracking-tight text-foreground">
-            Conferences &amp; Summits
-          </h2>
-        </div>
-        <p className="mt-2 max-w-2xl text-sm text-muted">
-          The marquee gatherings that bring the Texas Bitcoin scene together.
-        </p>
-        <div className="mt-7 grid gap-px overflow-hidden rounded-2xl border border-border bg-border md:grid-cols-3">
-          {conferences.map((c) => (
-            <a
-              key={c.name}
-              href={c.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group flex flex-col bg-surface p-6 transition-colors hover:bg-surface-2"
-            >
-              <div className="flex items-start justify-between gap-3">
-                <h3 className="font-display text-lg font-semibold leading-snug">
-                  {c.name}
-                </h3>
-                <ArrowUpRight className="mt-1 h-4 w-4 shrink-0 text-muted-2 transition-colors group-hover:text-accent" />
-              </div>
-              <div className="mt-2 flex flex-wrap items-center gap-1.5 text-xs text-muted-2">
-                <span className={`${badge} ${categoryTone[c.category]}`}>{c.category}</span>
-                <span className={`${badge} text-muted`}>{c.cadence}</span>
-                <span className="inline-flex items-center gap-1 pl-1">
-                  <MapPin className="h-3 w-3" /> {c.location}
-                </span>
-              </div>
-              <p className="mt-3 text-sm leading-relaxed text-muted">{c.blurb}</p>
-              <p className="mt-auto pt-3 text-[11px] text-muted-2">
-                Verified {formatVerified(c.last_verified)} · organizer site
-              </p>
-            </a>
-          ))}
+          <nav aria-label="Browse by metro" className="mt-6">
+            <ul className="flex flex-wrap gap-2 text-sm">
+              {cities.map((city) => (
+                <li key={city.slug}>
+                  <Link
+                    href={
+                      meetups.some((meetup) => meetup.metro === city.metro)
+                        ? `#${city.slug}`
+                        : cityPath(city)
+                    }
+                    className="inline-flex rounded-full border border-border bg-surface px-3.5 py-2 font-medium text-foreground transition-colors hover:border-accent/50 hover:text-accent-soft"
+                  >
+                    {city.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </div>
       </section>
 
       {/* Meetups by metro */}
-      <section className="mx-auto max-w-6xl px-5 pb-16">
+      <section className="mx-auto max-w-6xl px-5 py-10 sm:py-12">
         <div className="flex items-center gap-2 text-accent">
           <MapPin className="h-5 w-5" strokeWidth={1.5} />
           <h2 className="font-display text-2xl font-semibold tracking-tight text-foreground">
@@ -168,35 +112,32 @@ export default function EventsPage() {
           </h2>
         </div>
         <p className="mt-2 max-w-2xl text-sm text-muted">
-          Recurring local groups. Most gather monthly — tap through for the next
-          one.
+          Recurring local groups. Meetup listings last reviewed {LAST_VERIFIED}.
         </p>
 
         <div className="mt-8 space-y-10">
           {METROS.map((metro) => {
             const groups = meetups.filter((m) => m.metro === metro);
             if (groups.length === 0) return null;
+            const hub = cities.find((city) => city.metro === metro);
             return (
               <div
                 key={metro}
-                id={cities.find((c) => c.metro === metro)?.slug}
+                id={hub?.slug}
                 className="scroll-mt-24"
               >
                 <h3 className="flex flex-wrap items-center gap-2 font-display text-xl font-semibold">
                   <LoneStar className="h-4 w-4 text-accent" />
-                  {(() => {
-                    const hub = cities.find((c) => c.metro === metro);
-                    return hub ? (
-                      <Link href={cityPath(hub)} className="hover:text-accent-soft">
-                        {metro}
-                      </Link>
-                    ) : (
-                      metro
-                    );
-                  })()}
-                  {cities.some((c) => c.metro === metro) && (
+                  {hub ? (
+                    <Link href={cityPath(hub)} className="hover:text-accent-soft">
+                      {metro}
+                    </Link>
+                  ) : (
+                    metro
+                  )}
+                  {hub && (
                     <Link
-                      href={`${cityPath(cities.find((c) => c.metro === metro)!)}/flyer`}
+                      href={`${cityPath(hub)}/flyer`}
                       className="no-print ml-auto rounded-lg border border-border px-2.5 py-1 font-sans text-xs font-medium text-muted transition-colors hover:border-accent/50 hover:text-foreground"
                     >
                       Print local meetup flyer
@@ -227,7 +168,8 @@ export default function EventsPage() {
                         {m.bitcoin_only && <span className={`${badge} text-muted`}>Bitcoin-only</span>}
                       </div>
                       <p className="mt-2 text-[11px] text-muted-2">
-                        {platformLabel[m.platform]} · verified {formatVerified(m.last_verified)}
+                        <span className="font-medium text-accent-soft">{organizerLinkLabel[m.platform]}</span>
+                        {" · "}Verified {formatVerified(m.last_verified)}
                       </p>
                     </a>
                   ))}
@@ -235,6 +177,36 @@ export default function EventsPage() {
               </div>
             );
           })}
+        </div>
+      </section>
+
+      <section aria-labelledby="conferences-heading" className="mx-auto max-w-6xl px-5 pb-10">
+        <div className="border-t border-border pt-7">
+          <h2 id="conferences-heading" className="font-display text-xl font-semibold tracking-tight">
+            Conferences &amp; Summits
+          </h2>
+          <ul className="mt-3 divide-y divide-border">
+            {conferences.map((conference) => (
+              <li key={conference.name}>
+                <a
+                  href={conference.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex items-start justify-between gap-3 py-3"
+                >
+                  <div>
+                    <h3 className="font-medium text-foreground group-hover:text-accent-soft">
+                      {conference.name}
+                    </h3>
+                    <p className="mt-1 text-sm text-muted">
+                      {conference.location} · {conference.cadence}
+                    </p>
+                  </div>
+                  <ArrowUpRight aria-hidden="true" className="mt-1 h-4 w-4 shrink-0 text-muted-2 group-hover:text-accent" />
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
