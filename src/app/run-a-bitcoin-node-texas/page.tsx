@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   },
 };
 
-const LAST_VERIFIED = "October 22, 2026";
+const LAST_VERIFIED = "November 30, 2026";
 
 const sources = [
   { id: 1, label: "Bitnodes — Bitcoin Network Snapshot: approximately 22,992 reachable nodes (about 20,536 of them full nodes) as of April 27, 2026, with far more unreachable nodes behind firewalls and NAT", url: "https://bitnodes.io/nodes/" },
@@ -47,6 +47,14 @@ const faqs = [
   {
     q: "What does a node's uptime actually contribute?",
     a: "If your node only serves you, uptime just means your wallet can verify whenever you need it. If it is reachable — listening on port 8333 — then good uptime helps the peer-to-peer network: it serves blocks and headers to nodes syncing for the first time, relays transactions, and adds one more honest, censorship-resistant path through the gossip network. Any single node's share is small; the resilience is in the aggregate.",
+  },
+  {
+    q: "Does running a reachable node expose my home IP address?",
+    a: "Yes, to the network. A node that accepts inbound connections on port 8333 advertises its address to peers, and public crawlers such as Bitnodes count and list reachable nodes. You can avoid that by running without inbound connections: the node still validates everything for you, it just does not serve other peers. Bitnodes notes there are far more of these unreachable nodes, behind firewalls and home routers, than reachable ones.",
+  },
+  {
+    q: "Did node operators really decide the 2017 SegWit fight?",
+    a: "They are usually given a large share of the credit, and the record shows why: under BIP 148, node operators configured their software to reject blocks that did not signal SegWit support from August 1, 2017. D-Central, among others, reads that as economic full nodes shifting activation leverage away from miners. How much credit belongs to nodes rather than to miners and the businesses that moved with them is still argued. The narrower point holds either way: a node enforces only the rules its operator runs, and that choice only weighs on the network when it is backed by real economic activity.",
   },
   {
     q: "When is running a node worth the buy-in?",

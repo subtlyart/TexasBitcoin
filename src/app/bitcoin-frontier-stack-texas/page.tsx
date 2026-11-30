@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   },
 };
 
-const LAST_VERIFIED = "October 21, 2026";
+const LAST_VERIFIED = "November 30, 2026";
 
 const sources = [
   { id: 1, label: "b10c — Monitoring Taproot Activation (Nov 14, 2021): the Taproot soft fork locked in and activated at block 709,632, deploying BIPs 340 (Schnorr), 341 (Taproot), and 342 (Tapscript)", url: "https://b10c.me/projects/019-taproot-activation-monitoring/" },
@@ -44,16 +44,20 @@ const faqs = [
     a: "It means the final record of value lives on the Bitcoin base layer, not on a separate blockchain. Lightning payments and Taproot Assets both anchor their state in Bitcoin transactions: you can transact instantly off-chain, but settlement — the thing that is ultimately true — is a Bitcoin UTXO. The speed happens on layers above; the security stays on the hardest base layer.",
   },
   {
-    q: "What is the Lightning Network?",
-    a: "Lightning is a payment layer built on top of Bitcoin. Two parties open a channel with an on-chain Bitcoin transaction, then send value back and forth off-chain instantly and for near-zero fees, settling the final balance to Bitcoin when they close the channel. It turns Bitcoin from a settlement network into one that can also handle coffee-sized payments.",
+    q: "What are Lightning's practical limits?",
+    a: "Liquidity and custody. Payments move through channels, and a channel can only receive what its counterparty has committed, so a self-custodial wallet has to manage channels and inbound liquidity. Many of the easiest Lightning wallets avoid that by holding users' funds, which trades back the third-party trust that self-custody removes. Lightning settles final balances to Bitcoin when channels close; the speed comes from those off-chain balances.",
   },
   {
     q: "What are Taproot Assets?",
     a: "Taproot Assets is a protocol from Lightning Labs, released to mainnet on October 18, 2023, for issuing assets — including dollar stablecoins — whose ownership proofs are anchored in Bitcoin transactions. Combined with Lightning, those assets can move instantly. It lets a dollar-denominated token ride Bitcoin's rails instead of a separate chain.",
   },
   {
-    q: "Do stablecoins on Bitcoin compete with Bitcoin?",
-    a: "On the frontier thesis, they extend it. A stablecoin issued through Taproot Assets settles to Bitcoin and moves over Lightning, so every dollar transaction strengthens the base layer's role as the neutral settlement network rather than routing around it. The dollar is the unit; Bitcoin is the rail and the final record.",
+    q: "If a stablecoin moves on Bitcoin, is it as safe as Bitcoin?",
+    a: "No. Taproot Assets anchors the proof of who owns a token in Bitcoin transactions, so the ownership record inherits Bitcoin's settlement. The dollar behind the token does not: a stablecoin is a claim on its issuer's reserves, and it is only as good as that issuer and the law around it, on Bitcoin or anywhere else.",
+  },
+  {
+    q: "Do stablecoins on Bitcoin strengthen Bitcoin or compete with it?",
+    a: "Both readings exist. The case for: dollar tokens that settle to Bitcoin and move over Lightning make Bitcoin the neutral settlement layer under dollar payments rather than one more chain beside them. The case against: users who hold dollar tokens are holding dollars, not bitcoin, and the issuer, not the protocol, stands behind redemption. Which reading wins depends on adoption this page does not try to forecast.",
   },
   {
     q: "What is Texas's role in the Bitcoin frontier?",
@@ -253,16 +257,17 @@ export default function FrontierStackPage() {
             that token between parties instantly.<C n={2} /><C n={4} /> By the
             v0.7 release on December 16, 2025, Lightning Labs described
             stablecoins including <strong>USDT</strong> moving over the network.
-            <C n={4} /> The significance is strategic: dollars are what most of
-            the world transacts in, and routing them over Bitcoin&apos;s rails
-            turns dollar demand into base-layer demand rather than a reason to
-            leave it. A Texan paying a supplier in stablecoin dollars, settled
-            to Bitcoin, is using the same base layer that secures the{" "}
+            <C n={4} /> The strategic case is that dollars are what most of the
+            world transacts in, so dollar payments that settle to Bitcoin would
+            make it the ledger underneath dollar commerce rather than a rival
+            to it. The limit, set out in the counterweight below, is that the
+            token is still a claim on its issuer. Texas has a stake in that
+            ledger either way: once a custodian holds coin in the state&apos;s
+            name, the{" "}
             <Link href="/texas-strategic-bitcoin-reserve">
               state&apos;s own reserve
             </Link>{" "}
-            — one neutral ledger under both the unit of account and the reserve
-            asset.
+            will sit on the same base layer; for now it is an ETF placeholder.
           </p>
 
           <h2>Who is building the frontier in Texas?</h2>
@@ -291,19 +296,23 @@ export default function FrontierStackPage() {
 
           <h2>The honest counterweight</h2>
           <p>
-            The frontier is early, and its numbers are small next to the hype.
-            Taproot Assets is young — mainnet in late 2023, stablecoin support
-            maturing through 2025 — and real-world stablecoin volume still runs
-            overwhelmingly on other chains, not on Bitcoin.<C n={4} /> Lightning
-            carries a tiny fraction of global payments, and its user experience
-            still asks more of people than a custodial app does. Taproot&apos;s
-            adoption among wallets and services has been gradual rather than
-            sweeping.<C n={1} /> None of that is fatal to the thesis, but it is
-            the honest state of play: the stack that settles to Bitcoin is a
-            credible architecture with modest traction, not a finished
-            displacement of the dollar rails it aims to undercut. The claim here
-            is about direction and design, not about volume that has already
-            arrived.
+            The frontier is early, and this page makes no claim about volume.
+            Lightning Labs put Taproot Assets on mainnet as an alpha on October
+            18, 2023, and its v0.7 release in December 2025 describes
+            stablecoins, including USDT, moving over Lightning: real, and
+            recent.<C n={2} /><C n={4} /> Two trade-offs follow from the
+            design itself. First, a dollar stablecoin issued this way is still
+            a claim on its issuer. Bitcoin anchors the proof of who holds the
+            token; it does nothing to guarantee the dollars behind it, so the
+            issuer&apos;s reserves and the law that governs them carry the same
+            weight they do on any other chain. Second, Lightning trades
+            simplicity for speed. A self-custodial wallet has to manage
+            channels and inbound liquidity, which is why many of the easiest
+            Lightning apps are custodial, and a custodial wallet gives back the
+            third-party trust that self-custody removes. The accurate claim is
+            about direction and design: a stack that settles to Bitcoin is a
+            credible architecture, not a finished replacement for the dollar
+            rails it is built to compete with.
           </p>
         </GlossaryProse>
 
