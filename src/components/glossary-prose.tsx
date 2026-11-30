@@ -3,6 +3,7 @@ import {
   Fragment,
   cloneElement,
   isValidElement,
+  useId,
   type ReactElement,
   type ReactNode,
 } from "react";
@@ -61,7 +62,7 @@ const INLINE_TAGS = new Set(["strong", "em", "b", "i", "span", "mark", "small"])
 
 function GlossaryTerm({ term, text }: { term: string; text: string }) {
   const slug = termSlug(term);
-  const id = `gloss-${slug}`;
+  const id = useId();
   // The term itself is a focusable span (tabindex=0), so a tap or Tab opens
   // the definition instead of navigating away. The popover stays open while
   // focus moves into it, so its link to the full entry is reachable by keyboard.

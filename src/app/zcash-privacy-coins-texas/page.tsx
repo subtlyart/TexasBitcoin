@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     type: "article",
     title: "Privacy Comes to Wall Street, and Maybe to Dallas: Zcash, Monero and Texas",
     description:
-      "A Zcash ETF filed for the Texas Stock Exchange, a 2019 Texas bill that would have banned privacy coins, and what Texas Bitcoiners should know about ZEC and XMR.",
+      "A Zcash ETF filed for the Texas Stock Exchange, a 2019 Texas bill that proposed identity checks for digital currency payments, and what Texas Bitcoiners should know about ZEC and XMR.",
     url: pageUrl,
   },
 };
@@ -31,7 +31,7 @@ const sources = [
   { id: 1, label: "SEC EDGAR — Bitwise Zcash ETF, Form S-1 (filed November 17, 2026): TXSE listing under ticker 'ZEC', Coinbase Custody, 'does not engage in shielded transactions', fee '0.__%', Orchard/Ironwood risk factor", url: "https://www.sec.gov/Archives/edgar/data/0002152975/000119312526465692/ck0002152975-20261117.htm" },
   { id: 2, label: "Cointelegraph — Bitwise Zcash ETF targets Texas Stock Exchange listing (October 16 draft named NYSE Arca)", url: "https://cointelegraph.com/news/bitwise-zcash-etf-texas-stock-exchange-listing" },
   { id: 3, label: "Texas Legislature Online — HB 4371, 86th Legislature (2019), introduced text", url: "https://capitol.texas.gov/tlodocs/86R/billtext/html/HB04371I.htm" },
-  { id: 4, label: "LegiScan — TX HB4371 (2019): left pending in committee April 25, 2019", url: "https://legiscan.com/TX/bill/HB4371/2019" },
+  { id: 4, label: "Legislative Reference Library of Texas — HB 4371 (86R), bill history and committee record", url: "https://www.lrl.texas.gov/legis/billsearch/billdetails.cfm?billFileID=298822" },
   { id: 5, label: "Coin Center — Texas cryptocurrency bill threatens financial privacy (2019)", url: "https://coincenter.org/texas-cryptocurrency-bill-threatens-financial-privacy/" },
   { id: 6, label: "Texas Legislature Online — SB 21, 89th Legislature, enrolled: reserve assets must average at least $500 billion market capitalization over 24 months", url: "https://capitol.texas.gov/tlodocs/89R/billtext/html/SB00021F.htm" },
   { id: 7, label: "The Block — Grayscale debuts Zcash ETF (ZCSH) on NYSE Arca, August 25, 2026", url: "https://theblock.co/news/regulation/2026-08-25-grayscale-debuts-zcash-etf-412654" },
@@ -54,7 +54,7 @@ const faqs = [
   },
   {
     q: "Did Texas ever try to ban privacy coins?",
-    a: "A 2019 bill came close in effect. HB 4371, filed by Rep. Phil Stephenson in the 86th Legislature, would have required anyone receiving a cryptocurrency payment to verify the sender's identity. It named no coins, but critics said it would effectively ban Monero, Zcash and Grin. It died in committee after April 25, 2019.",
+    a: "A 2019 bill came close in effect. HB 4371, filed by Rep. Phil Stephenson in the 86th Legislature, would have required payment recipients to verify the sender's identity unless the payment used a qualifying verified-identity digital currency. It named no coins, but critics said it would effectively ban Monero, Zcash and Grin. It died in committee after April 25, 2019.",
   },
   {
     q: "Can the Texas Strategic Bitcoin Reserve hold Zcash or Monero?",
@@ -294,15 +294,17 @@ export default function ZcashPrivacyCoinsTexasPage() {
 
           <h2>Did Texas once try to ban privacy coins?</h2>
           <p>
-            Yes, in effect. In March 2019, Rep. Phil Stephenson filed HB 4371,
-            which would have required anyone receiving a cryptocurrency payment to
-            verify the sender&apos;s identity first.<C n={3} /> It named no coins,
+            In March 2019, Rep. Phil Stephenson filed HB 4371,
+            which would have required payment recipients to verify the sender’s
+            identity unless the payment used a qualifying verified-identity
+            digital currency.<C n={3} /> It named no coins,
             but Coin Center called it a threat to financial privacy and
             potentially unconstitutional, and coverage at the time said it would
             effectively outlaw Monero, Zcash and Grin.<C n={5} /> It was left
-            pending in committee on April 25, 2019, and died.<C n={4} /> It belongs
-            with the other{" "}
-            <Link href="/texas-bitcoin-bills-that-died">Texas bills that died</Link>.
+            pending in committee on April 25, 2019, and died.<C n={4} /> See the{" "}
+            <Link href="/texas-bitcoin-law-timeline#privacy-coins-in-texas-law">
+              Texas law timeline
+            </Link>{" "}for the legislative record.
             Seven years later, the same state is a candidate venue for a Zcash
             fund.
           </p>
@@ -380,10 +382,10 @@ export default function ZcashPrivacyCoinsTexasPage() {
           <h2>How is Monero different?</h2>
           <p>
             Monero, launched in 2014 from the CryptoNote codebase, makes privacy
-            mandatory. Ring signatures mix the real spender with decoys, stealth
-            addresses give each payment a one-time destination, and RingCT hides
-            the amount — so the anonymity set is the whole network, and compliance
-            teams cannot see what they hold. Regulators are drawing that line: in
+            mandatory. Ring signatures obscure which output is spent by placing
+            it among decoys, stealth addresses give each payment a one-time
+            destination, and RingCT hides the amount. Regulators are drawing
+            that line: in
             January 2026 Dubai&apos;s financial regulator barred
             anonymity-enhancing tokens from its financial centre,<C n={15} /> and
             the EU&apos;s Regulation (EU) 2024/1624 bars regulated firms from

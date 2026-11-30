@@ -76,6 +76,8 @@ export const lawSources: LawSource[] = [
   { id: 23, label: "The Bond Buyer — Texas makes first purchase for state's Bitcoin reserve: ~$5M in the iShares Bitcoin Trust, November 20, 2025, held as a placeholder", url: "https://www.bondbuyer.com/news/texas-makes-first-purchase-for-states-bitcoin-reserve" },
   { id: 24, label: "Texas Comptroller — Acting Comptroller Kelly Hancock Names Strategic Bitcoin Reserve Advisory Committee Members (May 28, 2026)", url: "https://comptroller.texas.gov/about/media-center/news/20260528-acting-texas-comptroller-kelly-hancock-names-strategic-bitcoin-reserve-advisory-committee-members-1778774749224" },  { id: 25, label: "Texas Comptroller — Don Huffines Sworn in as Texas Comptroller, Refuses Salary, Calls for Property Tax Relief (August 1, 2026)", url: "https://comptroller.texas.gov/about/media-center/news/20260801-don-huffines-sworn-in-as-texas-comptroller-refuses-salary-calls-for-property-tax-relief-1785512488796" },
   { id: 26, label: "Texas Tribune — Acting Comptroller Kelly Hancock to step down as Texas CFO; Abbott appoints Don Huffines (July 1, 2026)", url: "https://www.texastribune.org/2026/07/01/texas-comptroller-kelly-hancock-resigns-greg-abbott-don-huffines/" },
+  { id: 27, label: "Texas Legislature Online — HB 4371 (86R), introduced text", url: "https://capitol.texas.gov/tlodocs/86R/billtext/html/HB04371I.htm" },
+  { id: 28, label: "Legislative Reference Library of Texas — HB 4371 (86R), bill history and committee record", url: "https://www.lrl.texas.gov/legis/billsearch/billdetails.cfm?billFileID=298822" },
 ];
 
 export const lawMilestones: LawMilestone[] = [
@@ -89,6 +91,17 @@ export const lawMilestones: LawMilestone[] = [
       "On April 3, 2014, the Texas Department of Banking issued Supervisory Memorandum 1037, holding that Bitcoin is not 'money' under the Texas Money Services Act. Selling your own bitcoin, or exchanging crypto for crypto, does not by itself require a Texas money-transmission license.",
     outcome: "guidance",
     sourceIds: [10, 11, 13],
+  },
+  {
+    id: "hb-4371-2019",
+    date: "2019-04-25",
+    dateLabel: "April 25, 2019",
+    title: "HB 4371 — digital currency identity proposal dies in committee",
+    actor: "House Pensions, Investments & Financial Services Committee",
+    summary:
+      "HB 4371 would have required payment recipients to verify the sender’s identity unless the payment used a qualifying verified-identity digital currency. It also would have restricted state use to qualifying currencies. The House committee left the bill pending on April 25, 2019, and it never became law.",
+    outcome: "died",
+    sourceIds: [27, 28],
   },
   {
     id: "hb-1576-2021",

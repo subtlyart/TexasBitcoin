@@ -356,8 +356,7 @@ export default function BitcoinPrivacyGuidePage() {
 
           <h2>Does CoinJoin still work after Samourai?</h2>
           <p>
-            Yes, through WabiSabi — and not through the JoinMarket reference
-            client. Samourai co-founders Keonne Rodriguez and William Lonergan Hill
+            CoinJoin remains available through WabiSabi. Samourai co-founders Keonne Rodriguez and William Lonergan Hill
             pleaded guilty to conspiring to operate an unlicensed money
             transmitting business and were sentenced in November 2025 to five and
             four years.<C n={1} /> President Trump said in December 2025 he would
@@ -440,8 +439,8 @@ export default function BitcoinPrivacyGuidePage() {
             ZEC.<C n={13} /> The BTC deposit is public and solvers see both ends.
             Make sure ZEC lands in a shielded <strong>Ironwood</strong> address,
             let it sit, and do not unshield the same amount soon after. For how
-            Zcash and Monero privacy works, the 2026 Orchard flaw, and the Texas
-            Stock Exchange ETF filing, see{" "}
+            Zcash shielded pools and Monero ring signatures work, and how they
+            relate to the Texas Stock Exchange ETF filing, see{" "}
             <Link href="/zcash-privacy-coins-texas">Zcash, Monero and Texas</Link>.
           </p>
 

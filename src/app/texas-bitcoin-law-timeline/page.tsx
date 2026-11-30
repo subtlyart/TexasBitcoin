@@ -514,6 +514,17 @@ export default function LawTimelinePage() {
         </div>
 
         <GlossaryProse className="prose-tx mt-10">
+          <h2 id="privacy-coins-in-texas-law">Privacy coins in Texas law</h2>
+          <p>
+            In 2019, Rep. Phil Stephenson’s HB 4371 proposed an identity check
+            for recipients of digital currency payments, with an exception for
+            qualifying verified-identity currencies. The proposal applied across
+            digital currencies and named no specific coins. The House committee
+            left it pending on April 25, 2019. The bill never became law. See
+            our <Link href="/zcash-privacy-coins-texas">Zcash and Monero coverage</Link>
+            {" "}for the privacy implications.
+          </p>
+
           <h2>Is Bitcoin legal in Texas?</h2>
           <p>
             Yes — Bitcoin is legal to buy, sell, hold, and mine in Texas, and
