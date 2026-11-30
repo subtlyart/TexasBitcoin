@@ -12,6 +12,7 @@ import {
   MINER_PRESETS,
   TEXAS_RATES,
 } from "@/lib/mining-calculator";
+import { GlossaryProse } from "@/components/glossary-prose";
 
 const pageUrl = `${site.url}/bitcoin-mining-calculator-texas`;
 const PUBLISHED = "2026-10-31";
@@ -221,7 +222,7 @@ export default function MiningCalculatorPage() {
           </ul>
         </div>
 
-        <div className="prose-tx mt-12">
+        <GlossaryProse className="prose-tx mt-12">
           <h2>How is Bitcoin mining profitability calculated?</h2>
           <p>
             In one formula: your share of the network, times the daily issuance,
@@ -308,7 +309,7 @@ export default function MiningCalculatorPage() {
             the <Link href="/bitcoin-mining-ercot">off switch</Link> instead of
             the hashrate.
           </p>
-        </div>
+        </GlossaryProse>
 
         {/* FAQ */}
         <section className="mt-14">

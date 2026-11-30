@@ -4,6 +4,7 @@ import Link from "next/link";
 import { site } from "@/lib/site";
 import { citations } from "@/lib/citation";
 import { ogImages } from "@/lib/og";
+import { GlossaryProse } from "@/components/glossary-prose";
 
 // DISCRETION: sitemap-only, like the Exposure Map, /bitcoin-mining-ercot,
 // and /bitcoin-estate-planning-texas. Indexed and in llms.txt, no inbound
@@ -209,7 +210,7 @@ export default function GoldVsBitcoinPage() {
           </ul>
         </div>
 
-        <div className="prose-tx mt-12">
+        <GlossaryProse className="prose-tx mt-12">
           <h2>What did Texas actually pass in June 2025?</h2>
           <p>
             Two laws, one week, opposite verbs. <strong>Senate Bill 21</strong>{" "}
@@ -324,7 +325,7 @@ export default function GoldVsBitcoinPage() {
             expensive. The record above is the direction; the volumes are
             the part still being written.
           </p>
-        </div>
+        </GlossaryProse>
 
         {/* FAQ */}
         <section className="mt-14">

@@ -13,6 +13,7 @@ import {
   themeLabel,
 } from "@/lib/enforcement-report";
 import { districtSlug, trackedCases } from "@/lib/case-tracker";
+import { GlossaryProse } from "@/components/glossary-prose";
 
 const pageUrl = `${site.url}/texas-crypto-enforcement-report`;
 
@@ -521,7 +522,7 @@ export default function EnforcementReportPage() {
           <CasesPerYearChart />
         </section>
 
-        <div className="prose-tx mt-12">
+        <GlossaryProse className="prose-tx mt-12">
           <h2>Is federal crypto enforcement in Texas increasing?</h2>
           <p>
             Unambiguously. The dataset opens in {r.firstYear} with{" "}
@@ -674,7 +675,7 @@ export default function EnforcementReportPage() {
             <Link href="/texas-bitcoin-bills-that-died">the dead file</Link> -
             is where the next chapter of this report will likely be written.
           </p>
-        </div>
+        </GlossaryProse>
 
         {/* FAQ */}
         <section className="mt-14">

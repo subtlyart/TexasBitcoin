@@ -4,6 +4,7 @@ import Link from "next/link";
 import { site } from "@/lib/site";
 import { citations } from "@/lib/citation";
 import { ogImages } from "@/lib/og";
+import { GlossaryProse } from "@/components/glossary-prose";
 
 const pageUrl = `${site.url}/bitcoin-energy-engineering-texas`;
 
@@ -207,7 +208,7 @@ export default function EnergyEngineeringPage() {
           </ul>
         </div>
 
-        <div className="prose-tx mt-12">
+        <GlossaryProse className="prose-tx mt-12">
           <h2>Why is a Bitcoin miner a heater?</h2>
           <p>
             Because the computation does no mechanical work and stores no
@@ -305,7 +306,7 @@ export default function EnergyEngineeringPage() {
             than boosters claim, and that being a buyer of last resort still
             means buying.
           </p>
-        </div>
+        </GlossaryProse>
 
         {/* FAQ */}
         <section className="mt-14">

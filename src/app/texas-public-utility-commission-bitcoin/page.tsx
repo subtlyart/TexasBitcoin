@@ -12,6 +12,7 @@ import {
   pucTimeline,
   type PucTimelineKind,
 } from "@/lib/puc";
+import { GlossaryProse } from "@/components/glossary-prose";
 
 const pageUrl = `${site.url}/texas-public-utility-commission-bitcoin`;
 
@@ -382,7 +383,7 @@ export default function TexasPublicUtilityCommissionBitcoinPage() {
           </ol>
         </section>
 
-        <div className="prose-tx mt-12">
+        <GlossaryProse className="prose-tx mt-12">
           <h2>What is the commission, and what is ERCOT?</h2>
           <p>
             Two bodies the press calls one. The Public Utility Commission
@@ -695,7 +696,7 @@ export default function TexasPublicUtilityCommissionBitcoinPage() {
             . This page is the list the commission keeps, and will not
             show.
           </p>
-        </div>
+        </GlossaryProse>
 
         <InstitutionsBlock current="/texas-public-utility-commission-bitcoin" />
 

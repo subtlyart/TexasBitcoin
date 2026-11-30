@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { site } from "@/lib/site";
+import { GlossaryProse } from "@/components/glossary-prose";
 
 export const metadata: Metadata = {
   title: "About & Editorial Standards",
@@ -23,7 +24,7 @@ export default function AboutPage() {
         the programmable-money frontier built on top.
       </p>
 
-      <div className="prose-tx mt-10">
+      <GlossaryProse className="prose-tx mt-10">
         <h2>What we are</h2>
         <p>
           A focused authority on a single subject: how Bitcoin and Texas
@@ -86,7 +87,7 @@ export default function AboutPage() {
           </a>
           . If you find an error, we will fix it and note the change.
         </p>
-      </div>
+      </GlossaryProse>
     </article>
   );
 }

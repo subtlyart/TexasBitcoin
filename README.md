@@ -71,6 +71,23 @@ A hidden, unlisted reader journey threaded through five pages and ending at
 `/the-seam`. It is intentionally absent from the sitemap, nav, and `llms.txt`.
 Internal notes in `SEAM.md`; do not explain it in page copy.
 
+## Editor quick recipes (each about 2 minutes)
+
+- **Add a money-law / reserve milestone:** append an object to
+  `src/data/money-law.json` → `milestones` (copy a neighbor; fields in
+  `src/data/README.md`), run `npm run validate`. It appears in the tracker,
+  sorted by date, with its category filter and counts updated.
+- **Update reserve custody status:** edit `custodyStatus` and bump
+  `CUSTODY_LAST_VERIFIED` in `src/lib/custody.ts`. The tracker and the custody
+  watch page both read it.
+- **Add a city meetup:** add the group to `meetups` in `src/lib/events.ts` with
+  its `metro`. It shows on `/events`, the city hub, and the flyer. For a new
+  city, add an entry to `src/data/cities.json` (and the metro to `Metro`/`METROS`
+  if it has groups). Hub and flyer pages are generated.
+- **Add a glossary term:** add it to `terms` in `src/lib/glossary.ts`; to make it
+  pop over in articles, add its trigger phrases to `GLOSSARY_MATCH` in the same
+  file. Its glossary anchor is `#term-<slug>`.
+
 ## Stack
 
 Next.js 16 (App Router, Turbopack) · React 19 · Tailwind CSS v4 · Node.js 26 ·

@@ -12,6 +12,7 @@ import {
   cipherTimeline,
   type CipherTimelineKind,
 } from "@/lib/cipher";
+import { GlossaryProse } from "@/components/glossary-prose";
 
 const pageUrl = `${site.url}/cipher-mining-bitcoin`;
 
@@ -381,7 +382,7 @@ export default function CipherMiningBitcoinPage() {
           </ol>
         </section>
 
-        <div className="prose-tx mt-12">
+        <GlossaryProse className="prose-tx mt-12">
           <h2>Where did Cipher come from?</h2>
           <p>
             From Bitfury, the Amsterdam maker of mining hardware, which in
@@ -611,7 +612,7 @@ export default function CipherMiningBitcoinPage() {
             <Link href="/bitcoin-mining-map-texas">the Texas Bitcoin mining map</Link>.
             This page is the miner that dropped the word, and what it kept.
           </p>
-        </div>
+        </GlossaryProse>
 
         <InstitutionsBlock current="/cipher-mining-bitcoin" />
 

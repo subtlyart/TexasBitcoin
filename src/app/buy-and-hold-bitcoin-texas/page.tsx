@@ -5,6 +5,7 @@ import { site } from "@/lib/site";
 import { citations } from "@/lib/citation";
 import { ogImages } from "@/lib/og";
 import { CiteLine } from "@/components/cite-line";
+import { GlossaryProse } from "@/components/glossary-prose";
 
 const pageUrl = `${site.url}/buy-and-hold-bitcoin-texas`;
 const LAST_VERIFIED = "November 27, 2026";
@@ -203,7 +204,7 @@ export default function BuyAndHoldPage() {
           </p>
         </div>
 
-        <div className="prose-tx mt-12">
+        <GlossaryProse className="prose-tx mt-12">
           <h2>What are the products actually selling?</h2>
           <p>
             A platform balance is the company&apos;s promise to pay you bitcoin
@@ -310,7 +311,7 @@ export default function BuyAndHoldPage() {
             it goes badly, and of a state that bought the claim first and is
             still waiting on the coin.
           </p>
-        </div>
+        </GlossaryProse>
 
         <section className="mt-14">
           <h2 className="font-display text-2xl font-semibold tracking-tight">

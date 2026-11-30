@@ -272,3 +272,238 @@ html[data-theme="light"] .hero-mesh {
     break-inside: avoid;
   }
 }
+
+/* ── Printable organizer flyer (/events/[city]/flyer) ───────────────────────
+   Screen: a paper-like preview. Print: one US Letter page, black on white
+   with a single accent rule, so it survives a cheap mono laser printer. */
+.flyer {
+  background: #ffffff;
+  color: #111111;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 2.25rem;
+  aspect-ratio: 8.5 / 11;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  font-family: var(--font-sans);
+}
+.flyer-head {
+  border-bottom: 4px solid #c96a00;
+  padding-bottom: 1rem;
+}
+.flyer-kicker {
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+.flyer-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 6vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.05;
+  margin-top: 0.5rem;
+}
+.flyer-sub {
+  margin-top: 0.75rem;
+  font-size: 1.05rem;
+  line-height: 1.5;
+  max-width: 34rem;
+}
+.flyer-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 13rem;
+  gap: 2rem;
+  flex: 1;
+}
+.flyer-h2 {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin: 0 0 0.5rem;
+}
+.flyer-h2 + * {
+  margin-bottom: 1.5rem;
+}
+.flyer-list {
+  padding-left: 1.1rem;
+  list-style: disc;
+  line-height: 1.45;
+  font-size: 0.95rem;
+}
+ol.flyer-list {
+  list-style: decimal;
+}
+.flyer-list li {
+  margin: 0.4rem 0;
+}
+.flyer-p {
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+.flyer-url {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.78rem;
+  word-break: break-all;
+}
+.flyer-qrs {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+.flyer-qr svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.flyer-qr-sm {
+  width: 70%;
+}
+.flyer-qr figcaption {
+  margin-top: 0.5rem;
+  font-size: 0.82rem;
+  line-height: 1.35;
+}
+.flyer-foot {
+  border-top: 1px solid #111111;
+  padding-top: 0.75rem;
+  font-size: 0.72rem;
+  line-height: 1.4;
+}
+@media (max-width: 640px) {
+  .flyer {
+    aspect-ratio: auto;
+    padding: 1.25rem;
+  }
+  .flyer-body {
+    grid-template-columns: 1fr;
+  }
+}
+@media print {
+  @page {
+    size: letter;
+    margin: 0.5in;
+  }
+  .flyer {
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+    aspect-ratio: auto;
+    height: 9.8in;
+    overflow: hidden;
+    break-inside: avoid;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .flyer-body {
+    grid-template-columns: minmax(0, 1fr) 2.6in;
+  }
+  .flyer-title {
+    font-size: 40pt;
+  }
+  .flyer-page {
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: none !important;
+  }
+}
+
+/* ── Glossary popovers (components/glossary-prose) ─────────────────────────
+   CSS-only: shown on hover and on keyboard focus, positioned absolutely so
+   opening one never moves surrounding text (no layout shift). */
+.gloss {
+  position: relative;
+}
+.prose-tx a.gloss-term {
+  color: inherit;
+  text-decoration: underline dotted;
+  text-decoration-color: color-mix(in srgb, var(--accent) 70%, transparent);
+  text-underline-offset: 3px;
+  cursor: help;
+}
+.prose-tx a.gloss-term:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+.gloss-pop {
+  position: absolute;
+  z-index: 40;
+  left: 0;
+  top: 100%;
+  width: max-content;
+  max-width: min(20rem, 80vw);
+  transform: translateY(4px);
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-2);
+  color: var(--muted);
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.5;
+  text-align: left;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  /* display:none (not just visibility) so a closed popover never widens the
+     page's scroll area on narrow screens. */
+  display: none;
+}
+/* An invisible bridge so the pointer can travel from term to popover. */
+.gloss-pop::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -8px;
+  height: 8px;
+}
+.gloss:hover .gloss-pop,
+.gloss:focus-within .gloss-pop {
+  display: block;
+}
+.gloss[data-dismissed] .gloss-pop {
+  display: none;
+}
+/* Phones: dock the definition as a bottom sheet instead of guessing room
+   beside the word. */
+@media (max-width: 640px) {
+  .gloss-pop {
+    position: fixed;
+    left: 16px;
+    right: 16px;
+    top: auto;
+    bottom: 16px;
+    width: auto;
+    max-width: none;
+    transform: none;
+  }
+  .gloss-pop::before {
+    display: none;
+  }
+}
+.gloss-pop-term {
+  display: block;
+  margin-bottom: 0.2rem;
+  font-weight: 600;
+  color: var(--foreground);
+}
+.gloss-pop-more {
+  display: block;
+  margin-top: 0.4rem;
+  font-size: 0.72rem;
+  color: var(--accent-soft);
+}
+.glossary-entry:target {
+  animation: cite-flash 2s ease-out;
+}
+@media print {
+  .gloss-pop {
+    display: none !important;
+  }
+  .prose-tx a.gloss-term {
+    text-decoration: none;
+  }
+}

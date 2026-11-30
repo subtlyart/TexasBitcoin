@@ -11,6 +11,7 @@ import {
   sniTimeline,
   type SniTimelineKind,
 } from "@/lib/sni";
+import { GlossaryProse } from "@/components/glossary-prose";
 
 const pageUrl = `${site.url}/satoshi-nakamoto-institute`;
 
@@ -693,7 +694,7 @@ export default function SatoshiNakamotoInstitutePage() {
           </ol>
         </section>
 
-        <div className="prose-tx mt-12">
+        <GlossaryProse className="prose-tx mt-12">
           <h2>What is the Satoshi Nakamoto Institute, and why is it in Austin?</h2>
           <p>
             Because it began as a University of Texas reading group. Michael
@@ -895,7 +896,7 @@ export default function SatoshiNakamotoInstitutePage() {
             own pages; this one is the room where the reasons were written
             first.
           </p>
-        </div>
+        </GlossaryProse>
 
         {/* FAQ */}
         <section className="mt-14">

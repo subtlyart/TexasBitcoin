@@ -11,6 +11,7 @@ import {
   huffinesTimeline,
   type HuffinesTimelineKind,
 } from "@/lib/huffines";
+import { GlossaryProse } from "@/components/glossary-prose";
 
 const pageUrl = `${site.url}/don-huffines-bitcoin`;
 
@@ -353,7 +354,7 @@ export default function DonHuffinesBitcoinPage() {
           </ol>
         </section>
 
-        <div className="prose-tx mt-12">
+        <GlossaryProse className="prose-tx mt-12">
           <h2>Who is Don Huffines, and how did he get the reserve?</h2>
           <p>
             By appointment – from the governor he once ran against. Huffines
@@ -513,7 +514,7 @@ export default function DonHuffinesBitcoinPage() {
             <Link href="/texas-comptroller-bitcoin">the Texas Comptroller and Bitcoin</Link>
             . This page is what the holder does with it.
           </p>
-        </div>
+        </GlossaryProse>
 
         {/* FAQ */}
         <section className="mt-14">

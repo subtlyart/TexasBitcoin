@@ -5,6 +5,7 @@ import { site } from "@/lib/site";
 import { citations } from "@/lib/citation";
 import { ogImages } from "@/lib/og";
 import { LoneStar } from "@/components/lone-star";
+import { GlossaryProse } from "@/components/glossary-prose";
 
 export const metadata: Metadata = {
   title: "The Wider Ledger — Texas Crypto Archive",
@@ -245,7 +246,7 @@ export default function ArchivePage() {
           </ul>
         </div>
 
-        <div className="prose-tx mt-10">
+        <GlossaryProse className="prose-tx mt-10">
           <h2>Why this room exists</h2>
           <p>
             TexasBitcoin is Bitcoin-first, and the front of the house always
@@ -464,7 +465,7 @@ export default function ArchivePage() {
               </li>
             ))}
           </ol>
-        </div>
+        </GlossaryProse>
       </article>
     </>
   );

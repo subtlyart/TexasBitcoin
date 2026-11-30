@@ -11,6 +11,7 @@ import {
   CATEGORY_LABELS,
   CATEGORY_BLURBS,
   GLOSSARY_LAST_UPDATED,
+  termSlug,
 } from "@/lib/glossary";
 
 const pageUrl = `${site.url}/texas-bitcoin-glossary`;
@@ -122,7 +123,7 @@ export default function GlossaryPage() {
             </p>
             <dl className="mt-6 grid gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-2">
               {entries.map((t) => (
-                <div key={t.term} className="flex flex-col bg-surface p-6">
+                <div key={t.term} id={termSlug(t.term)} className="glossary-entry flex scroll-mt-24 flex-col bg-surface p-6">
                   <dt className="font-display text-lg font-semibold">
                     {t.term}
                   </dt>

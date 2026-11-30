@@ -4,6 +4,7 @@ import Link from "next/link";
 import { site } from "@/lib/site";
 import { citations } from "@/lib/citation";
 import { ogImages } from "@/lib/og";
+import { GlossaryProse } from "@/components/glossary-prose";
 
 const pageUrl = `${site.url}/texas-crypto-kiosk-scams`;
 
@@ -222,7 +223,7 @@ export default function KioskPage() {
           </ul>
         </div>
 
-        <div className="prose-tx mt-10">
+        <GlossaryProse className="prose-tx mt-10">
           <p>
             This page is the consumer reference the{" "}
             <Link href="/texas-bitcoin-bills-that-died">dead file</Link> and
@@ -385,7 +386,7 @@ export default function KioskPage() {
               </li>
             ))}
           </ol>
-        </div>
+        </GlossaryProse>
       </article>
     </>
   );

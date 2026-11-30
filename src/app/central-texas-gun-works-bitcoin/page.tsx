@@ -10,6 +10,7 @@ import {
   gunworksTimeline,
   type GunworksTimelineKind,
 } from "@/lib/gunworks";
+import { GlossaryProse } from "@/components/glossary-prose";
 
 const pageUrl = `${site.url}/central-texas-gun-works-bitcoin`;
 
@@ -344,7 +345,7 @@ export default function CentralTexasGunWorksBitcoinPage() {
           </ol>
         </section>
 
-        <div className="prose-tx mt-12">
+        <GlossaryProse className="prose-tx mt-12">
           <h2>Who is Michael Cargill, and why did a gun store take Bitcoin?</h2>
           <p>
             Michael Cargill is a twelve-year US Army veteran who opened Central
@@ -509,7 +510,7 @@ export default function CentralTexasGunWorksBitcoinPage() {
             </Link>{" "}
             and everything that followed.
           </p>
-        </div>
+        </GlossaryProse>
 
         {/* FAQ */}
         <section className="mt-14">

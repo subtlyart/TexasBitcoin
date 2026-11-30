@@ -11,6 +11,7 @@ import {
   kingTimeline,
   type KingTimelineKind,
 } from "@/lib/king";
+import { GlossaryProse } from "@/components/glossary-prose";
 
 const pageUrl = `${site.url}/phil-king-bitcoin`;
 
@@ -351,7 +352,7 @@ export default function PhilKingBitcoinPage() {
           </ol>
         </section>
 
-        <div className="prose-tx mt-12">
+        <GlossaryProse className="prose-tx mt-12">
           <h2>Who is Phil King, and why does the grid author get a Bitcoin page?</h2>
           <p>
             Because in Texas the grid author is the mining author, whether
@@ -575,7 +576,7 @@ export default function PhilKingBitcoinPage() {
             <Link href="/dan-patrick-bitcoin">Dan Patrick and Bitcoin</Link>.
             This page is the man who wrote the leash.
           </p>
-        </div>
+        </GlossaryProse>
 
         {/* FAQ */}
         <section className="mt-14">

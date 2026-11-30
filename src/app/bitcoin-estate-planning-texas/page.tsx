@@ -4,6 +4,7 @@ import Link from "next/link";
 import { site } from "@/lib/site";
 import { citations } from "@/lib/citation";
 import { ogImages } from "@/lib/og";
+import { GlossaryProse } from "@/components/glossary-prose";
 
 // DISCRETION: out of the shell nav. Indexed and in llms.txt, and reached from
 // body copy on /what-texas-law-says-about-bitcoin (the custody section) rather
@@ -221,7 +222,7 @@ export default function EstatePage() {
           </ul>
         </div>
 
-        <div className="prose-tx mt-12">
+        <GlossaryProse className="prose-tx mt-12">
           <h2>Buying: what does Texas require?</h2>
           <p>
             Less than almost any state. Buying, selling, and holding Bitcoin
@@ -350,7 +351,7 @@ export default function EstatePage() {
             licensed professional&apos;s time. This page is the map, not the
             counsel.
           </p>
-        </div>
+        </GlossaryProse>
 
         {/* FAQ */}
         <section className="mt-14">

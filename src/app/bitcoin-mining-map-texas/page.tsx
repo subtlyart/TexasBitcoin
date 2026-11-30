@@ -16,6 +16,7 @@ import {
 import { CiteLine } from "@/components/cite-line";
 import { MiningMap } from "@/components/mining-map";
 import { SeamMark } from "@/components/seam-mark";
+import { GlossaryProse } from "@/components/glossary-prose";
 
 export const metadata: Metadata = {
   title: "Texas Bitcoin Mining Map — Every Major Mine",
@@ -465,7 +466,7 @@ export default function MiningMapPage() {
           <MiningMap />
         </div>
 
-        <div className="prose-tx mt-10">
+        <GlossaryProse className="prose-tx mt-10">
           <h2>What does this map show?</h2>
           <p>
             This map tracks {miningSites.length} of the most consequential
@@ -639,7 +640,7 @@ export default function MiningMapPage() {
             <Link href="/events">Texas Bitcoin meetups and conferences</Link>.
             <SeamMark to="/rockdale-texas-bitcoin" step={3} />
           </p>
-        </div>
+        </GlossaryProse>
 
         {/* Server-rendered dataset — readable without JS */}
         <section className="mt-12">

@@ -14,6 +14,7 @@ import {
 } from "@/lib/case-tracker";
 import { CaseTracker } from "@/components/case-tracker";
 import { SeamMark } from "@/components/seam-mark";
+import { GlossaryProse } from "@/components/glossary-prose";
 
 const pageUrl = `${site.url}/texas-bitcoin-case-tracker`;
 
@@ -296,7 +297,7 @@ export default function CaseTrackerPage() {
           </div>
         </section>
 
-        <div className="prose-tx mt-12">
+        <GlossaryProse className="prose-tx mt-12">
           <p>
             The rows above are the record; the reading of them — the
             acceleration curve, the forfeiture spikes, the charge mix, the
@@ -370,7 +371,7 @@ export default function CaseTrackerPage() {
             <Link href="/texas-bitcoin-law-timeline">the law timeline</Link>{" "}
             documents in detail.
           </p>
-        </div>
+        </GlossaryProse>
 
         {/* FAQ */}
         <section className="mt-14">

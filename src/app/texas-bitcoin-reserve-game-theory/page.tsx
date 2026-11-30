@@ -4,6 +4,7 @@ import Link from "next/link";
 import { site } from "@/lib/site";
 import { citations } from "@/lib/citation";
 import { ogImages } from "@/lib/og";
+import { GlossaryProse } from "@/components/glossary-prose";
 
 const pageUrl = `${site.url}/texas-bitcoin-reserve-game-theory`;
 
@@ -211,7 +212,7 @@ export default function ReserveGameTheoryPage() {
           </ul>
         </div>
 
-        <div className="prose-tx mt-12">
+        <GlossaryProse className="prose-tx mt-12">
           <h2>Why read a budget line as a strategic move?</h2>
           <p>
             Because the design does work that a simple holding would not. A state
@@ -322,7 +323,7 @@ export default function ReserveGameTheoryPage() {
             with that signal being received. Whether it compounds into a cascade
             is the part still being played.
           </p>
-        </div>
+        </GlossaryProse>
 
         {/* FAQ */}
         <section className="mt-14">

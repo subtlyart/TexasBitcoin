@@ -12,6 +12,7 @@ import {
   LAST_VERIFIED,
   type Meetup,
 } from "@/lib/events";
+import { cities, cityPath } from "@/lib/cities";
 
 export const metadata: Metadata = {
   title: "Texas Bitcoin Events — Meetups & Conferences",
@@ -83,6 +84,29 @@ export default function EventsPage() {
         </div>
       </section>
 
+      {/* City hubs: linkable per-city views with a printable flyer */}
+      <nav aria-label="City hubs" className="mx-auto max-w-6xl px-5 pt-10">
+        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">
+          City hubs
+        </p>
+        <ul className="mt-3 flex flex-wrap gap-2 text-sm">
+          {cities.map((c) => (
+            <li key={c.slug}>
+              <Link
+                href={cityPath(c)}
+                className="inline-flex rounded-full border border-border bg-surface px-3.5 py-1.5 font-medium text-muted transition-colors hover:border-accent/50 hover:text-foreground"
+              >
+                {c.name}
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-2 text-xs text-muted-2">
+          Each hub has local context, a newcomer &amp; merchant quickstart, and a
+          one-page printable flyer with a QR code for organizers.
+        </p>
+      </nav>
+
       {/* Conferences */}
       <section className="mx-auto max-w-6xl px-5 py-14">
         <div className="flex items-center gap-2 text-accent">
@@ -142,7 +166,16 @@ export default function EventsPage() {
               <div key={metro}>
                 <h3 className="flex items-center gap-2 font-display text-xl font-semibold">
                   <LoneStar className="h-4 w-4 text-accent" />
-                  {metro}
+                  {(() => {
+                    const hub = cities.find((c) => c.metro === metro);
+                    return hub ? (
+                      <Link href={cityPath(hub)} className="hover:text-accent-soft">
+                        {metro}
+                      </Link>
+                    ) : (
+                      metro
+                    );
+                  })()}
                 </h3>
                 <div className="mt-4 grid gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-2">
                   {groups.map((m) => (

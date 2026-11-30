@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { site } from "@/lib/site";
+import { GlossaryProse } from "@/components/glossary-prose";
 
 export const metadata: Metadata = {
   title: "Disclosures",
@@ -18,7 +19,7 @@ export default function DisclaimerPage() {
         Disclosures
       </h1>
 
-      <div className="prose-tx mt-10">
+      <GlossaryProse className="prose-tx mt-10">
         <h2>Not financial, investment, legal, or tax advice</h2>
         <p>
           {site.name} publishes research, reference, and journalism for
@@ -62,7 +63,7 @@ export default function DisclaimerPage() {
           Using this site does not create an advisory, fiduciary, attorney-client,
           or other professional relationship between you and {site.name}.
         </p>
-      </div>
+      </GlossaryProse>
     </article>
   );
 }

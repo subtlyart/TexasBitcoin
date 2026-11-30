@@ -6,6 +6,7 @@ import { citations } from "@/lib/citation";
 import { ogImages } from "@/lib/og";
 import { ReadingRail } from "@/components/reading-rail";
 import { MobileReadingBar } from "@/components/mobile-reading-bar";
+import { GlossaryProse } from "@/components/glossary-prose";
 
 const pageUrl = `${site.url}/did-bitcoin-mining-cause-the-2021-blackout`;
 
@@ -256,7 +257,7 @@ export default function UriPage() {
           </ul>
         </div>
 
-        <div className="prose-tx mt-10">
+        <GlossaryProse className="prose-tx mt-10">
           <p>
             <Link href="/ercot-bitcoin">The ERCOT page</Link> owns Elliott,
             Heather, and Fern. It does not own this sentence. The job here
@@ -420,7 +421,7 @@ export default function UriPage() {
               </li>
             ))}
           </ol>
-        </div>
+        </GlossaryProse>
       </article>
       <ReadingRail wing="The grid" />
       </div>

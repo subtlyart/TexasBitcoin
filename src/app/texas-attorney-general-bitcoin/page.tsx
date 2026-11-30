@@ -12,6 +12,7 @@ import {
   agTimeline,
   type AgTimelineKind,
 } from "@/lib/ag";
+import { GlossaryProse } from "@/components/glossary-prose";
 
 const pageUrl = `${site.url}/texas-attorney-general-bitcoin`;
 
@@ -362,7 +363,7 @@ export default function TexasAttorneyGeneralBitcoinPage() {
           </ol>
         </section>
 
-        <div className="prose-tx mt-12">
+        <GlossaryProse className="prose-tx mt-12">
           <h2>What is the office, and what is it not?</h2>
           <p>
             The Attorney General of Texas is the state&apos;s chief civil
@@ -630,7 +631,7 @@ export default function TexasAttorneyGeneralBitcoinPage() {
             . This page is the lawyer&apos;s office, and the brief it has
             not written.
           </p>
-        </div>
+        </GlossaryProse>
 
         <InstitutionsBlock current="/texas-attorney-general-bitcoin" />
 

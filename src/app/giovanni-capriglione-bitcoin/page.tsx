@@ -11,6 +11,7 @@ import {
   capriglioneTimeline,
   type CapriglioneTimelineKind,
 } from "@/lib/capriglione";
+import { GlossaryProse } from "@/components/glossary-prose";
 
 const pageUrl = `${site.url}/giovanni-capriglione-bitcoin`;
 
@@ -366,7 +367,7 @@ export default function GiovanniCapriglioneBitcoinPage() {
           </ol>
         </section>
 
-        <div className="prose-tx mt-12">
+        <GlossaryProse className="prose-tx mt-12">
           <h2>Who is Giovanni Capriglione, and why is he the House of this story?</h2>
           <p>
             Because every Texas Bitcoin statute that predates the reserve
@@ -560,7 +561,7 @@ export default function GiovanniCapriglioneBitcoinPage() {
             member who used to write them – and he will be in the gallery,
             lobbying.
           </p>
-        </div>
+        </GlossaryProse>
 
         {/* FAQ */}
         <section className="mt-14">

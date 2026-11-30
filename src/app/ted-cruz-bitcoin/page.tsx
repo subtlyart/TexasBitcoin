@@ -11,6 +11,7 @@ import {
   cruzTimeline,
   type CruzTimelineKind,
 } from "@/lib/cruz";
+import { GlossaryProse } from "@/components/glossary-prose";
 
 const pageUrl = `${site.url}/ted-cruz-bitcoin`;
 
@@ -369,7 +370,7 @@ export default function TedCruzBitcoinPage() {
           </ol>
         </section>
 
-        <div className="prose-tx mt-12">
+        <GlossaryProse className="prose-tx mt-12">
           <h2>Did Ted Cruz fall out of Bitcoin?</h2>
           <p>
             No - and that is the surprising part of the record, because Cruz
@@ -537,7 +538,7 @@ export default function TedCruzBitcoinPage() {
             piece of it, told in{" "}
             <Link href="/greg-abbott-bitcoin">Greg Abbott and Bitcoin</Link>.
           </p>
-        </div>
+        </GlossaryProse>
 
         {/* FAQ */}
         <section className="mt-14">

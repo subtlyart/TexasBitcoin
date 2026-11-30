@@ -6,6 +6,7 @@ import { citations } from "@/lib/citation";
 import { ogImages } from "@/lib/og";
 import { ReadingRail } from "@/components/reading-rail";
 import { MobileReadingBar } from "@/components/mobile-reading-bar";
+import { GlossaryProse } from "@/components/glossary-prose";
 
 const pageUrl = `${site.url}/what-texas-law-says-about-bitcoin`;
 
@@ -437,7 +438,7 @@ export default function TexasLawPage() {
           </ul>
         </div>
 
-        <div className="prose-tx mt-10">
+        <GlossaryProse className="prose-tx mt-10">
           <h2>Is Bitcoin legal in Texas?</h2>
           <p>
             Yes — and Texas answered earlier and more clearly than almost any
@@ -553,7 +554,7 @@ export default function TexasLawPage() {
             . This page is research, not legal or tax advice — for decisions
             with stakes, retain a licensed Texas attorney or CPA.
           </p>
-        </div>
+        </GlossaryProse>
 
         {/* FAQ */}
         <section className="mt-14">

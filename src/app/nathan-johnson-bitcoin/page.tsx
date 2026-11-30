@@ -11,6 +11,7 @@ import {
   johnsonTimeline,
   type JohnsonTimelineKind,
 } from "@/lib/johnson";
+import { GlossaryProse } from "@/components/glossary-prose";
 
 const pageUrl = `${site.url}/nathan-johnson-bitcoin`;
 
@@ -361,7 +362,7 @@ export default function NathanJohnsonBitcoinPage() {
           </ol>
         </section>
 
-        <div className="prose-tx mt-12">
+        <GlossaryProse className="prose-tx mt-12">
           <h2>Who is Nathan Johnson, and why is he in this cluster?</h2>
           <p>
             Because he is the only member of it who is a Democrat, and
@@ -540,7 +541,7 @@ export default function NathanJohnsonBitcoinPage() {
             </Link>
             . This page is the Democrat who wrote the part that passed.
           </p>
-        </div>
+        </GlossaryProse>
 
         {/* FAQ */}
         <section className="mt-14">

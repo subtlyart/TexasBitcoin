@@ -11,6 +11,7 @@ import {
   reportStatus,
   reportWatch,
 } from "@/lib/reserve-report";
+import { GlossaryProse } from "@/components/glossary-prose";
 
 const pageUrl = `${site.url}/texas-bitcoin-reserve-report`;
 
@@ -272,7 +273,7 @@ export default function ReserveReportPage() {
           </dl>
         </section>
 
-        <div className="prose-tx mt-12">
+        <GlossaryProse className="prose-tx mt-12">
           <h2>What is the Texas Bitcoin reserve report?</h2>
           <p>
             It is the statutory account the Texas Comptroller must publish on the
@@ -386,7 +387,7 @@ export default function ReserveReportPage() {
             </Link>
             .
           </p>
-        </div>
+        </GlossaryProse>
 
         {/* The clause table in text form, for extraction */}
         <section className="mt-12">

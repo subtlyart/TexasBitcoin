@@ -4,6 +4,7 @@ import Link from "next/link";
 import { site } from "@/lib/site";
 import { citations } from "@/lib/citation";
 import { ogImages } from "@/lib/og";
+import { GlossaryProse } from "@/components/glossary-prose";
 
 // DISCRETION: reader-protection reference. Vendor-neutral by design — it names
 // no rented-hashrate seller and links to none. It exists because the category
@@ -219,7 +220,7 @@ export default function RentedHashratePage() {
           </ul>
         </div>
 
-        <div className="prose-tx mt-12">
+        <GlossaryProse className="prose-tx mt-12">
           <h2>What is rented hashrate, and how does a cloud-mining contract work?</h2>
           <p>
             <strong>Rented hashrate</strong> is a contract to pay for Bitcoin
@@ -314,7 +315,7 @@ export default function RentedHashratePage() {
             No single item is proof of fraud, but each should slow you down, and
             several together should stop you.
           </p>
-        </div>
+        </GlossaryProse>
 
         {/* Warning signs box */}
         <div className="mt-6 rounded-xl border border-border bg-surface p-6">
@@ -356,7 +357,7 @@ export default function RentedHashratePage() {
           </ul>
         </div>
 
-        <div className="prose-tx mt-12">
+        <GlossaryProse className="prose-tx mt-12">
           <h2>How does Texas treat mining-investment schemes?</h2>
           <p>
             Texas knows the honest end of mining intimately – the{" "}
@@ -410,7 +411,7 @@ export default function RentedHashratePage() {
             this page rather than a feature: we will explain the category to
             readers, and we will not lend our name to any seller in it.
           </p>
-        </div>
+        </GlossaryProse>
 
         {/* FAQ */}
         <section className="mt-14">

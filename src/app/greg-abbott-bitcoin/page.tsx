@@ -11,6 +11,7 @@ import {
   abbottTimeline,
   type AbbottTimelineKind,
 } from "@/lib/abbott";
+import { GlossaryProse } from "@/components/glossary-prose";
 
 const pageUrl = `${site.url}/greg-abbott-bitcoin`;
 
@@ -371,7 +372,7 @@ export default function GregAbbottBitcoinPage() {
           </ol>
         </section>
 
-        <div className="prose-tx mt-12">
+        <GlossaryProse className="prose-tx mt-12">
           <h2>Is Greg Abbott pro-Bitcoin?</h2>
           <p>
             Yes - and the distinguishing fact is not the enthusiasm but the
@@ -506,7 +507,7 @@ export default function GregAbbottBitcoinPage() {
             90th Legislature, convening January 2027 - and, on current form,
             to the same pen.
           </p>
-        </div>
+        </GlossaryProse>
 
         {/* FAQ */}
         <section className="mt-14">

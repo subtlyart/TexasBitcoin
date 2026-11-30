@@ -11,6 +11,7 @@ import {
   patrickTimeline,
   type PatrickTimelineKind,
 } from "@/lib/patrick";
+import { GlossaryProse } from "@/components/glossary-prose";
 
 const pageUrl = `${site.url}/dan-patrick-bitcoin`;
 
@@ -331,7 +332,7 @@ export default function DanPatrickBitcoinPage() {
           </ol>
         </section>
 
-        <div className="prose-tx mt-12">
+        <GlossaryProse className="prose-tx mt-12">
           <h2>Is Dan Patrick pro-Bitcoin or anti-Bitcoin?</h2>
           <p>
             He is pro-Bitcoin and mining-skeptical, and the two are not in
@@ -446,7 +447,7 @@ export default function DanPatrickBitcoinPage() {
             current form, both at once. The two-sided record is the story, and
             this page will keep tracking both sides of it.
           </p>
-        </div>
+        </GlossaryProse>
 
         {/* FAQ */}
         <section className="mt-14">

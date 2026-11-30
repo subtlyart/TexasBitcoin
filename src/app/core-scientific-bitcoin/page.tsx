@@ -13,6 +13,7 @@ import {
   coreTimeline,
   type CoreTimelineKind,
 } from "@/lib/corescientific";
+import { GlossaryProse } from "@/components/glossary-prose";
 
 const pageUrl = `${site.url}/core-scientific-bitcoin`;
 
@@ -391,7 +392,7 @@ export default function CoreScientificBitcoinPage() {
           </ol>
         </section>
 
-        <div className="prose-tx mt-12">
+        <GlossaryProse className="prose-tx mt-12">
           <h2>Where did Core Scientific come from?</h2>
           <p>
             From Bellevue, Washington, in 2017, and from Austin by the time
@@ -701,7 +702,7 @@ export default function CoreScientificBitcoinPage() {
             This page is the dimmer switch Denton bought, and what it
             became.
           </p>
-        </div>
+        </GlossaryProse>
 
         <InstitutionsBlock current="/core-scientific-bitcoin" />
 

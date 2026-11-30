@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { site } from "@/lib/site";
 import { DISTRICTS, trackerDerived } from "@/lib/case-tracker";
 import { indexedCasePages } from "@/lib/case-detail";
+import { cities, cityPath } from "@/lib/cities";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   // Real per-page modification dates. A truthful freshness signal beats
@@ -15,7 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/texas-bitcoin-glossary", priority: 0.7, changeFrequency: "monthly" as const, lastMod: "2026-10-14" },
     { path: "/history-of-bitcoin-in-texas", priority: 0.9, changeFrequency: "monthly" as const, lastMod: "2026-09-11" },
     { path: "/bitcoin-mining-map-texas", priority: 0.9, changeFrequency: "monthly" as const, lastMod: "2026-08-30" },
-    { path: "/texas-bitcoin-law-timeline", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-09-30" },
+    { path: "/texas-bitcoin-law-timeline", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-11-30" },
     { path: "/texas-strategic-bitcoin-reserve", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-11-23" },
     { path: "/texas-bitcoin-reserve-game-theory", priority: 0.7, changeFrequency: "monthly" as const, lastMod: "2026-10-22" },
     { path: "/who-holds-the-texas-bitcoin-reserve", priority: 0.8, changeFrequency: "weekly" as const, lastMod: "2026-11-23" },
@@ -72,7 +73,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/texas-crypto-kiosk-scams", priority: 0.7, changeFrequency: "monthly" as const, lastMod: "2026-11-15" },
     { path: "/doctor-bitcoin", priority: 0.6, changeFrequency: "yearly" as const, lastMod: "2026-07-22" },
     { path: "/doctor-bitcoin-interviews", priority: 0.6, changeFrequency: "monthly" as const, lastMod: "2026-07-22" },
-    { path: "/events", priority: 0.8, changeFrequency: "weekly" as const, lastMod: "2026-10-14" },
+    { path: "/events", priority: 0.8, changeFrequency: "weekly" as const, lastMod: "2026-11-30" },
+    { path: "/es/empieza-aqui", priority: 0.6, changeFrequency: "monthly" as const, lastMod: "2026-11-30" },
     { path: "/texas-bitcoin-resources", priority: 0.7, changeFrequency: "monthly" as const, lastMod: "2026-07-27" },
     // Direct-link only: indexed but never linked from the shell nav.
     { path: "/bitcoin-mining-ercot", priority: 0.7, changeFrequency: "monthly" as const, lastMod: "2026-09-30" },
@@ -115,5 +117,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.4,
   }));
 
-  return [...staticEntries, ...districtEntries, ...caseEntries];
+  const cityEntries = cities.map((c) => ({
+    url: `${site.url}${cityPath(c)}`,
+    lastModified: new Date(c.last_verified),
+    changeFrequency: "monthly" as const,
+    priority: 0.6,
+  }));
+
+  return [...staticEntries, ...districtEntries, ...caseEntries, ...cityEntries];
 }
