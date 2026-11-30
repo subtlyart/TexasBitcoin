@@ -439,7 +439,10 @@ export default function BitcoinPrivacyGuidePage() {
             wallet, is the main route; Maya and THORChain-style routers also list
             ZEC.<C n={13} /> The BTC deposit is public and solvers see both ends.
             Make sure ZEC lands in a shielded <strong>Ironwood</strong> address,
-            let it sit, and do not unshield the same amount soon after.
+            let it sit, and do not unshield the same amount soon after. For how
+            Zcash and Monero privacy works, the 2026 Orchard flaw, and the Texas
+            Stock Exchange ETF filing, see{" "}
+            <Link href="/zcash-privacy-coins-texas">Zcash, Monero and Texas</Link>.
           </p>
 
           <h2>Which P2P venues are safe to use, and what does Texas law say?</h2>
