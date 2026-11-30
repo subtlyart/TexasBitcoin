@@ -56,14 +56,16 @@ export function SiteFooter() {
 
         <div className="mt-10 border-t border-border pt-6 text-xs leading-relaxed text-muted-2">
           <p>
-            <strong className="text-muted">Not financial advice.</strong>{" "}
-            {site.positioning} Bitcoin and other digital assets are volatile and
-            carry risk of total loss. Always do your own research and consult a
-            qualified professional before making financial or legal decisions.
+            <strong className="text-muted">Independent research and reference.</strong>{" "}
+            TexasBitcoin.com does not provide financial, investment, legal,
+            or tax advice. We do not custody or transmit digital assets or
+            facilitate digital asset transactions. Bitcoin and other digital
+            assets are volatile and can lose all their value. Consult a qualified
+            professional for advice specific to your situation.
           </p>
           <p className="mt-3">
-            © TexasBitcoin.com. Independent research, not affiliated with any
-            government agency, exchange, or mining company.
+            © TexasBitcoin.com · Independent publisher with no ties to government
+            agencies, exchanges, or mining companies.
           </p>
         </div>
       </div>
