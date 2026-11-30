@@ -34,7 +34,7 @@ export const metadata: Metadata = {
   },
 };
 
-const LAST_VERIFIED = "August 30, 2026";
+const LAST_VERIFIED = "November 30, 2026";
 
 const sources = [
   { id: 1, label: "Husch Blackwell — Integrating Bitcoin Miners into ERCOT: the Large Flexible Load Task Force, first meeting April 14, 2022", url: "https://www.huschblackwell.com/newsandinsights/integrating-bitcoin-miners-into-ercot-critical-issues-come-into-focus-for-large-flexible-load-task-force" },
@@ -50,6 +50,15 @@ const sources = [
   { id: 11, label: "Texas Legislature Online — SB 1751 (88R) bill history: passed the Senate April 2023, died in House committee", url: "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=88R&Bill=SB1751" },
   { id: 12, label: "Office of the Texas Governor — Governor Abbott Directs PUC and ERCOT to Shield Texans From Data Center Infrastructure Costs (June 10, 2026)", url: "https://gov.texas.gov/news/post/governor-abbott-directs-puc-and-ercot-to-shield-texans-from-data-center-infrastructure-costs" },
   { id: 13, label: "CryptoSlate — Bitcoin miners saved the Texas power grid, but the pivot to AI is stripping away the emergency brake (on the flexibility trade-off as miners convert capacity to AI compute)", url: "https://cryptoslate.com/bitcoin-miners-saved-the-texas-power-grid-from-collapse-but-their-lucrative-pivot-to-ai-is-stripping-away-the-emergency-brake/" },
+  { id: 14, label: "ERCOT — December 2022 cold-weather operations public report (March 27, 2023, PDF), § 12: large flexible loads curtailed from 1,530 MW to 130 MW (91.5%) at peak demand; all twenty known sites curtailed, most once prices passed $70 to $110 per MWh", url: "https://www.ercot.com/files/docs/2023/03/27/December-2022-Cold-Weather-Operations-Public-Report.pdf" },
+  { id: 15, label: "ERCOT — System operations update to the board (February 2026, revised, PDF): in Winter Storm Fern, cryptocurrency mining began reducing ~4,100 MW", url: "https://www.ercot.com/files/docs/2026/02/04/9.3-System-Operations-Update-REVISED.pdf" },
+  { id: 16, label: "Potomac Economics — 2025 State of the Market report for ERCOT (June 2026, PDF): crypto demand about 4,600 MW; crypto more than 64% of ERS capacity; \"allowing them to provide ERS essentially pays them to do what they would already do\"; flexible loads \"can shift a disproportionate share of transmission costs onto other consumers\"", url: "https://www.potomaceconomics.com/wp-content/uploads/2026/06/2025-State-of-the-Market-Report-for-ERCOT.pdf" },
+  { id: 17, label: "ERCOT — ERS crypto-mining load presentation (January 7, 2026, PPTX): crypto mining 64% of ERS capacity procured for December 2025 to March 2026; on September 6, 2023 about 60% of ERS self-deployed before instruction", url: "https://www.ercot.com/files/docs/2026/01/05/05.-ERS-Crypto-Mining-Load-Presentation.pptx" },
+  { id: 18, label: "ERCOT — PUCT approves ERCOT's new large-load interconnection process (June 18, 2026): Batch Zero; 438 GW in the queue, about 89% data centers", url: "https://www.ercot.com/news/release/06182026-puct-approves-ercots" },
+  { id: 19, label: "Utility Dive — ERCOT, Texas PUC launch data center audit (August 21, 2026): a community-impact review of crypto facilities of 25 MW and above", url: "https://www.utilitydive.com/news/ercot-texas-puc-data-center-audit/828472/" },
+  { id: 20, label: "Earthjustice — Granbury residents sue local Bitcoin mine over noise (October 2024)", url: "https://earthjustice.org/press/2024/granbury-residents-sue-local-bitcoin-mine-over-health-threatening-noise-pollution" },
+  { id: 21, label: "MARA Granbury — Sound survey results (July–November 2024): all eleven points below 63 decibels, down from 78; containers deactivated; immersion 20% to 50%; the wall completed October 2024", url: "https://www.maragranbury.com/posts/sound-survey-results-for-maras-granbury-data-center" },
+  { id: 22, label: "San Angelo LIVE — Data center and AI companies pay to upgrade Colorado City's water system (September 11, 2026)", url: "https://sanangelolive.com/news/business/2026-09-11/data-center-ai-companies-pay-upgrade-colorado-citys-water-system" },
 ];
 
 const faqs = [
@@ -58,8 +67,8 @@ const faqs = [
     a: "As large flexible loads. ERCOT classifies facilities with an expected peak demand of 75 megawatts or more as Large Flexible Loads, runs them through a dedicated interconnection process created in March 2022, and integrates them through demand-response and ancillary-service programs that pay them to curtail. Since Senate Bill 6 (June 2025), new large loads also face firm financial commitments and an ERCOT-controlled disconnection switch for grid emergencies.",
   },
   {
-    q: "Why do Bitcoin miners get paid to shut down in Texas?",
-    a: "Because flexibility is a service the grid buys. In ERCOT's energy-only market, miners curtail when real-time prices spike, and they sell that responsiveness through demand-response and ancillary-service programs. In August 2023, Riot Platforms earned $31.7 million in power and demand-response credits during the heat wave — more than triple the value of the 333 Bitcoin it mined that month.",
+    q: "Are Texans paying miners to do what they would do anyway?",
+    a: "Partly, says ERCOT's own market monitor. Potomac Economics found crypto mines held more than 64% of Emergency Response Service capacity and concluded that \"allowing them to provide ERS essentially pays them to do what they would already do\": a mine curtails when power costs more than mining earns, with or without a payment. ERCOT's data shows the pattern: on September 6, 2023 about 60% of ERS switched itself off before ERCOT asked. The other side of the ledger is that the curtailment is real and fast, and in August 2023 Riot Platforms booked $31.7 million in power and demand-response credits, against about $8.9 million of Bitcoin mined that month.",
   },
   {
     q: "How much power does Bitcoin mining use in Texas?",
@@ -72,6 +81,14 @@ const faqs = [
   {
     q: "Can ERCOT turn off Bitcoin mines?",
     a: "For new facilities, yes. Senate Bill 6, signed June 20, 2025 and effective immediately, requires large loads interconnecting after December 31, 2025 to install equipment letting ERCOT remotely disconnect them during grid emergencies, with 24-hour notice provisions. Existing mines participate through voluntary curtailment programs rather than a mandatory switch.",
+  },
+  {
+    q: "Do mines keep curtailing through a long freeze, or only for price spikes?",
+    a: "The record covers peaks and single events, not a week-long emergency. In Winter Storm Elliott (December 2022), ERCOT reports large flexible loads cut from 1,530 MW to 130 MW at peak demand, a 91.5% reduction, most once prices passed $70 to $110 a megawatt-hour. In Winter Storm Fern (January 2026), ERCOT's operations chief reported mining reducing about 4,100 MW. Winter Storm Uri in February 2021 came before most of today's fleet was connected, so there is no direct test of a multi-day blackout-scale event with today's load.",
+  },
+  {
+    q: "Who pays for the transmission built for large loads?",
+    a: "That is the live dispute. ERCOT's market monitor warns that flexible loads \"can shift a disproportionate share of transmission costs onto other consumers\", in part because transmission charges follow usage at the four summer peaks (4CP) that curtailing mines avoid. Senate Bill 6 (2025) added new transmission fees and interconnection standards for large loads, and Governor Abbott's June 10, 2026 directive told the PUC and ERCOT to shield Texans from data-center infrastructure costs.",
   },
   {
     q: "Did Texas try to limit Bitcoin miners' grid payments?",
@@ -156,12 +173,12 @@ export default function ErcotMiningPage() {
             Bitcoin mining and ERCOT, in one page
           </h1>
           <p className="mt-5 text-lg leading-relaxed text-muted">
-            The market companion to{" "}
-            <Link href="/bitcoin-mining-map-texas">the Texas mining map</Link>:
-            how the grid operator actually treats the mines – the energy-only
-            market that made Texas the destination, the programs that pay
-            miners to disappear, the rules that now bind them, and the honest
-            fights over all of it.
+            ERCOT treats Bitcoin mines as Large Flexible Loads: it pays them to
+            switch off when the grid is tight and, since 2025, can disconnect
+            new ones in an emergency. This page covers the energy-only market
+            that drew them, the programs that pay them, the rules that bind
+            them, and the fights over all of it; the companion is{" "}
+            <Link href="/bitcoin-mining-map-texas">the Texas mining map</Link>.
           </p>
           <p className="mt-4 text-sm text-muted-2">
             By {site.name} · Published August 30, 2026 · Updated {LAST_VERIFIED}
@@ -214,7 +231,7 @@ export default function ErcotMiningPage() {
               <C n={5} /><C n={6} />
             </li>
             <li>
-              Senate Bill 6 was signed June 20, 2025, effective immediately –
+              Governor Abbott signed Senate Bill 6 on June 20, 2025, effective immediately –
               the same day as SB 21, the reserve law – imposing financial
               commitments, disclosure, and an ERCOT-controlled disconnection
               switch on new large loads.<C n={8} /><C n={9} />
@@ -364,7 +381,7 @@ export default function ErcotMiningPage() {
 
           <h2>The honest counterweight</h2>
           <p>
-            Two, kept in full view. First, the political one:{" "}
+            Three, kept in full view. First, the political one:{" "}
             <strong>Senate Bill 1751</strong> (2023) would have capped
             miners&apos; share of demand-response programs at 10% and rolled
             back their tax abatements – and it passed the Texas Senate
@@ -383,6 +400,28 @@ export default function ErcotMiningPage() {
             – miner economics pulling toward AI, grid economics prizing the
             off switch – is the next chapter of this story, and this page
             will keep tracking it.
+          </p>
+          <p>
+            Third, the local and engineering costs, which the grid-services
+            ledger leaves out. Residents near MARA&apos;s Granbury site sued
+            over noise in October 2024; MARA&apos;s own survey later reported
+            every measuring point below 63 decibels, down from 78, after it
+            shut containers, built a wall, and moved more machines into
+            immersion tanks.<C n={20} /><C n={21} /> ERCOT&apos;s market
+            monitor warns that flexible loads &ldquo;can shift a
+            disproportionate share of transmission costs onto other
+            consumers,&rdquo; and that paying mines for emergency service
+            &ldquo;essentially pays them to do what they would already
+            do.&rdquo;<C n={16} /> Getting connected is its own constraint:
+            when the PUC approved ERCOT&apos;s Batch Zero process on June 18,
+            2026, 438 GW sat in the large-load queue, about 89% of it data
+            centers, and the audit ERCOT and the PUC launched in August added a
+            community-impact review of every crypto facility of 25 MW or
+            more.<C n={18} /><C n={19} /> Water, the sharpest fight for AI
+            data centers, has been quieter for air- and immersion-cooled mines;
+            the Texas water dispute on record here is Colorado City, where
+            data-center and AI companies are paying to upgrade the town&apos;s
+            system.<C n={22} />
           </p>
         </GlossaryProse>
 

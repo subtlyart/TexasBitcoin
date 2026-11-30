@@ -9,7 +9,7 @@
 // Grouped by the site's editorial spine so the list teaches the stack, not just
 // the vocabulary. Seed written October 2026.
 
-export const GLOSSARY_LAST_UPDATED = "October 2026";
+export const GLOSSARY_LAST_UPDATED = "November 2026";
 
 export type GlossaryCategory =
   | "basics"
@@ -171,7 +171,17 @@ export const terms: Term[] = [
     term: "Curtailment",
     category: "grid",
     definition:
-      "When a miner (or other big load) is told to cut its power use — either voluntarily for payment, or by order during an emergency. It's the lever that lets Texas add huge electricity users without destabilizing the grid.",
+      "A miner or other big load cutting its power use. Most of the time the miner decides, because power costs more than mining earns; it can also be paid to cut under ERCOT programs, or ordered to in an emergency. It's the lever that lets Texas add huge electricity users without destabilizing the grid.",
+  },
+  {
+    term: "Ancillary services",
+    category: "grid",
+    definition:
+      "Services ERCOT buys to keep supply and demand balanced second by second: reserves that can add power or drop load on short notice. Flexible loads such as Bitcoin mines can sell some of them by agreeing to switch off fast when ERCOT calls.",
+    related: {
+      href: "/bitcoin-mining-ercot",
+      label: "how mines sell flexibility",
+    },
   },
   {
     term: "Flared / stranded gas",
@@ -206,7 +216,7 @@ export const terms: Term[] = [
     term: "Senate Bill 21 (SB 21)",
     category: "law",
     definition:
-      "The 2025 law that created the Texas Strategic Bitcoin Reserve — a state-held stash of Bitcoin, funded by the legislature and managed by the comptroller. It made Texas one of the first states to put Bitcoin on its own books.",
+      "The 2025 law that created the Texas Strategic Bitcoin Reserve, a dedicated fund outside the state treasury that the comptroller manages and the Legislature funds. It admits only assets averaging at least $500 billion in market value over 24 months, which today means Bitcoin.",
     related: {
       href: "/texas-strategic-bitcoin-reserve",
       label: "the Strategic Bitcoin Reserve",
@@ -216,10 +226,20 @@ export const terms: Term[] = [
     term: "Strategic Bitcoin Reserve",
     category: "law",
     definition:
-      "Texas's own holding of Bitcoin, created by SB 21 and kept outside the regular treasury. It's funded with public money by the legislature — there's no citizen share, token, or bond tied to it.",
+      "The state fund SB 21 created to hold Bitcoin: a dedicated fund outside the state treasury, run by the comptroller. The Legislature funded it with $10 million of public money, held for now in a spot ETF placeholder until a custodian holds coin in the state's name. There's no citizen share, token, or bond tied to it.",
     related: {
       href: "/who-holds-the-texas-bitcoin-reserve",
       label: "who holds it and how",
+    },
+  },
+  {
+    term: "ETF placeholder",
+    category: "law",
+    definition:
+      "What the Texas reserve holds today: $10 million in a spot Bitcoin ETF that the comptroller bought as a stand-in until a contracted custodian holds Bitcoin in the state's name. It is a claim on Bitcoin held by the fund's custodian, not coin the state controls.",
+    related: {
+      href: "/who-holds-the-texas-bitcoin-reserve",
+      label: "the custody watch",
     },
   },
   {
@@ -310,6 +330,8 @@ export const GLOSSARY_MATCH: Record<string, string[]> = {
   Hashrate: ["hashrate"],
   ERCOT: ["ERCOT"],
   "Demand response": ["demand response", "demand-response"],
+  "Ancillary services": ["ancillary services", "ancillary-service", "ancillary service"],
+  "ETF placeholder": ["ETF placeholder", "spot ETF placeholder"],
   Curtailment: ["curtailment", "curtail"],
   "Flared / stranded gas": ["flared gas", "stranded gas"],
   "Large load": ["large load", "large loads"],

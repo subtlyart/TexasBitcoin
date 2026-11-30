@@ -34,7 +34,7 @@ export const metadata: Metadata = {
 const faqs = [
   {
     q: "Who is the custodian of the Texas Bitcoin reserve?",
-    a: "No custodian has been named yet. As of November 19, 2026, the Comptroller's newsroom contains no custodian announcement — the last Bitcoin release is still the May 28, 2026 advisory-committee notice — and HigherGov's mirror of RFP 908-26-1778WS lists the July 10 response deadline as past due and posts no award document. The late-August 2026 target for contract execution has passed. Until a contract executes, the reserve's $10 million sits in the iShares Bitcoin Trust, where BlackRock's ETF custodian holds the underlying coin.",
+    a: "The Comptroller has not named one. As of November 19, 2026, the Comptroller's newsroom contains no custodian announcement — the last Bitcoin release is still the May 28, 2026 advisory-committee notice — and HigherGov's mirror of RFP 908-26-1778WS lists the July 10 response deadline as past due and posts no award document. The late-August 2026 target for contract execution has passed. Until a contract executes, the reserve's $10 million sits in the iShares Bitcoin Trust, where BlackRock's ETF custodian holds the underlying coin.",
   },
   {
     q: "Does Texas hold its own Bitcoin keys?",
@@ -42,7 +42,7 @@ const faqs = [
   },
   {
     q: "Who legally controls the Texas Strategic Bitcoin Reserve?",
-    a: "The Texas Comptroller of Public Accounts manages the reserve as a dedicated fund (Fund 1018) held outside the state treasury, guided by a five-member advisory committee the Comptroller chairs. Since August 1, 2026 that Comptroller is Don Huffines, appointed after Kelly Hancock resigned — but he holds the office only to the unexpired term. On November 3, 2026, at 100% of polling locations reporting, Sarah Eckhardt (D) defeated him 51.30% to 46.15% for the full term beginning January 2027, so custody of the reserve, the open procurement, and the committee chairmanship all change hands in January 2027; county canvasses are complete, with final statewide certification due by December 7, 2026. The custody procurement runs through the Comptroller on behalf of the Texas Treasury Safekeeping Trust Company, the state's investment arm.",
+    a: "The Texas Comptroller of Public Accounts manages the reserve as a dedicated fund (Fund 1018) held outside the state treasury, advised by a five-member committee the Comptroller sits on and appoints. Since August 1, 2026 that Comptroller is Don Huffines, appointed after Kelly Hancock resigned — but he holds the office only to the unexpired term. On November 3, 2026, at 100% of polling locations reporting, Sarah Eckhardt (D) defeated him 51.30% to 46.15% for the full term beginning January 2027, so custody of the reserve, the open procurement, and the committee chairmanship all change hands in January 2027; county canvasses are complete, with final statewide certification due by December 7, 2026. The custody procurement runs through the Comptroller on behalf of the Texas Treasury Safekeeping Trust Company, the state's investment arm.",
   },
   {
     q: "How will the public see what the reserve holds?",
@@ -431,8 +431,8 @@ export default function CustodyPage() {
               state&apos;s procurement site.<C n={1} />
             </li>
             <li>
-              RFP 908-26-1778WS – custody and liquidity services for the
-              reserve – was posted May 7, 2026, and its response deadline,
+              The Comptroller posted RFP 908-26-1778WS, for custody and
+              liquidity services, on May 7, 2026; the response deadline,
               first set for June 15, closed July 10, 2026.<C n={1} />
             </li>
             <li>
@@ -631,7 +631,7 @@ export default function CustodyPage() {
           <p>
             Two clocks start. The first is the{" "}
             <strong>60-day conversion window</strong>: the custodian must
-            retire the $10 million IBIT placeholder for directly held Bitcoin
+            retire the $10 million ETF placeholder for directly held Bitcoin
             within 60 days of execution – on the late-August target, that
             would have landed the conversion by roughly late October 2026, and
             every week without an award pushes it back.<C n={3} /> The

@@ -354,7 +354,7 @@ export default function ReserveReportPage() {
             reader looking for a win or a loss in the top-line number will find
             neither. And the report arrives with the operational story still
             unfinished: the custody contract that would move the $10 million from
-            an ETF proxy into coin held in the state&apos;s own name was{" "}
+            the ETF placeholder into coin held in the state&apos;s own name was{" "}
             <strong>still unawarded on November 19, 2026</strong>, so the actions
             clause most likely describes a reserve that, more than a year after
             its first purchase, still holds a claim rather than the keys.<C n={8} /><C n={11} />{" "}

@@ -39,27 +39,35 @@ export const metadata: Metadata = {
 const faqs = [
   {
     q: "Does Texas own Bitcoin?",
-    a: "Yes, though indirectly so far. The reserve holds $10 million in the iShares Bitcoin Trust — a spot Bitcoin ETF — as an explicit placeholder, a position begun with a ~$5 million purchase on November 20, 2025 and built to the full appropriation by May 2026. A custody contract targeted for late August 2026 will move the state from that ETF proxy into directly held Bitcoin.",
+    a: "Not directly yet. The Comptroller holds $10 million in the iShares Bitcoin Trust, a spot Bitcoin ETF, as an explicit placeholder: about $5 million bought November 20, 2025 and about $5 million more on December 15, 2025. That is a claim on Bitcoin held by the fund's custodian, not coin in the state's name. The custody contract meant to convert it had a late-August 2026 execution target; that target passed, and as of November 2026 the Comptroller has named no custodian.",
   },
   {
     q: "How much money is in the Texas Bitcoin Reserve?",
-    a: "The Legislature appropriated $10 million for the reserve (a $21 million Senate rider was trimmed to $10 million), and the full amount is now deployed into a spot Bitcoin ETF, beginning with a roughly $5 million purchase in November 2025. SB 21 also lets the reserve grow through open-market purchases, forks, and airdrops.",
+    a: "The Legislature appropriated $10 million (a $21 million Senate rider was cut to $10 million), and the Comptroller has deployed all of it into the ETF placeholder. SB 21 also lets the reserve grow through open-market purchases, forks, and airdrops.",
   },
   {
     q: "Who manages the Texas Strategic Bitcoin Reserve?",
-    a: "The Texas Comptroller of Public Accounts manages the reserve, holding it outside the state treasury. A five-member advisory committee guides administration — the Comptroller chairs it, joined by four outside experts named on May 28, 2026. The Comptroller must publish biennial reports on the fund's value and management.",
+    a: "The Texas Comptroller of Public Accounts, holding it as a dedicated fund outside the state treasury. Don Huffines has held the office since August 1, 2026; under SB 21 the comptroller has custody of the reserve and a seat on its five-member advisory committee. Acting Comptroller Kelly Hancock named the other four members on May 28, 2026.",
   },
   {
-    q: "What can the Texas reserve hold besides Bitcoin?",
-    a: "Only digital assets averaging at least $500 billion in market capitalization over the most recent 24 months. That threshold is a bar only Bitcoin currently clears, so in practice the reserve is Bitcoin-only — though the door is left open if another asset ever qualifies.",
+    q: "What happens if the custody contract keeps slipping?",
+    a: "The reserve stays in the ETF. The late-August 2026 date was the procurement's own execution target, and the 60-day clock to convert the ETF into directly held Bitcoin starts only once the Comptroller signs a contract. The next fixed point is statutory: § 403.708 requires the Comptroller to publish a report, and submit it to the Legislature, by December 31, 2026, stating what the reserve holds and the actions taken to administer it.",
   },
   {
-    q: "When is the first report on the Texas Bitcoin Reserve due?",
-    a: "By December 31, 2026. Senate Bill 21 § 403.708 requires the Texas Comptroller to publish on the office's website, and submit to the Legislature, a report by December 31 of each even-numbered year stating the amount and estimated value of Bitcoin held as of the last day of the preceding state fiscal biennium, the changes since the assets were first held, and the actions taken to administer the reserve. As of November 19, 2026 no report has been posted.",
+    q: "Is a single custodian a concentration risk?",
+    a: "Today the exposure sits with the ETF's own custodian. RFP 908-26-1778WS seeks one firm for both custody and liquidity, so whoever wins would hold the keys and run the purchases and sales. The solicitation's security scope names cold storage, encryption, and multifactor authentication, and requires a public transparency website showing the holdings.",
   },
   {
-    q: "Is Texas the only state with a Bitcoin reserve?",
-    a: "No. Arizona and New Hampshire also enacted cryptocurrency-reserve laws. Texas's is distinguished as the first standalone, publicly funded Bitcoin reserve held outside the state treasury in a dedicated vehicle, rather than as a line item inside an existing fund.",
+    q: "Could the reserve's money be swept back into general revenue?",
+    a: "Its structure is built against that: SB 21 puts the reserve outside the state treasury as its own fund (Fund 1018 in the Comptroller's manual of accounts), not as a balance inside an existing account. That protects what is already in it. It does not guarantee more: the $10 million came from a single appropriation, and any growth beyond it needs more funding or forks and airdrops.",
+  },
+  {
+    q: "Why can't the reserve hold Ether or other cryptocurrencies?",
+    a: "SB 21 admits only an asset whose average market capitalization over the most recent 24 months is at least $500 billion. Bitcoin, at about $2 trillion in October 2025, clears it; Ether, at about $494 billion on the same day, did not, and the test is a two-year average rather than a single day.",
+  },
+  {
+    q: "How is Texas's reserve different from New Hampshire's and Arizona's?",
+    a: "By where the money comes from and where it sits. New Hampshire's HB 302 lets the state treasurer put up to 5% of certain funds into precious metals and digital assets over $500 billion. Arizona's HB 2749, signed May 7, 2025 after a veto of a taxpayer-funded version, builds a reserve only from abandoned digital assets, airdrops, and staking rewards. Texas appropriated $10 million of public money into a standalone fund outside the treasury, with its own advisory committee and biennial report.",
   },
 ];
 
@@ -427,8 +435,8 @@ export default function ReservePage() {
           </p>
           <ul className="mt-3 space-y-2.5 text-sm leading-relaxed text-muted">
             <li>
-              Senate Bill 21 was signed June 20, 2025 and took effect
-              immediately, creating the first standalone, publicly funded state
+              Governor Greg Abbott signed Senate Bill 21 on June 20, 2025,
+              effective immediately, creating the first standalone, publicly funded state
               Bitcoin reserve.<C n={1} /><C n={3} />
             </li>
             <li>
@@ -550,7 +558,7 @@ export default function ReservePage() {
             <strong>iShares Bitcoin Trust</strong> — a spot Bitcoin ETF — at
             $51.8694 a share, with Bitcoin near $91,300, and described the
             position as a temporary placeholder.<C n={4} /> By the time the
-            custody RFP was filed in May 2026, the position had grown to the
+            Comptroller posted the custody RFP in May 2026, the position had grown to the
             full <strong>$10 million appropriation</strong>, all of it in
             IBIT – a second purchase of about $5 million on December 15, 2025
             completed it, and by March 2, 2026 the position was marked at
@@ -643,9 +651,12 @@ export default function ReservePage() {
           <p>
             Texas is not alone in law — <strong>Arizona</strong> and{" "}
             <strong>New Hampshire</strong> also enacted cryptocurrency-reserve
-            statutes — but it is first in structure.<C n={4} /><C n={14} /><C n={15} /><C n={14} /><C n={15} /> Where others
-            authorized crypto exposure inside existing funds, Texas stood up a
-            standalone, publicly funded reserve held outside the treasury, with
+            statutes — but it is first in structure.<C n={14} /><C n={15} /> New Hampshire
+            let its treasurer put part of existing funds into qualifying
+            assets; Arizona built its fund from abandoned digital assets,
+            airdrops, and staking rewards after its governor vetoed a
+            taxpayer-funded version. Texas appropriated public money into a
+            standalone reserve held outside the treasury, with
             its own committee, its own reporting cadence, and its own line in the
             Comptroller&apos;s manual of accounts.<C n={6} /> The design is the
             statement: a reserve is something a state builds on purpose and
