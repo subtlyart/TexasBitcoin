@@ -15,7 +15,8 @@ function Src({ url, label }: { url: string; label: string }) {
 
 /** The reserve's living ledger: funds, custody stage, who sits where, and the eligibility test. */
 export function ReserveLedger() {
-  const { funds, stages, comptroller, committee, eligibility } = ledger;
+  const { funds, stages, comptroller, committee, eligibility, office, reporting } = ledger;
+  const reportLabel = { pending: "Not yet published", published: "Published", late: "Past due" }[reporting.status];
   const deployedPct = Math.min(100, (deployedUsd / funds.appropriated_usd) * 100);
 
   return (
@@ -58,7 +59,8 @@ export function ReserveLedger() {
           </li>
         ))}
         <li>
-          Appropriation: <Src url={funds.appropriation_source_url} label={funds.appropriation_source_label} />
+          Appropriation: {funds.appropriation_note ? `${funds.appropriation_note} ` : ""}
+          <Src url={funds.appropriation_source_url} label={funds.appropriation_source_label} />
         </li>
       </ul>
 
@@ -100,6 +102,41 @@ export function ReserveLedger() {
           );
         })}
       </ol>
+
+      {/* Reporting & office: the two dated obligations outside the custody track */}
+      <h3 className="mt-7 text-xs font-semibold uppercase tracking-[0.15em] text-accent">
+        Reporting &amp; office
+      </h3>
+      <dl className="mt-3 grid gap-3 sm:grid-cols-2">
+        <div className="rounded-xl border border-accent/40 p-3 text-xs">
+          <dt className="flex flex-wrap items-center gap-2">
+            <span className="font-semibold text-foreground">
+              {reporting.title} ({reporting.statute})
+            </span>
+            <span className="rounded-full border border-accent/50 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-accent-soft">
+              {reportLabel}
+            </span>
+          </dt>
+          <dd className="mt-1">
+            <p className="text-muted-2">
+              Due <time dateTime={reporting.due}>{formatIsoDate(reporting.due)}</time> · checked{" "}
+              {formatIsoDate(reporting.last_verified)}
+            </p>
+            <p className="mt-1.5 leading-relaxed text-muted">{reporting.summary}</p>
+            <p className="mt-1.5"><Src url={reporting.source_url} label={reporting.source_label} /></p>
+          </dd>
+        </div>
+        <div className="rounded-xl border border-border p-3 text-xs">
+          <dt className="font-semibold text-foreground">{office.title}</dt>
+          <dd className="mt-1">
+            <p className="text-muted-2">
+              <time dateTime={office.date}>{formatIsoDate(office.date)}</time>
+            </p>
+            <p className="mt-1.5 leading-relaxed text-muted">{office.summary}</p>
+            <p className="mt-1.5"><Src url={office.source_url} label={office.source_label} /></p>
+          </dd>
+        </div>
+      </dl>
 
       {/* People */}
       <div className="mt-7 grid gap-6 sm:grid-cols-2">

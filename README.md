@@ -85,13 +85,20 @@ Internal notes in `SEAM.md`; do not explain it in page copy.
   3. Bump `last_verified` on those two stages and at the top of the file.
   4. When the IBIT shares are converted, set `"direct"` to `"done"` and add the conversion to `funds.tranches` only if new money is spent.
   5. Run `npm run validate`, then mirror the award in `src/lib/custody.ts` and add a `Reserve Custody` milestone to `src/data/money-law.json`.
+  When the § 403.708 report posts, set `reporting.status` to `"published"`,
+  point `reporting.source_url` at it, and bump `last_verified`. If December 31
+  passes with no report, set `"late"`.
 - **Update reserve custody status:** edit `custodyStatus` and bump
   `CUSTODY_LAST_VERIFIED` in `src/lib/custody.ts`. The tracker and the custody
   watch page both read it.
-- **Add a city meetup:** add the group to `meetups` in `src/lib/events.ts` with
-  its `metro`. It shows on `/events`, the city hub, and the flyer. For a new
-  city, add an entry to `src/data/cities.json` (and the metro to `Metro`/`METROS`
-  if it has groups). Hub and flyer pages are generated.
+- **Add or update a meetup / conference:** edit `src/data/events.json`
+  (copy a neighbor). Meetups need `metro` (one of `metros`), `category`
+  (`Community` or `Builders`), a qualitative `cadence`, the organizer `url`
+  (also `source_url`), and `last_verified`. They show on `/events`, the city hub,
+  the flyer and `/start-here`. For a new city, add an entry to
+  `src/data/cities.json` (and the metro to `metros` if it has groups).
+- **Related reference block:** `src/data/related-reference.json`, keyed by page
+  path. On-site links and glossary anchors are checked at build time.
 - **Add a glossary term:** add it to `terms` in `src/lib/glossary.ts`; to make it
   pop over in articles, add its trigger phrases to `GLOSSARY_MATCH` in the same
   file. Its glossary anchor is `#term-<slug>`.

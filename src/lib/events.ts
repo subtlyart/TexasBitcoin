@@ -1,163 +1,57 @@
-// Texas Bitcoin events directory.
+// Texas Bitcoin events directory: typed access to src/data/events.json.
 //
 // PHILOSOPHY: We are an open aggregator, not a walled garden. We curate and
 // link straight to each organizer's page (the source of truth for the next
 // date) rather than duplicating volatile dates we can't keep fresh. Every
-// entry has a real, working link. We do not publish specific dates/times we
-// can't guarantee — cadence is qualitative; "next date" lives at the link.
+// entry has a real, working link and its own last_verified date. Cadence is
+// qualitative; "next date" lives at the link.
 //
-// Seed verified July 2026; re-verified October 2026. Re-verify links
-// periodically and prune dead groups. (Oct 2026: Bitcoin Builders Club and
-// Frisco Bitcoin moved off their old pages to Luma; San Antonio Bitcoin Club's
-// Meetup group was removed with no verifiable successor, so it was pruned.)
+// Edit the JSON, not this file. `npm run validate` checks it; `npm run
+// check-links` checks the organizer links. (Oct 2026: Bitcoin Builders Club
+// and Frisco Bitcoin moved to Luma; San Antonio Bitcoin Club was pruned with no
+// verifiable successor. Nov 30, 2026: NABS 2026 marked as held.)
 
-export const LAST_VERIFIED = "October 26, 2026";
+import data from "@/data/events.json";
 
 export type Metro = "Austin" | "Houston" | "Dallas–Fort Worth" | "San Antonio";
-
-// Display order for metro sections.
-export const METROS: Metro[] = [
-  "Austin",
-  "Dallas–Fort Worth",
-  "Houston",
-  "San Antonio",
-];
+export type EventCategory = "Community" | "Builders" | "Conference";
 
 export interface Meetup {
   name: string;
   metro: Metro;
-  cadence: string; // qualitative — e.g. "Monthly"
+  category: Exclude<EventCategory, "Conference">;
+  cadence: string; // qualitative, e.g. "Monthly"
   url: string;
   platform: "Meetup" | "X" | "Web";
   focus: string;
+  bitcoin_only: boolean;
+  source_url: string;
+  last_verified: string; // YYYY-MM-DD
+  /** @deprecated alias kept for older call sites */
   bitcoinOnly?: boolean;
 }
 
 export interface Conference {
   name: string;
   location: string;
+  category: "Conference";
   cadence: string;
   url: string;
   blurb: string;
+  source_url: string;
+  last_verified: string;
 }
 
-// NOTE: The resources shelf moved to `src/lib/resources.ts` and its own page
-// at /texas-bitcoin-resources — it was never event data, and it had outgrown
-// a footnote on this page.
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+const label = (iso: string) => {
+  const [y, m, d] = iso.split("-").map(Number);
+  return `${MONTHS[m - 1]} ${d}, ${y}`;
+};
 
-export const meetups: Meetup[] = [
-  // Austin metro
-  {
-    name: "Bitcoin Park Austin",
-    metro: "Austin",
-    cadence: "Monthly",
-    url: "https://www.meetup.com/bitcoin-park-austin/",
-    platform: "Meetup",
-    focus: "Austin's Bitcoin hub — regular socials, talks, and BitDevs-style sessions.",
-    bitcoinOnly: true,
-  },
-  {
-    name: "Austin Bitcoin Club",
-    metro: "Austin",
-    cadence: "Recurring",
-    url: "https://www.austinbitcoinclub.com/",
-    platform: "Web",
-    focus: "Meetups, education, and events for Bitcoiners in Austin.",
-    bitcoinOnly: true,
-  },
-  {
-    name: "Bitcoin Builders Club",
-    metro: "Austin",
-    cadence: "Monthly",
-    url: "https://luma.com/pleblab",
-    platform: "Web",
-    focus: "PlebLab's monthly Hack & Tell for devs, hackers, and founders building on Bitcoin in Austin.",
-    bitcoinOnly: true,
-  },
-  {
-    name: "Round Rock Bitcoiners",
-    metro: "Austin",
-    cadence: "Recurring",
-    url: "https://roundrockbitcoiners.com/round-rock-bitcoin-meetup/",
-    platform: "Web",
-    focus: "Bitcoin meetup serving the Round Rock / north Austin area.",
-    bitcoinOnly: true,
-  },
-  // Dallas–Fort Worth
-  {
-    name: "Dallas Bitcoiners",
-    metro: "Dallas–Fort Worth",
-    cadence: "Monthly",
-    url: "https://www.meetup.com/dallas-bitcoin-meetup-group/",
-    platform: "Meetup",
-    focus: "Bitcoin-only — no altcoins or web3. Learning and networking.",
-    bitcoinOnly: true,
-  },
-  {
-    name: "Fort Bitcoin",
-    metro: "Dallas–Fort Worth",
-    cadence: "Recurring",
-    url: "https://www.meetup.com/fortbitcoin/",
-    platform: "Meetup",
-    focus: "Fort Worth-area residents and businesses learning and discussing Bitcoin.",
-    bitcoinOnly: true,
-  },
-  {
-    name: "DTX Bitcoin Meetup",
-    metro: "Dallas–Fort Worth",
-    cadence: "Recurring",
-    url: "https://x.com/dtxbitcoiners",
-    platform: "X",
-    focus: "Meetups across Dallas & Fort Worth for Bitcoiners.",
-    bitcoinOnly: true,
-  },
-  {
-    name: "Frisco Bitcoin",
-    metro: "Dallas–Fort Worth",
-    cadence: "Weekly",
-    url: "https://luma.com/friscobitcoin",
-    platform: "Web",
-    focus: "Weekly Bitcoin lunch on Preston Rd, Frisco — learn and network over a meal.",
-    bitcoinOnly: true,
-  },
-  // Houston
-  {
-    name: "Houston Bitcoin Meetup Group",
-    metro: "Houston",
-    cadence: "Recurring",
-    url: "https://www.meetup.com/houston-bitcoin-meetup-group/",
-    platform: "Meetup",
-    focus: "From the newly curious to hardcore maximalists — learn and discuss.",
-    bitcoinOnly: true,
-  },
-  // San Antonio
-  {
-    name: "San Antonio Bitcoin Developers",
-    metro: "San Antonio",
-    cadence: "Recurring",
-    url: "https://www.meetup.com/san-antonio-crypto-currency-meetup-group/",
-    platform: "Meetup",
-    focus: "Open Socratic, Bitcoin-centric technical discussion.",
-    bitcoinOnly: true,
-  },
-];
+export const METROS = data.metros as Metro[];
+export const LAST_VERIFIED_ISO: string = data.last_verified;
+export const LAST_VERIFIED = label(data.last_verified);
+export const formatVerified = label;
 
-export const conferences: Conference[] = [
-  {
-    name: "BitBlockBoom",
-    location: "Fort Worth, TX",
-    cadence: "Annual",
-    url: "https://bitblockboom.com/",
-    blurb:
-      "One of Texas's longest-running Bitcoin-only conferences — workshops, speakers, and socials. See the site for the current edition's dates.",
-  },
-  {
-    name: "North American Blockchain Summit (NABS)",
-    location: "Arlington, TX",
-    cadence: "November 18–19, 2026",
-    url: "https://www.northamericanblockchainsummit.com/",
-    blurb:
-      "November 18–19, 2026, at the National Medal of Honor Museum in Arlington. Hosted by the Digital Infrastructure Network, formerly the Texas Blockchain Council — the successor to the Texas Blockchain Summit. C-suite leaders, policymakers, and operators on Bitcoin, mining, energy, and digital infrastructure. Dates from the organizer.",
-  },
-];
-
+export const meetups: Meetup[] = (data.meetups as Meetup[]).map((m) => ({ ...m, bitcoinOnly: m.bitcoin_only }));
+export const conferences = data.conferences as Conference[];

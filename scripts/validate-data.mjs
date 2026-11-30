@@ -6,7 +6,7 @@
 // Errors name the file, the entry, and the field, so an editor can fix a
 // typo in seconds. Exit code 1 on any error.
 
-import { readFileSync } from "node:fs";
+import { readFileSync, existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
@@ -115,10 +115,84 @@ const SCHEMAS = [
     urls: ["source_url"],
     numbers: ["price", "hashprice", "efficiency", "reserves"],
   },
+  {
+    file: "src/data/reserve-ledger.json",
+    list: "office+reporting",
+    key: "title",
+    required: ["title", "summary", "source_url", "source_label", "last_verified"],
+    dates: ["date", "due", "last_verified"],
+    urls: ["source_url"],
+    allowFuture: ["due"],
+    pick: (d) => [d.office, d.reporting],
+    check: (rows) =>
+      ["pending", "published", "late"].includes(rows[1]?.status) ? [] : ['reporting.status must be "pending", "published" or "late"'],
+  },
+  {
+    file: "src/data/events.json",
+    list: "meetups",
+    key: "name",
+    required: ["name", "metro", "category", "cadence", "platform", "focus", "url", "source_url", "last_verified"],
+    enums: {
+      category: ["Community", "Builders"],
+      platform: ["Meetup", "X", "Web"],
+    },
+    dates: ["last_verified"],
+    urls: ["url", "source_url"],
+    check: (rows, data) =>
+      rows.filter((r) => !data.metros.includes(r.metro)).map((r) => `"${r.name}": metro "${r.metro}" is not in metros[]`),
+  },
+  {
+    file: "src/data/events.json",
+    list: "conferences",
+    key: "name",
+    required: ["name", "location", "category", "cadence", "blurb", "url", "source_url", "last_verified"],
+    enums: { category: ["Conference"] },
+    dates: ["last_verified"],
+    urls: ["url", "source_url"],
+  },
+  {
+    file: "src/data/related-reference.json",
+    list: "pages",
+    key: "path",
+    required: ["path", "last_verified"],
+    dates: ["last_verified"],
+    sitePaths: ["path"],
+    check: (rows) =>
+      rows.flatMap((r) => [
+        ...(r.sources?.length ? [] : [`${r.path}: needs at least one primary source`]),
+        ...(r.sources ?? []).filter((x) => !nonEmpty(x.label) || !isHttpsUrl(x.source_url)).map(() => `${r.path}: each source needs a label and an https source_url`),
+        ...(r.related ?? []).flatMap((x) => checkHref(x.href).map((e) => `${r.path}: ${e}`)),
+      ]),
+  },
 ];
+
+// ── On-site link integrity ──────────────────────────────────────────────────
+// Every on-site href must resolve to a real route, and every glossary anchor
+// to a real term, so renaming a page or a term breaks the build, not readers.
+const glossarySrc = readFileSync(join(root, "src/lib/glossary.ts"), "utf8");
+const termSlug = (t) =>
+  "term-" + t.toLowerCase().replace(/§/g, "section").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const glossaryAnchors = new Set([...glossarySrc.matchAll(/^\s*term: "([^"]+)"/gm)].map((m) => termSlug(m[1])));
+const citySlugs = new Set(JSON.parse(readFileSync(join(root, "src/data/cities.json"), "utf8")).cities.map((c) => c.slug));
+
+function checkHref(href) {
+  if (typeof href !== "string" || !href.startsWith("/")) return [`"${href}" must be an on-site path`];
+  const [path, hash] = href.split("#");
+  const clean = path.replace(/\/$/, "");
+  const city = clean.match(/^\/events\/([^/]+)(\/flyer)?$/);
+  const ok =
+    clean === "" ||
+    existsSync(join(root, "src/app", clean, "page.tsx")) ||
+    (city && citySlugs.has(city[1]));
+  const errs = ok ? [] : [`"${href}" does not match any route in src/app`];
+  if (hash?.startsWith("term-") && clean === "/texas-bitcoin-glossary" && !glossaryAnchors.has(hash))
+    errs.push(`"${href}": no glossary term has the anchor #${hash}`);
+  return errs;
+}
 
 const today = new Date().toISOString().slice(0, 10);
 
+const topChecked = new Set();
 const get = (obj, path) => path.split(".").reduce((o, k) => o?.[k], obj);
 
 for (const schema of SCHEMAS) {
@@ -130,7 +204,10 @@ for (const schema of SCHEMAS) {
     errors.push(`${file}: cannot parse JSON (${e.message})`);
     continue;
   }
-  if (!isIsoDate(data.last_verified)) errors.push(`${file}: top-level last_verified must be YYYY-MM-DD`);
+  if (!topChecked.has(file)) {
+    topChecked.add(file);
+    if (!isIsoDate(data.last_verified)) errors.push(`${file}: top-level last_verified must be YYYY-MM-DD`);
+  }
   const rows = schema.pick ? schema.pick(data) : get(data, schema.list);
   if (!Array.isArray(rows) || rows.length === 0) {
     errors.push(`${file}: "${schema.list}" must be a non-empty array`);
@@ -147,10 +224,10 @@ for (const schema of SCHEMAS) {
     }
     for (const f of schema.dates ?? []) {
       if (row[f] !== undefined && !isIsoDate(row[f])) errors.push(`${where}: "${f}" must be a real date as YYYY-MM-DD`);
-      else if (row[f] > today) errors.push(`${where}: "${f}" (${row[f]}) is in the future`);
+      else if (row[f] > today && !(schema.allowFuture ?? []).includes(f)) errors.push(`${where}: "${f}" (${row[f]}) is in the future`);
     }
     for (const f of schema.urls ?? []) if (row[f] !== undefined && !isHttpsUrl(row[f])) errors.push(`${where}: "${f}" must be an https:// URL`);
-    for (const f of schema.sitePaths ?? []) if (row[f] !== undefined && !/^\/[a-z0-9\-/#]*$/.test(row[f])) errors.push(`${where}: "${f}" must be an on-site path like /some-page`);
+    for (const f of schema.sitePaths ?? []) if (row[f] !== undefined) for (const e of checkHref(row[f])) errors.push(`${where}: ${e}`);
     for (const f of schema.slugs ?? []) if (row[f] !== undefined && !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(row[f])) errors.push(`${where}: "${f}" must be lowercase-kebab-case`);
     for (const s of row.additional_sources ?? []) {
       if (!nonEmpty(s.label) || !isHttpsUrl(s.url)) errors.push(`${where}: each additional_sources item needs a label and an https:// url`);
@@ -161,7 +238,7 @@ for (const schema of SCHEMAS) {
       seen.add(row[schema.key]);
     }
   });
-  for (const msg of schema.check?.(rows) ?? []) errors.push(`${file} › ${schema.list}: ${msg}`);
+  for (const msg of schema.check?.(rows, data) ?? []) errors.push(`${file} › ${schema.list}: ${msg}`);
   if (!errors.some((e) => e.startsWith(`${file} › ${schema.list}`) || e.startsWith(`${file}:`)))
     console.log(`✓ ${file} › ${schema.list}: ${rows.length} entries`);
 }

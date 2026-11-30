@@ -10,6 +10,8 @@ entry and the field.
 | `cities.json` | City hubs `/events/<slug>` and flyers `/events/<slug>/flyer` | `slug` |
 | `reserve-ledger.json` | Reserve ledger on `/texas-strategic-bitcoin-reserve#reserve-ledger` | `stages[].id` |
 | `grid-scenarios.json` | Curtailment explorer on `/bitcoin-mining-ercot#curtailment-explorer` | `constants[].id`, `scenarios[].id` |
+| `events.json` | `/events`, city hubs, flyers, `/start-here` counts | `meetups[].name`, `conferences[].name` |
+| `related-reference.json` | "Primary sources & related reference" block on key long-form pages | `pages[].path` |
 | `texas-cases*.json` | Case tracker. **Generated upstream** by `project1960`; do not hand-edit | – |
 
 Each file also has a top-level `last_verified` (YYYY-MM-DD).
@@ -53,6 +55,9 @@ Reserve **custody status** rows are *not* here. They come from
 - `comptroller`, `committee.members[]`: who holds custody and who advises; each block has source fields.
 - `eligibility`: `floor_usd`, `window_months`, the statutory `rule` with its source, and `assets[]` (`name`, `market_cap_usd`, `as_of`, `summary`, source fields).
 
+- `office`: the latest comptroller transition (`title`, `date`, `summary`, source fields).
+- `reporting`: the § 403.708 report (`statute`, `due`, `status`: `pending` · `published` · `late`, `summary`, source fields). `due` may be in the future.
+
 ## `grid-scenarios.json`
 
 - `constants[]`: sourced figures the model uses. The explorer requires `fleet_mw`, `curtail_share`, `eea` (`[EEA1, EEA2, EEA3]` MW thresholds) and `offer_cap`.
@@ -61,3 +66,17 @@ Reserve **custody status** rows are *not* here. They come from
 ## Outbound links
 
 `npm run check-links` requests every https URL in these files and in `src/lib/events.ts`. Only 404/410 and dead domains fail it; bot walls and timeouts are listed to check by hand.
+
+## `events.json`
+
+- `metros[]`: display order of metro sections.
+- `meetups[]`: `name`, `metro` (must be in `metros`), `category` (`Community` · `Builders`), `cadence` (qualitative; never a specific date), `platform` (`Meetup` · `X` · `Web`), `bitcoin_only`, `focus`, `url` (organizer page), `source_url`, `last_verified`.
+- `conferences[]`: `name`, `location`, `category` (`Conference`), `cadence`, `blurb`, `url`, `source_url`, `last_verified`. When an edition passes, say so in `cadence` rather than leaving a past date that reads as upcoming.
+
+## `related-reference.json`
+
+- `pages[]`: `path` (a real route), `sources[]` (`label`, https `source_url`; at least one), `related[]` (`href`, `label`), `last_verified`.
+
+## Build-time link checks
+
+`npm run validate` also confirms that every on-site `href`/`path` in these files maps to a route in `src/app` (or a city hub), and that every `/texas-bitcoin-glossary#term-…` anchor matches a term in `src/lib/glossary.ts`.

@@ -39,25 +39,8 @@ export const reserveSources: ReserveSource[] = [
   { id: 19, label: "Texas Secretary of State — November 3, 2026 general election, unofficial returns at 100% of polling locations reporting (November 4, 2026, 4:59 p.m.): Sarah Eckhardt (D) led Don Huffines (R), 5,014,496 (51.30%) to 4,511,185 (46.15%); V. Alonzo Echavarria-Garza (L) received 185,187 (1.89%) and Shehla Faizi (G) 63,817 (0.65%).", url: "https://electionresults.sos.state.tx.us/results.html" },
 ];
 
-// Current status — the scannable "where the reserve stands today" panel. Each
-// row is a self-contained fact for extraction; the citation lives on the page.
-export interface ReserveStatusRow {
-  label: string;
-  value: string;
-  sourceIds: number[];
-}
 
-export const reserveStatus: ReserveStatusRow[] = [
-  { label: "Enabling law", value: "Senate Bill 21, 89th Legislature — signed June 20, 2025, effective immediately", sourceIds: [1, 3] },
-  { label: "Manager", value: "Texas Comptroller of Public Accounts — Don Huffines since August 1, 2026 — holding the fund outside the state treasury", sourceIds: [2, 10] },
-  { label: "Appropriation", value: "$10 million from the Legislature (a $21M Senate rider was trimmed to $10M)", sourceIds: [7] },
-  { label: "Eligibility floor", value: "Digital assets averaging ≥ $500B market cap over 24 months — only Bitcoin qualifies today", sourceIds: [2] },
-  { label: "First purchase", value: "~$5 million into the iShares Bitcoin Trust on November 20, 2025", sourceIds: [4] },
-  { label: "Current holdings", value: "$10 million in the iShares Bitcoin Trust (a spot BTC ETF) — the full appropriation deployed, held as an explicit placeholder", sourceIds: [8, 9] },
-  { label: "Custody", value: "No custodian named as of November 19, 2026. Responses to RFP 908-26-1778WS were due July 10, 2026; the late-August execution target passed. The Comptroller's newsroom contains no custodian announcement, and HigherGov's mirror posts no award document, so the contract moving the $10M from the ETF proxy to directly held Bitcoin still executes under Comptroller Huffines", sourceIds: [8, 9, 10, 18] },
-  { label: "Advisory committee", value: "Complete — the Comptroller chairs by office (Kelly Hancock to July 31, 2026; Don Huffines since August 1), joined May 28, 2026 by Laurie Dotter, Jamie McAvity (Cormint), Carla Reyes (SMU), Gary Vecchiarelli (CleanSpark)", sourceIds: [5, 10] },
-  { label: "Reporting", value: "First statutory report due by December 31, 2026 under § 403.708 — published on the Comptroller's website and submitted to the Legislature; none posted as of November 19, 2026", sourceIds: [16] },
-];
+// The status rows that lived here moved to src/data/reserve-ledger.json (the ledger).
 
 // A compact reserve-specific timeline (a spoke of the fuller law timeline).
 export interface ReserveEvent {
