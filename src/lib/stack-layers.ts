@@ -26,6 +26,7 @@ export const STACK_LAYERS: Record<
     hub: "/bitcoin-mining-ercot",
     trackers: [
       { href: "/bitcoin-mining-map-texas", label: "Mining map" },
+      { href: "/bitcoin-mining-ercot#curtailment-explorer", label: "Curtailment explorer" },
       { href: "/bitcoin-mining-calculator-texas", label: "Mining calculator" },
     ],
   },
@@ -34,6 +35,7 @@ export const STACK_LAYERS: Record<
     blurb: "Memo 1037, SB 21 reserve, HB 1056, § 1960",
     hub: "/what-texas-law-says-about-bitcoin",
     trackers: [
+      { href: "/texas-strategic-bitcoin-reserve#reserve-ledger", label: "Reserve ledger" },
       { href: "/texas-bitcoin-law-timeline#money-law-tracker", label: "Money Law tracker" },
       { href: "/who-holds-the-texas-bitcoin-reserve", label: "Reserve custody watch" },
       { href: "/texas-bitcoin-case-tracker", label: "Case tracker" },
@@ -90,7 +92,7 @@ const HREF_LAYER: Record<string, StackLayer> = {
 };
 
 // Index, trust and entry pages carry no layer bar.
-const NO_BAR = new Set(["/", "/about", "/disclaimer", "/start-here", "/es/empieza-aqui", "/texas-bitcoin-glossary", "/events"]);
+const NO_BAR = new Set(["/", "/about", "/disclaimer", "/start-here", "/es/empieza-aqui", "/texas-bitcoin-glossary", "/events", "/events/submit"]);
 
 export function layerForPath(pathname: string): StackLayer | null {
   if (NO_BAR.has(pathname)) return null;

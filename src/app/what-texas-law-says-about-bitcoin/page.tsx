@@ -546,7 +546,7 @@ export default function TexasLawPage() {
             consumed at the wellhead from severance tax,<C n={7} /> and the
             one serious legislative attempt to cap miners&apos; role in ERCOT
             demand response — <strong>SB 1751</strong> — passed the Senate
-            30&ndash;1 and then died in a House committee in May 2023.
+            31&ndash;0 and then died in a House committee in May 2023.
             <C n={10} /> The industrial result is mapped, site by site, on{" "}
             <Link href="/bitcoin-mining-map-texas">
               the Texas Bitcoin mining map

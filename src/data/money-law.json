@@ -12,9 +12,6 @@
       "summary": "The Department of Banking held that Bitcoin is not 'money' under the Texas Money Services Act, so selling your own bitcoin, or exchanging crypto for crypto, does not by itself require a Texas money-transmission license.",
       "source_url": "https://www.dob.texas.gov/sites/default/files/files/Laws-Regulations/New-Actions/sm1037.pdf",
       "source_label": "Texas Department of Banking, Supervisory Memorandum 1037 (PDF)",
-      "additional_sources": [
-        { "label": "Texas Department of Banking press release, April 3, 2014 (PDF)", "url": "https://www.dob.texas.gov/public/uploads/files/news/press-releases/2014/04-03-14pr.pdf" }
-      ],
       "related_href": "/what-texas-law-says-about-bitcoin",
       "last_verified": "2026-09-01"
     },
@@ -81,7 +78,10 @@
       "source_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=SB21",
       "source_label": "Texas Legislature Online, SB 21 (89R) bill history",
       "additional_sources": [
-        { "label": "SB 21 (89R) enrolled text", "url": "https://capitol.texas.gov/tlodocs/89R/billtext/html/SB00021F.htm" }
+        {
+          "label": "SB 21 (89R) enrolled text",
+          "url": "https://capitol.texas.gov/tlodocs/89R/billtext/html/SB00021F.htm"
+        }
       ],
       "related_href": "/texas-strategic-bitcoin-reserve",
       "last_verified": "2026-11-23"
@@ -97,7 +97,10 @@
       "source_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=HB1056",
       "source_label": "Texas Legislature Online, HB 1056 (89R) bill history",
       "additional_sources": [
-        { "label": "HB 1056 (89R) bill analysis", "url": "https://capitol.texas.gov/tlodocs/89R/analysis/html/HB01056S.htm" }
+        {
+          "label": "HB 1056 (89R) bill analysis",
+          "url": "https://capitol.texas.gov/tlodocs/89R/analysis/html/HB01056S.htm"
+        }
       ],
       "related_href": "/texas-gold-vs-bitcoin",
       "last_verified": "2026-09-01"
@@ -113,7 +116,10 @@
       "source_url": "https://www.bondbuyer.com/news/texas-makes-first-purchase-for-states-bitcoin-reserve",
       "source_label": "The Bond Buyer, Texas makes first purchase for state's Bitcoin reserve",
       "additional_sources": [
-        { "label": "Comptroller Manual of Accounts, Fund 1018 (Strategic Bitcoin Reserve)", "url": "https://fmcpa.cpa.state.tx.us/fiscalmoa/fund.jsp?num=1018" }
+        {
+          "label": "Comptroller Manual of Accounts, Fund 1018 (Strategic Bitcoin Reserve)",
+          "url": "https://fmcpa.cpa.state.tx.us/fiscalmoa/fund.jsp?num=1018"
+        }
       ],
       "related_href": "/who-holds-the-texas-bitcoin-reserve",
       "last_verified": "2026-11-23"
@@ -129,7 +135,10 @@
       "source_url": "https://www.txsmartbuy.gov/esbd/908-26-1778WS",
       "source_label": "Texas SmartBuy ESBD, RFP 908-26-1778WS",
       "additional_sources": [
-        { "label": "Comptroller news release, May 28, 2026: advisory committee named and custody RFP opened", "url": "https://comptroller.texas.gov/about/media-center/news/20260528-acting-texas-comptroller-kelly-hancock-names-strategic-bitcoin-reserve-advisory-committee-members-1778774749224" }
+        {
+          "label": "Comptroller news release, May 28, 2026: advisory committee named and custody RFP opened",
+          "url": "https://comptroller.texas.gov/about/media-center/news/20260528-acting-texas-comptroller-kelly-hancock-names-strategic-bitcoin-reserve-advisory-committee-members-1778774749224"
+        }
       ],
       "related_href": "/who-holds-the-texas-bitcoin-reserve",
       "last_verified": "2026-11-23"

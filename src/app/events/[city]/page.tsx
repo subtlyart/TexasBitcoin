@@ -125,7 +125,7 @@ export default async function CityHubPage({ params }: Params) {
             No recurring meetup in {city.name} has been verified for this
             directory yet. We list only groups with a working organizer link. If
             you run one,{" "}
-            <a href="mailto:texasbitcoin@protonmail.com?subject=Texas%20Bitcoin%20event%20submission" className={linkCls}>send it in</a>
+            <Link href={`/events/submit#city=${city.slug}`} className={linkCls}>send it in</Link>
             . Listings are free.
           </p>
         )}

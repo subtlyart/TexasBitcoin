@@ -14,6 +14,7 @@ import {
   reserveTimeline,
 } from "@/lib/reserve";
 import { GlossaryProse } from "@/components/glossary-prose";
+import { ReserveLedger } from "@/components/reserve-ledger";
 
 const pageUrl = `${site.url}/texas-strategic-bitcoin-reserve`;
 
@@ -399,6 +400,9 @@ export default function ReservePage() {
             url={pageUrl}
           />
         </header>
+
+        {/* Living ledger: src/data/reserve-ledger.json */}
+        <ReserveLedger />
 
         {/* Direct Answer — self-contained, extractable */}
         <div className="mt-8 rounded-xl border border-accent/30 bg-surface p-6">

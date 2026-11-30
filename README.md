@@ -77,6 +77,14 @@ Internal notes in `SEAM.md`; do not explain it in page copy.
   `src/data/money-law.json` → `milestones` (copy a neighbor; fields in
   `src/data/README.md`), run `npm run validate`. It appears in the tracker,
   sorted by date, with its category filter and counts updated.
+- **Reserve ledger** (`/texas-strategic-bitcoin-reserve#reserve-ledger`):
+  edit `src/data/reserve-ledger.json`. When the Comptroller awards the direct
+  custody contract:
+  1. In `stages`, set `"rfp"` to `"state": "done"` and `"direct"` to `"current"`.
+  2. On `"direct"`, add `"date"` (award date), the custodian's name in `summary`, and the award notice as `source_url` / `source_label`.
+  3. Bump `last_verified` on those two stages and at the top of the file.
+  4. When the IBIT shares are converted, set `"direct"` to `"done"` and add the conversion to `funds.tranches` only if new money is spent.
+  5. Run `npm run validate`, then mirror the award in `src/lib/custody.ts` and add a `Reserve Custody` milestone to `src/data/money-law.json`.
 - **Update reserve custody status:** edit `custodyStatus` and bump
   `CUSTODY_LAST_VERIFIED` in `src/lib/custody.ts`. The tracker and the custody
   watch page both read it.
@@ -87,6 +95,10 @@ Internal notes in `SEAM.md`; do not explain it in page copy.
 - **Add a glossary term:** add it to `terms` in `src/lib/glossary.ts`; to make it
   pop over in articles, add its trigger phrases to `GLOSSARY_MATCH` in the same
   file. Its glossary anchor is `#term-<slug>`.
+
+Checks: `npm run validate` (schemas; runs before every build and in CI) and
+`npm run check-links` (outbound sources and meetup links; weekly in
+`.github/workflows/link-check.yml`).
 
 ## Stack
 

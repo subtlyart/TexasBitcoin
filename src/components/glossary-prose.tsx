@@ -25,6 +25,7 @@ import { GlossaryDismiss } from "@/components/glossary-dismiss";
 //    <button>, <svg>, or any component (Link, citation markers, figures).
 //    Components are opaque to a tree walk, which is the conservative default.
 //  - Each term is wrapped at most once per article.
+//  - Also gives each <h2>/<h3> a slug id (see withHeadingId).
 
 interface Matcher {
   term: string;
@@ -61,21 +62,20 @@ const INLINE_TAGS = new Set(["strong", "em", "b", "i", "span", "mark", "small"])
 function GlossaryTerm({ term, text }: { term: string; text: string }) {
   const slug = termSlug(term);
   const id = `gloss-${slug}`;
+  // The term itself is a focusable span (tabindex=0), so a tap or Tab opens
+  // the definition instead of navigating away. The popover stays open while
+  // focus moves into it, so its link to the full entry is reachable by keyboard.
   return (
     <span className="gloss">
-      <a
-        href={`/texas-bitcoin-glossary#${slug}`}
-        className="gloss-term"
-        aria-describedby={id}
-      >
+      <span tabIndex={0} className="gloss-term" aria-describedby={id}>
         {text}
-      </a>
-      <span role="tooltip" id={id} className="gloss-pop">
+      </span>
+      <span id={id} className="gloss-pop">
         <span className="gloss-pop-term">{term}</span>
-        {definitions.get(term)}
-        <span className="gloss-pop-more" aria-hidden="true">
-          Select the term for the full glossary entry
-        </span>
+        {definitions.get(term)}{" "}
+        <a href={`/texas-bitcoin-glossary#${slug}`} className="gloss-pop-more">
+          Full glossary entry →
+        </a>
       </span>
     </span>
   );
@@ -105,9 +105,48 @@ function wrapText(text: string, used: Set<string>): ReactNode {
   return <Fragment>{out}</Fragment>;
 }
 
-function walk(node: ReactNode, used: Set<string>, inPara: boolean): ReactNode {
+function textOf(node: ReactNode): string {
+  if (typeof node === "string" || typeof node === "number") return String(node);
+  if (Array.isArray(node)) return node.map(textOf).join("");
+  if (isValidElement(node)) return textOf((node.props as { children?: ReactNode }).children);
+  return "";
+}
+
+function slugify(text: string): string {
+  return text
+    .toLowerCase()
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/§/g, "section")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "")
+    .slice(0, 80);
+}
+
+// Article headings get stable anchor ids, so the reading rail and mobile
+// "On this page" list (which collect `main h2[id]`) work on every article,
+// and any section can be linked. An explicit id in the page always wins.
+function withHeadingId(el: ReactElement<{ children?: ReactNode; id?: string }>, ids: Set<string>) {
+  if (el.props.id) {
+    ids.add(el.props.id);
+    return el;
+  }
+  const base = slugify(textOf(el.props.children)) || "section";
+  let id = base;
+  for (let n = 2; ids.has(id); n++) id = `${base}-${n}`;
+  ids.add(id);
+  return cloneElement(el, { id });
+}
+
+interface WalkState {
+  used: Set<string>;
+  ids: Set<string>;
+}
+
+function walk(node: ReactNode, st: WalkState, inPara: boolean): ReactNode {
+  const used = st.used;
   if (typeof node === "string") return inPara ? wrapText(node, used) : node;
-  if (Array.isArray(node)) return node.map((n) => walk(n, used, inPara));
+  if (Array.isArray(node)) return node.map((n) => walk(n, st, inPara));
   if (!isValidElement(node)) return node;
 
   const el = node as ReactElement<{ children?: ReactNode }>;
@@ -115,17 +154,20 @@ function walk(node: ReactNode, used: Set<string>, inPara: boolean): ReactNode {
   if (kids === undefined) return el;
 
   if (el.type === Fragment) {
-    return cloneElement(el, undefined, ...Children.toArray(kids).map((k) => walk(k, used, inPara)));
+    return cloneElement(el, undefined, ...Children.toArray(kids).map((k) => walk(k, st, inPara)));
   }
   if (typeof el.type !== "string") return el; // components are opaque
+  if (el.type === "h2" || el.type === "h3") {
+    return withHeadingId(el as ReactElement<{ children?: ReactNode; id?: string }>, st.ids);
+  }
   if (SKIP_TAGS.has(el.type)) return el;
 
   const nextInPara =
     el.type === "p" ? true : INLINE_TAGS.has(el.type) ? inPara : false;
   // Spread as varargs so React treats them as static children (no key warnings).
   const mapped = Array.isArray(kids)
-    ? kids.map((k) => walk(k, used, nextInPara))
-    : [walk(kids, used, nextInPara)];
+    ? kids.map((k) => walk(k, st, nextInPara))
+    : [walk(kids, st, nextInPara)];
   return cloneElement(el, undefined, ...mapped);
 }
 
@@ -136,11 +178,12 @@ export function GlossaryProse({
   className?: string;
   children: ReactNode;
 }) {
-  const used = new Set<string>();
+  const st: WalkState = { used: new Set(), ids: new Set() };
+  const body = walk(children, st, false);
   return (
     <div className={className}>
-      {walk(children, used, false)}
-      {used.size > 0 && <GlossaryDismiss />}
+      {body}
+      {st.used.size > 0 && <GlossaryDismiss />}
     </div>
   );
 }

@@ -8,6 +8,8 @@ entry and the field.
 |---|---|---|
 | `money-law.json` | Money Law & Reserve tracker on `/texas-bitcoin-law-timeline#money-law-tracker` | `id` |
 | `cities.json` | City hubs `/events/<slug>` and flyers `/events/<slug>/flyer` | `slug` |
+| `reserve-ledger.json` | Reserve ledger on `/texas-strategic-bitcoin-reserve#reserve-ledger` | `stages[].id` |
+| `grid-scenarios.json` | Curtailment explorer on `/bitcoin-mining-ercot#curtailment-explorer` | `constants[].id`, `scenarios[].id` |
 | `texas-cases*.json` | Case tracker. **Generated upstream** by `project1960`; do not hand-edit | – |
 
 Each file also has a top-level `last_verified` (YYYY-MM-DD).
@@ -43,3 +45,19 @@ Reserve **custody status** rows are *not* here. They come from
 | `district_slug` | yes | `northern` · `southern` · `eastern` · `western` (federal district for the case-tracker link) |
 | `related` | no | `[{ "href", "label" }]` on-site links |
 | `source_url`, `source_label`, `last_verified` | yes | As above |
+
+## `reserve-ledger.json`
+
+- `stages[]`: `id`, `title`, `state` (`done` · `current` · `upcoming`; exactly one `current`), `summary`, `source_url`, `source_label`, `last_verified`, optional `date`.
+- `funds.appropriated_usd`; `funds.tranches[]`: `title`, `date`, `amount_usd`, `summary`, source fields. Deployed and undeployed totals are computed from these.
+- `comptroller`, `committee.members[]`: who holds custody and who advises; each block has source fields.
+- `eligibility`: `floor_usd`, `window_months`, the statutory `rule` with its source, and `assets[]` (`name`, `market_cap_usd`, `as_of`, `summary`, source fields).
+
+## `grid-scenarios.json`
+
+- `constants[]`: sourced figures the model uses. The explorer requires `fleet_mw`, `curtail_share`, `eea` (`[EEA1, EEA2, EEA3]` MW thresholds) and `offer_cap`.
+- `scenarios[]`: illustrative presets (`price` $/MWh, `hashprice` $/PH/day, `efficiency` J/TH, `reserves` MW), each tied to the real event it is modeled on.
+
+## Outbound links
+
+`npm run check-links` requests every https URL in these files and in `src/lib/events.ts`. Only 404/410 and dead domains fail it; bot walls and timeouts are listed to check by hand.

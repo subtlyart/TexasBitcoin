@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   title: "Start Here — New to Bitcoin in Texas?",
   description:
     "A friendly, plain-English way into Bitcoin in Texas. Find the meetup nearest you, get the 60-second version of the whole story, and pick the door that fits — curious Texan, miner, or policy watcher.",
-  alternates: { canonical: pageUrl },
+  alternates: { canonical: pageUrl, languages: { "en-US": pageUrl, "es-US": `${site.url}/es/empieza-aqui` } },
   openGraph: {
     images: ogImages("Start Here — New to Bitcoin in Texas?"),
     type: "website",

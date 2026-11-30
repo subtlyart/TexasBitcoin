@@ -163,8 +163,12 @@ export default function EventsPage() {
             const groups = meetups.filter((m) => m.metro === metro);
             if (groups.length === 0) return null;
             return (
-              <div key={metro}>
-                <h3 className="flex items-center gap-2 font-display text-xl font-semibold">
+              <div
+                key={metro}
+                id={cities.find((c) => c.metro === metro)?.slug}
+                className="scroll-mt-24"
+              >
+                <h3 className="flex flex-wrap items-center gap-2 font-display text-xl font-semibold">
                   <LoneStar className="h-4 w-4 text-accent" />
                   {(() => {
                     const hub = cities.find((c) => c.metro === metro);
@@ -176,6 +180,14 @@ export default function EventsPage() {
                       metro
                     );
                   })()}
+                  {cities.some((c) => c.metro === metro) && (
+                    <Link
+                      href={`${cityPath(cities.find((c) => c.metro === metro)!)}/flyer`}
+                      className="no-print ml-auto rounded-lg border border-border px-2.5 py-1 font-sans text-xs font-medium text-muted transition-colors hover:border-accent/50 hover:text-foreground"
+                    >
+                      Print local meetup flyer
+                    </Link>
+                  )}
                 </h3>
                 <div className="mt-4 grid gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-2">
                   {groups.map((m) => (
@@ -258,15 +270,14 @@ export default function EventsPage() {
               here has gone stale — send it over and we&apos;ll add or fix it.
               Listings are free, and we link straight to you.
             </p>
-            <a
-              href="mailto:texasbitcoin@protonmail.com?subject=Texas%20Bitcoin%20event%20submission"
+            <Link
+              href="/events/submit"
               className="mt-5 inline-flex items-center gap-2 rounded-lg bg-accent px-5 py-2.5 font-semibold text-[#1a1206] transition-colors hover:bg-accent-soft"
             >
               Submit an event
-            </a>
+            </Link>
             <p className="mt-3 text-xs text-muted-2">
-              A submission form is on the roadmap. Inclusion is editorial and
-              free; see our{" "}
+              Inclusion is editorial and free; see our{" "}
               <Link href="/disclaimer" className="underline hover:text-accent-soft">
                 disclosures
               </Link>

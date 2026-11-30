@@ -113,6 +113,11 @@ html[data-theme="light"] .hero-mesh {
   margin: 1.15rem 0;
   color: color-mix(in srgb, var(--foreground) 88%, transparent);
 }
+/* Anchored headings clear the sticky header when jumped to. */
+.prose-tx h2[id],
+.prose-tx h3[id] {
+  scroll-margin-top: 6rem;
+}
 .prose-tx h2 {
   font-family: var(--font-display);
   font-size: 1.75rem;
@@ -415,14 +420,14 @@ ol.flyer-list {
 .gloss {
   position: relative;
 }
-.prose-tx a.gloss-term {
+.prose-tx .gloss-term {
   color: inherit;
   text-decoration: underline dotted;
   text-decoration-color: color-mix(in srgb, var(--accent) 70%, transparent);
   text-underline-offset: 3px;
   cursor: help;
 }
-.prose-tx a.gloss-term:focus-visible {
+.prose-tx .gloss-term:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
   border-radius: 2px;
@@ -490,8 +495,9 @@ ol.flyer-list {
   font-weight: 600;
   color: var(--foreground);
 }
-.gloss-pop-more {
+.prose-tx .gloss-pop-more {
   display: block;
+  text-decoration: none;
   margin-top: 0.4rem;
   font-size: 0.72rem;
   color: var(--accent-soft);
@@ -503,7 +509,7 @@ ol.flyer-list {
   .gloss-pop {
     display: none !important;
   }
-  .prose-tx a.gloss-term {
+  .prose-tx .gloss-term {
     text-decoration: none;
   }
 }
