@@ -46,6 +46,7 @@ export const siteIndex: SiteIndexEntry[] = [
 
   // Base layer & frontier
   { title: "Run a Bitcoin Node in Texas", href: "/run-a-bitcoin-node-texas", wing: "Base layer & frontier" },
+  { title: "Bitcoin Privacy Guide for Node Runners", href: "/bitcoin-privacy-guide-texas", wing: "Base layer & frontier", keywords: "privacy coinjoin payjoin silent payments monero zcash tor" },
   { title: "Bitcoin Frontier Stack in Texas", href: "/bitcoin-frontier-stack-texas", wing: "Base layer & frontier", keywords: "lightning taproot" },
 
   // People — office
