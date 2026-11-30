@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowRight, Zap, Scale, Layers, Cpu } from "lucide-react";
 import { LoneStar } from "@/components/lone-star";
 import { Monogram } from "@/components/monogram";
-import { OpenSearch } from "@/components/open-search";
+import { HomepageMiningMap } from "@/components/homepage-mining-map";
 import { SeamMark } from "@/components/seam-mark";
 import { site } from "@/lib/site";
 
@@ -64,57 +64,37 @@ export default function Home() {
       <section className="relative overflow-hidden border-b border-border bg-background">
         <div aria-hidden className="hero-mesh pointer-events-none absolute inset-0" />
         <LoneStar className="pointer-events-none absolute -right-20 -top-24 h-[26rem] w-[26rem] text-accent/[0.05]" />
-        <div className="relative mx-auto max-w-6xl px-5 pb-20 pt-20 sm:pt-28">
-          <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-widest text-accent">
-            <span className="flex h-7 w-7 items-center justify-center rounded-md border border-foreground/10 bg-background/40 text-accent">
-              <Monogram className="h-4 w-4" />
-            </span>
-            Howdy, folks — the authority on Bitcoin in Texas
-          </p>
-          <span className="mt-4 block h-px w-16 bg-accent" aria-hidden />
-          <h1 className="mt-5 max-w-3xl font-display text-4xl font-semibold leading-[1.08] tracking-tight sm:text-6xl">
-            Where Bitcoin meets the{" "}
-            <span className="text-accent">physical world</span> — and the{" "}
-            <span className="text-accent">financial future</span>.
-          </h1>
-          <p className="mt-6 max-w-2xl text-lg leading-8 text-muted">
-            Texas is the one place where Bitcoin&apos;s two frontiers are happening
-            at once: the physical — energy, the grid, and the largest mines in
-            North America — and the financial — the money law, a state reserve,
-            and programmable money built on the hardest base layer. We tell that
-            whole story end to end — sourced, and plain as day.
-            <SeamMark to="/texas-bitcoin-law-timeline" step={0} />
-          </p>
-          <div className="mt-9 flex flex-wrap items-center gap-4">
-            <Link
-              href="/history-of-bitcoin-in-texas"
-              className={`group inline-flex items-center gap-2 rounded-lg bg-accent px-6 py-3 font-semibold text-[#1a1206] transition duration-200 hover:scale-[1.01] hover:opacity-90 ${focusRing}`}
-            >
-              Read the History of Bitcoin in Texas
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-            </Link>
-            <a
-              href="#coverage"
-              className={`inline-flex items-center gap-2 rounded-lg border border-border px-6 py-3 font-medium text-foreground transition-colors hover:border-accent/50 hover:text-accent-soft ${focusRing}`}
-            >
-              Have a look around
-            </a>
+        <div className="relative mx-auto grid max-w-6xl items-center gap-8 px-5 py-10 sm:py-14 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:gap-10 lg:py-16">
+          <div>
+            <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-widest text-accent">
+              <span className="flex h-7 w-7 items-center justify-center rounded-md border border-foreground/10 bg-background/40 text-accent">
+                <Monogram className="h-4 w-4" />
+              </span>
+              Howdy, folks — the authority on Bitcoin in Texas
+            </p>
+            <span className="mt-4 block h-px w-16 bg-accent" aria-hidden />
+            <h1 className="mt-5 max-w-3xl font-display text-4xl font-semibold leading-[1.08] tracking-tight sm:text-5xl xl:text-6xl">
+              Where Bitcoin meets the{" "}
+              <span className="text-accent">physical world</span> — and the{" "}
+              <span className="text-accent">financial future</span>.
+            </h1>
+            <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
+              Follow Bitcoin across Texas, from mines on the power grid to
+              the laws passed in Austin, the state reserve, and the payment
+              tools built on Bitcoin.
+              <SeamMark to="/texas-bitcoin-law-timeline" step={0} />
+            </p>
+            <div className="mt-6">
+              <Link
+                href="/start-here"
+                className={`inline-flex items-center gap-2 rounded-lg bg-accent px-5 py-3 font-semibold text-[#1a1206] transition-colors hover:bg-accent-soft ${focusRing}`}
+              >
+                Start here
+                <ArrowRight aria-hidden="true" className="h-4 w-4" />
+              </Link>
+            </div>
           </div>
-          <p className="mt-5 text-sm text-muted-2">
-            New to all this?{" "}
-            <Link
-              href="/start-here"
-              className="group inline-flex items-center gap-1 font-medium text-accent-soft underline decoration-accent/40 underline-offset-2 transition-colors hover:decoration-accent"
-            >
-              Start here
-              <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
-            </Link>{" "}
-            — the plain-English way in. Looking for a name, a bill, or a mine?{" "}
-            <OpenSearch className="font-medium text-accent-soft underline decoration-accent/40 underline-offset-2 hover:decoration-accent">
-              Search the record
-            </OpenSearch>
-            .
-          </p>
+          <HomepageMiningMap />
         </div>
       </section>
 
@@ -191,35 +171,10 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Feature well — a lead data asset flanked by two features */}
-      <section className="border-y border-border bg-surface">
+      {/* Features */}
+      <section aria-label="Featured articles" className="border-y border-border bg-surface">
         <div className="mx-auto max-w-6xl px-5 py-10">
         <div className="grid gap-5 sm:grid-cols-2">
-          {/* Lead — the mining map */}
-          <Link
-            href="/bitcoin-mining-map-texas"
-            className={`${cardClass} relative flex flex-col justify-between overflow-hidden sm:row-span-2`}
-          >
-            <LoneStar className="pointer-events-none absolute -bottom-12 -right-10 h-56 w-56 text-accent/[0.05] transition-transform duration-500 group-hover:rotate-12" />
-            <div className="relative">
-              <p className={kickerClass}>
-                Data asset · Interactive
-              </p>
-              <h2 className="mt-3 font-display text-2xl font-semibold tracking-tight transition-colors group-hover:text-accent-soft sm:text-3xl">
-                The Texas Bitcoin Mining Map
-              </h2>
-              <p className="mt-3 max-w-md leading-7 text-muted">
-                Every major mine in the state — mapped, sized, and sourced. Drag
-                the timeline from 2019 and watch gigawatts bloom across Texas,
-                from Rockdale&apos;s 700 MW flagship to the sites now feeding AI.
-              </p>
-            </div>
-            <span className="relative mt-8 inline-flex w-fit items-center gap-2 rounded-md border border-accent/30 bg-accent/10 px-3 py-1.5 text-sm font-medium text-accent-soft transition-colors group-hover:border-accent/50 group-hover:bg-accent/15">
-              Explore the map
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-            </span>
-          </Link>
-
           {/* Musk / energy feature */}
           <Link
             href="/elon-musk-bitcoin-energy"
@@ -229,9 +184,9 @@ export default function Home() {
               <p className={kickerClass}>
                 Feature · Energy &amp; the grid
               </p>
-              <h3 className="mt-2 font-display text-xl font-semibold leading-snug tracking-tight transition-colors group-hover:text-accent-soft">
+              <h2 className="mt-2 font-display text-xl font-semibold leading-snug tracking-tight transition-colors group-hover:text-accent-soft">
                 Elon Musk, Tesla &amp; the Bitcoin Energy Question
-              </h3>
+              </h2>
               <p className="mt-2 text-sm leading-relaxed text-muted">
                 The man who called Bitcoin mining a fossil-fuel problem in 2021
                 built the biggest new load in tech. From Tesla&apos;s $1.5B
@@ -254,9 +209,9 @@ export default function Home() {
               <p className={kickerClass}>
                 Feature · Origins &amp; the base layer
               </p>
-              <h3 className="mt-2 font-display text-xl font-semibold leading-snug tracking-tight transition-colors group-hover:text-accent-soft">
+              <h2 className="mt-2 font-display text-xl font-semibold leading-snug tracking-tight transition-colors group-hover:text-accent-soft">
                 Ross Ulbricht, Silk Road &amp; the seized Bitcoin
-              </h3>
+              </h2>
               <p className="mt-2 text-sm leading-relaxed text-muted">
                 An Austin physics kid built the marketplace that gave Bitcoin
                 something to do — and it cost him two life sentences. The sourced
