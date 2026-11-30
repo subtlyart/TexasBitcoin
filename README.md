@@ -9,9 +9,12 @@ Live at [texasbitcoin.com](https://texasbitcoin.com). Deployed on Vercel from `m
 
 ## Positioning
 
-A focused **research and reference** publication. Bitcoin-centric: stablecoins
-and smart contracts are covered specifically as layers that **settle to
-Bitcoin**, not as a gateway to generic multi-chain coverage. Not financial,
+A focused **research and reference** publication. Bitcoin-first, with
+"Bitcoin" in the name standing for the wider cryptocurrency space. Other
+assets are in scope when they have a Texas record (law, history, markets or
+enforcement) or when knowing them helps Texans protect their Bitcoin.
+Examples: privacy coins such as Zcash and Monero, and stablecoins and smart
+contracts as layers that settle to Bitcoin. Not financial,
 investment, legal, or tax advice. We do not custody, transmit, or facilitate
 transactions in any digital asset.
 
