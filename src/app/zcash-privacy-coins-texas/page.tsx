@@ -4,9 +4,24 @@ import Link from "next/link";
 import { site } from "@/lib/site";
 import { citations } from "@/lib/citation";
 import { ogImages } from "@/lib/og";
+import { ZcashEditorialGraphic, type ZcashSnapshot } from "@/components/zcash-editorial-graphic";
 import { GlossaryProse } from "@/components/glossary-prose";
 
 const pageUrl = `${site.url}/zcash-privacy-coins-texas`;
+const zcashSnapshot: ZcashSnapshot = {
+  date: "November 30, 2026",
+  priceUsd: 772.69,
+  priceTimeUtc: "19:10",
+  shieldedTotal: 4_870_000,
+  transparent: 12_120_000,
+  lockbox: 79_759,
+  shielded: [
+    { name: "Ironwood", zec: 4_280_000 },
+    { name: "Orchard", zec: 319_000 },
+    { name: "Sapling", zec: 265_000 },
+    { name: "Sprout", zec: 12_224 },
+  ],
+};
 
 export const metadata: Metadata = {
   title: "Zcash, Monero and Texas: Privacy Coins Come to a Dallas Exchange",
@@ -16,6 +31,8 @@ export const metadata: Metadata = {
   openGraph: {
     images: ogImages("Privacy Comes to Wall Street, and Maybe to Dallas", {
       kicker: "The money law",
+      variant: "editorial",
+      snapshot: zcashSnapshot.date,
     }),
     type: "article",
     title: "Privacy Comes to Wall Street, and Maybe to Dallas: Zcash, Monero and Texas",
@@ -27,8 +44,14 @@ export const metadata: Metadata = {
 
 const LAST_VERIFIED = "November 30, 2026";
 
+const zcashGraphicSources = {
+  filingUrl: "https://www.sec.gov/Archives/edgar/data/0002152975/000119312526465692/ck0002152975-20261117.htm",
+  poolsUrl: "https://zecstats.org/shielded",
+  priceUrl: "https://www.coingecko.com/en/coins/zcash",
+};
+
 const sources = [
-  { id: 1, label: "SEC EDGAR — Bitwise Zcash ETF, Form S-1 (filed November 17, 2026): TXSE listing under ticker 'ZEC', Coinbase Custody, 'does not engage in shielded transactions', fee '0.__%', Orchard/Ironwood risk factor", url: "https://www.sec.gov/Archives/edgar/data/0002152975/000119312526465692/ck0002152975-20261117.htm" },
+  { id: 1, label: "SEC EDGAR — Bitwise Zcash ETF, Form S-1 (filed November 17, 2026): TXSE listing under ticker 'ZEC', Coinbase Custody, 'does not engage in shielded transactions', fee '0.__%', Orchard/Ironwood risk factor", url: zcashGraphicSources.filingUrl },
   { id: 2, label: "Cointelegraph — Bitwise Zcash ETF targets Texas Stock Exchange listing (October 16 draft named NYSE Arca)", url: "https://cointelegraph.com/news/bitwise-zcash-etf-texas-stock-exchange-listing" },
   { id: 3, label: "Texas Legislature Online — HB 4371, 86th Legislature (2019), introduced text", url: "https://capitol.texas.gov/tlodocs/86R/billtext/html/HB04371I.htm" },
   { id: 4, label: "Legislative Reference Library of Texas — HB 4371 (86R), bill history and committee record", url: "https://www.lrl.texas.gov/legis/billsearch/billdetails.cfm?billFileID=298822" },
@@ -40,8 +63,8 @@ const sources = [
   { id: 10, label: "crypto.news — Zcash wallet Zashi rebrands as Zodl after ECC team split (2026)", url: "https://crypto.news/zcash-wallet-zashi-rebrands-zodl-team-split-2026" },
   { id: 11, label: "Blockworks — Zcash token transparency filing: NU6 split and coinholder-controlled lockbox under ZIP 1016", url: "https://blockworks.com/token-transparency/filing/zcash" },
   { id: 12, label: "The Block — Zcash activates Ironwood upgrade after Orchard vulnerability (July 28, 2026)", url: "https://www.theblock.co/news/ecosystems/2026-07-28-zcash-ironwood-upgrade-launching-new-shielded-pool-after-orchard-vulnerability-409934" },
-  { id: 13, label: "ZecStats — Zcash shielded pools, live balances (snapshot November 30, 2026)", url: "https://zecstats.org/shielded" },
-  { id: 14, label: "CoinGecko — Zcash (ZEC) price (snapshot November 30, 2026, 19:10 UTC)", url: "https://www.coingecko.com/en/coins/zcash" },
+  { id: 13, label: "ZecStats — Zcash shielded pools, live balances (snapshot November 30, 2026)", url: zcashGraphicSources.poolsUrl },
+  { id: 14, label: "CoinGecko — Zcash (ZEC) price (snapshot November 30, 2026, 19:10 UTC)", url: zcashGraphicSources.priceUrl },
   { id: 15, label: "Cointelegraph — What Dubai's ban on Monero and Zcash signals for regulated crypto (January 2026)", url: "https://cointelegraph.com/features/what-dubai-s-ban-on-monero-and-zcash-signals-for-regulated-crypto" },
   { id: 16, label: "EUR-Lex — Regulation (EU) 2024/1624 (Anti-Money Laundering Regulation), Article 79: anonymity-enhancing coins, applicable from July 10, 2027", url: "https://eur-lex.europa.eu/eli/reg/2024/1624/oj" },
   { id: 17, label: "Texas Department of Banking — Recent Policy and Guidance Actions (Supervisory Memorandum 1037, rev. January 28, 2025)", url: "https://www.dob.texas.gov/laws-regulations/recent-policy-and-guidance-actions" },
@@ -83,16 +106,6 @@ function C({ n }: { n: number }) {
     </sup>
   );
 }
-
-const pools = [
-  { pool: "Ironwood", status: "Open (current)", zec: "4.28M" },
-  { pool: "Orchard", status: "Sealed, migrating out", zec: "319K" },
-  { pool: "Sapling", status: "Open", zec: "265K" },
-  { pool: "Sprout", status: "Legacy", zec: "12,224" },
-  { pool: "Total shielded", status: "28.5% of supply", zec: "4.87M" },
-  { pool: "Transparent", status: "Open, public", zec: "12.12M" },
-  { pool: "Dev-fund lockbox", status: "Coinholder-controlled", zec: "79,759" },
-];
 
 const compare = [
   { row: "Privacy model", z: "Optional: transparent and shielded pools", m: "Mandatory for every transaction" },
@@ -370,12 +383,9 @@ export default function ZcashPrivacyCoinsTexasPage() {
           </p>
         </GlossaryProse>
 
-        <Table
-          kicker="Zcash pools · November 30, 2026"
-          caption="Source: ZecStats. The ETFs sit on the transparent side; Wall Street demand does not grow the shielded crowd."
-          head={["Pool", "Status", "ZEC"]}
-          rows={pools.map((p) => [p.pool, p.status, p.zec])}
-          minW="min-w-[480px]"
+        <ZcashEditorialGraphic
+          snapshot={zcashSnapshot}
+          {...zcashGraphicSources}
         />
 
         <GlossaryProse className="prose-tx mt-12">

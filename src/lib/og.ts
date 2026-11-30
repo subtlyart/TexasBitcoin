@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { socialCardSize } from "@/lib/graphic-theme";
 
 /**
  * Per-page Open Graph image descriptor.
@@ -14,16 +15,17 @@ import type { Metadata } from "next";
  */
 export function ogImages(
   title: string,
-  opts: { kicker?: string; stat?: string } = {}
+  opts: { kicker?: string; stat?: string; variant?: "editorial"; snapshot?: string } = {}
 ): NonNullable<NonNullable<Metadata["openGraph"]>["images"]> {
   const params = new URLSearchParams({ title });
   if (opts.kicker) params.set("kicker", opts.kicker);
   if (opts.stat) params.set("stat", opts.stat);
+  if (opts.variant) params.set("variant", opts.variant);
+  if (opts.snapshot) params.set("snapshot", opts.snapshot);
   return [
     {
       url: `/og?${params.toString()}`,
-      width: 1200,
-      height: 630,
+      ...socialCardSize,
       alt: title,
     },
   ];
