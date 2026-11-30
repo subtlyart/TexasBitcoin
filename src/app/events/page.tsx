@@ -12,13 +12,14 @@ import {
   LAST_VERIFIED,
   formatVerified,
   type Meetup,
+  type Conference,
 } from "@/lib/events";
 import { cities, cityPath } from "@/lib/cities";
 
 export const metadata: Metadata = {
   title: "Texas Bitcoin Events — Meetups & Conferences",
   description:
-    "A free, open directory of Bitcoin meetups and conferences across Texas — Austin, Dallas–Fort Worth, Houston, and San Antonio, linked to the organizer.",
+    "A free, open directory of Bitcoin meetups and conferences across Texas with direct organizer links.",
   alternates: { canonical: `${site.url}/events` },
   openGraph: {
     images: ogImages("Texas Bitcoin Events — Meetups & Conferences"),
@@ -43,7 +44,28 @@ const organizerLinkLabel: Record<Meetup["platform"], string> = {
   Web: "Organizer website",
 };
 
+const conferenceStatus: Record<Conference["status"], string> = {
+  confirmed: "Confirmed dates",
+  window: "Announced window",
+  past: "Past edition",
+};
+
+const regionAnchor = (region: string) => region.toLowerCase().replaceAll(" ", "-");
+
 export default function EventsPage() {
+  const regionLinks = [
+    ...cities.map((city) => ({
+      label: city.name,
+      href: meetups.some((meetup) => meetup.metro === city.metro)
+        ? `#${city.slug}`
+        : cityPath(city),
+    })),
+    ...METROS.filter((metro) =>
+      !cities.some((city) => city.metro === metro) &&
+      meetups.some((meetup) => meetup.metro === metro),
+    ).map((metro) => ({ label: metro, href: `#${regionAnchor(metro)}` })),
+  ];
+
   // ItemList JSON-LD (names + links only — no unverified dates, which would
   // violate Google's Event rich-result guidelines).
   const itemListJsonLd = {
@@ -79,22 +101,20 @@ export default function EventsPage() {
             Texas Bitcoin Events
           </h1>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted">
-            Find a local Bitcoin meetup across Texas. Check the organizer’s
-            page for the next date and details.
+            Find active, Bitcoin-focused meetups across Texas. Browse free
+            without an account, then confirm the exact date, venue, and RSVP
+            requirements on the organizer’s page.
           </p>
-          <nav aria-label="Browse by metro" className="mt-6">
+          <p className="mt-3 text-sm text-muted-2">Last verified {LAST_VERIFIED}</p>
+          <nav aria-label="Browse by region" className="mt-6">
             <ul className="flex flex-wrap gap-2 text-sm">
-              {cities.map((city) => (
-                <li key={city.slug}>
+              {regionLinks.map(({ href, label }) => (
+                <li key={href}>
                   <Link
-                    href={
-                      meetups.some((meetup) => meetup.metro === city.metro)
-                        ? `#${city.slug}`
-                        : cityPath(city)
-                    }
+                    href={href}
                     className="inline-flex rounded-full border border-border bg-surface px-3.5 py-2 font-medium text-foreground transition-colors hover:border-accent/50 hover:text-accent-soft"
                   >
-                    {city.name}
+                    {label}
                   </Link>
                 </li>
               ))}
@@ -103,16 +123,16 @@ export default function EventsPage() {
         </div>
       </section>
 
-      {/* Meetups by metro */}
+      {/* Meetups by region */}
       <section className="mx-auto max-w-6xl px-5 py-10 sm:py-12">
         <div className="flex items-center gap-2 text-accent">
           <MapPin className="h-5 w-5" strokeWidth={1.5} />
           <h2 className="font-display text-2xl font-semibold tracking-tight text-foreground">
-            Meetups by metro
+            Meetups by region
           </h2>
         </div>
         <p className="mt-2 max-w-2xl text-sm text-muted">
-          Recurring local groups. Meetup listings last reviewed {LAST_VERIFIED}.
+          Explore coffee meetups, casual socials, and technical discussions.
         </p>
 
         <div className="mt-8 space-y-10">
@@ -123,7 +143,7 @@ export default function EventsPage() {
             return (
               <div
                 key={metro}
-                id={hub?.slug}
+                id={hub?.slug ?? regionAnchor(metro)}
                 className="scroll-mt-24"
               >
                 <h3 className="flex flex-wrap items-center gap-2 font-display text-xl font-semibold">
@@ -165,7 +185,7 @@ export default function EventsPage() {
                       <div className="mt-3 flex flex-wrap items-center gap-1.5 text-xs text-muted-2">
                         <span className={`${badge} ${categoryTone[m.category]}`}>{m.category}</span>
                         <span className={`${badge} text-muted`}>{m.cadence}</span>
-                        {m.bitcoin_only && <span className={`${badge} text-muted`}>Bitcoin-only</span>}
+                        <span className={`${badge} text-muted`}>{m.bitcoin_only ? "Bitcoin-only" : "Bitcoin-focused"}</span>
                       </div>
                       <p className="mt-2 text-[11px] text-muted-2">
                         <span className="font-medium text-accent-soft">{organizerLinkLabel[m.platform]}</span>
@@ -199,8 +219,9 @@ export default function EventsPage() {
                       {conference.name}
                     </h3>
                     <p className="mt-1 text-sm text-muted">
-                      {conference.location} · {conference.cadence}
+                      {conferenceStatus[conference.status]} · {conference.cadence} · {conference.location}
                     </p>
+                    <p className="mt-1 text-sm text-muted-2">{conference.blurb}</p>
                   </div>
                   <ArrowUpRight aria-hidden="true" className="mt-1 h-4 w-4 shrink-0 text-muted-2 group-hover:text-accent" />
                 </a>
@@ -210,38 +231,16 @@ export default function EventsPage() {
         </div>
       </section>
 
-      {/* Ambient context — the seam runs under the community layer too. */}
       <section className="mx-auto max-w-6xl px-5 pb-8">
-        <p className="max-w-2xl text-sm leading-relaxed text-muted-2">
-          Every room on this list sits downstream of the same two currents:
-          the{" "}
-          <Link
-            href="/bitcoin-mining-map-texas"
-            className="underline decoration-accent/30 underline-offset-2 transition-colors hover:text-accent-soft"
-          >
-            grid that made Texas the mining capital of the world
+        <p className="max-w-2xl text-sm leading-relaxed text-muted">
+          Explore the{" "}
+          <Link href="/texas-bitcoin-law-timeline" className="underline hover:text-accent-soft">
+            Texas Bitcoin Law Timeline
           </Link>{" "}
-          and the{" "}
-          <Link
-            href="/texas-bitcoin-law-timeline"
-            className="underline decoration-accent/30 underline-offset-2 transition-colors hover:text-accent-soft"
-          >
-            money law that decided a bitcoiner needs no permission to sell
-            what&apos;s theirs
-          </Link>
-          . The meetups came after both — people gather where the ground is
-          already favorable.
-        </p>
-        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-2">
-          Looking for Bitcoin between meetups? The{" "}
-          <Link
-            href="/texas-bitcoin-resources"
-            className="underline decoration-accent/30 underline-offset-2 transition-colors hover:text-accent-soft"
-          >
-            resources shelf
-          </Link>{" "}
-          collects the free tools for finding it in the wild across Texas —
-          merchant maps, the node census, and the grid data underneath it all.
+          or find merchant maps, node data, and energy tools in{" "}
+          <Link href="/texas-bitcoin-resources" className="underline hover:text-accent-soft">
+            Texas Bitcoin Resources
+          </Link>.
         </p>
       </section>
 
@@ -251,19 +250,18 @@ export default function EventsPage() {
           <LoneStar className="pointer-events-none absolute -right-6 -top-6 h-36 w-36 text-accent/[0.06]" />
           <div className="relative max-w-xl">
             <h2 className="font-display text-2xl font-semibold tracking-tight">
-              Running an event we&apos;ve missed?
+              Submit a meetup or report a change
             </h2>
             <p className="mt-3 text-muted">
-              This directory is for the community. If you organize a Texas
-              Bitcoin meetup or conference and you&apos;re not listed — or a link
-              here has gone stale — send it over and we&apos;ll add or fix it.
-              Listings are free, and we link straight to you.
+              Send the name, region, usual format and cadence, Bitcoin focus,
+              and a public organizer link. For corrections, include the
+              existing listing and what changed.
             </p>
             <Link
               href="/events/submit"
               className="mt-5 inline-flex items-center gap-2 rounded-lg bg-accent px-5 py-2.5 font-semibold text-[#1a1206] transition-colors hover:bg-accent-soft"
             >
-              Submit an event
+              Send a listing or correction
             </Link>
             <p className="mt-3 text-xs text-muted-2">
               Inclusion is editorial and free; see our{" "}

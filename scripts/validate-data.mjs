@@ -135,6 +135,7 @@ const SCHEMAS = [
     enums: {
       category: ["Community", "Builders"],
       platform: ["Meetup", "X", "Web"],
+      bitcoin_only: [true, false],
     },
     dates: ["last_verified"],
     urls: ["url", "source_url"],
@@ -145,8 +146,8 @@ const SCHEMAS = [
     file: "src/data/events.json",
     list: "conferences",
     key: "name",
-    required: ["name", "location", "category", "cadence", "blurb", "url", "source_url", "last_verified"],
-    enums: { category: ["Conference"] },
+    required: ["name", "location", "category", "status", "cadence", "blurb", "url", "source_url", "last_verified"],
+    enums: { category: ["Conference"], status: ["confirmed", "window", "past"] },
     dates: ["last_verified"],
     urls: ["url", "source_url"],
   },

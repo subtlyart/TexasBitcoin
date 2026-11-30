@@ -268,9 +268,8 @@ export default function StartHerePage() {
               </h2>
             </div>
             <p className="mt-3 max-w-2xl text-muted">
-              You&apos;ll learn more in one evening at a meetup than in a week of
-              reading. Texas has active Bitcoin groups in all four major
-              metros — most gather monthly, and newcomers are the whole point.
+              Find a Bitcoin meetup in a major metro or a smaller Texas
+              community. Check the organizer’s schedule for the next gathering.
             </p>
             <div className="mt-6 flex flex-wrap gap-2">
               {metroCounts.map(({ metro, count }) => (

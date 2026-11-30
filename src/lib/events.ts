@@ -1,19 +1,11 @@
 // Texas Bitcoin events directory: typed access to src/data/events.json.
 //
-// PHILOSOPHY: We are an open aggregator, not a walled garden. We curate and
-// link straight to each organizer's page (the source of truth for the next
-// date) rather than duplicating volatile dates we can't keep fresh. Every
-// entry has a real, working link and its own last_verified date. Cadence is
-// qualitative; "next date" lives at the link.
-//
-// Edit the JSON, not this file. `npm run validate` checks it; `npm run
-// check-links` checks the organizer links. (Oct 2026: Bitcoin Builders Club
-// and Frisco Bitcoin moved to Luma; San Antonio Bitcoin Club was pruned with no
-// verifiable successor. Nov 30, 2026: NABS 2026 marked as held.)
+// Meetup schedules live with organizers. Conference listings may include
+// organizer-confirmed dates or windows. See README.md for the review workflow.
 
 import data from "@/data/events.json";
 
-export type Metro = "Austin" | "Houston" | "Dallas–Fort Worth" | "San Antonio";
+export type Metro = "Austin" | "Houston" | "Dallas–Fort Worth" | "San Antonio" | "East Texas";
 export type EventCategory = "Community" | "Builders" | "Conference";
 
 export interface Meetup {
@@ -35,6 +27,7 @@ export interface Conference {
   name: string;
   location: string;
   category: "Conference";
+  status: "confirmed" | "window" | "past";
   cadence: string;
   url: string;
   blurb: string;

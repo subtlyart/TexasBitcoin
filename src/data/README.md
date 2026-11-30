@@ -65,13 +65,13 @@ Reserve **custody status** rows are *not* here. They come from
 
 ## Outbound links
 
-`npm run check-links` requests every https URL in these files and in `src/lib/events.ts`. Only 404/410 and dead domains fail it; bot walls and timeouts are listed to check by hand.
+`npm run check-links` requests every https URL in these files including the directory in `events.json`. Only 404/410 and dead domains fail it; bot walls and timeouts are listed to check by hand.
 
 ## `events.json`
 
 - `metros[]`: display order of metro sections.
 - `meetups[]`: `name`, `metro` (must be in `metros`), `category` (`Community` · `Builders`), `cadence` (qualitative; never a specific date), `platform` (`Meetup` · `X` · `Web`), `bitcoin_only`, `focus`, `url` (organizer page), `source_url`, `last_verified`.
-- `conferences[]`: `name`, `location`, `category` (`Conference`), `cadence`, `blurb`, `url`, `source_url`, `last_verified`. When an edition passes, say so in `cadence` rather than leaving a past date that reads as upcoming.
+- `conferences[]`: `name`, `location`, `category` (`Conference`), `status` (`confirmed` · `window` · `past`), `cadence`, `blurb`, `url`, `source_url`, `last_verified`. When an edition passes, say so in `cadence` rather than leaving a past date that reads as upcoming.
 
 ## `related-reference.json`
 
