@@ -8,8 +8,15 @@ interface HeadingItem {
   text: string;
 }
 
+/**
+ * Mobile "On this page" bar. The frame is server-rendered (headings start as
+ * null, i.e. "not collected yet") so it is in the initial HTML and the article
+ * below never moves when the list fills in after mount (CLS 0). The list sits
+ * inside a closed <details>, so filling it doesn't change the bar's height.
+ * Only if a page turns out to have no anchored headings is the bar removed.
+ */
 export function MobileReadingBar() {
-  const [headings, setHeadings] = useState<HeadingItem[]>([]);
+  const [headings, setHeadings] = useState<HeadingItem[] | null>(null);
 
   useEffect(() => {
     const nodes = Array.from(document.querySelectorAll("main h2[id]"));
@@ -22,7 +29,7 @@ export function MobileReadingBar() {
     queueMicrotask(() => setHeadings(items));
   }, []);
 
-  if (headings.length === 0) return null;
+  if (headings !== null && headings.length === 0) return null;
 
   return (
     <div className="no-print mb-8 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border bg-surface px-3.5 py-2.5 text-xs xl:hidden">
@@ -30,7 +37,7 @@ export function MobileReadingBar() {
         <summary className="flex cursor-pointer list-none items-center justify-between gap-2 font-medium text-foreground">
           <span className="flex items-center gap-1.5">
             <ChevronDown className="h-3.5 w-3.5 text-muted transition-transform group-open:rotate-180" />
-            On this page ({headings.length})
+            On this page{headings ? ` (${headings.length})` : ""}
           </span>
           <button
             type="button"
@@ -45,7 +52,7 @@ export function MobileReadingBar() {
           </button>
         </summary>
         <ul className="mt-2.5 space-y-1.5 border-t border-border pt-2.5">
-          {headings.map((h) => (
+          {(headings ?? []).map((h) => (
             <li key={h.id}>
               <a
                 href={`#${h.id}`}
