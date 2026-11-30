@@ -251,7 +251,7 @@ export default function DanPatrickBitcoinPage() {
           </p>
           <ul className="mt-3 space-y-2.5 text-sm leading-relaxed text-muted">
             <li>
-              The Texas Senate under Patrick passed SB 1751 by a 30&ndash;1
+              The Texas Senate under Patrick passed SB 1751 by a 31&ndash;0
               vote on April 12, 2023, to cap Bitcoin miners&apos; share of
               ERCOT demand-response programs at 10%; the bill died in a House
               committee in May 2023.<C n={3} /><C n={4} /><C n={5} />
@@ -363,7 +363,7 @@ export default function DanPatrickBitcoinPage() {
             of any program, and rolled back tax abatements for the industry.
             <C n={4} /> The Chamber of Digital Commerce, the Texas Blockchain
             Council, and the Satoshi Action Fund wrote jointly urging Patrick
-            to oppose it; the Senate he presides over passed it 30&ndash;1 on
+            to oppose it; the Senate he presides over passed it 31&ndash;0 on
             April 12, 2023.<C n={11} /><C n={3} /> It died that May in a House
             committee - the closest call the Texas mining industry has had in
             a legislature, chronicled with the full statutory record on{" "}

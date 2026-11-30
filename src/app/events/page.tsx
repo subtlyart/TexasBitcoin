@@ -258,15 +258,14 @@ export default function EventsPage() {
               here has gone stale — send it over and we&apos;ll add or fix it.
               Listings are free, and we link straight to you.
             </p>
-            <a
-              href="mailto:texasbitcoin@protonmail.com?subject=Texas%20Bitcoin%20event%20submission"
+            <Link
+              href="/events/submit"
               className="mt-5 inline-flex items-center gap-2 rounded-lg bg-accent px-5 py-2.5 font-semibold text-[#1a1206] transition-colors hover:bg-accent-soft"
             >
               Submit an event
-            </a>
+            </Link>
             <p className="mt-3 text-xs text-muted-2">
-              A submission form is on the roadmap. Inclusion is editorial and
-              free; see our{" "}
+              Inclusion is editorial and free; see our{" "}
               <Link href="/disclaimer" className="underline hover:text-accent-soft">
                 disclosures
               </Link>

@@ -662,7 +662,7 @@ export default function HistoryPage() {
             1751 proposed to cap miners&apos; demand-response participation at
             10%, strip their tax abatements, and require large operators to
             register as flexible loads with ERCOT. It passed the Texas Senate in
-            a lopsided 30&ndash;1 vote in April 2023.<C n={11} /> And then it{" "}
+            a lopsided 31&ndash;0 vote in April 2023.<C n={11} /> And then it{" "}
             <strong>died</strong> — stopped in a House committee, never becoming
             law.<C n={12} /> The episode is the honest counterweight to the
             boosterism: Texas welcomes mining as a grid asset, but is wary of it

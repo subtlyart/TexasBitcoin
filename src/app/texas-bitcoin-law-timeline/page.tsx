@@ -447,7 +447,7 @@ export default function LawTimelinePage() {
               Commercial Code.<C n={3} /><C n={17} />
             </li>
             <li>
-              Senate Bill 1751 passed the Texas Senate 30&ndash;1 on April 12,
+              Senate Bill 1751 passed the Texas Senate 31&ndash;0 on April 12,
               2023, then died in a Texas House committee in May 2023.
               <C n={14} /><C n={15} />
             </li>
@@ -611,7 +611,7 @@ export default function LawTimelinePage() {
             miners&apos; participation in ERCOT demand-response programs —
             which pay large loads to power down when the grid is stressed — at
             10%, and stripped miners&apos; tax abatements. It was no fringe
-            effort: SB 1751 passed the Texas Senate <strong>30&ndash;1</strong>{" "}
+            effort: SB 1751 passed the Texas Senate <strong>31&ndash;0</strong>{" "}
             on April 12, 2023.<C n={14} /> A lopsided Senate vote against the
             industry&apos;s interests is part of the record, and it stays on
             the spine. The bill then stalled in a Texas House committee in May

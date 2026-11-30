@@ -113,6 +113,11 @@ html[data-theme="light"] .hero-mesh {
   margin: 1.15rem 0;
   color: color-mix(in srgb, var(--foreground) 88%, transparent);
 }
+/* Anchored headings clear the sticky header when jumped to. */
+.prose-tx h2[id],
+.prose-tx h3[id] {
+  scroll-margin-top: 6rem;
+}
 .prose-tx h2 {
   font-family: var(--font-display);
   font-size: 1.75rem;
