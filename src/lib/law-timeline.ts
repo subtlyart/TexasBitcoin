@@ -61,7 +61,7 @@ export const lawSources: LawSource[] = [
   { id: 8, label: "Texas Legislature Online — HB 1666 (88R) bill history: signed June 9, 2023, effective September 1, 2023", url: "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=88R&Bill=HB1666" },
   { id: 9, label: "Texas Legislature — HB 1056 (89R) bill analysis", url: "https://capitol.texas.gov/tlodocs/89R/analysis/html/HB01056S.htm" },
   { id: 10, label: "Texas Department of Banking — Supervisory Memorandum 1037 (PDF)", url: "https://www.dob.texas.gov/sites/default/files/files/Laws-Regulations/New-Actions/sm1037.pdf" },
-  { id: 11, label: "Texas Department of Banking — press release announcing Supervisory Memorandum 1037, April 3, 2014 (PDF)", url: "https://www.dob.texas.gov/public/uploads/files/news/press-releases/2014/04-03-14pr.pdf" },
+  { id: 11, label: "Texas Department of Banking — press release announcing Supervisory Memorandum 1037, April 3, 2014 (PDF)", url: "https://www.dob.texas.gov/sites/default/files/files/news/press-releases/2014/04-03-14pr.pdf" },
   { id: 12, label: "Texas Department of Banking — Industry Notice 2021-03: Authority of Texas State-Chartered Banks to Provide Virtual Currency Custody Services (PDF)", url: "https://www.dob.texas.gov/sites/default/files/files/news/Industrynotices/in2021-03.pdf" },
   { id: 13, label: "Texas Department of Banking — Virtual Currency Guidance", url: "https://www.dob.texas.gov/consumer-information/virtual-currency-guidance" },
   { id: 14, label: "CoinDesk — Texas Senate passes SB 1751 (April 12, 2023; the story was corrected from an earlier 30–1 — the Senate Journal records 31–0)", url: "https://www.coindesk.com/policy/2023/04/12/texas-senate-passes-bill-to-limit-bitcoin-miners-participation-in-demand-response-programs" },

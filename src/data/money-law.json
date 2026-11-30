@@ -13,7 +13,13 @@
       "source_url": "https://www.dob.texas.gov/sites/default/files/files/Laws-Regulations/New-Actions/sm1037.pdf",
       "source_label": "Texas Department of Banking, Supervisory Memorandum 1037 (PDF)",
       "related_href": "/what-texas-law-says-about-bitcoin",
-      "last_verified": "2026-09-01"
+      "last_verified": "2026-11-30",
+      "additional_sources": [
+        {
+          "label": "Texas Department of Banking press release, April 3, 2014 (PDF)",
+          "url": "https://www.dob.texas.gov/sites/default/files/files/news/press-releases/2014/04-03-14pr.pdf"
+        }
+      ]
     },
     {
       "id": "in-2021-03",
