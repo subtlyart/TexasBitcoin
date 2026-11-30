@@ -9,7 +9,6 @@ import {
   Zap,
   Scale,
   Layers,
-  KeyRound,
 } from "lucide-react";
 import { site } from "@/lib/site";
 import { ogImages } from "@/lib/og";
@@ -21,7 +20,7 @@ const pageUrl = `${site.url}/start-here`;
 export const metadata: Metadata = {
   title: "Start Here — New to Bitcoin in Texas?",
   description:
-    "A friendly, plain-English way into Bitcoin in Texas. Find the meetup nearest you, get the 60-second version of the whole story, and pick the door that fits — curious Texan, miner, or policy watcher.",
+    "Learn how Bitcoin took root in Texas, explore mining and state law, or find a local Bitcoin meetup.",
   alternates: { canonical: pageUrl, languages: { "en-US": pageUrl, "es-US": `${site.url}/es/empieza-aqui` } },
   openGraph: {
     images: ogImages("Start Here — New to Bitcoin in Texas?"),
@@ -33,44 +32,27 @@ export const metadata: Metadata = {
   },
 };
 
-// Four doors into the site, by who's arriving. Each routes to an existing page
-// with descriptive anchor text — this page curates the on-ramp, it doesn't
-// duplicate the destinations.
-const doors = [
-  {
-    icon: Users,
-    title: "I just want to meet people",
-    body: "The fastest way in is a room full of Texans. Find the group nearest you and go say howdy — most meet monthly and welcome newcomers.",
-    href: "/events",
-    cta: "Find your nearest meetup",
-  },
+const readingPaths = [
   {
     icon: Compass,
-    title: "I'm a curious Texan",
-    body: "Start with the story of how Bitcoin and Texas found each other — the energy, the migration to Rockdale, and the law that followed.",
+    title: "Learn about Bitcoin in Texas",
+    body: "How Texas power, towns like Rockdale, and state policy shaped the story.",
     href: "/history-of-bitcoin-in-texas",
-    cta: "Read the history",
+    id: "path-history",
   },
   {
     icon: Zap,
-    title: "I'm here for mining & the grid",
-    body: "Texas turned stranded power into hashrate and made miners a tool for grid stability. See where the machines are and how the economics work.",
-    href: "/bitcoin-mining-map-texas",
-    cta: "See the mining map",
+    title: "Explore the grid and the law",
+    body: "See where mining happens and follow the laws that govern Bitcoin in Texas.",
+    href: "#grid-and-law",
+    id: "path-grid-law",
   },
   {
-    icon: Scale,
-    title: "I follow the policy",
-    body: "From the 2014 memo that said Bitcoin isn't “money” to a funded state reserve, Texas keeps drawing the lines. The timeline tracks every move.",
-    href: "/texas-bitcoin-law-timeline",
-    cta: "Open the law timeline",
-  },
-  {
-    icon: KeyRound,
-    title: "I want to hold the coin",
-    body: "The products around Bitcoin are built to take the coin. The practice is a fixed buy, and then keeping what you bought. Not advice — a way to read the pitches.",
-    href: "/buy-and-hold-bitcoin-texas",
-    cta: "Read the hold",
+    icon: Users,
+    title: "Find a local meetup",
+    body: "Browse recurring groups and check the organizer’s schedule for the next gathering.",
+    href: "/events",
+    id: "path-meetups",
   },
 ];
 
@@ -90,16 +72,16 @@ const layers = [
     kicker: "The grid",
     plain:
       "Cheap, deregulated Texas power pulled the world's biggest Bitcoin mines here after China banned them — and those mines now help keep the grid steady.",
-    href: "/bitcoin-mining-ercot",
-    anchor: "mining and ERCOT",
+    href: "/bitcoin-mining-map-texas",
+    anchor: "see the Texas mining map",
   },
   {
     icon: Scale,
     kicker: "The money law",
     plain:
       "Texas wrote real rules — a state Bitcoin reserve and a gold-backed digital currency — so what the state does with Bitcoin is now a matter of statute, not opinion.",
-    href: "/texas-strategic-bitcoin-reserve",
-    anchor: "the state reserve",
+    href: "/texas-bitcoin-law-timeline",
+    anchor: "open the Texas law timeline",
   },
   {
     icon: Layers,
@@ -145,7 +127,7 @@ export default function StartHerePage() {
     url: pageUrl,
     name: "Start Here — New to Bitcoin in Texas?",
     description:
-      "A friendly, plain-English on-ramp to Bitcoin in Texas: find your nearest meetup, get the 60-second version, and pick the door that fits.",
+      "Learn how Bitcoin took root in Texas, explore mining and state law, or find a local Bitcoin meetup.",
     isPartOf: { "@id": `${site.url}/#website` },
     inLanguage: "en-US",
   };
@@ -187,70 +169,89 @@ export default function StartHerePage() {
       {/* Hero */}
       <section className="relative overflow-hidden border-b border-border">
         <LoneStar className="pointer-events-none absolute -right-16 -top-20 h-80 w-80 text-accent/[0.05]" />
-        <div className="mx-auto max-w-6xl px-5 pb-14 pt-16 sm:pt-20">
+        <div className="mx-auto max-w-6xl px-5 pb-9 pt-10 sm:pb-12 sm:pt-14">
           <nav className="text-xs text-muted-2">
             <Link href="/" className="hover:text-accent-soft">
               Home
             </Link>{" "}
             / Start Here
           </nav>
-          <p className="mt-5 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-accent">
-            <LoneStar className="h-3.5 w-3.5" />
-            Howdy — new here?
-          </p>
           <h1 className="mt-4 max-w-3xl font-display text-4xl font-semibold leading-[1.08] tracking-tight sm:text-5xl">
             Start Here
           </h1>
-          {/* Direct Answer — self-contained, plain-language, entity named. */}
-          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted">
-            Bitcoin in Texas is bigger than a price chart. It&apos;s the mines on
-            the grid, the money law coming out of Austin, and the people who meet
-            up in every big city to talk about it. This page is the friendly way
-            in — no jargon, nothing to buy. Pick the door that fits, and{" "}
-            <strong className="text-foreground">start wherever you like</strong>.
+          <p className="mt-3 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
+            Learn how Bitcoin took root in Texas, what it means for the grid
+            and state law, or where to meet people who use it.
           </p>
-          <p className="mt-3 text-sm text-muted-2">
-            A research and reference publication — not financial, investment,
-            legal, or tax advice. Nothing here is for sale.
+
+          <nav aria-label="Choose a starting point" className="relative mt-6">
+            <ul className="grid gap-3 md:grid-cols-3">
+              {readingPaths.map(({ icon: Icon, title, body, href, id }) => (
+                <li key={href} className="min-w-0">
+                  <Link
+                    href={href}
+                    aria-labelledby={id}
+                    className="group grid h-full grid-cols-[auto_minmax(0,1fr)_auto] items-start gap-3 rounded-xl border border-border bg-surface p-4 transition-colors hover:bg-surface-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent md:grid-cols-[minmax(0,1fr)_auto] md:gap-y-3 md:p-5"
+                  >
+                    <Icon aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-accent md:col-span-2 md:mt-0" strokeWidth={1.5} />
+                    <div className="min-w-0">
+                      <p id={id} className="font-display text-lg font-semibold leading-tight text-foreground">{title}</p>
+                      <p className="mt-1 text-sm leading-snug text-muted">{body}</p>
+                    </div>
+                    <ArrowRight aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-accent-soft transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <p className="mt-5 text-sm text-muted-2">
+            A research and reference publication. Not financial, investment,
+            legal, or tax advice.
           </p>
         </div>
       </section>
 
-      {/* Pick your way in */}
-      <section className="mx-auto max-w-6xl px-5 pt-14">
+      {/* The 60-second version */}
+      <section id="grid-and-law" className="mx-auto max-w-6xl scroll-mt-24 px-5 pt-14">
         <div className="flex items-center gap-2 text-accent">
-          <Compass className="h-5 w-5" strokeWidth={1.5} />
+          <Layers className="h-5 w-5" strokeWidth={1.5} />
           <h2 className="font-display text-2xl font-semibold tracking-tight text-foreground">
-            Pick your way in
+            Bitcoin in Texas at a glance
           </h2>
         </div>
         <p className="mt-2 max-w-2xl text-sm text-muted">
-          Five doors into the same story. There&apos;s no wrong one — they all
-          connect.
+          The whole Texas Bitcoin story is four layers stacked on each other.
+          Here&apos;s each one in a sentence — follow any link to go deeper, or
+          keep the{" "}
+          <Link
+            href="/texas-bitcoin-glossary"
+            className="underline decoration-accent/40 underline-offset-2 transition-colors hover:text-accent-soft"
+          >
+            plain-English glossary
+          </Link>{" "}
+          open as you read.
         </p>
-        <div className="mt-7 grid gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-2">
-          {doors.map((d) => {
-            const Icon = d.icon;
+        <div className="mt-7 space-y-px overflow-hidden rounded-2xl border border-border bg-border">
+          {layers.map((l) => {
+            const Icon = l.icon;
             return (
-              <Link
-                key={d.title}
-                href={d.href}
-                className="group flex flex-col bg-surface p-6 transition-colors hover:bg-surface-2"
-              >
-                <div className="flex items-center gap-2 text-accent">
+              <div key={l.kicker} className="bg-surface p-6 sm:flex sm:gap-5">
+                <div className="flex items-center gap-2 text-accent sm:w-44 sm:shrink-0">
                   <Icon className="h-5 w-5" strokeWidth={1.5} />
-                  <h3 className="font-display text-lg font-semibold leading-snug text-foreground">
-                    {d.title}
-                  </h3>
+                  <span className="text-xs font-semibold uppercase tracking-[0.18em]">
+                    {l.kicker}
+                  </span>
                 </div>
-                <p className="mt-3 text-sm leading-relaxed text-muted">
-                  {d.body}
+                <p className="mt-3 text-sm leading-relaxed text-muted sm:mt-0">
+                  {l.plain}{" "}
+                  <Link
+                    href={l.href}
+                    className="font-medium text-accent-soft underline decoration-accent/40 underline-offset-2 hover:decoration-accent"
+                  >
+                    {l.anchor} &rarr;
+                  </Link>
                 </p>
-                <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-accent-soft">
-                  {d.cta}
-                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-                </span>
-              </Link>
+              </div>
             );
           })}
         </div>
@@ -297,52 +298,6 @@ export default function StartHerePage() {
         </div>
       </section>
 
-      {/* The 60-second version */}
-      <section className="mx-auto max-w-6xl px-5 pt-14">
-        <div className="flex items-center gap-2 text-accent">
-          <Layers className="h-5 w-5" strokeWidth={1.5} />
-          <h2 className="font-display text-2xl font-semibold tracking-tight text-foreground">
-            The 60-second version
-          </h2>
-        </div>
-        <p className="mt-2 max-w-2xl text-sm text-muted">
-          The whole Texas Bitcoin story is four layers stacked on each other.
-          Here&apos;s each one in a sentence — follow any link to go deeper, or
-          keep the{" "}
-          <Link
-            href="/texas-bitcoin-glossary"
-            className="underline decoration-accent/40 underline-offset-2 transition-colors hover:text-accent-soft"
-          >
-            plain-English glossary
-          </Link>{" "}
-          open as you read.
-        </p>
-        <div className="mt-7 space-y-px overflow-hidden rounded-2xl border border-border bg-border">
-          {layers.map((l) => {
-            const Icon = l.icon;
-            return (
-              <div key={l.kicker} className="bg-surface p-6 sm:flex sm:gap-5">
-                <div className="flex items-center gap-2 text-accent sm:w-44 sm:shrink-0">
-                  <Icon className="h-5 w-5" strokeWidth={1.5} />
-                  <span className="text-xs font-semibold uppercase tracking-[0.18em]">
-                    {l.kicker}
-                  </span>
-                </div>
-                <p className="mt-3 text-sm leading-relaxed text-muted sm:mt-0">
-                  {l.plain}{" "}
-                  <Link
-                    href={l.href}
-                    className="whitespace-nowrap font-medium text-accent-soft underline decoration-accent/40 underline-offset-2 hover:decoration-accent"
-                  >
-                    {l.anchor} &rarr;
-                  </Link>
-                </p>
-              </div>
-            );
-          })}
-        </div>
-      </section>
-
       {/* FAQ */}
       <section className="mx-auto max-w-6xl px-5 pt-14">
         <h2 className="font-display text-2xl font-semibold tracking-tight text-foreground">
@@ -364,25 +319,17 @@ export default function StartHerePage() {
       {/* Closing — warm, and back out to the two assets people keep. */}
       <section className="mx-auto max-w-6xl px-5 pb-16 pt-12">
         <p className="max-w-2xl text-sm leading-relaxed text-muted-2">
-          That&apos;s the front porch. When you&apos;re ready to wander, the{" "}
-          <Link
-            href="/events"
-            className="underline decoration-accent/30 underline-offset-2 transition-colors hover:text-accent-soft"
-          >
-            events directory
+          Find practical tools in our{" "}
+          <Link href="/texas-bitcoin-resources" className="underline decoration-accent/30 underline-offset-2 hover:text-accent-soft">
+            Texas Bitcoin resources
           </Link>{" "}
-          keeps you close to the people, and the{" "}
-          <Link
-            href="/texas-bitcoin-resources"
-            className="underline decoration-accent/30 underline-offset-2 transition-colors hover:text-accent-soft"
-          >
-            resources shelf
-          </Link>{" "}
-          keeps you close to the facts. Both are free, both link straight to the
-          source, and neither will ever ask you for a thing.
+          or read about{" "}
+          <Link href="/buy-and-hold-bitcoin-texas" className="underline decoration-accent/30 underline-offset-2 hover:text-accent-soft">
+            buying and holding Bitcoin
+          </Link>.
         </p>
         <p className="mt-8 text-xs text-muted-2">
-          By TexasBitcoin · Updated October 14, 2026
+          By TexasBitcoin · Updated November 30, 2026
         </p>
       </section>
     </>
