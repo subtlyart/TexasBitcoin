@@ -10,6 +10,7 @@ import {
   kusanoTimeline,
   type KusanoTimelineKind,
 } from "@/lib/kusano";
+import { GlossaryProse } from "@/components/glossary-prose";
 
 const pageUrl = `${site.url}/karin-kusano-bitcoin`;
 
@@ -299,7 +300,7 @@ export default function KarinKusanoBitcoinPage() {
           </ol>
         </section>
 
-        <div className="prose-tx mt-12">
+        <GlossaryProse className="prose-tx mt-12">
           <h2>Who is Karin Kusano, and why does a Texas Bitcoin site cover her?</h2>
           <p>
             Because the builders wing has room for the teacher who starts
@@ -412,7 +413,7 @@ export default function KarinKusanoBitcoinPage() {
             Kusano is the wing&apos;s teacher of the first and most personal
             lesson: your keys, your coins, your way out.
           </p>
-        </div>
+        </GlossaryProse>
 
         {/* FAQ */}
         <section className="mt-14">

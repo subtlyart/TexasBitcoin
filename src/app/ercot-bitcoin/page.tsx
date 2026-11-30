@@ -14,6 +14,7 @@ import {
   ercotTimeline,
   type ErcotTimelineKind,
 } from "@/lib/ercot";
+import { GlossaryProse } from "@/components/glossary-prose";
 
 const pageUrl = `${site.url}/ercot-bitcoin`;
 
@@ -365,7 +366,7 @@ export default function ErcotBitcoinPage() {
           </ol>
         </section>
 
-        <div className="prose-tx mt-12">
+        <GlossaryProse className="prose-tx mt-12">
           <h2>What is ERCOT, and what is it not?</h2>
           <p>
             The operator, not the regulator, and not a utility. The
@@ -701,7 +702,7 @@ export default function ErcotBitcoinPage() {
             . This page is the load the operator counts as a resource, and
             the price it has decided that resource is worth.
           </p>
-        </div>
+        </GlossaryProse>
 
         <InstitutionsBlock current="/ercot-bitcoin" />
 

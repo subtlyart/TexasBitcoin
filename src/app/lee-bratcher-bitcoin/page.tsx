@@ -10,6 +10,7 @@ import {
   bratcherTimeline,
   type BratcherTimelineKind,
 } from "@/lib/bratcher";
+import { GlossaryProse } from "@/components/glossary-prose";
 
 const pageUrl = `${site.url}/lee-bratcher-bitcoin`;
 
@@ -344,7 +345,7 @@ export default function LeeBratcherBitcoinPage() {
           </ol>
         </section>
 
-        <div className="prose-tx mt-12">
+        <GlossaryProse className="prose-tx mt-12">
           <h2>Who is Lee Bratcher, and why does a Texas site cover him?</h2>
           <p>
             Because every statute in{" "}
@@ -557,7 +558,7 @@ export default function LeeBratcherBitcoinPage() {
             This page opens a third wing: the Texans who organized the
             room.
           </p>
-        </div>
+        </GlossaryProse>
 
         {/* FAQ */}
         <section className="mt-14">

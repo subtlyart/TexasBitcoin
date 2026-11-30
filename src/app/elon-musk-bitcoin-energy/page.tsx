@@ -11,6 +11,7 @@ import {
   teslaLedger,
   type LedgerKind,
 } from "@/lib/musk";
+import { GlossaryProse } from "@/components/glossary-prose";
 
 const pageUrl = `${site.url}/elon-musk-bitcoin-energy`;
 
@@ -319,7 +320,7 @@ export default function MuskBitcoinEnergyPage() {
           </ol>
         </section>
 
-        <div className="prose-tx mt-12">
+        <GlossaryProse className="prose-tx mt-12">
           <h2>Did Tesla actually buy Bitcoin?</h2>
           <p>
             Yes. Tesla disclosed a <strong>$1.5 billion</strong> Bitcoin purchase
@@ -534,7 +535,7 @@ export default function MuskBitcoinEnergyPage() {
             computers in the world - on the Texas grid that Bitcoin taught to
             bend. The critic became the customer.
           </p>
-        </div>
+        </GlossaryProse>
 
         {/* FAQ */}
         <section className="mt-14">

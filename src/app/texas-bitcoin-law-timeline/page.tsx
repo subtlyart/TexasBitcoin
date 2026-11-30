@@ -6,10 +6,14 @@ import { citations } from "@/lib/citation";
 import { ogImages } from "@/lib/og";
 import { LAW_LAST_VERIFIED, lawMilestones, lawSources } from "@/lib/law-timeline";
 import { LawTimeline } from "@/components/law-timeline";
+import { MoneyLawTracker } from "@/components/money-law-tracker";
+import { moneyLawMilestones, formatIsoDate, MONEY_LAW_LAST_VERIFIED } from "@/lib/money-law";
+import { custodyStatus, custodySources, CUSTODY_LAST_VERIFIED } from "@/lib/custody";
 import { SeamMark } from "@/components/seam-mark";
 import { ReadingProgress } from "@/components/reading-progress";
 import { ReadingRail } from "@/components/reading-rail";
 import { MobileReadingBar } from "@/components/mobile-reading-bar";
+import { GlossaryProse } from "@/components/glossary-prose";
 
 export const metadata: Metadata = {
   title: "The Texas Bitcoin Law Timeline",
@@ -467,6 +471,40 @@ export default function LawTimelinePage() {
           </ul>
         </div>
 
+        {/* The interactive tracker: filterable, source-backed, with live custody status */}
+        <section
+          id="money-law-tracker"
+          className="mt-10 scroll-mt-24"
+          aria-label="Money Law and Strategic Reserve tracker"
+        >
+          <h2 className="font-display text-2xl font-semibold tracking-tight sm:text-3xl">
+            Money Law &amp; Strategic Reserve tracker
+          </h2>
+          <p className="mb-6 mt-2 max-w-2xl text-sm leading-relaxed text-muted">
+            Statutes, reserve custody, regulator guidance, and the federal
+            § 1960 line in one view. Filter by category and open any entry for
+            its primary source. Dataset verified{" "}
+            {formatIsoDate(MONEY_LAW_LAST_VERIFIED)}; the full custody record
+            lives on{" "}
+            <Link href="/who-holds-the-texas-bitcoin-reserve">
+              the custody watch
+            </Link>
+            .
+          </p>
+          <MoneyLawTracker
+            milestones={moneyLawMilestones}
+            reserveVerified={CUSTODY_LAST_VERIFIED}
+            reserveStatus={custodyStatus.map((row) => ({
+              label: row.label,
+              value: row.value,
+              sources: row.sourceIds
+                .map((id) => custodySources.find((s) => s.id === id))
+                .filter((s): s is NonNullable<typeof s> => Boolean(s))
+                .map((s) => ({ label: s.label, url: s.url })),
+            }))}
+          />
+        </section>
+
         {/* The timeline */}
         <div className="mt-10">
           <h2 className="mb-6 font-display text-2xl font-semibold tracking-tight sm:text-3xl">
@@ -475,7 +513,7 @@ export default function LawTimelinePage() {
           <LawTimeline />
         </div>
 
-        <div className="prose-tx mt-10">
+        <GlossaryProse className="prose-tx mt-10">
           <h2>Is Bitcoin legal in Texas?</h2>
           <p>
             Yes — Bitcoin is legal to buy, sell, hold, and mine in Texas, and
@@ -676,7 +714,7 @@ export default function LawTimelinePage() {
           </p>
 
           <LawNextFigure />
-        </div>
+        </GlossaryProse>
 
         {/* FAQ */}
         <section className="mt-14">

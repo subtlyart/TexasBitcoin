@@ -11,6 +11,7 @@ import {
   kenKingTimeline,
   type KenKingTimelineKind,
 } from "@/lib/kenking";
+import { GlossaryProse } from "@/components/glossary-prose";
 
 const pageUrl = `${site.url}/ken-king-bitcoin`;
 
@@ -396,7 +397,7 @@ export default function KenKingBitcoinPage() {
           </ol>
         </section>
 
-        <div className="prose-tx mt-12">
+        <GlossaryProse className="prose-tx mt-12">
           <h2>Who is Ken King, and which King is he?</h2>
           <p>
             The House one. Ken King was born in Canadian in 1971 into a
@@ -621,7 +622,7 @@ export default function KenKingBitcoinPage() {
             </Link>
             . This page is the chairman who gave the load law its shape.
           </p>
-        </div>
+        </GlossaryProse>
 
         {/* FAQ */}
         <section className="mt-14">

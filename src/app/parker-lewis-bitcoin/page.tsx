@@ -10,6 +10,7 @@ import {
   lewisTimeline,
   type LewisTimelineKind,
 } from "@/lib/lewis";
+import { GlossaryProse } from "@/components/glossary-prose";
 
 const pageUrl = `${site.url}/parker-lewis-bitcoin`;
 
@@ -337,7 +338,7 @@ export default function ParkerLewisBitcoinPage() {
           </ol>
         </section>
 
-        <div className="prose-tx mt-12">
+        <GlossaryProse className="prose-tx mt-12">
           <h2>Who is Parker Lewis, and why does a Texas site cover him?</h2>
           <p>
             Because the builders wing opened by{" "}
@@ -492,7 +493,7 @@ export default function ParkerLewisBitcoinPage() {
             <Link href="/texas-crypto-archive">the Texas crypto archive</Link>.
             The builders wing now has its engineer and its essayist.
           </p>
-        </div>
+        </GlossaryProse>
 
         {/* FAQ */}
         <section className="mt-14">

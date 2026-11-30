@@ -13,6 +13,7 @@ import {
   riotTimeline,
   type RiotTimelineKind,
 } from "@/lib/riot";
+import { GlossaryProse } from "@/components/glossary-prose";
 
 const pageUrl = `${site.url}/riot-platforms-bitcoin`;
 
@@ -362,7 +363,7 @@ export default function RiotPlatformsBitcoinPage() {
           </ol>
         </section>
 
-        <div className="prose-tx mt-12">
+        <GlossaryProse className="prose-tx mt-12">
           <h2>Where did Riot come from?</h2>
           <p>
             A rename. Bioptix, Inc., a Castle Rock, Colorado maker of
@@ -605,7 +606,7 @@ export default function RiotPlatformsBitcoinPage() {
             . This page is the miner that learned to stop, and what it is
             building where the mine was.
           </p>
-        </div>
+        </GlossaryProse>
 
         <InstitutionsBlock current="/riot-platforms-bitcoin" />
 

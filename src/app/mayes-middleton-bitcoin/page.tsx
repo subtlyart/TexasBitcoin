@@ -11,6 +11,7 @@ import {
   middletonTimeline,
   type MiddletonTimelineKind,
 } from "@/lib/middleton";
+import { GlossaryProse } from "@/components/glossary-prose";
 
 const pageUrl = `${site.url}/mayes-middleton-bitcoin`;
 
@@ -376,7 +377,7 @@ export default function MayesMiddletonBitcoinPage() {
           </ol>
         </section>
 
-        <div className="prose-tx mt-12">
+        <GlossaryProse className="prose-tx mt-12">
           <h2>Who is Mayes Middleton, and why is he on this page?</h2>
           <p>
             Because of the office he is running for. Middleton was born in
@@ -551,7 +552,7 @@ export default function MayesMiddletonBitcoinPage() {
             </Link>
             . This page is the vote without the speech.
           </p>
-        </div>
+        </GlossaryProse>
 
         {/* FAQ */}
         <section className="mt-14">

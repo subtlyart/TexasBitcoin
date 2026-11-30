@@ -10,6 +10,7 @@ import {
   songTimeline,
   type SongTimelineKind,
 } from "@/lib/song";
+import { GlossaryProse } from "@/components/glossary-prose";
 
 const pageUrl = `${site.url}/jimmy-song-bitcoin`;
 
@@ -333,7 +334,7 @@ export default function JimmySongBitcoinPage() {
           </ol>
         </section>
 
-        <div className="prose-tx mt-12">
+        <GlossaryProse className="prose-tx mt-12">
           <h2>Who is Jimmy Song, and why does a Texas site cover him?</h2>
           <p>
             Because the state&apos;s Bitcoin story has two layers, and the
@@ -492,7 +493,7 @@ export default function JimmySongBitcoinPage() {
             the man who booked the summit stage Song shared with Cruz is on{" "}
             <Link href="/lee-bratcher-bitcoin">Lee Bratcher and Bitcoin</Link>.
           </p>
-        </div>
+        </GlossaryProse>
 
         {/* FAQ */}
         <section className="mt-14">

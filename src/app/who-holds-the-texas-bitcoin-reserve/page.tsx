@@ -11,6 +11,7 @@ import {
   custodyStatus,
   custodyTimeline,
 } from "@/lib/custody";
+import { GlossaryProse } from "@/components/glossary-prose";
 
 const pageUrl = `${site.url}/who-holds-the-texas-bitcoin-reserve`;
 
@@ -531,7 +532,7 @@ export default function CustodyPage() {
           </ol>
         </section>
 
-        <div className="prose-tx mt-12">
+        <GlossaryProse className="prose-tx mt-12">
           <h2>What does Texas actually own today?</h2>
           <p>
             A claim, not coin. The reserve&apos;s full{" "}
@@ -666,7 +667,7 @@ export default function CustodyPage() {
           </p>
 
           <CustodyTradeFigure />
-        </div>
+        </GlossaryProse>
 
         {/* FAQ */}
         <section className="mt-14">

@@ -13,6 +13,7 @@ import {
   lanciumTimeline,
   type LanciumTimelineKind,
 } from "@/lib/lancium";
+import { GlossaryProse } from "@/components/glossary-prose";
 
 const pageUrl = `${site.url}/lancium-bitcoin`;
 
@@ -378,7 +379,7 @@ export default function LanciumBitcoinPage() {
           </ol>
         </section>
 
-        <div className="prose-tx mt-12">
+        <GlossaryProse className="prose-tx mt-12">
           <h2>Where did Lancium come from?</h2>
           <p>
             From a wind farm and a courtroom&apos;s account of one. The most
@@ -625,7 +626,7 @@ export default function LanciumBitcoinPage() {
             This page is the landlord who patented the switch, and what he
             built once he owned the land.
           </p>
-        </div>
+        </GlossaryProse>
 
         <InstitutionsBlock current="/lancium-bitcoin" />
 

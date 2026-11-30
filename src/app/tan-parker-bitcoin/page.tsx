@@ -11,6 +11,7 @@ import {
   parkerTimeline,
   type ParkerTimelineKind,
 } from "@/lib/parker";
+import { GlossaryProse } from "@/components/glossary-prose";
 
 const pageUrl = `${site.url}/tan-parker-bitcoin`;
 
@@ -378,7 +379,7 @@ export default function TanParkerBitcoinPage() {
           </ol>
         </section>
 
-        <div className="prose-tx mt-12">
+        <GlossaryProse className="prose-tx mt-12">
           <h2>Who is Tan Parker, and why does the definition belong to him?</h2>
           <p>
             Because he filed it twice. Parker is a Flower Mound businessman
@@ -571,7 +572,7 @@ export default function TanParkerBitcoinPage() {
             </Link>
             . This page is the man who wrote the first line of it.
           </p>
-        </div>
+        </GlossaryProse>
 
         {/* FAQ */}
         <section className="mt-14">

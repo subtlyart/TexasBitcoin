@@ -13,6 +13,7 @@ import {
   comptrollerTimeline,
   type ComptrollerTimelineKind,
 } from "@/lib/comptroller";
+import { GlossaryProse } from "@/components/glossary-prose";
 
 const pageUrl = `${site.url}/texas-comptroller-bitcoin`;
 
@@ -390,7 +391,7 @@ export default function TexasComptrollerBitcoinPage() {
           </ol>
         </section>
 
-        <div className="prose-tx mt-12">
+        <GlossaryProse className="prose-tx mt-12">
           <h2>What is the Comptroller, and why does it hold the reserve?</h2>
           <p>
             Because Texas has no treasurer. Voters abolished the office of
@@ -625,7 +626,7 @@ export default function TexasComptrollerBitcoinPage() {
             . This page is the office that holds it, and what holding has
             meant so far.
           </p>
-        </div>
+        </GlossaryProse>
 
         <InstitutionsBlock current="/texas-comptroller-bitcoin" />
 

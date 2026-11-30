@@ -11,6 +11,7 @@ import {
   paxtonTimeline,
   type PaxtonTimelineKind,
 } from "@/lib/paxton";
+import { GlossaryProse } from "@/components/glossary-prose";
 
 const pageUrl = `${site.url}/angela-paxton-bitcoin`;
 
@@ -398,7 +399,7 @@ export default function AngelaPaxtonBitcoinPage() {
           </ol>
         </section>
 
-        <div className="prose-tx mt-12">
+        <GlossaryProse className="prose-tx mt-12">
           <h2>Who is Angela Paxton, and why is she on this page?</h2>
           <p>
             Because two of the three statutes this site treats as the
@@ -571,7 +572,7 @@ export default function AngelaPaxtonBitcoinPage() {
             . This page is the senator whose name is on the first two lines
             of it.
           </p>
-        </div>
+        </GlossaryProse>
 
         {/* FAQ */}
         <section className="mt-14">

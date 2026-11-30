@@ -13,6 +13,7 @@ import {
   tssbTimeline,
   type TssbTimelineKind,
 } from "@/lib/tssb";
+import { GlossaryProse } from "@/components/glossary-prose";
 
 const pageUrl = `${site.url}/texas-state-securities-board-bitcoin`;
 
@@ -369,7 +370,7 @@ export default function TexasStateSecuritiesBoardBitcoinPage() {
           </ol>
         </section>
 
-        <div className="prose-tx mt-12">
+        <GlossaryProse className="prose-tx mt-12">
           <h2>What is the Board, and what does it say it regulates?</h2>
           <p>
             A small agency with an old statute and a narrow claim. The
@@ -670,7 +671,7 @@ export default function TexasStateSecuritiesBoardBitcoinPage() {
             </Link>
             . This page is the first order, and the seventy after it.
           </p>
-        </div>
+        </GlossaryProse>
 
         <InstitutionsBlock current="/texas-state-securities-board-bitcoin" />
 

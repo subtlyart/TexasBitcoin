@@ -4,6 +4,7 @@ import Link from "next/link";
 import { site } from "@/lib/site";
 import { citations } from "@/lib/citation";
 import { ogImages } from "@/lib/og";
+import { GlossaryProse } from "@/components/glossary-prose";
 
 export const metadata: Metadata = {
   title: "Doctor Bitcoin: The Mark Hopkins Case",
@@ -212,7 +213,7 @@ export default function DoctorBitcoinPage() {
           </ul>
         </div>
 
-        <div className="prose-tx mt-10">
+        <GlossaryProse className="prose-tx mt-10">
           <p>
             The history of Bitcoin in Texas is usually told in megawatts and
             memoranda. But the scene was built by people — organizers, miners,
@@ -427,7 +428,7 @@ export default function DoctorBitcoinPage() {
               </li>
             ))}
           </ol>
-        </div>
+        </GlossaryProse>
       </article>
     </>
   );

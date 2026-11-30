@@ -12,6 +12,7 @@ import {
   ulbrichtTimeline,
   type TimelineKind,
 } from "@/lib/ulbricht";
+import { GlossaryProse } from "@/components/glossary-prose";
 
 const pageUrl = `${site.url}/ross-ulbricht-silk-road-bitcoin`;
 
@@ -446,7 +447,7 @@ export default function RossUlbrichtPage() {
           </ol>
         </section>
 
-        <div className="prose-tx mt-12">
+        <GlossaryProse className="prose-tx mt-12">
           <h2>Who is Ross Ulbricht, and what does he have to do with Texas?</h2>
           <p>
             Ross Ulbricht is the Austin-born founder of Silk Road, and his story
@@ -712,7 +713,7 @@ export default function RossUlbrichtPage() {
             to touch the physical world. In Ross Ulbricht it touched a courtroom
             first, and a Dallas stage last.
           </p>
-        </div>
+        </GlossaryProse>
 
         {/* FAQ */}
         <section className="mt-14">

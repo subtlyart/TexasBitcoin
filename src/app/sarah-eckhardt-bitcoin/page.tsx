@@ -11,6 +11,7 @@ import {
   eckhardtTimeline,
   type EckhardtTimelineKind,
 } from "@/lib/eckhardt";
+import { GlossaryProse } from "@/components/glossary-prose";
 
 const pageUrl = `${site.url}/sarah-eckhardt-bitcoin`;
 const PAGE_TITLE = "Sarah Eckhardt and Bitcoin: The Senator Who Voted for the Reserve";
@@ -517,7 +518,7 @@ export default function SarahEckhardtBitcoinPage() {
           </ol>
         </section>
 
-        <div className="prose-tx mt-12">
+        <GlossaryProse className="prose-tx mt-12">
           <h2>Who is Sarah Eckhardt, and why does the reserve care?</h2>
           <p>
             Because Senate Bill 21 names the comptroller, not a party. Eckhardt
@@ -645,7 +646,7 @@ export default function SarahEckhardtBitcoinPage() {
           </p>
 
           <EckhardtReturnsFigure />
-        </div>
+        </GlossaryProse>
 
         <section className="mt-14">
           <h2 className="font-display text-2xl font-semibold tracking-tight">

@@ -11,6 +11,7 @@ import {
   schwertnerTimeline,
   type SchwertnerTimelineKind,
 } from "@/lib/schwertner";
+import { GlossaryProse } from "@/components/glossary-prose";
 
 const pageUrl = `${site.url}/charles-schwertner-bitcoin`;
 
@@ -348,7 +349,7 @@ export default function CharlesSchwertnerBitcoinPage() {
           </ol>
         </section>
 
-        <div className="prose-tx mt-12">
+        <GlossaryProse className="prose-tx mt-12">
           <h2>Who is Charles Schwertner, and why is he the reserve&apos;s author?</h2>
           <p>
             Because the reserve is, at bottom, a Business and Commerce bill,
@@ -525,7 +526,7 @@ export default function CharlesSchwertnerBitcoinPage() {
             <Link href="/greg-abbott-bitcoin">Greg Abbott and Bitcoin</Link>.
             This page is the man who wrote it.
           </p>
-        </div>
+        </GlossaryProse>
 
         {/* FAQ */}
         <section className="mt-14">

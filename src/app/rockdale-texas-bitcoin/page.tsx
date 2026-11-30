@@ -6,6 +6,7 @@ import { citations } from "@/lib/citation";
 import { ogImages } from "@/lib/og";
 import { SeamMark } from "@/components/seam-mark";
 import { SourcePacket } from "@/components/source-packet";
+import { GlossaryProse } from "@/components/glossary-prose";
 
 export const metadata: Metadata = {
   title: "Rockdale: From Alcoa Smelter to Bitcoin Mine",
@@ -326,7 +327,7 @@ export default function RockdalePage() {
           ]}
         />
 
-        <div className="prose-tx mt-10">
+        <GlossaryProse className="prose-tx mt-10">
           <p>
             Every chapter of{" "}
             <Link href="/history-of-bitcoin-in-texas">
@@ -541,7 +542,7 @@ export default function RockdalePage() {
               </li>
             ))}
           </ol>
-        </div>
+        </GlossaryProse>
       </article>
     </>
   );

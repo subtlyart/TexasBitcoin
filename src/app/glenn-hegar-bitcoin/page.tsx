@@ -11,6 +11,7 @@ import {
   hegarTimeline,
   type HegarTimelineKind,
 } from "@/lib/hegar";
+import { GlossaryProse } from "@/components/glossary-prose";
 
 const pageUrl = `${site.url}/glenn-hegar-bitcoin`;
 
@@ -383,7 +384,7 @@ export default function GlennHegarBitcoinPage() {
           </ol>
         </section>
 
-        <div className="prose-tx mt-12">
+        <GlossaryProse className="prose-tx mt-12">
           <h2>Who is Glenn Hegar, and why is the reserve his to explain?</h2>
           <p>
             Because the statute names his desk. Hegar was born in Houston
@@ -599,7 +600,7 @@ export default function GlennHegarBitcoinPage() {
             </Link>
             . This page is the desk before the purchase.
           </p>
-        </div>
+        </GlossaryProse>
 
         {/* FAQ */}
         <section className="mt-14">

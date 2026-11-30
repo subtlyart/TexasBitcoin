@@ -14,6 +14,7 @@ import {
   tbcTimeline,
   type TbcTimelineKind,
 } from "@/lib/tbc";
+import { GlossaryProse } from "@/components/glossary-prose";
 
 const pageUrl = `${site.url}/texas-blockchain-council`;
 
@@ -375,7 +376,7 @@ export default function TexasBlockchainCouncilPage() {
           </ol>
         </section>
 
-        <div className="prose-tx mt-12">
+        <GlossaryProse className="prose-tx mt-12">
           <h2>What is the Texas Blockchain Council, and who founded it?</h2>
           <p>
             A business league - the same tax status as a chamber of
@@ -655,7 +656,7 @@ export default function TexasBlockchainCouncilPage() {
             This page is the lobby that outgrew its name, and the record
             it leaves under the old one.
           </p>
-        </div>
+        </GlossaryProse>
 
         <InstitutionsBlock current="/texas-blockchain-council" />
 

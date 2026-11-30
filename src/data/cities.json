@@ -1,0 +1,93 @@
+{
+  "_doc": "City hubs for /events/<slug> and the printable organizer flyer at /events/<slug>/flyer. Schema documented in src/data/README.md and enforced by scripts/validate-data.mjs. Meetups are NOT listed here: they come from src/lib/events.ts, joined on `metro`. A city with no verified group says so rather than guessing. `summary` is local context, kept to things a primary source supports.",
+  "last_verified": "2026-11-30",
+  "cities": [
+    {
+      "slug": "austin",
+      "name": "Austin",
+      "metro": "Austin",
+      "region": "Central Texas",
+      "summary": "The state capital, where the Legislature passed SB 21 and where the Strategic Bitcoin Reserve is run from the Comptroller's office. Federal cases here are handled by the Western District of Texas.",
+      "district_slug": "western",
+      "related": [
+        { "href": "/texas-strategic-bitcoin-reserve", "label": "The Texas Strategic Bitcoin Reserve" },
+        { "href": "/rockdale-texas-bitcoin", "label": "Rockdale, the mining town an hour northeast" }
+      ],
+      "source_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=SB21",
+      "source_label": "Texas Legislature Online, SB 21 (89R) bill history",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "slug": "dallas-fort-worth",
+      "name": "Dallas–Fort Worth",
+      "metro": "Dallas–Fort Worth",
+      "region": "North Texas",
+      "summary": "Home to BitBlockBoom, one of the state's longest-running Bitcoin-only conferences, and to the 2021 'Doctor Bitcoin' § 1960 plea in Richardson. Dallas and Fort Worth fall in the Northern District of Texas; Collin County suburbs such as Plano and Frisco fall in the Eastern District.",
+      "district_slug": "northern",
+      "related": [
+        { "href": "/fort-worth-bitcoin", "label": "Fort Worth and Bitcoin" },
+        { "href": "/doctor-bitcoin", "label": "The Doctor Bitcoin case" }
+      ],
+      "source_url": "https://www.justice.gov/usao-ndtx/pr/doctor-bitcoin-pleads-guilty-illegal-cash-crypto-scheme",
+      "source_label": "U.S. DOJ, N.D. Tex. press release (June 29, 2021)",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "slug": "houston",
+      "name": "Houston",
+      "metro": "Houston",
+      "region": "Gulf Coast",
+      "summary": "The state's largest city. Federal cases here are handled by the Southern District of Texas, one of the four districts in the case tracker.",
+      "district_slug": "southern",
+      "related": [
+        { "href": "/bitcoin-mining-ercot", "label": "Bitcoin mining and ERCOT" }
+      ],
+      "source_url": "https://www.justice.gov/usao-sdtx",
+      "source_label": "U.S. Attorney's Office, Southern District of Texas",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "slug": "san-antonio",
+      "name": "San Antonio",
+      "metro": "San Antonio",
+      "region": "South Central Texas",
+      "summary": "Its listed group is a developer-leaning, Socratic-style technical discussion. Federal cases here are handled by the Western District of Texas.",
+      "district_slug": "western",
+      "related": [
+        { "href": "/run-a-bitcoin-node-texas", "label": "Run a Bitcoin node in Texas" }
+      ],
+      "source_url": "https://www.justice.gov/usao-wdtx",
+      "source_label": "U.S. Attorney's Office, Western District of Texas",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "slug": "el-paso",
+      "name": "El Paso",
+      "metro": null,
+      "region": "Far West Texas",
+      "summary": "No recurring Bitcoin meetup here has been verified yet. El Paso is in the Western District of Texas. If you organize one, send it in and this page will list it.",
+      "district_slug": "western",
+      "related": [
+        { "href": "/start-here", "label": "Start here" }
+      ],
+      "source_url": "https://www.justice.gov/usao-wdtx",
+      "source_label": "U.S. Attorney's Office, Western District of Texas",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "slug": "rio-grande-valley",
+      "name": "Rio Grande Valley",
+      "metro": null,
+      "region": "South Texas (McAllen, Brownsville, Harlingen, Edinburg)",
+      "summary": "No recurring Bitcoin meetup here has been verified yet. The Valley is in the Southern District of Texas, which runs courts in McAllen and Brownsville. Spanish-language starter material is at /es/empieza-aqui.",
+      "district_slug": "southern",
+      "related": [
+        { "href": "/es/empieza-aqui", "label": "Empieza aquí (en español)" },
+        { "href": "/texas-crypto-kiosk-scams", "label": "Crypto kiosk scams in Texas" }
+      ],
+      "source_url": "https://www.justice.gov/usao-sdtx",
+      "source_label": "U.S. Attorney's Office, Southern District of Texas",
+      "last_verified": "2026-11-30"
+    }
+  ]
+}

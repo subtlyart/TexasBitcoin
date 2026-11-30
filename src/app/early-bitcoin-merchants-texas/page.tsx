@@ -9,6 +9,7 @@ import {
   grassrootsTimeline,
   type GrassrootsTimelineKind,
 } from "@/lib/grassroots";
+import { GlossaryProse } from "@/components/glossary-prose";
 
 const pageUrl = `${site.url}/early-bitcoin-merchants-texas`;
 
@@ -345,7 +346,7 @@ export default function EarlyBitcoinMerchantsTexasPage() {
           </ol>
         </section>
 
-        <div className="prose-tx mt-12">
+        <GlossaryProse className="prose-tx mt-12">
           <h2>Where did Bitcoin first get spent in Texas?</h2>
           <p>
             At a bookstore, for ideological reasons, twice. When KUT went
@@ -549,7 +550,7 @@ export default function EarlyBitcoinMerchantsTexasPage() {
             . The grassroots era is where all of that was first paid for,
             one taco at a time.
           </p>
-        </div>
+        </GlossaryProse>
 
         {/* FAQ */}
         <section className="mt-14">

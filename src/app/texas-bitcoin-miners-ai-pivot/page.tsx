@@ -4,6 +4,7 @@ import Link from "next/link";
 import { site } from "@/lib/site";
 import { citations } from "@/lib/citation";
 import { ogImages } from "@/lib/og";
+import { GlossaryProse } from "@/components/glossary-prose";
 
 // DISCRETION: sitemap-only, like the Exposure Map, /bitcoin-mining-ercot,
 // /bitcoin-estate-planning-texas, and /texas-gold-vs-bitcoin. Indexed and in
@@ -219,7 +220,7 @@ export default function AiPivotPage() {
           </ul>
         </div>
 
-        <div className="prose-tx mt-12">
+        <GlossaryProse className="prose-tx mt-12">
           <h2>What is actually happening to the Texas mines?</h2>
           <p>
             The largest repricing of industrial land in modern Texas, running
@@ -342,7 +343,7 @@ export default function AiPivotPage() {
             its mining boom is now a diminishing asset – one the 90th
             Legislature, and every ERCOT summer, will be pricing from here.
           </p>
-        </div>
+        </GlossaryProse>
 
         {/* FAQ */}
         <section className="mt-14">

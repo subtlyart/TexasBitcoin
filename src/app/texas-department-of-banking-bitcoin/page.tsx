@@ -13,6 +13,7 @@ import {
   bankingTimeline,
   type BankingTimelineKind,
 } from "@/lib/banking";
+import { GlossaryProse } from "@/components/glossary-prose";
 
 const pageUrl = `${site.url}/texas-department-of-banking-bitcoin`;
 
@@ -357,7 +358,7 @@ export default function TexasDepartmentOfBankingBitcoinPage() {
           </ol>
         </section>
 
-        <div className="prose-tx mt-12">
+        <GlossaryProse className="prose-tx mt-12">
           <h2>What is the Department, and what does it regulate?</h2>
           <p>
             Banks, trust companies, and the businesses that move other
@@ -698,7 +699,7 @@ export default function TexasDepartmentOfBankingBitcoinPage() {
             . This page is the sentence that said it wasn&apos;t money, and
             everything that followed from it.
           </p>
-        </div>
+        </GlossaryProse>
 
         <InstitutionsBlock current="/texas-department-of-banking-bitcoin" />
 

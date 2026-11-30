@@ -13,6 +13,7 @@ import {
   maraTimeline,
   type MaraTimelineKind,
 } from "@/lib/mara";
+import { GlossaryProse } from "@/components/glossary-prose";
 
 const pageUrl = `${site.url}/mara-holdings-bitcoin`;
 
@@ -381,7 +382,7 @@ export default function MaraHoldingsBitcoinPage() {
           </ol>
         </section>
 
-        <div className="prose-tx mt-12">
+        <GlossaryProse className="prose-tx mt-12">
           <h2>Where did MARA come from?</h2>
           <p>
             From the business of suing over patents. Marathon Patent Group
@@ -708,7 +709,7 @@ export default function MaraHoldingsBitcoinPage() {
             been done about it in two years by everyone but the
             Legislature.
           </p>
-        </div>
+        </GlossaryProse>
 
         <InstitutionsBlock current="/mara-holdings-bitcoin" />
 

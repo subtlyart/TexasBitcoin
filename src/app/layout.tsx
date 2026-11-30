@@ -6,6 +6,7 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import { site } from "@/lib/site";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { StackLayerBar } from "@/components/stack-layer-bar";
 import "./globals.css";
 
 const geist = Geist({
@@ -112,7 +113,10 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: jsonLd(orgJsonLd) }}
         />
         <SiteHeader />
-        <main>{children}</main>
+        <main>
+          {children}
+          <StackLayerBar />
+        </main>
         <SiteFooter />
         <Analytics />
         <SpeedInsights />

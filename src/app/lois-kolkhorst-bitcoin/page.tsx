@@ -11,6 +11,7 @@ import {
   kolkhorstTimeline,
   type KolkhorstTimelineKind,
 } from "@/lib/kolkhorst";
+import { GlossaryProse } from "@/components/glossary-prose";
 
 const pageUrl = `${site.url}/lois-kolkhorst-bitcoin`;
 
@@ -375,7 +376,7 @@ export default function LoisKolkhorstBitcoinPage() {
           </ol>
         </section>
 
-        <div className="prose-tx mt-12">
+        <GlossaryProse className="prose-tx mt-12">
           <h2>Who is Lois Kolkhorst, and why does she have a Bitcoin page?</h2>
           <p>
             Because she wrote the only Texas bill the Bitcoin mining industry
@@ -583,7 +584,7 @@ export default function LoisKolkhorstBitcoinPage() {
             <Link href="/dan-patrick-bitcoin">Dan Patrick and Bitcoin</Link>.
             This page is the senator who wrote it down first.
           </p>
-        </div>
+        </GlossaryProse>
 
         {/* FAQ */}
         <section className="mt-14">

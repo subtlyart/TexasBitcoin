@@ -10,6 +10,7 @@ import {
   exposureRoutes,
   type ExposureAccess,
 } from "@/lib/exposure";
+import { GlossaryProse } from "@/components/glossary-prose";
 
 const pageUrl = `${site.url}/invest-in-texas-bitcoin`;
 
@@ -242,7 +243,7 @@ export default function InvestInTexasBitcoinPage() {
           </div>
         </div>
 
-        <div className="prose-tx mt-10">
+        <GlossaryProse className="prose-tx mt-10">
           <h2>What counts as &ldquo;the Texas Bitcoin economy&rdquo;?</h2>
           <p>
             Three layers, the same ones the front of this site documents. The
@@ -391,7 +392,7 @@ export default function InvestInTexasBitcoinPage() {
               </li>
             ))}
           </ol>
-        </div>
+        </GlossaryProse>
       </article>
     </>
   );

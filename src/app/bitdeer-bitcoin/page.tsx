@@ -13,6 +13,7 @@ import {
   bitdeerTimeline,
   type BitdeerTimelineKind,
 } from "@/lib/bitdeer";
+import { GlossaryProse } from "@/components/glossary-prose";
 
 const pageUrl = `${site.url}/bitdeer-bitcoin`;
 
@@ -387,7 +388,7 @@ export default function BitdeerBitcoinPage() {
           </ol>
         </section>
 
-        <div className="prose-tx mt-12">
+        <GlossaryProse className="prose-tx mt-12">
           <h2>Where did Bitdeer come from?</h2>
           <p>
             From Bitmain, and from Rockdale. Bitmain, the Beijing company
@@ -598,7 +599,7 @@ export default function BitdeerBitcoinPage() {
             This page is the mine next door, and what the public has been
             able to find out about it.
           </p>
-        </div>
+        </GlossaryProse>
 
         <InstitutionsBlock current="/bitdeer-bitcoin" />
 

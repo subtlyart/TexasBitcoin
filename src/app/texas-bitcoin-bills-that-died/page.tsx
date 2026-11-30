@@ -11,6 +11,7 @@ import {
   cutFromSB21,
   type DeathPlace,
 } from "@/lib/dead-bills";
+import { GlossaryProse } from "@/components/glossary-prose";
 
 const pageUrl = `${site.url}/texas-bitcoin-bills-that-died`;
 
@@ -501,7 +502,7 @@ export default function DeadBillsPage() {
           </ol>
         </section>
 
-        <div className="prose-tx mt-12">
+        <GlossaryProse className="prose-tx mt-12">
           <h2>How does a bill die in Texas without a no vote?</h2>
           <p>
             Almost none of the bills above lost a vote - that is the first
@@ -626,7 +627,7 @@ export default function DeadBillsPage() {
             Nothing in the dead file was voted down. In Texas, that is not an
             ending - it is a queue.
           </p>
-        </div>
+        </GlossaryProse>
 
         {/* FAQ */}
         <section className="mt-14">

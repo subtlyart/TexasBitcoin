@@ -1,0 +1,177 @@
+{
+  "_doc": "Texas Money Law & Strategic Reserve tracker. Schema documented in src/data/README.md and enforced by scripts/validate-data.mjs (npm run validate). Every entry needs title, date (YYYY-MM-DD), category, summary, source_url and last_verified. Categories: Statute | Reserve Custody | Regulatory Guidance | Case Law. Status: enacted | in-force | pending | died | guidance | precedent.",
+  "last_verified": "2026-11-30",
+  "milestones": [
+    {
+      "id": "sm-1037",
+      "title": "Supervisory Memorandum 1037: Bitcoin is not 'money'",
+      "date": "2014-04-03",
+      "category": "Regulatory Guidance",
+      "status": "guidance",
+      "actor": "Texas Department of Banking",
+      "summary": "The Department of Banking held that Bitcoin is not 'money' under the Texas Money Services Act, so selling your own bitcoin, or exchanging crypto for crypto, does not by itself require a Texas money-transmission license.",
+      "source_url": "https://www.dob.texas.gov/sites/default/files/files/Laws-Regulations/New-Actions/sm1037.pdf",
+      "source_label": "Texas Department of Banking, Supervisory Memorandum 1037 (PDF)",
+      "additional_sources": [
+        { "label": "Texas Department of Banking press release, April 3, 2014 (PDF)", "url": "https://www.dob.texas.gov/public/uploads/files/news/press-releases/2014/04-03-14pr.pdf" }
+      ],
+      "related_href": "/what-texas-law-says-about-bitcoin",
+      "last_verified": "2026-09-01"
+    },
+    {
+      "id": "in-2021-03",
+      "title": "Industry Notice 2021-03: state banks may custody Bitcoin",
+      "date": "2021-06-10",
+      "category": "Regulatory Guidance",
+      "status": "guidance",
+      "actor": "Texas Department of Banking",
+      "summary": "The Department confirmed that Texas state-chartered banks may provide virtual-currency custody services under existing authority in Texas Finance Code § 32.001.",
+      "source_url": "https://www.dob.texas.gov/sites/default/files/files/news/Industrynotices/in2021-03.pdf",
+      "source_label": "Texas Department of Banking, Industry Notice 2021-03 (PDF)",
+      "related_href": "/texas-department-of-banking-bitcoin",
+      "last_verified": "2026-09-01"
+    },
+    {
+      "id": "hb-4474-2021",
+      "title": "HB 4474: virtual currency enters the Texas UCC",
+      "date": "2021-06-15",
+      "category": "Statute",
+      "status": "in-force",
+      "actor": "87th Legislature",
+      "summary": "Signed June 15, 2021 and effective September 1, 2021, HB 4474 wrote virtual currency into the Texas Uniform Commercial Code: it defines the term, sets out what 'control' of it means, and clarifies how security interests in it are perfected.",
+      "source_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=87R&Bill=HB4474",
+      "source_label": "Texas Legislature Online, HB 4474 (87R) bill history",
+      "related_href": "/what-texas-law-says-about-bitcoin",
+      "last_verified": "2026-09-01"
+    },
+    {
+      "id": "sb-895-2023",
+      "title": "SB 895: Money Services Modernization Act",
+      "date": "2023-05-29",
+      "category": "Statute",
+      "status": "in-force",
+      "actor": "88th Legislature",
+      "summary": "Signed May 29, 2023 and effective September 1, 2023, SB 895 replaced Texas's money-transmission statute with the multistate Money Services Modernization Act framework. The Department of Banking's virtual-currency guidance now operates under this law.",
+      "source_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=88R&Bill=SB895",
+      "source_label": "Texas Legislature Online, SB 895 (88R) bill history",
+      "related_href": "/texas-bitcoin-law-timeline",
+      "last_verified": "2026-09-01"
+    },
+    {
+      "id": "hb-1666-2023",
+      "title": "HB 1666: proof of reserves",
+      "date": "2023-06-09",
+      "category": "Statute",
+      "status": "in-force",
+      "actor": "88th Legislature",
+      "summary": "Effective September 1, 2023, HB 1666 requires digital-asset service providers operating in Texas to keep customer funds separate from company assets and to file auditor-attested proof-of-reserves reports with the Department of Banking.",
+      "source_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=88R&Bill=HB1666",
+      "source_label": "Texas Legislature Online, HB 1666 (88R) bill history",
+      "related_href": "/texas-department-of-banking-bitcoin",
+      "last_verified": "2026-09-01"
+    },
+    {
+      "id": "sb-21-2025",
+      "title": "SB 21: the Texas Strategic Bitcoin Reserve",
+      "date": "2025-06-20",
+      "category": "Statute",
+      "status": "enacted",
+      "actor": "89th Legislature / Governor Abbott",
+      "summary": "Signed June 20, 2025 and effective immediately, SB 21 created a Strategic Bitcoin Reserve outside the state treasury under the Comptroller. It may hold only digital assets averaging at least $500 billion in market capitalization over 24 months, a bar only Bitcoin clears.",
+      "source_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=SB21",
+      "source_label": "Texas Legislature Online, SB 21 (89R) bill history",
+      "additional_sources": [
+        { "label": "SB 21 (89R) enrolled text", "url": "https://capitol.texas.gov/tlodocs/89R/billtext/html/SB00021F.htm" }
+      ],
+      "related_href": "/texas-strategic-bitcoin-reserve",
+      "last_verified": "2026-11-23"
+    },
+    {
+      "id": "hb-1056-2025",
+      "title": "HB 1056: gold and silver as legal tender",
+      "date": "2025-06-22",
+      "category": "Statute",
+      "status": "enacted",
+      "actor": "89th Legislature",
+      "summary": "Signed June 22, 2025, HB 1056 recognizes gold and silver specie as Texas legal tender and directs a transactional currency backed by metal held in the Texas Bullion Depository. Most of the act takes effect May 1, 2027; Section 2116.101 took effect September 1, 2026. It sits beside the Bitcoin reserve: one is legal tender, the other a reserve asset.",
+      "source_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=HB1056",
+      "source_label": "Texas Legislature Online, HB 1056 (89R) bill history",
+      "additional_sources": [
+        { "label": "HB 1056 (89R) bill analysis", "url": "https://capitol.texas.gov/tlodocs/89R/analysis/html/HB01056S.htm" }
+      ],
+      "related_href": "/texas-gold-vs-bitcoin",
+      "last_verified": "2026-09-01"
+    },
+    {
+      "id": "reserve-etf-placeholder",
+      "title": "First allocation: an ETF placeholder",
+      "date": "2025-11-20",
+      "category": "Reserve Custody",
+      "status": "in-force",
+      "actor": "Texas Comptroller",
+      "summary": "The Comptroller's office made the reserve's first purchase: about $5 million of the iShares Bitcoin Trust (IBIT), described as a temporary placeholder until a dedicated custodian is under contract. The position later grew to the full $10 million appropriation.",
+      "source_url": "https://www.bondbuyer.com/news/texas-makes-first-purchase-for-states-bitcoin-reserve",
+      "source_label": "The Bond Buyer, Texas makes first purchase for state's Bitcoin reserve",
+      "additional_sources": [
+        { "label": "Comptroller Manual of Accounts, Fund 1018 (Strategic Bitcoin Reserve)", "url": "https://fmcpa.cpa.state.tx.us/fiscalmoa/fund.jsp?num=1018" }
+      ],
+      "related_href": "/who-holds-the-texas-bitcoin-reserve",
+      "last_verified": "2026-11-23"
+    },
+    {
+      "id": "custody-rfp",
+      "title": "Custody RFP 908-26-1778WS posted",
+      "date": "2026-05-07",
+      "category": "Reserve Custody",
+      "status": "pending",
+      "actor": "Comptroller, for the Texas Treasury Safekeeping Trust Company",
+      "summary": "The state solicited a firm to provide custody and liquidity services, move the reserve from the ETF into Bitcoin held directly in the State of Texas's name within 60 days of contract, and build a public transparency website. Responses closed July 10, 2026.",
+      "source_url": "https://www.txsmartbuy.gov/esbd/908-26-1778WS",
+      "source_label": "Texas SmartBuy ESBD, RFP 908-26-1778WS",
+      "additional_sources": [
+        { "label": "Comptroller news release, May 28, 2026: advisory committee named and custody RFP opened", "url": "https://comptroller.texas.gov/about/media-center/news/20260528-acting-texas-comptroller-kelly-hancock-names-strategic-bitcoin-reserve-advisory-committee-members-1778774749224" }
+      ],
+      "related_href": "/who-holds-the-texas-bitcoin-reserve",
+      "last_verified": "2026-11-23"
+    },
+    {
+      "id": "custody-award-pending",
+      "title": "Direct custody: no award yet",
+      "date": "2026-11-23",
+      "category": "Reserve Custody",
+      "status": "pending",
+      "actor": "Texas Comptroller",
+      "summary": "The late-August 2026 target for executing the contract passed with no award. As of the November 23, 2026 re-verify, the Comptroller's newsroom names no custodian, and the reserve is still held as IBIT shares rather than coin in the state's name.",
+      "source_url": "https://comptroller.texas.gov/about/media-center/news/",
+      "source_label": "Texas Comptroller, news releases (reviewed November 2026)",
+      "related_href": "/who-holds-the-texas-bitcoin-reserve",
+      "last_verified": "2026-11-23"
+    },
+    {
+      "id": "sec-1960-statute",
+      "title": "18 U.S.C. § 1960: the federal line",
+      "date": "1992-10-28",
+      "category": "Case Law",
+      "status": "precedent",
+      "actor": "U.S. Congress",
+      "summary": "Federal law makes it a crime to run an unlicensed money-transmitting business. Texas's Memo 1037 settles state licensing only; § 1960 is the charge behind most Bitcoin prosecutions in Texas, usually against unlicensed cash-for-crypto sellers rather than people moving their own coin.",
+      "source_url": "https://www.law.cornell.edu/uscode/text/18/1960",
+      "source_label": "18 U.S.C. § 1960 (Legal Information Institute)",
+      "related_href": "/texas-bitcoin-case-tracker",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "doctor-bitcoin-plea",
+      "title": "'Doctor Bitcoin' pleads guilty under § 1960 (N.D. Tex.)",
+      "date": "2021-06-29",
+      "category": "Case Law",
+      "status": "precedent",
+      "actor": "U.S. Attorney's Office, Northern District of Texas",
+      "summary": "A Richardson man who called himself 'Doctor Bitcoin' pleaded guilty to illegally operating a cash-to-cryptocurrency conversion business. It is the clearest Texas example of where § 1960 draws the line: selling Bitcoin for cash as a business, without registering, is federal territory.",
+      "source_url": "https://www.justice.gov/usao-ndtx/pr/doctor-bitcoin-pleads-guilty-illegal-cash-crypto-scheme",
+      "source_label": "U.S. DOJ, N.D. Tex. press release",
+      "related_href": "/doctor-bitcoin",
+      "last_verified": "2026-11-29"
+    }
+  ]
+}

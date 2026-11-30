@@ -4,6 +4,7 @@ import Link from "next/link";
 import { site } from "@/lib/site";
 import { citations } from "@/lib/citation";
 import { ogImages } from "@/lib/og";
+import { GlossaryProse } from "@/components/glossary-prose";
 
 const pageUrl = `${site.url}/run-a-bitcoin-node-texas`;
 
@@ -211,7 +212,7 @@ export default function RunANodePage() {
           </ul>
         </div>
 
-        <div className="prose-tx mt-12">
+        <GlossaryProse className="prose-tx mt-12">
           <h2>Why run a node if it pays nothing?</h2>
           <p>
             Because the payoff is verification, not income. The{" "}
@@ -334,7 +335,7 @@ export default function RunANodePage() {
             clearly worth it; if you don&apos;t, run one to learn, but don&apos;t
             mistake it for a contribution the network was waiting on.
           </p>
-        </div>
+        </GlossaryProse>
 
         {/* FAQ */}
         <section className="mt-14">

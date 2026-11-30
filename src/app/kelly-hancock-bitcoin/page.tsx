@@ -11,6 +11,7 @@ import {
   hancockTimeline,
   type HancockTimelineKind,
 } from "@/lib/hancock";
+import { GlossaryProse } from "@/components/glossary-prose";
 
 const pageUrl = `${site.url}/kelly-hancock-bitcoin`;
 
@@ -351,7 +352,7 @@ export default function KellyHancockBitcoinPage() {
           </ol>
         </section>
 
-        <div className="prose-tx mt-12">
+        <GlossaryProse className="prose-tx mt-12">
           <h2>Who is Kelly Hancock, and how did he get the reserve?</h2>
           <p>
             By succession, timed almost to the day. Hancock spent eighteen
@@ -476,7 +477,7 @@ export default function KellyHancockBitcoinPage() {
             so cleanly that nobody notices the handoff. The structure
             transferred on the day. The substance is still in procurement.
           </p>
-        </div>
+        </GlossaryProse>
 
         {/* FAQ */}
         <section className="mt-14">

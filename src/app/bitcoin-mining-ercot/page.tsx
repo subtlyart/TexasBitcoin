@@ -6,6 +6,7 @@ import { citations } from "@/lib/citation";
 import { ogImages } from "@/lib/og";
 import { ReadingRail } from "@/components/reading-rail";
 import { MobileReadingBar } from "@/components/mobile-reading-bar";
+import { GlossaryProse } from "@/components/glossary-prose";
 
 // DISCRETION: sitemap-only, like the Exposure Map. Indexed and in llms.txt,
 // but no inbound links from the shell or sibling pages — this page builds
@@ -224,7 +225,7 @@ export default function ErcotMiningPage() {
           </ul>
         </div>
 
-        <div className="prose-tx mt-12">
+        <GlossaryProse className="prose-tx mt-12">
           <h2>Why did Bitcoin mining move to the ERCOT grid?</h2>
           <p>
             Because ERCOT runs the only major <strong>energy-only
@@ -362,7 +363,7 @@ export default function ErcotMiningPage() {
             off switch – is the next chapter of this story, and this page
             will keep tracking it.
           </p>
-        </div>
+        </GlossaryProse>
 
         {/* FAQ */}
         <section className="mt-14">

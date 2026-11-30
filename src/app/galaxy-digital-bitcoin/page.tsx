@@ -5,6 +5,7 @@ import { InstitutionsBlock } from "@/components/institutions-block";
 import { site } from "@/lib/site";
 import { citations } from "@/lib/citation";
 import { ogImages } from "@/lib/og";
+import { GlossaryProse } from "@/components/glossary-prose";
 
 const pageUrl = `${site.url}/galaxy-digital-bitcoin`;
 
@@ -208,7 +209,7 @@ export default function GalaxyHeliosPage() {
           </ul>
         </div>
 
-        <div className="prose-tx mt-10">
+        <GlossaryProse className="prose-tx mt-10">
           <p>
             <Link href="/bitcoin-mining-map-texas">The mining map</Link> and{" "}
             <Link href="/texas-bitcoin-miners-ai-pivot">
@@ -368,7 +369,7 @@ export default function GalaxyHeliosPage() {
               </li>
             ))}
           </ol>
-        </div>
+        </GlossaryProse>
       </article>
     </>
   );

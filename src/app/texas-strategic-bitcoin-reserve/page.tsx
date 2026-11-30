@@ -13,6 +13,7 @@ import {
   reserveStatus,
   reserveTimeline,
 } from "@/lib/reserve";
+import { GlossaryProse } from "@/components/glossary-prose";
 
 const pageUrl = `${site.url}/texas-strategic-bitcoin-reserve`;
 
@@ -543,7 +544,7 @@ export default function ReservePage() {
           ]}
         />
 
-        <div className="prose-tx mt-12">
+        <GlossaryProse className="prose-tx mt-12">
           <h2>What is the Texas Strategic Bitcoin Reserve?</h2>
           <p>
             It is a state-owned Bitcoin fund created by{" "}
@@ -761,7 +762,7 @@ export default function ReservePage() {
             </Link>
             .
           </p>
-        </div>
+        </GlossaryProse>
 
         {/* FAQ */}
         <section className="mt-14">

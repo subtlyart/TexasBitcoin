@@ -268,6 +268,16 @@ export const terms: Term[] = [
       "A 2021 upgrade to Bitcoin that made transactions more private and made it easier to build more complex features without bloating the network. It's the groundwork much of the frontier is built on.",
   },
   {
+    term: "Taproot Assets",
+    category: "frontier",
+    definition:
+      "A protocol, built on Taproot, for issuing other assets such as dollar stablecoins on Bitcoin and moving them over the Lightning Network. The asset is new; the settlement underneath is still Bitcoin.",
+    related: {
+      href: "/bitcoin-frontier-stack-texas",
+      label: "the frontier stack",
+    },
+  },
+  {
     term: "Stablecoin",
     sameAs: ["https://en.wikipedia.org/wiki/Stablecoin"],
     category: "frontier",
@@ -285,3 +295,43 @@ export const terms: Term[] = [
     },
   },
 ];
+
+// ── Inline glossary popovers ───────────────────────────────────────────────
+// The phrases that trigger a popover in article prose (components/glossary-prose).
+// Only the first occurrence per article is wrapped. Matching is whole-word;
+// entries in ALL CAPS or with digits match case-sensitively, the rest
+// case-insensitively. Longer phrases win over shorter ones ("Taproot Assets"
+// before "Taproot"). Add a term here to make it pop over in articles; a term
+// with no entry is left as plain text.
+export const GLOSSARY_MATCH: Record<string, string[]> = {
+  "Self-custody": ["self-custody"],
+  "Cold storage": ["cold storage"],
+  "Proof-of-work": ["proof-of-work"],
+  Hashrate: ["hashrate"],
+  ERCOT: ["ERCOT"],
+  "Demand response": ["demand response", "demand-response"],
+  Curtailment: ["curtailment", "curtail"],
+  "Flared / stranded gas": ["flared gas", "stranded gas"],
+  "Large load": ["large load", "large loads"],
+  "Supervisory Memorandum 1037": ["Supervisory Memorandum 1037", "Memo 1037"],
+  "Senate Bill 21 (SB 21)": ["SB 21", "Senate Bill 21"],
+  "Strategic Bitcoin Reserve": ["Strategic Bitcoin Reserve"],
+  "HB 1056 (gold-backed currency)": ["HB 1056"],
+  "Section 1960 (money transmitting)": ["§ 1960", "Section 1960"],
+  "Lightning Network": ["Lightning Network"],
+  "Taproot Assets": ["Taproot Assets"],
+  Taproot: ["Taproot"],
+  Stablecoin: ["stablecoin", "stablecoins"],
+};
+
+/** Stable anchor id for a term on /texas-bitcoin-glossary. */
+export function termSlug(term: string): string {
+  return (
+    "term-" +
+    term
+      .toLowerCase()
+      .replace(/§/g, "section")
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-|-$/g, "")
+  );
+}

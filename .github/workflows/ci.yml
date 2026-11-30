@@ -36,8 +36,16 @@ jobs:
       - name: Security audit
         run: npm audit --audit-level=high
 
+      # Required fields, enums, dates and https sources in the hand-edited
+      # data files (src/data/*.json). Fails fast with the file and field named.
+      - name: Validate structured data
+        run: npm run validate
+
       - name: Lint
         run: npm run lint
+
+      - name: Typecheck
+        run: npm run typecheck
 
       - name: Build
         run: npm run build

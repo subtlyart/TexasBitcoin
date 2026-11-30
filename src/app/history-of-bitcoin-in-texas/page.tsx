@@ -9,6 +9,7 @@ import { ReadingRail } from "@/components/reading-rail";
 import { MobileReadingBar } from "@/components/mobile-reading-bar";
 import { CiteLine } from "@/components/cite-line";
 import { SourcePacket } from "@/components/source-packet";
+import { GlossaryProse } from "@/components/glossary-prose";
 
 export const metadata: Metadata = {
   title: "The History of Bitcoin in Texas",
@@ -489,7 +490,7 @@ export default function HistoryPage() {
           ]}
         />
 
-        <div className="prose-tx mt-10">
+        <GlossaryProse className="prose-tx mt-10">
           <p>
             Texas did not become the center of gravity for Bitcoin by accident,
             and not in a single moment. It happened in layers — a regulator&apos;s
@@ -877,7 +878,7 @@ export default function HistoryPage() {
               </li>
             ))}
           </ol>
-        </div>
+        </GlossaryProse>
       </article>
       <ReadingRail wing="History & places" />
       </div>

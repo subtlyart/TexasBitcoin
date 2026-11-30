@@ -5,6 +5,7 @@ import { InstitutionsBlock } from "@/components/institutions-block";
 import { site } from "@/lib/site";
 import { citations } from "@/lib/citation";
 import { ogImages } from "@/lib/og";
+import { GlossaryProse } from "@/components/glossary-prose";
 
 const pageUrl = `${site.url}/hut-8-bitcoin`;
 
@@ -218,7 +219,7 @@ export default function Hut8Page() {
           </ul>
         </div>
 
-        <div className="prose-tx mt-10">
+        <GlossaryProse className="prose-tx mt-10">
           <p>
             <Link href="/galaxy-digital-bitcoin">Galaxy</Link> bought a
             distressed mine and rented the building. Hut 8 is the other
@@ -399,7 +400,7 @@ export default function Hut8Page() {
               </li>
             ))}
           </ol>
-        </div>
+        </GlossaryProse>
       </article>
     </>
   );
