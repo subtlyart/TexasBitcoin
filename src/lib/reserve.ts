@@ -76,7 +76,7 @@ export const reserveTimeline: ReserveEvent[] = [
     dateLabel: "May 28, 2026",
     title: "Committee complete; custody RFP opens — holdings at $10M",
     detail:
-      "Acting Comptroller Kelly Hancock completes the five-seat advisory committee — Hancock chairing, joined by Laurie Dotter, Jamie McAvity, Carla Reyes, and Gary Vecchiarelli — and the office issues the custody-and-liquidity RFP. The filing confirms the reserve's ETF position has reached the full $10 million appropriation.",
+      "Acting Comptroller Kelly Hancock completes the five-seat advisory committee — Hancock by office, joined by Laurie Dotter, Jamie McAvity, Carla Reyes, and Gary Vecchiarelli — and the office issues the custody-and-liquidity RFP. The filing confirms the reserve's ETF position has reached the full $10 million appropriation.",
     done: true,
     sourceIds: [5, 8, 9],
   },
@@ -94,7 +94,7 @@ export const reserveTimeline: ReserveEvent[] = [
     dateLabel: "Late August 2026",
     title: "Custody contract execution — the move to the keys",
     detail:
-      "The RFP targeted contract execution for late August 2026; the window passed with no award, still unposted as of November 19, 2026, and the contract now executes under Comptroller Don Huffines, sworn in August 1. Once the custodian is under contract, the $10 million IBIT placeholder converts to directly held Bitcoin — the moment the reserve stops holding a claim and starts holding the asset.",
+      "The RFP targeted contract execution for late August 2026; the window passed with no award, still unposted as of November 19, 2026, and the contract now executes under Comptroller Don Huffines, sworn in August 1. Once the custodian is under contract, the $10 million ETF placeholder converts to directly held Bitcoin — the moment the reserve stops holding a claim and starts holding the asset.",
     done: false,
     sourceIds: [8, 9],
   },

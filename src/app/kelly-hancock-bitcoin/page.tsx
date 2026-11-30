@@ -42,7 +42,7 @@ const faqs = [
   },
   {
     q: "What has Kelly Hancock done with the Texas Bitcoin Reserve?",
-    a: "Everything operational so far: the first purchase (November 20, 2025), building the position to the full $10 million appropriation, naming the four outside members of the advisory committee he chairs (May 28, 2026), and issuing the custody-and-liquidity RFP meant to convert the ETF placeholder into directly held Bitcoin. The contract execution it targeted for late August 2026 had not happened when he left office on July 31, 2026.",
+    a: "Everything operational so far: the first purchase (November 20, 2025), building the position to the full $10 million appropriation, naming the four outside members of the advisory committee he sat on (May 28, 2026), and issuing the custody-and-liquidity RFP meant to convert the ETF placeholder into directly held Bitcoin. The contract execution it targeted for late August 2026 had not happened when he left office on July 31, 2026.",
   },
   {
     q: "Did Kelly Hancock win the comptroller election?",
@@ -283,7 +283,7 @@ export default function KellyHancockBitcoinPage() {
             </li>
             <li>
               On May 28, 2026, Hancock named the four outside members of the
-              advisory committee he chairs and issued RFP 908-26-1778WS for
+              advisory committee he sat on and issued RFP 908-26-1778WS for
               custody and liquidity services, with contract execution targeted
               for late August 2026.<C n={5} /><C n={7} /><C n={8} />
             </li>
@@ -382,7 +382,7 @@ export default function KellyHancockBitcoinPage() {
             reached the full $10 million appropriation.<C n={7} /><C n={8} />{" "}
             Third, <strong>the plumbing</strong>: on May 28, 2026, Hancock
             named the four outside members of the advisory committee he
-            chairs - Laurie Dotter, Jamie McAvity, Carla Reyes, and Gary
+            sat on - Laurie Dotter, Jamie McAvity, Carla Reyes, and Gary
             Vecchiarelli - and issued RFP 908-26-1778WS for the
             custody-and-liquidity partner that will convert the placeholder
             into Bitcoin held in the name of the State of Texas, with contract

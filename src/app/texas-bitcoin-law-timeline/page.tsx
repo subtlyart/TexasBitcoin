@@ -659,7 +659,7 @@ export default function LawTimelinePage() {
             reserve&apos;s advisory committee — including Cormint&apos;s Jamie
             McAvity, SMU law professor Carla Reyes, and CleanSpark CFO Gary
             Vecchiarelli — and opened a request for proposals for the custody and
-            liquidity partner that will carry the state from an ETF proxy into
+            liquidity partner that will carry the state from the ETF placeholder into
             directly held Bitcoin.<C n={24} /> On August 1, 2026, Don Huffines
             was sworn in as Comptroller after Hancock&apos;s resignation,
             inheriting the reserve with its custodian still unnamed.<C n={25} />{" "}

@@ -82,7 +82,7 @@ export const comptrollerStatus: ComptrollerStatusRow[] = [
   { label: "Holder", value: "Don Huffines since August 1, 2026, by appointment to Kelly Hancock's unexpired term; Sarah Eckhardt defeated him on November 3, 2026 (statewide certification due by December 7), but he remains in office pending the January 2027 term", sourceIds: [14, 33] },
   { label: "Custody of the reserve", value: "By statute: SB 21 § 403.703 places the Strategic Bitcoin Reserve in the comptroller's custody, outside the treasury, as Fund 1018 held by the Trust Company", sourceIds: [1, 3] },
   { label: "What it holds", value: "$10 million in the iShares Bitcoin Trust, bought in two ~$5 million tranches on November 20 and December 15, 2025, as an explicit placeholder for directly held Bitcoin", sourceIds: [8, 9] },
-  { label: "The committee", value: "The comptroller chairs the five-member advisory committee by office and appointed its four outside members on May 28, 2026", sourceIds: [1, 10] },
+  { label: "The committee", value: "The comptroller sits on the five-member advisory committee by office and appointed its four outside members on May 28, 2026", sourceIds: [1, 10] },
   { label: "The custodian", value: "Not yet contracted. RFP 908-26-1778WS closed July 10, 2026; the late-August execution target passed with no award as of September 30, 2026", sourceIds: [11, 13] },
   { label: "The report", value: "First biennial report due by December 31, 2026 under § 403.708, published on the comptroller's website and submitted to the Legislature", sourceIds: [1] },
   { label: "The other reserve", value: "The Texas Bullion Depository, administered by the comptroller since HB 483 (2015), open at Leander since June 6, 2018; the state itself holds no gold there", sourceIds: [18, 19, 21] },
@@ -163,7 +163,7 @@ export const comptrollerTimeline: ComptrollerEvent[] = [
     dateLabel: "May 7 → May 28, 2026",
     title: "The committee and the custody search",
     detail:
-      "The office posts RFP 908-26-1778WS for custody and liquidity services on behalf of the Trust Company, and on May 28 Hancock names the four outside members of the advisory committee he chairs - Laurie Dotter, Jamie McAvity, Carla Reyes, Gary Vecchiarelli. Contract execution is targeted for late August.",
+      "The office posts RFP 908-26-1778WS for custody and liquidity services on behalf of the Trust Company, and on May 28 Hancock names the four outside members of the advisory committee he sat on - Laurie Dotter, Jamie McAvity, Carla Reyes, Gary Vecchiarelli. Contract execution is targeted for late August.",
     kind: "reserve",
     sourceIds: [11, 12, 10, 13],
   },

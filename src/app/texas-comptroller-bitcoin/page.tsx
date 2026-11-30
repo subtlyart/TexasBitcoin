@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     type: "article",
     title: "The Texas Comptroller and Bitcoin: The Office That Holds It",
     description:
-      "One Texas office holds the state's Bitcoin by statute, chairs the committee, signs the custodian, and writes the report. It ran the state's gold vault first. The Comptroller's record, across three holders. Sourced.",
+      "One Texas office holds the state's Bitcoin by statute, appoints and sits on its advisory committee, signs the custodian, and writes the report. It ran the state's gold vault first. The Comptroller's record, across three holders. Sourced.",
     url: pageUrl,
   },
 };
@@ -116,7 +116,7 @@ function ComptrollerDutiesFigure() {
 function ComptrollerTwoReservesFigure() {
   const rows: [string, string, string][] = [
     ["Statute", "HB 483 (2015) · HB 1056 (2025)", "SB 21 (2025)"],
-    ["Comptroller's role", "Administers; appoints the administrator", "Custody; chairs the committee; reports"],
+    ["Comptroller's role", "Administers; appoints the administrator", "Custody; appoints and sits on the committee; reports"],
     ["Where it sits", "Private vault at Leander, private operator", "Fund 1018, outside the treasury, Trust Company"],
     ["What the state owns", "No gold of its own (Hegar, Feb. 2025)", "$10M in a spot Bitcoin ETF, two tranches"],
     ["The custodian", "Lone Star Tangible Assets, since 2018", "Unawarded - RFP closed July 10, 2026"],
@@ -229,8 +229,8 @@ export default function TexasComptrollerBitcoinPage() {
             Public Accounts – the state&apos;s chief financial officer, tax
             collector, revenue estimator, and treasurer – is the office
             Senate Bill 21 addresses by name: it has custody of the
-            Strategic Bitcoin Reserve, chairs the committee that advises
-            on it, signs the contract that will put the coin in the
+            Strategic Bitcoin Reserve, appoints and sits on the committee
+            that advises on it, signs the contract that will put the coin in the
             state&apos;s name, and owes the Legislature a report on it by
             December 31, 2026. It came to that role with practice. A decade
             earlier the same office was handed the country&apos;s first
@@ -473,7 +473,7 @@ export default function TexasComptrollerBitcoinPage() {
             state&apos;s Bitcoin – cold storage, key management, a 60-day
             conversion of the ETF position, a public holdings website –
             and on May 28 Hancock named the four outside members of the
-            committee he chaired by office: Laurie Dotter, Jamie McAvity,
+            committee he sat on by office: Laurie Dotter, Jamie McAvity,
             Carla Reyes, Gary Vecchiarelli.<C n={11} /><C n={12} />
             <C n={10} /> The deadline moved from June 15 to July 10; the
             award was targeted for late August.<C n={13} /> On August 1

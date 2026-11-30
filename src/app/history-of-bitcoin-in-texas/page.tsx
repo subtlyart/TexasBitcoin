@@ -710,7 +710,7 @@ export default function HistoryPage() {
             Cormint CEO Jamie McAvity, SMU law professor Carla Reyes, and
             CleanSpark CFO Gary Vecchiarelli — and opened a request for proposals
             for the custody and liquidity partner that will move the state from
-            an ETF proxy into directly held Bitcoin.<C n={23} /> On August 1,
+            the ETF placeholder into directly held Bitcoin.<C n={23} /> On August 1,
             2026, Don Huffines — who had proposed a state Bitcoin reserve in
             his 2022 campaign for governor — was sworn in as Comptroller after
             Hancock&apos;s resignation, inheriting the reserve with its
