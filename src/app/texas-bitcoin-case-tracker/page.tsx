@@ -20,16 +20,16 @@ const pageUrl = `${site.url}/texas-bitcoin-case-tracker`;
 
 export const metadata: Metadata = {
   title: "Texas Bitcoin Case Tracker — § 1960 Cases",
-  description: `Every federal § 1960 and crypto prosecution in Texas's four federal districts — ${trackerStats.case_count} cases from public DOJ releases, updated nightly.`,
+  description: `DOJ releases on federal § 1960 and crypto matters in Texas's four federal districts — ${trackerStats.case_count} releases from public DOJ releases, updated nightly.`,
   alternates: { canonical: pageUrl },
   openGraph: {
     images: ogImages("Texas Bitcoin Case Tracker", {
       kicker: "Enforcement",
-      stat: `${trackerStats.case_count} Federal Cases`,
+      stat: `${trackerStats.case_count} DOJ releases`,
     }),
     type: "article",
     title: "Texas Bitcoin Case Tracker",
-    description: `Every federal § 1960 and crypto prosecution in Texas on one filterable page — ${trackerStats.case_count} cases across all four federal districts, sourced to the DOJ record and updated nightly.`,
+    description: `DOJ releases on federal § 1960 and crypto matters in Texas on one filterable page — ${trackerStats.case_count} releases across all four federal districts, sourced to the DOJ record and updated nightly.`,
     url: pageUrl,
   },
 };
@@ -42,15 +42,15 @@ const faqs = [
   },
   {
     q: "Does this tracker mean Bitcoin is illegal in Texas?",
-    a: "No — the opposite. Bitcoin is legal to buy, sell, hold, and mine in Texas. These cases involve specific conduct the federal government prosecutes — unlicensed money transmission, laundering, fraud, darknet markets — in which cryptocurrency happened to be the rail. The Texas Bitcoin Law Timeline covers the affirmative legal framework.",
+    a: "No — the opposite. Bitcoin is legal to buy, sell, hold, and mine in Texas. These cases involve specific conduct the federal government prosecutes — unlicensed money transmission, laundering, fraud, darknet markets — including matters involving traditional money transmission. The Texas Bitcoin Law Timeline covers the affirmative legal framework.",
   },
   {
     q: "Where does the case data come from?",
-    a: `Every case is built from public U.S. Department of Justice press releases — public-domain government records — collected via the open-source project1960 pipeline and filtered to Texas's four federal districts. Each row links to its original DOJ release. The dataset regenerates nightly; this page was last built from data generated ${formatDate(trackerDerived.lastUpdated)}.`,
+    a: `Each record is built from public U.S. Department of Justice press releases — public-domain government records — collected via the open-source project1960 pipeline and filtered to Texas's four federal districts. Each row links to its original DOJ release. The dataset regenerates nightly; this page was last built from data generated ${formatDate(trackerDerived.lastUpdated)}.`,
   },
   {
-    q: "Which Texas federal district brings the most crypto cases?",
-    a: `As of the current dataset, the ${trackerDerived.busiestDistrict} leads with ${trackerDerived.busiestDistrictCount} of the ${trackerStats.case_count} tracked cases. All four Texas federal districts — Northern (Dallas), Southern (Houston), Eastern (Sherman/Plano), and Western (Austin/San Antonio) — appear in the dataset.`,
+    q: "Which district has the most tracked releases?",
+    a: `As of the current dataset, the ${trackerDerived.busiestDistrict} leads with ${trackerDerived.busiestDistrictCount} of the ${trackerStats.case_count} tracked releases. All four Texas federal districts — Northern (Dallas), Southern (Houston), Eastern (Sherman/Plano), and Western (Austin/San Antonio) — appear in the dataset.`,
   },
 ];
 
@@ -63,7 +63,7 @@ export default function CaseTrackerPage() {
     "@context": "https://schema.org",
     "@type": "Article",
     headline: "Texas Bitcoin Case Tracker",
-    description: `The living dataset of federal § 1960 and crypto prosecutions in Texas — ${trackerStats.case_count} cases from public DOJ press releases, updated nightly.`,
+    description: `The living dataset of federal § 1960 and crypto prosecutions in Texas — ${trackerStats.case_count} releases from public DOJ press releases, updated nightly.`,
     author: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     publisher: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     mainEntityOfPage: pageUrl,
@@ -75,7 +75,7 @@ export default function CaseTrackerPage() {
     "@context": "https://schema.org",
     "@type": "Dataset",
     name: "Texas Federal Crypto & § 1960 Prosecutions",
-    description: `Structured dataset of ${trackerStats.case_count} federal money-transmission and cryptocurrency prosecutions in Texas's four federal districts, extracted from public U.S. Department of Justice press releases: case title, date, district, statutes cited, themes, and forfeiture amounts.`,
+    description: `Structured dataset of ${trackerStats.case_count} announcements about federal money transmission and cryptocurrency in Texas's four federal districts, extracted from public U.S. Department of Justice press releases: case title, date, district, statutes cited, themes, and forfeiture amounts.`,
     url: pageUrl,
     license: "https://creativecommons.org/licenses/by-sa/4.0/",
     isAccessibleForFree: true,
@@ -157,7 +157,7 @@ export default function CaseTrackerPage() {
             The Texas Bitcoin Case Tracker
           </h1>
           <p className="mt-5 text-lg leading-relaxed text-muted">
-            Every federal money-transmission and crypto prosecution announced
+            DOJ releases on federal money transmission and cryptocurrency
             in Texas&apos;s four federal districts, extracted from the public
             DOJ record and rebuilt nightly. Where{" "}
             <Link
@@ -179,7 +179,7 @@ export default function CaseTrackerPage() {
           {[
             {
               value: String(trackerStats.case_count),
-              label: "Federal cases tracked",
+              label: "DOJ releases tracked",
             },
             {
               value: formatUsd(trackerStats.total_forfeitures_usd),
@@ -214,9 +214,7 @@ export default function CaseTrackerPage() {
             The short answer
           </p>
           <p className="mt-3 leading-relaxed">
-            Since {trackerDerived.earliestYear}, federal prosecutors across
-            Texas&apos;s four districts have announced {trackerStats.case_count}{" "}
-            cryptocurrency and money-transmission cases —{" "}
+            Since {trackerDerived.earliestYear}, the tracker has collected {trackerStats.case_count} DOJ releases across Texas&apos;s four districts about cryptocurrency or money transmission —{" "}
             {trackerDerived.unlicensedCount} of them tagged for unlicensed money
             transmission, the § 1960 offense at the center of this page. The{" "}
             {trackerDerived.busiestDistrict} carries the most, and every case
@@ -255,7 +253,7 @@ export default function CaseTrackerPage() {
         {/* The tracker */}
         <section className="mt-10" aria-label="Case tracker">
           <h2 className="mb-6 font-display text-2xl font-semibold tracking-tight sm:text-3xl">
-            The tracked cases
+            The tracked releases
           </h2>
           <CaseTracker cases={trackedCasesWithSlug} />
           <p className="mt-4 text-xs leading-relaxed text-muted-2">

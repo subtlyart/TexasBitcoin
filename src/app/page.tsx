@@ -99,6 +99,12 @@ export default function Home() {
       </section>
 
       {/* The layered thesis */}
+      <section aria-labelledby="latest-updates" className="mx-auto max-w-6xl space-y-3 px-5 py-10">
+        <h2 id="latest-updates" className="font-display text-2xl">Latest updates</h2>
+        <p><time dateTime="2026-11-30">November 30</time> · <Link className="underline" href="/zcash-privacy-coins-texas">A proposed Dallas Zcash listing</Link> brings privacy coins into the Texas exchange debate.</p>
+        <p><time dateTime="2026-11-29">November 29</time> · <Link className="underline" href="/texas-crypto-enforcement-report">The enforcement ledger</Link> now covers DOJ announcements through November 24.</p>
+      </section>
+
       <section id="coverage" className="scroll-mt-20 border-b border-border bg-surface">
         <div className="mx-auto max-w-6xl px-5 py-20">
         <div className="max-w-2xl">
@@ -305,11 +311,10 @@ export default function Home() {
               Community
             </p>
             <h2 className="mt-3 font-display text-2xl font-semibold tracking-tight transition-colors group-hover:text-accent-soft sm:text-3xl">
-              Every Texas Bitcoin meetup &amp; conference
+              Bitcoin meetups and conferences across Texas
             </h2>
             <p className="mt-2 max-w-xl text-muted">
-              A free, open directory across Austin, Dallas–Fort Worth, Houston,
-              and San Antonio — linked straight to the organizer, no login wall.
+              Find verified groups by region, check organizer links, or submit a local meetup.
               Come say howdy in person.
             </p>
           </div>

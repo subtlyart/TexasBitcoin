@@ -29,12 +29,14 @@ export type DatasetRecord = {
   themes: string[];
   doj_url: string;
   page_url: string;
+  crypto_mention: string;
 };
 
 export function datasetRecords(): DatasetRecord[] {
   return trackedCasesWithSlug
     .map((c) => ({
       id: c.id,
+      crypto_mention: [c.title, c.summary].join(" ").match(/\b(bitcoins?|cryptocurrenc(?:y|ies)|ether(?:eum)?|tether|USDT|stablecoins?|monero|litecoin)\b/i)?.[0] ?? "",
       title: c.title,
       date: c.date,
       district: c.district,
@@ -71,6 +73,7 @@ export function datasetJson() {
       "themes",
       "doj_url",
       "page_url",
+      "crypto_mention",
     ],
     records: datasetRecords(),
   };
@@ -94,6 +97,7 @@ export function datasetCsv(): string {
     "themes",
     "doj_url",
     "page_url",
+    "crypto_mention",
   ];
   const rows = datasetRecords().map((r) =>
     [
@@ -106,6 +110,7 @@ export function datasetCsv(): string {
       r.themes.join("; "),
       r.doj_url,
       r.page_url,
+      r.crypto_mention,
     ]
       .map(csvCell)
       .join(","),

@@ -1,3 +1,4 @@
+import { ReserveStatus } from "@/components/reserve-status";
 import { jsonLd } from "@/lib/json-ld";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -363,6 +364,7 @@ export default function ReservePage() {
         </header>
 
         {/* Living ledger: src/data/reserve-ledger.json */}
+        <ReserveStatus />
         <ReserveLedger />
 
         {/* Direct Answer — self-contained, extractable */}

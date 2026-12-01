@@ -1,3 +1,4 @@
+import { ReserveStatus } from "@/components/reserve-status";
 import { jsonLd } from "@/lib/json-ld";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -189,6 +190,7 @@ export default function ReserveReportPage() {
             {REPORT_LAST_VERIFIED}
           </p>
         </header>
+        <ReserveStatus />
 
         {/* Direct Answer — self-contained, extractable */}
         <div className="mt-8 rounded-xl border border-accent/30 bg-surface p-6">
