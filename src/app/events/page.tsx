@@ -56,6 +56,7 @@ export default function EventsPage() {
   const regionLinks = [
     ...cities.map((city) => ({
       label: city.name,
+      count: meetups.filter((group) => group.metro === city.metro).length,
       href: meetups.some((meetup) => meetup.metro === city.metro)
         ? `#${city.slug}`
         : cityPath(city),
@@ -63,7 +64,7 @@ export default function EventsPage() {
     ...METROS.filter((metro) =>
       !cities.some((city) => city.metro === metro) &&
       meetups.some((meetup) => meetup.metro === metro),
-    ).map((metro) => ({ label: metro, href: `#${regionAnchor(metro)}` })),
+    ).map((metro) => ({ label: metro, count: meetups.filter((group) => group.metro === metro).length, href: `#${regionAnchor(metro)}` })),
   ];
 
   // ItemList JSON-LD (names + links only — no unverified dates, which would
@@ -108,14 +109,15 @@ export default function EventsPage() {
           <p className="mt-3 text-sm text-muted-2">Last verified {LAST_VERIFIED}</p>
           <nav aria-label="Browse by region" className="mt-6">
             <ul className="flex flex-wrap gap-2 text-sm">
-              {regionLinks.map(({ href, label }) => (
+              {regionLinks.map(({ href, label, count }) => (
                 <li key={href}>
                   <Link
                     href={href}
                     className="inline-flex rounded-full border border-border bg-surface px-3.5 py-2 font-medium text-foreground transition-colors hover:border-accent/50 hover:text-accent-soft"
                   >
-                    {label}
+                    {label} · {count} verified {count === 1 ? "group" : "groups"}
                   </Link>
+                  {count === 0 && <Link className="ml-2 underline" href="/events/submit" aria-label={`Submit a meetup in ${label}`}>Submit a meetup</Link>}
                 </li>
               ))}
             </ul>

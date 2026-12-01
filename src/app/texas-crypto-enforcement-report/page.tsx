@@ -18,16 +18,16 @@ import { GlossaryProse } from "@/components/glossary-prose";
 const pageUrl = `${site.url}/texas-crypto-enforcement-report`;
 
 export const metadata: Metadata = {
-  title: "The Enforcement Ledger: Crypto Prosecutions in Texas",
-  description: `What ${r.caseCount} DOJ cases say about federal crypto enforcement in Texas: the acceleration from ${r.firstYear} to a ${r.peakYear.year} peak of ${r.peakYear.cases} announced cases, ${formatUsd(r.totalForfeituresUsd)} in announced forfeitures, the money-laundering and unlicensed-transmission core, and which of the four federal districts carries the docket. Computed from the case tracker's dataset on every refresh.`,
+  title: "The Enforcement Ledger: Texas Money Transmission and Cryptocurrency Announcements",
+  description: `What ${r.caseCount} DOJ releases show about money transmission and cryptocurrency matters in Texas: the acceleration from ${r.firstYear} to a ${r.peakYear.year} peak of ${r.peakYear.cases} announcements, ${formatUsd(r.totalForfeituresUsd)} in announced forfeitures, the money-laundering and unlicensed-transmission core, and which of the four federal districts carries the docket. Computed from the case tracker's dataset on every refresh.`,
   alternates: { canonical: pageUrl },
   openGraph: {
-    images: ogImages("The Enforcement Ledger: Crypto Prosecutions in Texas", {
+    images: ogImages("The Enforcement Ledger: Texas Money Transmission and Cryptocurrency Announcements", {
       kicker: "Enforcement",
-      stat: `${r.caseCount} DOJ Cases`,
+      stat: `${r.caseCount} DOJ Releases`,
     }),
     type: "article",
-    title: "The Enforcement Ledger: Crypto Prosecutions in Texas",
+    title: "The Enforcement Ledger: Texas Money Transmission and Cryptocurrency Announcements",
     description:
       "The narrative layer on the Texas § 1960 case tracker: the acceleration, the forfeiture spikes, the charge mix, and the district map - every number computed from the dataset at build time.",
     url: pageUrl,
@@ -37,23 +37,23 @@ export const metadata: Metadata = {
 // FAQ - rendered on-page and mirrored 1:1 in FAQPage JSON-LD (never schema-only).
 const faqs = [
   {
-    q: "How many crypto prosecutions have there been in Texas?",
-    a: `The tracker holds ${r.caseCount} Department of Justice press releases announcing cryptocurrency-related federal cases across Texas's four federal districts, from ${r.firstYear} through the present, with ${formatUsd(r.totalForfeituresUsd)} in announced forfeitures. The count reflects DOJ announcements - charges, convictions, sentences, and seizures - not a docket census.`,
+    q: "How many DOJ releases does the tracker cover?",
+    a: `The tracker holds ${r.caseCount} Department of Justice press releases covering money transmission or cryptocurrency matters across Texas's four federal districts, from ${r.firstYear} through the present, with ${formatUsd(r.totalForfeituresUsd)} in announced forfeitures. The count reflects DOJ announcements - charges, convictions, sentences, and seizures - not a docket census.`,
   },
   {
-    q: "Is federal crypto enforcement in Texas increasing?",
-    a: `Yes, steadily. Announced cases climbed from ${r.years[0].cases} in ${r.firstYear} to ${r.peakYear.cases} in ${r.peakYear.year}, the busiest completed year in the dataset${r.currentYear ? `, and ${r.currentYear.year} had already logged ${r.currentYear.cases} announcements by the dataset's latest refresh` : ""}. The growth tracks the asset class itself: more users, more value, more fraud targeting both - and more prosecutions following.`,
+    q: "How has announcement volume changed?",
+    a: `Tracked announcements climbed from ${r.years[0].cases} in ${r.firstYear} to ${r.peakYear.cases} in ${r.peakYear.year}, the busiest completed year in the dataset${r.currentYear ? `, and ${r.currentYear.year} had already logged ${r.currentYear.cases} announcements by the dataset's latest refresh` : ""}.`,
   },
   {
     q: "What is 18 U.S.C. § 1960?",
     a: "Section 1960 is the federal statute criminalizing operation of an unlicensed money transmitting business. It is a registration offense - no fraud or victim loss is required - which is why it functions as federal prosecutors' workhorse charge against unregistered crypto exchangers, from industrial laundering operations to individual peer-to-peer traders.",
   },
   {
-    q: "Which Texas federal district prosecutes the most crypto cases?",
-    a: `The ${r.districts[0].district} leads the dataset with ${r.districts[0].count} announced cases, followed by the ${r.districts[1].district} with ${r.districts[1].count}. All four Texas districts are active; the Dallas-Fort Worth and Houston metros anchor the docket, matching where the state's population, money flows, and field offices concentrate.`,
+    q: "Which district has the most tracked announcements?",
+    a: `The ${r.districts[0].district} leads the dataset with ${r.districts[0].count} announcements, followed by the ${r.districts[1].district} with ${r.districts[1].count}. All four Texas districts are active; the Dallas-Fort Worth and Houston metros anchor the docket, matching where the state's population, money flows, and field offices concentrate.`,
   },
   {
-    q: "What are the biggest crypto forfeitures in Texas?",
+    q: "What are the largest forfeitures in the tracker?",
     a: `The largest announced forfeiture in the dataset is ${formatUsd(r.largestCase.forfeitureUsd)} (${r.largestCase.district}, ${r.largestCase.date ? r.largestCase.date.slice(0, 4) : ""}). Forfeiture totals are lumpy: a single landmark case can dominate a year, which is why the report reads case counts as the trend line and forfeitures as spikes.`,
   },
 ];
@@ -68,7 +68,7 @@ function C({ n }: { n: number }) {
   );
 }
 
-// Build-time SVG: announced cases per year. Pure geometry from the dataset -
+// Build-time SVG: announcements per year. Pure geometry from the dataset -
 // no client JS. Theme-aware via CSS variables.
 function CasesPerYearChart() {
   const W = 720;
@@ -88,7 +88,7 @@ function CasesPerYearChart() {
       <svg
         viewBox={`0 0 ${W} ${H}`}
         role="img"
-        aria-label={`Bar chart of announced crypto cases in Texas per year, ${r.firstYear} to ${nowYear}, rising from ${r.years[0].cases} to a peak of ${r.peakYear.cases} in ${r.peakYear.year}.`}
+        aria-label={`Bar chart of tracked DOJ announcements in Texas per year, ${r.firstYear} to ${nowYear}, rising from ${r.years[0].cases} to a peak of ${r.peakYear.cases} in ${r.peakYear.year}.`}
         className="min-w-[560px]"
       >
         {[0.25, 0.5, 0.75, 1].map((f) => {
@@ -154,7 +154,7 @@ function CasesPerYearChart() {
         })}
       </svg>
       <figcaption className="mt-3 text-xs text-muted-2">
-        DOJ-announced cryptocurrency cases in Texas per year, {r.firstYear}
+        Tracked DOJ announcements in Texas per year, {r.firstYear}
         &ndash;{nowYear}. The {nowYear} bar is a partial year (dataset
         refreshed {formatDate(r.generatedAt)}). Announcement dates, not filing
         dates. Source: the {site.name} case tracker dataset.
@@ -340,8 +340,8 @@ export default function EnforcementReportPage() {
   const articleJsonLd = {
     "@context": "https://schema.org",
     "@type": "Article",
-    headline: "The Enforcement Ledger: Crypto Prosecutions in Texas",
-    description: `What ${r.caseCount} DOJ cases say about federal crypto enforcement in Texas - the acceleration, the forfeiture spikes, the charge mix, and the district map.`,
+    headline: "The Enforcement Ledger: Texas Money Transmission and Cryptocurrency Announcements",
+    description: `What ${r.caseCount} DOJ releases show about money transmission and cryptocurrency matters in Texas - the acceleration, the forfeiture spikes, the charge mix, and the district map.`,
     author: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     publisher: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     mainEntityOfPage: pageUrl,
@@ -414,8 +414,7 @@ export default function EnforcementReportPage() {
             Analysis · The money law
           </p>
           <h1 className="mt-3 font-display text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl">
-            The Enforcement Ledger: What {r.caseCount} Cases Say About Crypto
-            Prosecutions in Texas
+            The Enforcement Ledger: {r.caseCount} Texas Money Transmission and Cryptocurrency Announcements
           </h1>
           <p className="mt-5 text-lg leading-relaxed text-muted">
             <Link href="/texas-bitcoin-case-tracker">The case tracker</Link>{" "}
@@ -435,7 +434,7 @@ export default function EnforcementReportPage() {
         {/* At a glance - scannable headline figures, all computed at build time */}
         <dl className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
           {[
-            { value: String(r.caseCount), label: "DOJ cases tracked" },
+            { value: String(r.caseCount), label: "DOJ announcements tracked" },
             {
               value: formatUsd(r.totalForfeituresUsd),
               label: "Announced forfeitures",
@@ -466,8 +465,7 @@ export default function EnforcementReportPage() {
             The short answer
           </p>
           <p className="mt-3 leading-relaxed">
-            Federal crypto enforcement in Texas is growing, professionalized,
-            and concentrated: {r.caseCount} DOJ-announced cases since{" "}
+            The tracker includes {r.caseCount} DOJ announcements since{" "}
             {r.firstYear} across all four Texas federal districts, rising from{" "}
             {r.years[0].cases} announcements in {r.firstYear} to{" "}
             {r.peakYear.cases} in {r.peakYear.year}, with{" "}
@@ -485,9 +483,9 @@ export default function EnforcementReportPage() {
           </p>
           <ul className="mt-3 space-y-2.5 text-sm leading-relaxed text-muted">
             <li>
-              The {r.caseCount} tracked cases span {r.firstYear}&ndash;{nowYear};{" "}
+              The {r.caseCount} tracked releases span {r.firstYear}&ndash;{nowYear};{" "}
               {r.peakYear.year} is the busiest completed year with{" "}
-              {r.peakYear.cases} announced cases
+              {r.peakYear.cases} announcements
               {r.currentYear
                 ? `; ${r.currentYear.year} had logged ${r.currentYear.cases} by ${formatDate(r.generatedAt)}`
                 : ""}
@@ -523,20 +521,9 @@ export default function EnforcementReportPage() {
         </section>
 
         <GlossaryProse className="prose-tx mt-12">
-          <h2>Is federal crypto enforcement in Texas increasing?</h2>
+          <h2>How has announcement volume changed?</h2>
           <p>
-            Unambiguously. The dataset opens in {r.firstYear} with{" "}
-            {r.years[0].cases} announced cases - the Silk Road era, when a
-            crypto prosecution was still an exotic event - and climbs nearly
-            every year since, reaching {r.peakYear.cases} announcements in{" "}
-            {r.peakYear.year}.
-            {r.currentYear &&
-              ` The current year is tracking the same curve: ${r.currentYear.cases} announcements by ${formatDate(r.generatedAt)}, with a third of the calendar left.`}{" "}
-            The growth is not a crackdown story so much as a maturation story:
-            enforcement volume tracks the asset class&apos;s own growth in
-            users, value, and - inevitably - the fraud that targets both. A
-            bigger, more legitimate crypto economy produces more cases the
-            same way a bigger banking system does.<C n={1} />
+            The tracker includes {r.years[0].cases} releases in {r.firstYear}. Its busiest completed year was {r.peakYear.year}, with {r.peakYear.cases} releases. Coverage and agency publication practices affect these counts.<C n={1} />
           </p>
 
           <h2>What do prosecutors actually charge?</h2>
@@ -547,7 +534,7 @@ export default function EnforcementReportPage() {
             cases) - the latter being 18 U.S.C. § 1960, the registration
             offense this tracker is named for. The pattern matters for how
             Texans should read the docket: the federal government&apos;s
-            crypto caseload is mostly about the <em>movement</em> of money -
+            tracked record is mostly about the <em>movement</em> of money -
             who transmits it, whether they registered, what predicate crime
             the funds trace to - rather than about the asset itself. Wire
             fraud, darknet drug trafficking, and cryptocurrency-investment
@@ -635,18 +622,11 @@ export default function EnforcementReportPage() {
 
           <h2>What this dataset is - and is not</h2>
           <p>
-            The honest counterweight, stated plainly. The unit of count here
-            is a <strong>DOJ press release</strong>, not a docket entry:
-            announcement dates rather than filing dates, prosecutor-written
-            summaries rather than court findings, and forfeitures as
-            announced rather than as ultimately collected. Quiet cases that
-            never earn a release are invisible to it; splashy ones can appear
-            twice when two offices cross-post (the tracker de-duplicates
-            these).<C n={1} /> It is, deliberately, a measure of what federal
-            prosecutors <em>choose to say</em> about crypto enforcement in
-            Texas - which is itself a signal worth tracking, and precisely
-            why every number on this page recomputes from the dataset on each
-            refresh instead of freezing into prose. It is also federal only:
+            Each row represents a DOJ announcement. Several announcements can describe stages of one prosecution.
+            The <a href="/texas-bitcoin-case-tracker/dataset.json">downloadable records</a> reproduce the totals:
+            count the rows and sum their forfeiture_usd values. Amounts describe what prosecutors announced
+            and may overlap across releases. The crypto_mention field identifies an explicit currency term
+            in the title or summary. Blank values require source review.<C n={1} /> It is also federal only:
             the state&apos;s own chief lawyer has a separate, and much
             thinner, record on{" "}
             <Link href="/texas-attorney-general-bitcoin">

@@ -1,3 +1,4 @@
+import { ReserveStatus } from "@/components/reserve-status";
 import { jsonLd } from "@/lib/json-ld";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -167,7 +168,7 @@ function CustodyMandateFigure() {
 function CustodyWindowFigure() {
   return (
     <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
-<svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 260" role="img" aria-label="The procurement window, day by day: posted May 7, closed July 10, late-August target, and where September 1 falls">
+<svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 260" role="img" aria-label="The procurement window, day by day: posted May 7, closed July 10, late-August target, and the September 19 checkpoint">
 <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">THE WINDOW, DAY BY DAY · RFP 908-26-1778WS AGAINST ITS OWN CALENDAR</text>
 <rect x="86.5" y="106" width="219.2" height="24" rx="4" fill="var(--star)" fillOpacity="0.22"/>
 <rect x="435.8" y="106" width="47.9" height="24" rx="4" fill="var(--accent)" fillOpacity="0.28"/>
@@ -209,7 +210,7 @@ function CustodyWindowFigure() {
 <text x="459.8" y="68" fontSize="10" textAnchor="middle" fill="var(--muted-2)">late August</text>
 <line x1="548.7" x2="548.7" y1="132" y2="140" stroke="var(--muted-2)"/>
 <circle cx="548.7" cy="118" r="5" fill="#c98a4e" stroke="var(--surface)" strokeWidth="2"/>
-<text x="556.7" y="176" fontSize="12" fontWeight="600" textAnchor="start" fill="var(--foreground)" fontFamily="var(--font-display)">Today</text>
+<text x="556.7" y="176" fontSize="12" fontWeight="600" textAnchor="start" fill="var(--foreground)" fontFamily="var(--font-display)">September checkpoint</text>
 <text x="556.7" y="190" fontSize="10" textAnchor="start" fill="var(--muted-2)">Sept 19 · 71 days since close</text>
 <line x1="548.7" x2="744" y1="118" y2="118" stroke="var(--accent)" strokeWidth="2" strokeDasharray="4 4"/>
 <text x="740.0" y="96" fontSize="10.5" textAnchor="end" fill="var(--muted)">once signed: +60 days to convert,</text>
@@ -402,6 +403,7 @@ export default function CustodyPage() {
             {CUSTODY_LAST_VERIFIED}
           </p>
         </header>
+        <ReserveStatus />
 
         {/* Direct Answer — self-contained, extractable */}
         <div className="mt-8 rounded-xl border border-accent/30 bg-surface p-6">
