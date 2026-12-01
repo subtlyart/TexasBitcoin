@@ -27,8 +27,12 @@ export interface Conference {
   name: string;
   location: string;
   category: "Conference";
-  status: "confirmed" | "window" | "past";
-  cadence: string;
+  start_date: string | null;
+  end_date: string | null;
+  edition_year: number;
+  next_edition_status: "confirmed" | "completed_awaiting_next" | "tba";
+  announced_window?: string;
+  metro: Metro | null;
   url: string;
   blurb: string;
   source_url: string;
@@ -48,3 +52,14 @@ export const formatVerified = label;
 
 export const meetups: Meetup[] = (data.meetups as Meetup[]).map((m) => ({ ...m, bitcoinOnly: m.bitcoin_only }));
 export const conferences = data.conferences as Conference[];
+
+export function conferenceLabel(event: Conference, today = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Chicago", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date())) {
+  if (event.next_edition_status === "completed_awaiting_next" || (event.end_date && event.end_date < today)) {
+    return `${event.edition_year} Edition Held — Check Organizer for ${event.edition_year + 1} Dates`;
+  }
+  if (event.next_edition_status === "confirmed" && event.start_date && event.end_date) {
+    const dates = new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeZone: "UTC" });
+    return dates.formatRange(new Date(event.start_date), new Date(event.end_date));
+  }
+  return `${event.announced_window ?? event.edition_year} · Check organizer for dates`;
+}

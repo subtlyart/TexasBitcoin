@@ -8,7 +8,7 @@ import { ogImages } from "@/lib/og";
 import { LoneStar } from "@/components/lone-star";
 import { MerchantQuickstart } from "@/components/merchant-quickstart";
 import { cities, cityBySlug, cityPath, meetupsForCity } from "@/lib/cities";
-import { LAST_VERIFIED } from "@/lib/events";
+import { LAST_VERIFIED, conferences, conferenceLabel } from "@/lib/events";
 import { formatIsoDate } from "@/lib/money-law";
 import { districtBySlug } from "@/lib/case-tracker";
 
@@ -41,6 +41,7 @@ export default async function CityHubPage({ params }: Params) {
   const city = cityBySlug((await params).city);
   if (!city) notFound();
   const groups = meetupsForCity(city);
+  const localConferences = conferences.filter((c) => city.metro && c.metro === city.metro);
   const district = districtBySlug(city.district_slug);
   const url = `${site.url}${cityPath(city)}`;
 
@@ -156,6 +157,12 @@ export default async function CityHubPage({ params }: Params) {
         </ul>
       </section>
 
+      {localConferences.length > 0 && <section className="mx-auto max-w-6xl px-5 pb-12">
+        <h2 className="font-display text-xl font-semibold">Conferences in the region</h2>
+        <ul className="mt-3 space-y-2">{localConferences.map((c) => <li key={c.url}>
+          <a href={c.url} className={linkCls}>{c.name}</a> · {c.location} · {conferenceLabel(c)}
+        </li>)}</ul>
+      </section>}
       <div className="mx-auto max-w-6xl px-5 pb-12">
         <MerchantQuickstart />
       </div>

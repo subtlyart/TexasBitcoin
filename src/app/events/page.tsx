@@ -12,7 +12,7 @@ import {
   LAST_VERIFIED,
   formatVerified,
   type Meetup,
-  type Conference,
+  conferenceLabel,
 } from "@/lib/events";
 import { cities, cityPath } from "@/lib/cities";
 
@@ -44,11 +44,6 @@ const organizerLinkLabel: Record<Meetup["platform"], string> = {
   Web: "Organizer website",
 };
 
-const conferenceStatus: Record<Conference["status"], string> = {
-  confirmed: "Confirmed dates",
-  window: "Announced window",
-  past: "Past edition",
-};
 
 const regionAnchor = (region: string) => region.toLowerCase().replaceAll(" ", "-");
 
@@ -221,7 +216,7 @@ export default function EventsPage() {
                       {conference.name}
                     </h3>
                     <p className="mt-1 text-sm text-muted">
-                      {conferenceStatus[conference.status]} · {conference.cadence} · {conference.location}
+                      {conferenceLabel(conference)} · {conference.location}
                     </p>
                     <p className="mt-1 text-sm text-muted-2">{conference.blurb}</p>
                   </div>

@@ -123,45 +123,58 @@
       "name": "Mining Disrupt",
       "location": "Irving, TX",
       "category": "Conference",
-      "cadence": "March 22–24, 2027",
-      "status": "confirmed",
       "blurb": "Bitcoin mining conference and expo at the Irving Convention Center at Las Colinas.",
       "url": "https://miningdisrupt.com/bitcoin-mining-conference",
       "source_url": "https://miningdisrupt.com/bitcoin-mining-conference",
-      "last_verified": "2026-11-30"
+      "last_verified": "2026-11-30",
+      "start_date": "2027-03-22",
+      "end_date": "2027-03-24",
+      "edition_year": 2027,
+      "next_edition_status": "confirmed",
+      "metro": "Dallas–Fort Worth"
     },
     {
       "name": "BitBlockBoom",
       "location": "Fort Worth, TX",
       "category": "Conference",
-      "cadence": "April 1–4, 2027",
       "blurb": "One of Texas's longest-running Bitcoin-only conferences, with workshops, speakers, and socials.",
       "url": "https://www.bitblockboom.com/ticket",
       "source_url": "https://www.bitblockboom.com/ticket",
       "last_verified": "2026-11-30",
-      "status": "confirmed"
+      "start_date": "2027-04-01",
+      "end_date": "2027-04-04",
+      "edition_year": 2027,
+      "next_edition_status": "confirmed",
+      "metro": "Dallas–Fort Worth"
     },
     {
       "name": "BitBlockMine",
       "location": "Check organizer for venue",
       "category": "Conference",
-      "cadence": "Fall 2027 window",
-      "status": "window",
       "blurb": "Bitcoin mining conference. Exact dates and venue are pending.",
       "url": "https://www.bitblockmine.com/",
       "source_url": "https://www.bitblockmine.com/",
-      "last_verified": "2026-11-30"
+      "last_verified": "2026-11-30",
+      "start_date": null,
+      "end_date": null,
+      "edition_year": 2027,
+      "next_edition_status": "tba",
+      "metro": null,
+      "announced_window": "Fall 2027 window"
     },
     {
       "name": "North American Blockchain Summit (NABS)",
       "location": "Arlington, TX",
       "category": "Conference",
-      "cadence": "Held November 18–19, 2026",
       "blurb": "The Digital Infrastructure Network summit covered energy, AI, digital assets, and Bitcoin. Check the organizer for the next edition.",
       "url": "https://www.northamericanblockchainsummit.com/",
       "source_url": "https://www.northamericanblockchainsummit.com/",
       "last_verified": "2026-11-30",
-      "status": "past"
+      "start_date": "2026-11-18",
+      "end_date": "2026-11-19",
+      "edition_year": 2026,
+      "next_edition_status": "completed_awaiting_next",
+      "metro": "Dallas–Fort Worth"
     }
   ]
 }

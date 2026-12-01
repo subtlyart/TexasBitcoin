@@ -1,3 +1,5 @@
+import { watchUpdated } from "@/lib/reserve-ledger";
+import { formatIsoDate } from "@/lib/money-law";
 import { ReserveStatus } from "@/components/reserve-status";
 import { jsonLd } from "@/lib/json-ld";
 import type { Metadata } from "next";
@@ -9,7 +11,6 @@ import { ReadingRail } from "@/components/reading-rail";
 import { CiteLine } from "@/components/cite-line";
 import { SourcePacket } from "@/components/source-packet";
 import {
-  RESERVE_LAST_VERIFIED,
   reserveSources,
   reserveTimeline,
 } from "@/lib/reserve";
@@ -291,7 +292,7 @@ export default function ReservePage() {
     publisher: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     mainEntityOfPage: pageUrl,
     datePublished: "2026-08-09",
-    dateModified: "2026-11-23",
+    dateModified: watchUpdated,
   };
 
   const faqJsonLd = {
@@ -354,11 +355,11 @@ export default function ReservePage() {
           </p>
           <p className="mt-4 text-sm text-muted-2">
             By {site.name} · Published August 9, 2026 · Updated{" "}
-            {RESERVE_LAST_VERIFIED}
+            {formatIsoDate(watchUpdated)}
           </p>
           <CiteLine
             title="The Texas Strategic Bitcoin Reserve"
-            updated={RESERVE_LAST_VERIFIED}
+            updated={formatIsoDate(watchUpdated)}
             url={pageUrl}
           />
         </header>

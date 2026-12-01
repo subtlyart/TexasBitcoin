@@ -1,3 +1,4 @@
+import { watchUpdated } from "@/lib/reserve-ledger";
 import type { MetadataRoute } from "next";
 import { site } from "@/lib/site";
 import { DISTRICTS, trackerDerived } from "@/lib/case-tracker";
@@ -17,7 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/history-of-bitcoin-in-texas", priority: 0.9, changeFrequency: "monthly" as const, lastMod: "2026-11-30" },
     { path: "/bitcoin-mining-map-texas", priority: 0.9, changeFrequency: "monthly" as const, lastMod: "2026-08-30" },
     { path: "/texas-bitcoin-law-timeline", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-11-30" },
-    { path: "/texas-strategic-bitcoin-reserve", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-11-30" },
+    { path: "/texas-strategic-bitcoin-reserve", priority: 0.8, changeFrequency: "monthly" as const, lastMod: watchUpdated },
     { path: "/texas-bitcoin-reserve-game-theory", priority: 0.7, changeFrequency: "monthly" as const, lastMod: "2026-10-22" },
     { path: "/who-holds-the-texas-bitcoin-reserve", priority: 0.8, changeFrequency: "weekly" as const, lastMod: "2026-11-30" },
     { path: "/texas-bitcoin-reserve-report", priority: 0.7, changeFrequency: "weekly" as const, lastMod: "2026-11-30" },
@@ -47,7 +48,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/texas-state-securities-board-bitcoin", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-09-30" },
     { path: "/texas-public-utility-commission-bitcoin", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-09-30" },
     { path: "/texas-department-of-banking-bitcoin", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-10-26" },
-    { path: "/texas-comptroller-bitcoin", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-11-30" },
+    { path: "/texas-comptroller-bitcoin", priority: 0.8, changeFrequency: "monthly" as const, lastMod: watchUpdated },
     { path: "/ercot-bitcoin", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-09-30" },
     { path: "/riot-platforms-bitcoin", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-09-30" },
     { path: "/mara-holdings-bitcoin", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-09-30" },
@@ -127,5 +128,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }));
 
-  return [...staticEntries, ...districtEntries, ...caseEntries, ...cityEntries];
+  const flyers = cityEntries.map((entry) => ({ ...entry, url: entry.url + "/flyer" }));
+  return [...staticEntries, ...districtEntries, ...caseEntries, ...cityEntries, ...flyers, { url: site.url + "/sources" }];
 }

@@ -49,6 +49,14 @@ const nextConfig: NextConfig = {
     remotePatterns: [],
     dangerouslyAllowSVG: false,
   },
+  async redirects() {
+    return ["", "/flyer"].map((suffix) => ({
+      source: `/events/dfw${suffix}`, destination: `/events/dallas-fort-worth${suffix}`, permanent: true,
+    }));
+  },
+  async rewrites() {
+    return [{ source: "/sources", destination: "/sources.html" }];
+  },
   async headers() {
     return [{ source: "/(.*)", headers: securityHeaders }];
   },

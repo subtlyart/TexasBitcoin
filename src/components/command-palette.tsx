@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Search, X } from "lucide-react";
-import { siteIndex, type SiteIndexEntry } from "@/lib/site-index";
+import type { SiteIndexEntry } from "@/lib/site-index";
 
 const WINGS = [
   "All",
@@ -67,6 +67,21 @@ export function CommandPalette() {
     }
   }, [open]);
 
+  const [siteIndex, setSiteIndex] = useState<SiteIndexEntry[]>([]);
+  const [indexError, setIndexError] = useState(false);
+  useEffect(() => {
+    if (!open || siteIndex.length) return;
+    const controller = new AbortController();
+    fetch("/search-index.json", { signal: controller.signal })
+      .then((res) => {
+        if (!res.ok) throw new Error("Search index unavailable");
+        return res.json();
+      })
+      .then(setSiteIndex)
+      .catch(() => { if (!controller.signal.aborted) setIndexError(true); });
+    return () => controller.abort();
+  }, [open, siteIndex.length]);
+
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
     const pool =
@@ -80,11 +95,12 @@ export function CommandPalette() {
         return hay.includes(q);
       })
       .slice(0, 14);
-  }, [query, wingFilter]);
+  }, [query, wingFilter, siteIndex]);
 
   function navigate(entry: SiteIndexEntry) {
     setOpen(false);
-    router.push(entry.href);
+    if (entry.href === "/sources") window.location.assign(entry.href);
+    else router.push(entry.href);
   }
 
   function onInputKeyDown(e: React.KeyboardEvent<HTMLInputElement>) {
@@ -174,7 +190,7 @@ export function CommandPalette() {
             <div className="max-h-80 overflow-y-auto p-1.5">
               {results.length === 0 ? (
                 <p className="px-3 py-6 text-center text-sm text-muted">
-                  No matching pages.
+                  {siteIndex.length ? "No matching pages." : indexError ? "Search unavailable. Reopen the index to retry." : "Loading index…"}
                 </p>
               ) : (
                 results.map((item, idx) => (

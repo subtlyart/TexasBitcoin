@@ -30,6 +30,7 @@ const isHttpsUrl = (v) => {
 const nonEmpty = (v) => typeof v === "string" && v.trim().length > 0;
 
 const SCHEMAS = [
+  { file: "src/data/reserve-ledger.json", list: "funds", pick: (d) => [d.funds], key: "source_url", required: ["source_url", "last_verified"], urls: ["source_url"], dates: ["last_verified"] },
   {
     file: "src/data/money-law.json",
     list: "milestones",
@@ -146,8 +147,18 @@ const SCHEMAS = [
     file: "src/data/events.json",
     list: "conferences",
     key: "name",
-    required: ["name", "location", "category", "status", "cadence", "blurb", "url", "source_url", "last_verified"],
-    enums: { category: ["Conference"], status: ["confirmed", "window", "past"] },
+    check: (rows) => rows.flatMap((c) => {
+      const issues = [];
+      if (!Number.isInteger(c.edition_year)) issues.push("invalid edition_year");
+      if (c.start_date !== null || c.end_date !== null || c.next_edition_status === "confirmed") {
+        if (!isIsoDate(c.start_date) || !isIsoDate(c.end_date) || c.start_date > c.end_date || Number(c.start_date?.slice(0, 4)) !== c.edition_year) issues.push("invalid edition dates");
+      }
+      if (c.end_date && c.end_date < texasToday && c.next_edition_status !== "completed_awaiting_next")
+        console.warn(`Review conference: ${c.name} ended ${c.end_date}; the site now shows the completed edition.`);
+      return issues.map((issue) => c.name + ": " + issue);
+    }),
+    required: ["name", "location", "category", "next_edition_status", "blurb", "url", "source_url", "last_verified"],
+    enums: { category: ["Conference"], next_edition_status: ["confirmed", "completed_awaiting_next", "tba"] },
     dates: ["last_verified"],
     urls: ["url", "source_url"],
   },
@@ -191,6 +202,7 @@ function checkHref(href) {
   return errs;
 }
 
+const texasToday = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Chicago", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
 const today = new Date().toISOString().slice(0, 10);
 
 const topChecked = new Set();
