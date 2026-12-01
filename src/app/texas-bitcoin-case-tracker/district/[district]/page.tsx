@@ -33,7 +33,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   if (!d) return {};
   const cases = casesForDistrict(d.name);
   const url = `${site.url}/texas-bitcoin-case-tracker/district/${d.slug}`;
-  const description = `All ${cases.length} federal § 1960 and cryptocurrency prosecutions tracked in the ${d.name} (${d.cities}), sourced to public DOJ releases.`;
+  const description = `${cases.length} tracked DOJ announcements on money transmission and cryptocurrency in the ${d.name} (${d.cities}), sourced to public DOJ releases.`;
   return {
     title: `${d.name} — Crypto & § 1960 Cases`,
     description,
@@ -101,15 +101,13 @@ export default async function DistrictPage({ params }: Params) {
             District docket · The money law
           </p>
           <h1 className="mt-3 font-display text-3xl font-semibold leading-[1.15] tracking-tight sm:text-4xl">
-            Crypto &amp; § 1960 Cases in the {d.name}
+            Money Transmission and Cryptocurrency Announcements in the {d.name}
           </h1>
           <p className="mt-5 leading-relaxed text-muted">
-            Every federal cryptocurrency and unlicensed-money-transmission
-            prosecution tracked in the {d.name} — the federal court serving{" "}
-            {d.cities}. {cases.length} case{cases.length === 1 ? "" : "s"}
+            The {d.name} serves {d.cities}. The tracker lists {cases.length} release{cases.length === 1 ? "" : "s"}
             {earliest ? ` since ${earliest}` : ""}
             {totalForfeiture > 0
-              ? `, with ${formatUsd(totalForfeiture)} in announced forfeitures`
+              ? `, with ${formatUsd(totalForfeiture)} in reviewed Texas forfeitures`
               : ""}
             , each sourced to its original DOJ release.
           </p>
@@ -157,7 +155,7 @@ export default async function DistrictPage({ params }: Params) {
           ))}
           {cases.length === 0 && (
             <p className="py-10 text-sm text-muted-2 italic">
-              No cases are currently tracked in this district.
+              No releases are currently tracked in this district.
             </p>
           )}
         </div>
@@ -167,7 +165,7 @@ export default async function DistrictPage({ params }: Params) {
             href="/texas-bitcoin-case-tracker"
             className="hover:text-accent-soft"
           >
-            ← All tracked cases
+            ← All tracked releases
           </Link>
           {DISTRICTS.filter((o) => o.slug !== d.slug).map((o) => (
             <Link

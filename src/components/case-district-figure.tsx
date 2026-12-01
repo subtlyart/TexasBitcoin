@@ -12,7 +12,7 @@ export function CaseDistrictFigure() {
   return (
     <EditorialGraphic
       id="case-district-counts"
-      title="Tracked cases by federal district"
+      title="Tracked releases by federal district"
       label="Dataset generated"
       date={formatDate(trackerDerived.lastUpdated)}
       caption={
@@ -21,7 +21,7 @@ export function CaseDistrictFigure() {
             <>Announcement dates span {trackerDerived.earliestYear} through {formatDate(trackerDerived.latestDate)}.{" "}</>
           )}
           Counts cover public DOJ releases for tracked § 1960 and
-          cryptocurrency-related cases in Texas. Each case is attributed to
+          cryptocurrency-related cases in Texas. Each release is attributed to
           the district named in the release. The bars share one scale.{" "}
           <a href="#how-is-this-tracker-built" className="text-[var(--graphic-pine)] underline underline-offset-2">Read the methodology</a>.
         </>
@@ -43,7 +43,7 @@ export function CaseDistrictFigure() {
               <div className="h-full bg-[var(--graphic-pine)]" style={{ width: `${count / scale * 100}%` }} />
             </div>
             <span className="col-start-2 row-start-1 text-right font-mono text-sm tabular-nums sm:col-start-3">
-              {count} {count === 1 ? "case" : "cases"}
+              {count} {count === 1 ? "release" : "releases"}
             </span>
           </li>
         ))}

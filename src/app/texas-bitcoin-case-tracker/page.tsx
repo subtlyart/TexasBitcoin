@@ -6,6 +6,8 @@ import { ogImages } from "@/lib/og";
 import {
   formatDate,
   formatUsd,
+  reviewedForfeitureSummary,
+  section1960Summary,
   trackedCases,
   trackedCasesWithSlug,
   trackerDerived,
@@ -20,7 +22,7 @@ const pageUrl = `${site.url}/texas-bitcoin-case-tracker`;
 
 export const metadata: Metadata = {
   title: "Texas Bitcoin Case Tracker — § 1960 Cases",
-  description: `DOJ releases on federal § 1960 and crypto matters in Texas's four federal districts — ${trackerStats.case_count} releases from public DOJ releases, updated nightly.`,
+  description: `DOJ releases on federal § 1960 and crypto matters in Texas's four federal districts — ${trackerStats.case_count} tracked announcements, updated nightly.`,
   alternates: { canonical: pageUrl },
   openGraph: {
     images: ogImages("Texas Bitcoin Case Tracker", {
@@ -38,7 +40,7 @@ export const metadata: Metadata = {
 const faqs = [
   {
     q: "What is 18 U.S.C. § 1960?",
-    a: "18 U.S.C. § 1960 is the federal statute criminalizing operation of an unlicensed money transmitting business. It is a registration offense: the crime is transmitting money without the required federal (FinCEN) registration or state license, independent of any fraud. Many crypto prosecutions in Texas include a § 1960 count alongside other charges.",
+    a: section1960Summary,
   },
   {
     q: "Does this tracker mean Bitcoin is illegal in Texas?",
@@ -183,11 +185,11 @@ export default function CaseTrackerPage() {
             },
             {
               value: formatUsd(trackerStats.total_forfeitures_usd),
-              label: "Announced forfeitures",
+              label: "Reviewed Texas forfeitures",
             },
             {
               value: String(trackerDerived.unlicensedCount),
-              label: "Unlicensed-transmission cases",
+              label: "Releases tagged for unlicensed transmission",
             },
             {
               value: String(trackerStats.districts_active),
@@ -214,12 +216,7 @@ export default function CaseTrackerPage() {
             The short answer
           </p>
           <p className="mt-3 leading-relaxed">
-            Since {trackerDerived.earliestYear}, the tracker has collected {trackerStats.case_count} DOJ releases across Texas&apos;s four districts about cryptocurrency or money transmission —{" "}
-            {trackerDerived.unlicensedCount} of them tagged for unlicensed money
-            transmission, the § 1960 offense at the center of this page. The{" "}
-            {trackerDerived.busiestDistrict} carries the most, and every case
-            below links straight to its original Department of Justice press
-            release.
+            Each row links to a DOJ announcement about money transmission or cryptocurrency in Texas. Several releases can cover the same proceeding. {reviewedForfeitureSummary} A reviewer checks the order, the Texas proceeding and any earlier announcement before counting an amount.
           </p>
         </div>
 
@@ -230,22 +227,18 @@ export default function CaseTrackerPage() {
           </p>
           <ul className="mt-3 space-y-2.5 text-sm leading-relaxed text-muted">
             <li>
-              Tracked cases span {trackerDerived.earliestYear} through{" "}
+              Announcement dates span {trackerDerived.earliestYear} through{" "}
               {formatDate(trackerDerived.latestDate)}, the most recent
               announcement in the dataset.
             </li>
             <li>
               The {trackerDerived.busiestDistrict} leads with{" "}
-              {trackerDerived.busiestDistrictCount} cases; the single largest
+              {trackerDerived.busiestDistrictCount} releases; the single largest
               forfeiture is &ldquo;{largest.title}&rdquo; at{" "}
               {formatUsd(largest.forfeiture_usd)}.
             </li>
             <li>
-              Every figure here — counts, forfeitures, districts, and dates — is
-              computed from the dataset at build time and regenerated nightly
-              from the DOJ&apos;s public press-release archive. This build
-              reflects data generated {formatDate(trackerDerived.lastUpdated)};
-              nothing is hand-maintained.
+              The dataset was generated {formatDate(trackerDerived.lastUpdated)}. Release counts update with the dataset. Dollar totals use the reviewed amounts in the downloads.
             </li>
           </ul>
         </div>
@@ -269,7 +262,7 @@ export default function CaseTrackerPage() {
         <GlossaryProse className="prose-tx mt-12">
           <p>
             The rows above are the record; the reading of them — the
-            acceleration curve, the forfeiture spikes, the charge mix, the
+            annual release counts, the forfeiture spikes, the charge mix, the
             district map — lives in{" "}
             <Link href="/texas-crypto-enforcement-report">
               the enforcement report
@@ -279,27 +272,7 @@ export default function CaseTrackerPage() {
 
           <h2>What is 18 U.S.C. § 1960?</h2>
           <p>
-            Section 1960 of Title 18 makes it a federal crime to operate an{" "}
-            <strong>unlicensed money transmitting business</strong>. It is a
-            registration offense: the crime is moving money for others without
-            the required FinCEN registration or state license — no fraud, no
-            victim, and no bad intent beyond the missing paperwork is required
-            for the core offense. That structure is why § 1960 became federal
-            prosecutors&apos; workhorse statute for early peer-to-peer bitcoin
-            sellers, and why it sits at the center of the case of{" "}
-            <Link href="/doctor-bitcoin">
-              Mark &ldquo;Doctor Bitcoin&rdquo; Hopkins
-            </Link>{" "}
-            — the Dallas-area educator whose prosecution is this site&apos;s
-            deepest study of the statute&apos;s human cost. Texas state law
-            points the other way: under Supervisory Memorandum 1037, selling
-            your own bitcoin requires no state license — the seam between
-            those two maps is exactly where § 1960 cases live, and it&apos;s
-            traced in full on{" "}
-            <Link href="/texas-bitcoin-law-timeline">
-              the Texas Bitcoin law timeline
-            </Link>
-            .
+            {section1960Summary} Read the <a href="https://www.law.cornell.edu/uscode/text/18/1960">statute</a> and the Texas prosecution of <Link href="/doctor-bitcoin">Mark Hopkins</Link>.
             <SeamMark to="/bitcoin-mining-map-texas" step={2} />
           </p>
 
@@ -319,26 +292,12 @@ export default function CaseTrackerPage() {
             cryptocurrency cases, and extracts structured fields — district,
             charges, forfeiture amounts, themes — which we then narrow to
             Texas&apos;s four federal districts with strict relevance checks.
-            The dataset regenerates nightly, so new prosecutions appear here
-            within a day of the DOJ announcing them. The tracker shows nothing
-            about any defendant beyond what the government itself published,
-            and every row links back to its primary source.
+            Each row links to the DOJ source. A release can describe an allegation, plea, sentence or civil action. The release date identifies when DOJ announced that stage.
           </p>
 
           <h2>What kinds of cases appear here?</h2>
           <p>
-            The docket is a map of how crypto actually meets the criminal
-            law in Texas: money-laundering conspiracies where crypto was the
-            rail, darknet-market prosecutions out of Houston and Dallas,
-            romance- and investment-scam cases with crypto off-ramps,
-            unlicensed exchange operations, and seizure-and-forfeiture actions
-            recovering stolen or laundered funds. Filter by theme above to
-            slice the docket; filter by year to watch enforcement volume track
-            the market cycle. What the dataset does <em>not</em> show is any
-            prosecution for simply owning, mining, or trading bitcoin — that
-            conduct is legal, as{" "}
-            <Link href="/texas-bitcoin-law-timeline">the law timeline</Link>{" "}
-            documents in detail.
+            Use the district, theme and year filters to find releases on unlicensed transmission, laundering, investment fraud and related civil forfeitures. A theme identifies a subject in the announcement. Read the source for the actual charges and disposition.
           </p>
         </GlossaryProse>
 
@@ -393,11 +352,7 @@ export default function CaseTrackerPage() {
             </a>
             ), which we&apos;ve extended for Texas-district filtering. The
             resulting dataset is shared under the same license. This is a
-            research and reference page, not legal advice; per district
-            conventions, cases are attributed to the districts named in DOJ
-            announcements. Every district count, forfeiture figure, and date
-            on this page is computed directly from the dataset at build time
-            — nothing is hand-maintained.
+            research and reference page. District counts use the district assigned to each announcement. The forfeiture_review field documents individual decisions about amounts included or excluded.
           </p>
           <p className="mt-4 text-sm leading-relaxed text-muted">
             Download the full dataset —{" "}
@@ -414,7 +369,7 @@ export default function CaseTrackerPage() {
             >
               CSV
             </a>{" "}
-            — all {trackerStats.case_count} cases with source links, generated{" "}
+            — all {trackerStats.case_count} releases with source links, generated{" "}
             {formatDate(trackerDerived.lastUpdated)}. Free to reuse with
             attribution to {site.name} ({site.domain}) under CC BY-SA 4.0.
           </p>

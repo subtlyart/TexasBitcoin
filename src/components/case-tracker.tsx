@@ -113,7 +113,7 @@ export function CaseTracker({ cases }: { cases: TrackedCaseWithSlug[] }) {
       </div>
 
       <p className="mt-4 text-xs text-muted-2">
-        {filtered.length} of {cases.length} cases shown · newest first
+        {filtered.length} of {cases.length} releases shown · newest first
       </p>
 
       <div className="mt-2 divide-y divide-border border-y border-border">
@@ -181,7 +181,7 @@ export function CaseTracker({ cases }: { cases: TrackedCaseWithSlug[] }) {
         ))}
         {filtered.length === 0 && (
           <p className="py-10 text-sm text-muted-2 italic">
-            No cases match the selected filters.
+            No releases match the selected filters.
           </p>
         )}
       </div>
