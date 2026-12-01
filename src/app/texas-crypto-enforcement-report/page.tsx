@@ -563,8 +563,8 @@ export default function EnforcementReportPage() {
 
           <ChargeMixFigure />
 
-          <h2>How three DOJ releases changed the total</h2>
-          <p>The November 30 review replaced three extracted amounts. For these releases we count a court-ordered forfeiture once, using the stated floor when DOJ gives a lower bound. Other rows retain their extracted amounts pending review.</p>
+          <h2>Which forfeitures enter the total?</h2>
+          <p>The reviewed releases account for <strong>{r.totalForfeituresUsd.toLocaleString("en-US", { style: "currency", currency: "USD" })}</strong> in Texas forfeitures. Count a dollar amount once when DOJ reports a forfeiture at sentencing or an entered judgment. Use the stated floor for lower bounds. Unpriced assets, overlapping property, proposals and amounts without a confirmed Texas proceeding contribute zero. New releases enter the dollar total after source review.</p>
           <ul>
             {Object.entries(forfeitureReviews).map(([url, review]) => (
               <li key={url}><a href={url}>{review.title}</a>. {review.note}</li>
@@ -633,8 +633,7 @@ export default function EnforcementReportPage() {
           <p>
             Each row represents a DOJ announcement. Several announcements can describe stages of one prosecution.
             The <a href="/texas-bitcoin-case-tracker/dataset.json">downloadable records</a> reproduce the totals:
-            count the rows and sum their forfeiture_usd values. Amounts describe what prosecutors announced
-            and may overlap across releases. The crypto_mention field identifies an explicit currency term
+            count the rows and sum their forfeiture_usd values. Reviewed amounts are assigned once across related releases. The crypto_mention field identifies an explicit currency term
             in the title, summary, or reviewed DOJ release. Blank values require source review.<C n={1} /> It is also federal only:
             the state&apos;s own chief lawyer has a separate, and much
             thinner, record on{" "}
