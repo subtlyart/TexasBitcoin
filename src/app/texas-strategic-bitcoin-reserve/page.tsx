@@ -13,6 +13,7 @@ import {
   reserveTimeline,
 } from "@/lib/reserve";
 import { GlossaryProse } from "@/components/glossary-prose";
+import { ReservePositionFigure } from "@/components/reserve-position-figure";
 import { ReserveLedger } from "@/components/reserve-ledger";
 
 const pageUrl = `${site.url}/texas-strategic-bitcoin-reserve`;
@@ -125,31 +126,6 @@ function ReserveClaimToKeysFigure() {
 </svg>
       <figcaption className="mt-3 text-xs leading-relaxed text-muted-2">
         From a claim to the keys. Texas holds its $10 million as ETF shares today; the custody contract converts that into Bitcoin held in the state&apos;s own name within 60 days of execution, with a public holdings website behind it. The award is the step the reserve is waiting on.
-      </figcaption>
-    </figure>
-  );
-}
-
-function ReservePositionFigure() {
-  return (
-    <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
-<svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 240" role="img" aria-label="The reserve position: what Texas paid and what it was worth">
-<text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">THE POSITION · WHAT TEXAS PAID, AND WHAT IT WAS WORTH</text>
-<text x="236" y="80" fontSize="12.5" fontWeight="600" textAnchor="end" fill="var(--foreground)" fontFamily="var(--font-display)">Bought · Nov 20, 2025</text>
-<rect x="250" y="64" width="260.0" height="24" rx="4" fill="var(--accent)"/>
-<text x="520.0" y="80" fontSize="11" fill="var(--muted)">~$5.0M · IBIT at $51.87 · Bitcoin near $91,300</text>
-<text x="236" y="124" fontSize="12.5" fontWeight="600" textAnchor="end" fill="var(--foreground)" fontFamily="var(--font-display)">Bought · Dec 15, 2025</text>
-<rect x="250" y="108" width="260.0" height="24" rx="4" fill="var(--accent-soft)"/>
-<text x="520.0" y="124" fontSize="11" fill="var(--muted)">~$5.0M · Bitcoin near $87,000</text>
-<text x="236" y="168" fontSize="12.5" fontWeight="600" textAnchor="end" fill="var(--foreground)" fontFamily="var(--font-display)">Marked · Mar 2, 2026</text>
-<rect x="250" y="152" width="405.6" height="24" rx="4" fill="var(--star)"/>
-<text x="260" y="168" fontSize="11" fontWeight="600" fill="var(--surface)">~$7.8M · under water in month four</text>
-<line x1="770.0" x2="770.0" y1="56" y2="186" stroke="var(--muted-2)" strokeDasharray="3 3"/>
-<text x="770.0" y="50" fontSize="10" textAnchor="middle" fill="var(--muted-2)">$10M cost</text>
-<text x="405.0" y="230" fontSize="10.5" textAnchor="middle" fill="var(--muted-2)">The Bond Buyer, Nov 2025; Dallas Morning News, Mar 2, 2026 · bars to scale · a ten-year argument, in month four</text>
-</svg>
-      <figcaption className="mt-3 text-xs leading-relaxed text-muted-2">
-        The position, to scale. Two purchases of about $5 million each in November and December 2025, and the mark on March 2, 2026, when the $10 million placeholder was worth about $7.8 million. The reserve was written for a ten-year horizon; this is what month four looked like.
       </figcaption>
     </figure>
   );
@@ -569,7 +545,7 @@ export default function ReservePage() {
             keys.
           </p>
 
-            <ReservePositionFigure />
+          <ReservePositionFigure />
 
           <h2>How is the reserve funded?</h2>
           <p>
