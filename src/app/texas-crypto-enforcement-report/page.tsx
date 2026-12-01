@@ -1,3 +1,4 @@
+import { forfeitureReviews } from "@/lib/forfeiture-reviews";
 import { jsonLd } from "@/lib/json-ld";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -249,7 +250,7 @@ function ForfeitureWeatherFigure() {
         <text x={W / 2} y={H - 10} fontSize="10.5" textAnchor="middle" fill="var(--muted-2)">the three largest single matters, marked · years with no announced forfeiture shown flat · forfeitures as announced, not as collected</text>
       </svg>
       <figcaption className="mt-3 text-xs leading-relaxed text-muted-2">
-        Forfeitures as weather. Announced forfeitures by year, to scale, with the three largest single matters marked. One case accounts for roughly half the all-time total, which is why the report reads case counts as the trend and forfeitures as weather. Recomputed on every refresh.
+        Forfeitures as weather. Announced forfeitures by year, to scale, with the three largest single matters marked. Amounts shown use the reviewed release-level figures where available. Recomputed on every refresh.
       </figcaption>
     </figure>
   );
@@ -562,6 +563,14 @@ export default function EnforcementReportPage() {
 
           <ChargeMixFigure />
 
+          <h2>How three DOJ releases changed the total</h2>
+          <p>The November 30 review replaced three extracted amounts. For these releases we count a court-ordered forfeiture once, using the stated floor when DOJ gives a lower bound. Other rows retain their extracted amounts pending review.</p>
+          <ul>
+            {Object.entries(forfeitureReviews).map(([url, review]) => (
+              <li key={url}><a href={url}>{review.title}</a>. {review.note}</li>
+            ))}
+          </ul>
+
           <h2>Where does the money go? Reading the forfeiture spikes</h2>
           <p>
             Announced forfeitures total{" "}
@@ -576,7 +585,7 @@ export default function EnforcementReportPage() {
               {shortDistrict(r.topForfeitures[0].district)} case announced in{" "}
               {formatDate(r.topForfeitures[0].date)}
             </Link>
-            , accounts for roughly half the all-time total by itself.
+            , accounts for {Math.round(100 * r.topForfeitures[0].forfeitureUsd / r.totalForfeituresUsd)}% of the total by itself.
             <C n={2} /> The next tier runs through{" "}
             {r.topForfeitures.slice(1, 3).map((c, i) => (
               <span key={c.slug}>
@@ -626,7 +635,7 @@ export default function EnforcementReportPage() {
             The <a href="/texas-bitcoin-case-tracker/dataset.json">downloadable records</a> reproduce the totals:
             count the rows and sum their forfeiture_usd values. Amounts describe what prosecutors announced
             and may overlap across releases. The crypto_mention field identifies an explicit currency term
-            in the title or summary. Blank values require source review.<C n={1} /> It is also federal only:
+            in the title, summary, or reviewed DOJ release. Blank values require source review.<C n={1} /> It is also federal only:
             the state&apos;s own chief lawyer has a separate, and much
             thinner, record on{" "}
             <Link href="/texas-attorney-general-bitcoin">

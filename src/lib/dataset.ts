@@ -1,3 +1,4 @@
+import { forfeitureReviews } from "./forfeiture-reviews";
 import { site } from "@/lib/site";
 import {
   trackedCasesWithSlug,
@@ -30,13 +31,15 @@ export type DatasetRecord = {
   doj_url: string;
   page_url: string;
   crypto_mention: string;
+  forfeiture_review: string;
 };
 
 export function datasetRecords(): DatasetRecord[] {
   return trackedCasesWithSlug
     .map((c) => ({
       id: c.id,
-      crypto_mention: [c.title, c.summary].join(" ").match(/\b(bitcoins?|cryptocurrenc(?:y|ies)|ether(?:eum)?|tether|USDT|stablecoins?|monero|litecoin)\b/i)?.[0] ?? "",
+      forfeiture_review: forfeitureReviews[c.doj_url]?.note ?? "",
+      crypto_mention: forfeitureReviews[c.doj_url]?.cryptoMention ?? [c.title, c.summary].join(" ").match(/\b(bitcoins?|cryptocurrenc(?:y|ies)|ether(?:eum)?|tether|USDT|stablecoins?|monero|litecoin)\b/i)?.[0] ?? "",
       title: c.title,
       date: c.date,
       district: c.district,
@@ -74,6 +77,7 @@ export function datasetJson() {
       "doj_url",
       "page_url",
       "crypto_mention",
+      "forfeiture_review",
     ],
     records: datasetRecords(),
   };
@@ -98,6 +102,7 @@ export function datasetCsv(): string {
     "doj_url",
     "page_url",
     "crypto_mention",
+    "forfeiture_review",
   ];
   const rows = datasetRecords().map((r) =>
     [
@@ -111,6 +116,7 @@ export function datasetCsv(): string {
       r.doj_url,
       r.page_url,
       r.crypto_mention,
+      r.forfeiture_review,
     ]
       .map(csvCell)
       .join(","),

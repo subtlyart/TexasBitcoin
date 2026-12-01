@@ -1,3 +1,4 @@
+import { forfeitureReviews } from "@/lib/forfeiture-reviews";
 import { jsonLd } from "@/lib/json-ld";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -186,6 +187,10 @@ export default async function CaseDetailPage({ params }: Params) {
 
         {c.summary && (
           <p className="mt-6 leading-relaxed text-foreground">{c.summary}</p>
+        )}
+
+        {forfeitureReviews[c.doj_url] && (
+          <Section title="Reviewed forfeiture"><p>{forfeitureReviews[c.doj_url].note}</p></Section>
         )}
 
         {/* Key facts */}

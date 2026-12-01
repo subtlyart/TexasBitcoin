@@ -1,3 +1,4 @@
+import { forfeitureReviews } from "./forfeiture-reviews";
 import rawData from "@/data/texas-cases.json";
 
 export type TrackedCase = {
@@ -37,9 +38,12 @@ const EXCLUDED_DOJ_URLS = new Set<string>([
   "https://www.justice.gov/usao-wdtx/pr/costa-rican-living-el-paso-indicted-fraudulent-lottery-scheme-stole-more-one-million",
 ]);
 
-export const trackedCases: TrackedCase[] = rawData.cases.filter(
-  (c) => !EXCLUDED_DOJ_URLS.has(c.doj_url),
-);
+export const trackedCases: TrackedCase[] = rawData.cases
+  .filter((c) => !EXCLUDED_DOJ_URLS.has(c.doj_url))
+  .map((c) => {
+    const review = forfeitureReviews[c.doj_url];
+    return review ? { ...c, forfeiture_usd: review.amount } : c;
+  });
 
 // Page figures derive from the filtered set so every number is self-consistent.
 // Case count and forfeiture total are recomputed from the kept cases rather than
