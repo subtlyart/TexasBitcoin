@@ -5,6 +5,7 @@ import { site } from "@/lib/site";
 import { citations } from "@/lib/citation";
 import { ogImages } from "@/lib/og";
 import { LAW_LAST_VERIFIED, lawMilestones, lawSources } from "@/lib/law-timeline";
+import { LawReferenceFigure } from "@/components/law-reference-figure";
 import { LawTimeline } from "@/components/law-timeline";
 import { MoneyLawTracker } from "@/components/money-law-tracker";
 import { moneyLawMilestones, formatIsoDate, MONEY_LAW_LAST_VERIFIED } from "@/lib/money-law";
@@ -229,45 +230,6 @@ function LawSb1751Figure() {
 </svg>
       <figcaption className="mt-3 text-xs leading-relaxed text-muted-2">
         How far the counterweight got. Senate Bill 1751 cleared committee and passed the Texas Senate 31 to 0 in April 2023, then stalled in a House committee and died without a floor vote. Texas friendliness to mining has a boundary, and this is where the record shows it.
-      </figcaption>
-    </figure>
-  );
-}
-
-function LawStaircaseFigure() {
-  return (
-    <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
-<svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 300" role="img" aria-label="What Bitcoin is to Texas law, step by step from 2014 to 2026">
-<text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">WHAT BITCOIN IS TO TEXAS · ELEVEN YEARS, FIVE POSTURES</text>
-<rect x="28.0" y="196" width="144.8" height="30" rx="6" fill="var(--muted-2)" fillOpacity="0.16" stroke="var(--muted-2)" strokeWidth="1"/>
-<text x="40.0" y="166" fontSize="10.5" fontWeight="600" letterSpacing="1.5" fill="var(--muted-2)">2014</text>
-<text x="40.0" y="183" fontSize="13.5" fontWeight="600" fill="var(--foreground)" fontFamily="var(--font-display)">Not money</text>
-<text x="40.0" y="244" fontSize="9.5" fill="var(--muted-2)">a speculative investment</text>
-<text x="40.0" y="257" fontSize="9.5" fill="var(--muted-2)">SM 1037</text>
-<rect x="178.8" y="166" width="144.8" height="60" rx="6" fill="var(--star)" fillOpacity="0.26" stroke="var(--star)" strokeWidth="1"/>
-<text x="190.8" y="136" fontSize="10.5" fontWeight="600" letterSpacing="1.5" fill="var(--star)">2021</text>
-<text x="190.8" y="153" fontSize="13.5" fontWeight="600" fill="var(--foreground)" fontFamily="var(--font-display)">Property</text>
-<text x="190.8" y="244" fontSize="9.5" fill="var(--muted-2)">defined in the UCC</text>
-<text x="190.8" y="257" fontSize="9.5" fill="var(--muted-2)">banks may custody</text>
-<rect x="329.6" y="136" width="144.8" height="90" rx="6" fill="var(--star)" fillOpacity="0.36" stroke="var(--star)" strokeWidth="1"/>
-<text x="341.6" y="106" fontSize="10.5" fontWeight="600" letterSpacing="1.5" fill="var(--star)">2023</text>
-<text x="341.6" y="123" fontSize="13.5" fontWeight="600" fill="var(--foreground)" fontFamily="var(--font-display)">Regulated custody</text>
-<text x="341.6" y="244" fontSize="9.5" fill="var(--muted-2)">proof of reserves</text>
-<text x="341.6" y="257" fontSize="9.5" fill="var(--muted-2)">flared-gas mining</text>
-<rect x="480.4" y="106" width="144.8" height="120" rx="6" fill="var(--accent)" fillOpacity="0.46" stroke="var(--accent)" strokeWidth="1"/>
-<text x="492.4" y="76" fontSize="10.5" fontWeight="600" letterSpacing="1.5" fill="var(--accent)">2025</text>
-<text x="492.4" y="93" fontSize="13.5" fontWeight="600" fill="var(--foreground)" fontFamily="var(--font-display)">Reserve asset</text>
-<text x="492.4" y="244" fontSize="9.5" fill="var(--muted-2)">SB 21</text>
-<text x="492.4" y="257" fontSize="9.5" fill="var(--muted-2)">a fund outside the treasury</text>
-<rect x="631.2" y="76" width="144.8" height="150" rx="6" fill="var(--accent)" fillOpacity="0.56" stroke="var(--accent)" strokeWidth="1"/>
-<text x="643.2" y="46" fontSize="10.5" fontWeight="600" letterSpacing="1.5" fill="var(--accent)">2026</text>
-<text x="643.2" y="63" fontSize="13.5" fontWeight="600" fill="var(--foreground)" fontFamily="var(--font-display)">Held</text>
-<text x="643.2" y="244" fontSize="9.5" fill="var(--muted-2)">$10M bought</text>
-<text x="643.2" y="257" fontSize="9.5" fill="var(--muted-2)">the keys pending</text>
-<text x="405.0" y="290" fontSize="10.5" textAnchor="middle" fill="var(--muted-2)">from “not money” to a reserve asset of the state itself · each step is a milestone on the spine above</text>
-</svg>
-      <figcaption className="mt-3 text-xs leading-relaxed text-muted-2">
-        What Bitcoin is to Texas, in five steps. Not money in 2014; property with a commercial-code definition and bank custody in 2021; a regulated, proof-of-reserves asset in 2023; a reserve asset of the state in 2025; and, since November 2025, one the state actually holds.
       </figcaption>
     </figure>
   );
@@ -505,8 +467,10 @@ export default function LawTimelinePage() {
           />
         </section>
 
+        <LawReferenceFigure />
+
         {/* The timeline */}
-        <div className="mt-10">
+        <div id="law-timeline" className="mt-10 scroll-mt-24">
           <h2 className="mb-6 font-display text-2xl font-semibold tracking-tight sm:text-3xl">
             The law timeline, year by year
           </h2>
@@ -681,8 +645,6 @@ export default function LawTimelinePage() {
             </Link>{" "}
             page.
           </p>
-
-          <LawStaircaseFigure />
 
           <h2>Does Texas have its own digital currency?</h2>
           <p>
