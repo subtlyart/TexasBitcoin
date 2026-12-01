@@ -1,9 +1,19 @@
 // Read the HTML readers receive, so citation lists and feed dates have one editor.
-import { readdir, readFile, writeFile, access } from "node:fs/promises";
+import { readdir, readFile, writeFile, access, copyFile } from "node:fs/promises";
 import htmlParser from "next/dist/compiled/node-html-parser/index.js";
 
 const { parse } = htmlParser;
-const dir = ".next/server/app";
+// Next's deployment adapter stores prerenders by route hash. next start uses
+// the ordinary app directory. Present both as the same set of route files.
+const cache = ".next/server/route-cache";
+const adapted = await access(cache).then(() => true, () => false);
+const dir = adapted ? cache : ".next/server/app";
+const artifacts = new Map();
+for (const relative of await readdir(dir, { recursive: true })) {
+  if (!relative.endsWith(".body") && !relative.endsWith(".html")) continue;
+  const key = adapted ? relative.split("/$/")[1] : relative;
+  if (key) artifacts.set(key, dir + "/" + relative);
+}
 const origin = "https://texasbitcoin.com";
 const read = (path) => readFile(path, "utf8");
 const escape = (value) => String(value).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&apos;" })[c]);
@@ -14,9 +24,9 @@ const inbound = new Set();
 const links = [];
 const anchors = new Map();
 const errors = [];
-const index = JSON.parse(await read(dir + "/search-index.json.body"));
+const index = JSON.parse(await read(artifacts.get("search-index.json.body")));
 const searchable = new Set(index.map((item) => item.href));
-const sitemap = parse(await read(dir + "/sitemap.xml.body"));
+const sitemap = parse(await read(artifacts.get("sitemap.xml.body")));
 const listed = new Set(sitemap.querySelectorAll("loc").map((tag) => new URL(tag.text).pathname));
 const official = (u) => /(?:\.gov|\.uscourts\.gov)$/.test(u.hostname) || /(^|\.)(ercot\.com|txsmartbuy\.gov|federalreserve\.org|capitol\.state\.tx\.us|statutes\.legis\.state\.tx\.us)$/.test(u.hostname);
 function record(url, label, path) {
@@ -26,10 +36,10 @@ function record(url, label, path) {
   if (!records.has(key)) records.set(key, { label: label || key, pages: new Set() });
   records.get(key).pages.add(path);
 }
-for (const file of await readdir(dir, { recursive: true })) {
+for (const [file, location] of artifacts) {
   if (!file.endsWith(".html") || file.startsWith("_") || file === "404.html" || file === "500.html") continue;
   const path = file === "index.html" ? "/" : "/" + file.slice(0, -5);
-  const doc = parse(await read(dir + "/" + file));
+  const doc = parse(await read(location));
   const title = doc.querySelector("h1")?.text.trim() || path;
   pages.set(path, title);
   anchors.set(path, new Set(doc.querySelectorAll("[id]").map((el) => el.id)));
@@ -68,7 +78,7 @@ for (const [from, to, hash] of links) {
   if (hash && anchors.has(to) && !anchors.get(to).has(hash) && !formState) errors.push(from + " links to missing " + to + "#" + hash);
   if (pages.has(to) || ["/sources", "/feed.xml"].includes(to)) continue;
   try { await access("public" + to); } catch {
-    try { await access(dir + to + ".body"); } catch { errors.push(from + " links to missing " + to); }
+    if (!artifacts.has(to.slice(1) + ".body")) errors.push(from + " links to missing " + to);
   }
 }
 if (errors.length) throw new Error([...new Set(errors)].join("\n"));
@@ -84,4 +94,11 @@ for (const [url, item] of records) {
   groups.get(group).push(`<li><a href="${escape(url)}">${escape(item.label)}</a><small> Cited in ${[...item.pages].sort().map((p) => `<a href="${escape(p)}">${escape(pages.get(p))}</a>`).join(", ")}</small></li>`);
 }
 await writeFile("public/sources.html", `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Primary sources and citations · TexasBitcoin</title><link rel="canonical" href="${origin}/sources"><link rel="alternate" type="application/atom+xml" href="/feed.xml"><style>html{color-scheme:light dark}body{font:1rem/1.55 system-ui;max-width:65rem;margin:2rem auto;padding:0 1rem}details{padding:.4rem 0}summary{cursor:pointer;font-weight:600}li{margin:.65rem 0;overflow-wrap:anywhere}small{display:block}</style></head><body><nav><a href="/">TexasBitcoin</a> · <a href="/feed.xml">Article feed</a></nav><main><h1>Primary sources and citations</h1><p>Open a publisher to find a record and the TexasBitcoin pages that cite it. Government and grid records appear first.</p>${[...groups].sort(([a],[b]) => Number(b.startsWith("Primary")) - Number(a.startsWith("Primary")) || a.localeCompare(b)).map(([group, rows]) => `<details><summary>${escape(group)} (${rows.length})</summary><ul>${rows.sort().join("")}</ul></details>`).join("")}</main></body></html>`);
+// Vercel snapshots public assets before postbuild. Publish these two outputs
+// alongside the other static files in its Build Output API directory.
+if (await access(".next/output/config.json").then(() => true, () => false)) {
+  for (const name of ["feed.xml", "sources.html"]) {
+    await copyFile("public/" + name, ".next/output/static/" + name);
+  }
+}
 console.log(`Verified ${pages.size} pages; generated ${entries.length} feed entries and ${records.size} source links.`);
