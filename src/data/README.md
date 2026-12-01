@@ -41,6 +41,7 @@ Reserve **custody status** rows are *not* here. They come from
 | Field | Required | Notes |
 |---|---|---|
 | `slug` | yes | URL segment, kebab-case |
+| `published` | yes | First publication timestamp of the city hub and its companion flyer (repository history); preserved across verification updates. |
 | `name`, `region` | yes | Display |
 | `metro` | yes (may be `null`) | Must equal a `Metro` in `src/lib/events.ts`. Meetups are joined from there; `null` = no verified group yet |
 | `summary` | yes | Local context; claims must be supported by `source_url` |

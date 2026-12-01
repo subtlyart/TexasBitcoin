@@ -154,7 +154,7 @@ const SCHEMAS = [
         if (!isIsoDate(c.start_date) || !isIsoDate(c.end_date) || c.start_date > c.end_date || Number(c.start_date?.slice(0, 4)) !== c.edition_year) issues.push("invalid edition dates");
       }
       if (c.end_date && c.end_date < texasToday && c.next_edition_status !== "completed_awaiting_next")
-        console.warn(`Review conference: ${c.name} ended ${c.end_date}; the site now shows the completed edition.`);
+        issues.push(`end_date ${c.end_date} has passed; set next_edition_status to completed_awaiting_next or verify the next edition`);
       return issues.map((issue) => c.name + ": " + issue);
     }),
     required: ["name", "location", "category", "next_edition_status", "blurb", "url", "source_url", "last_verified"],

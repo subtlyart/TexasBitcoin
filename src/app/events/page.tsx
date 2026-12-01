@@ -14,7 +14,7 @@ import {
   type Meetup,
   conferenceLabel,
 } from "@/lib/events";
-import { cities, cityPath } from "@/lib/cities";
+import { cities, cityPath, meetupsForCity } from "@/lib/cities";
 
 export const metadata: Metadata = {
   title: "Texas Bitcoin Events — Meetups & Conferences",
@@ -48,18 +48,11 @@ const organizerLinkLabel: Record<Meetup["platform"], string> = {
 const regionAnchor = (region: string) => region.toLowerCase().replaceAll(" ", "-");
 
 export default function EventsPage() {
-  const regionLinks = [
-    ...cities.map((city) => ({
-      label: city.name,
-      count: meetups.filter((group) => group.metro === city.metro).length,
-      href: meetups.some((meetup) => meetup.metro === city.metro)
-        ? `#${city.slug}`
-        : cityPath(city),
-    })),
-    ...METROS.filter((metro) =>
-      !cities.some((city) => city.metro === metro) &&
-      meetups.some((meetup) => meetup.metro === metro),
-    ).map((metro) => ({ label: metro, count: meetups.filter((group) => group.metro === metro).length, href: `#${regionAnchor(metro)}` })),
+  const regions = [
+    ...cities.map((hub) => ({ hub, name: hub.name, id: hub.slug, groups: meetupsForCity(hub) })),
+    ...METROS.filter((metro) => !cities.some((hub) => hub.metro === metro))
+      .map((metro) => ({ hub: null, name: metro, id: regionAnchor(metro), groups: meetups.filter((m) => m.metro === metro) }))
+      .filter((region) => region.groups.length > 0),
   ];
 
   // ItemList JSON-LD (names + links only — no unverified dates, which would
@@ -104,15 +97,14 @@ export default function EventsPage() {
           <p className="mt-3 text-sm text-muted-2">Last verified {LAST_VERIFIED}</p>
           <nav aria-label="Browse by region" className="mt-6">
             <ul className="flex flex-wrap gap-2 text-sm">
-              {regionLinks.map(({ href, label, count }) => (
-                <li key={href}>
+              {regions.map(({ id, name, groups }) => (
+                <li key={id}>
                   <Link
-                    href={href}
+                    href={`#${id}`}
                     className="inline-flex rounded-full border border-border bg-surface px-3.5 py-2 font-medium text-foreground transition-colors hover:border-accent/50 hover:text-accent-soft"
                   >
-                    {label} · {count} verified {count === 1 ? "group" : "groups"}
+                    {name} · {groups.length} verified {groups.length === 1 ? "group" : "groups"}
                   </Link>
-                  {count === 0 && <Link className="ml-2 underline" href="/events/submit" aria-label={`Submit a meetup in ${label}`}>Submit a meetup</Link>}
                 </li>
               ))}
             </ul>
@@ -133,24 +125,21 @@ export default function EventsPage() {
         </p>
 
         <div className="mt-8 space-y-10">
-          {METROS.map((metro) => {
-            const groups = meetups.filter((m) => m.metro === metro);
-            if (groups.length === 0) return null;
-            const hub = cities.find((city) => city.metro === metro);
+          {regions.map(({ hub, name, id, groups }) => {
             return (
               <div
-                key={metro}
-                id={hub?.slug ?? regionAnchor(metro)}
+                key={id}
+                id={id}
                 className="scroll-mt-24"
               >
                 <h3 className="flex flex-wrap items-center gap-2 font-display text-xl font-semibold">
                   <LoneStar className="h-4 w-4 text-accent" />
                   {hub ? (
                     <Link href={cityPath(hub)} className="hover:text-accent-soft">
-                      {metro}
+                      {name}
                     </Link>
                   ) : (
-                    metro
+                    name
                   )}
                   {hub && (
                     <Link
@@ -161,6 +150,10 @@ export default function EventsPage() {
                     </Link>
                   )}
                 </h3>
+                {hub && <p className="mt-1 text-xs text-muted-2">City context verified <time dateTime={hub.last_verified}>{formatVerified(hub.last_verified)}</time></p>}
+                {hub && groups.length === 0 && <p className="mt-3 text-sm">
+                  No recurring group verified here yet. <Link className="underline" href={`/events/submit#city=${hub.slug}`}>Submit a meetup</Link>
+                </p>}
                 <div className="mt-4 grid gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-2">
                   {groups.map((m) => (
                     <a
