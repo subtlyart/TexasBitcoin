@@ -4,7 +4,6 @@ import Link from "next/link";
 import { site } from "@/lib/site";
 import { ogImages } from "@/lib/og";
 import {
-  DISTRICTS,
   formatDate,
   formatUsd,
   trackedCases,
@@ -12,6 +11,7 @@ import {
   trackerDerived,
   trackerStats,
 } from "@/lib/case-tracker";
+import { CaseDistrictFigure } from "@/components/case-district-figure";
 import { CaseTracker } from "@/components/case-tracker";
 import { SeamMark } from "@/components/seam-mark";
 import { GlossaryProse } from "@/components/glossary-prose";
@@ -266,36 +266,7 @@ export default function CaseTrackerPage() {
           </p>
         </section>
 
-        {/* Browse by district */}
-        <section className="mt-10" aria-label="Browse by district">
-          <h2 className="mb-4 font-display text-2xl font-semibold tracking-tight sm:text-3xl">
-            Browse by federal district
-          </h2>
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-            {DISTRICTS.map((d) => {
-              const count = trackedCases.filter(
-                (c) => c.district === d.name
-              ).length;
-              return (
-                <Link
-                  key={d.slug}
-                  href={`/texas-bitcoin-case-tracker/district/${d.slug}`}
-                  className="rounded-xl border border-border bg-surface p-4 transition-colors hover:border-accent/40"
-                >
-                  <p className="font-display text-lg font-semibold">
-                    {d.short}
-                  </p>
-                  <p className="mt-1 text-xs leading-snug text-muted-2">
-                    {d.cities}
-                  </p>
-                  <p className="mt-2 text-sm text-accent-soft">
-                    {count} case{count === 1 ? "" : "s"} →
-                  </p>
-                </Link>
-              );
-            })}
-          </div>
-        </section>
+        <CaseDistrictFigure />
 
         <GlossaryProse className="prose-tx mt-12">
           <p>
@@ -334,7 +305,7 @@ export default function CaseTrackerPage() {
             <SeamMark to="/bitcoin-mining-map-texas" step={2} />
           </p>
 
-          <h2>How is this tracker built?</h2>
+          <h2 id="how-is-this-tracker-built">How is this tracker built?</h2>
           <p>
             The pipeline starts with the Department of Justice&apos;s public
             press-release archive — government works in the public domain. An

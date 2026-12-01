@@ -13,6 +13,7 @@ import {
   reserveTimeline,
 } from "@/lib/reserve";
 import { GlossaryProse } from "@/components/glossary-prose";
+import { ReserveCustodyFigure } from "@/components/reserve-custody-figure";
 import { ReservePositionFigure } from "@/components/reserve-position-figure";
 import { ReserveLedger } from "@/components/reserve-ledger";
 
@@ -83,54 +84,7 @@ function C({ n }: { n: number }) {
 }
 
 // reserve-figs:start
-// Six figures, one per chapter, generated from the dates and counts the page
-// cites (Sept 2026). Server-rendered SVG, site tokens, no client JS.
-function ReserveClaimToKeysFigure() {
-  return (
-    <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
-<svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 330" role="img" aria-label="From a claim to the keys: the custody transition of the Texas Strategic Bitcoin Reserve">
-<text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">FROM A CLAIM TO THE KEYS · WHERE THE $10 MILLION STANDS, SEPTEMBER 2026</text>
-<rect x="28" y="60" width="182" height="190" rx="10" fill="var(--surface-2)" stroke="var(--accent)" strokeWidth="2"/>
-<text x="42" y="84" fontSize="10.5" fontWeight="600" letterSpacing="2" fill="var(--accent)">NOW</text>
-<text x="42" y="108" fontSize="13.5" fontWeight="600" fill="var(--foreground)" fontFamily="var(--font-display)">A claim on Bitcoin</text>
-<text x="42" y="136" fontSize="10.5" fill="var(--muted-2)">$10M in the iShares Trust</text>
-<text x="42" y="154" fontSize="10.5" fill="var(--muted-2)">BlackRock&apos;s custodian holds coin</text>
-<text x="42" y="172" fontSize="10.5" fill="var(--muted-2)">Texas holds ETF shares</text>
-<path d="M211,155.0 L219,155.0" stroke="var(--muted-2)" strokeWidth="1.5"/>
-<path d="M215,151.0 L219,155.0 L215,159.0" fill="none" stroke="var(--muted-2)" strokeWidth="1.5"/>
-<rect x="220" y="60" width="182" height="190" rx="10" fill="var(--surface-2)" stroke="var(--accent-soft)" strokeWidth="1.25"/>
-<text x="234" y="84" fontSize="10.5" fontWeight="600" letterSpacing="2" fill="var(--accent-soft)">THE CONTRACT</text>
-<text x="234" y="108" fontSize="13.5" fontWeight="600" fill="var(--foreground)" fontFamily="var(--font-display)">The custody RFP</text>
-<text x="234" y="136" fontSize="10.5" fill="var(--muted-2)">908-26-1778WS · closed Jul 10</text>
-<text x="234" y="154" fontSize="10.5" fill="var(--muted-2)">late-August target passed</text>
-<text x="234" y="172" fontSize="10.5" fill="var(--muted-2)">award pending · Huffines</text>
-<path d="M403,155.0 L411,155.0" stroke="var(--muted-2)" strokeWidth="1.5"/>
-<path d="M407,151.0 L411,155.0 L407,159.0" fill="none" stroke="var(--muted-2)" strokeWidth="1.5"/>
-<rect x="412" y="60" width="182" height="190" rx="10" fill="var(--surface-2)" stroke="var(--muted)" strokeWidth="1.25"/>
-<text x="426" y="84" fontSize="10.5" fontWeight="600" letterSpacing="2" fill="var(--muted)">+60 DAYS</text>
-<text x="426" y="108" fontSize="13.5" fontWeight="600" fill="var(--foreground)" fontFamily="var(--font-display)">The conversion</text>
-<text x="426" y="136" fontSize="10.5" fill="var(--muted-2)">custodian retires the ETF</text>
-<text x="426" y="154" fontSize="10.5" fill="var(--muted-2)">coin bought in Texas&apos;s name</text>
-<text x="426" y="172" fontSize="10.5" fill="var(--muted-2)">cold storage, layered controls</text>
-<path d="M595,155.0 L603,155.0" stroke="var(--muted-2)" strokeWidth="1.5"/>
-<path d="M599,151.0 L603,155.0 L599,159.0" fill="none" stroke="var(--muted-2)" strokeWidth="1.5"/>
-<rect x="604" y="60" width="182" height="190" rx="10" fill="var(--surface-2)" stroke="#6f9e6a" strokeWidth="1.25"/>
-<text x="618" y="84" fontSize="10.5" fontWeight="600" letterSpacing="2" fill="#6f9e6a">THEN</text>
-<text x="618" y="108" fontSize="13.5" fontWeight="600" fill="var(--foreground)" fontFamily="var(--font-display)">The keys, in public</text>
-<text x="618" y="136" fontSize="10.5" fill="var(--muted-2)">coin in the State&apos;s own name</text>
-<text x="618" y="154" fontSize="10.5" fill="var(--muted-2)">a public holdings website</text>
-<text x="618" y="172" fontSize="10.5" fill="var(--muted-2)">report due Dec 31, 2026</text>
-<rect x="234" y="266" width="156" height="20" rx="10" fill="var(--surface)" stroke="var(--accent)"/>
-<text x="312" y="280" fontSize="9.5" fontWeight="600" letterSpacing="1.5" textAnchor="middle" fill="var(--accent)">YOU ARE HERE · AWARD</text>
-<text x="405.0" y="320" fontSize="10.5" textAnchor="middle" fill="var(--muted-2)">the difference between owning a claim on Bitcoin and owning the keys · tracked live on the custody watch</text>
-</svg>
-      <figcaption className="mt-3 text-xs leading-relaxed text-muted-2">
-        From a claim to the keys. Texas holds its $10 million as ETF shares today; the custody contract converts that into Bitcoin held in the state&apos;s own name within 60 days of execution, with a public holdings website behind it. The award is the step the reserve is waiting on.
-      </figcaption>
-    </figure>
-  );
-}
-
+// Supporting figures for the reserve chapters.
 function ReserveGrowthFigure() {
   return (
     <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
@@ -440,7 +394,7 @@ export default function ReservePage() {
           </ul>
         </div>
 
-        <ReserveClaimToKeysFigure />
+        <ReserveCustodyFigure />
 
         {/* Reserve timeline */}
         <section className="mt-10">
