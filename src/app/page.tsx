@@ -356,29 +356,24 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Sign-off — Big Tex tips his hat */}
-      <section className="border-t border-border bg-surface">
-        <div className="mx-auto max-w-6xl px-5 py-16">
-        <div className="relative overflow-hidden rounded-2xl border border-foreground/[0.06] bg-background px-6 py-16 text-center">
-          <LoneStar className="pointer-events-none absolute -bottom-16 -left-14 h-60 w-60 text-accent/[0.04]" />
-          <LoneStar className="pointer-events-none absolute -top-16 -right-14 h-60 w-60 text-accent/[0.04]" />
-          <div className="relative flex flex-col items-center gap-5">
-            <div className="flex w-full max-w-xs items-center gap-4">
-              <span className="h-px flex-1 bg-gradient-to-r from-transparent to-border" />
-              <LoneStar className="h-7 w-7 shrink-0 text-accent drop-shadow-[0_0_14px_rgba(247,147,26,0.45)]" />
-              <span className="h-px flex-1 bg-gradient-to-l from-transparent to-border" />
+      <section aria-labelledby="home-signoff-title" className="border-t border-border bg-surface">
+        <div className="mx-auto max-w-6xl px-5 py-8 sm:py-12 lg:py-14">
+          <div className="rounded-xl border border-border bg-background px-4 py-8 text-center sm:px-8 sm:py-11">
+            <div aria-hidden="true" className="mx-auto flex w-full max-w-48 items-center gap-3 sm:max-w-56">
+              <span className="h-px flex-1 bg-border" />
+              <span className="grid size-10 shrink-0 place-items-center rounded-lg border border-border bg-surface text-accent sm:size-12">
+                <LoneStar className="size-5 sm:size-6" />
+              </span>
+              <span className="h-px flex-1 bg-border" />
             </div>
-            <span className="h-px w-24 bg-accent/70" aria-hidden />
-            <p className="font-display text-4xl font-semibold tracking-tight sm:text-5xl">
+            <h2 id="home-signoff-title" className="mt-4 font-display text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
               This is <span className="text-accent">Bitcoin country</span>.
-            </p>
-            <span className="h-px w-16 bg-accent/40" aria-hidden />
-            <p className="max-w-md text-sm leading-relaxed text-muted">
+            </h2>
+            <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-muted">
               Y&apos;all come back now — we keep the record fresh, sourced, and
               plain as day.
             </p>
           </div>
-        </div>
         </div>
       </section>
     </>
