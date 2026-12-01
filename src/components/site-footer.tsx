@@ -35,7 +35,7 @@ export function SiteFooter() {
                   </Link>
                 </li>
                 <li><a href="/sources" className="hover:text-accent-soft">Primary sources</a></li>
-                <li><a href="/feed.xml" className="hover:text-accent-soft">Article feed</a></li>
+                <li><a href="/rss.xml" className="hover:text-accent-soft">RSS feed</a></li>
                 <li>
                   <Link href="/about" className="hover:text-accent-soft">
                     About &amp; Editorial Standards

@@ -3,6 +3,7 @@ import type { MetadataRoute } from "next";
 import { site } from "@/lib/site";
 import { DISTRICTS, trackerDerived } from "@/lib/case-tracker";
 import { indexedCasePages } from "@/lib/case-detail";
+import { LAST_VERIFIED_ISO } from "@/lib/events";
 import { cities, cityPath } from "@/lib/cities";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -74,7 +75,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/texas-crypto-kiosk-scams", priority: 0.7, changeFrequency: "monthly" as const, lastMod: "2026-11-15" },
     { path: "/doctor-bitcoin", priority: 0.6, changeFrequency: "yearly" as const, lastMod: "2026-07-22" },
     { path: "/doctor-bitcoin-interviews", priority: 0.6, changeFrequency: "monthly" as const, lastMod: "2026-07-22" },
-    { path: "/events", priority: 0.8, changeFrequency: "weekly" as const, lastMod: "2026-11-30" },
+    { path: "/events", priority: 0.8, changeFrequency: "weekly" as const, lastMod: [LAST_VERIFIED_ISO, "2026-12-01"].sort().at(-1)! },
     { path: "/events/submit", priority: 0.4, changeFrequency: "yearly" as const, lastMod: "2026-11-30" },
     { path: "/es/empieza-aqui", priority: 0.6, changeFrequency: "monthly" as const, lastMod: "2026-11-30" },
     { path: "/texas-bitcoin-resources", priority: 0.7, changeFrequency: "monthly" as const, lastMod: "2026-07-27" },
@@ -123,11 +124,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const cityEntries = cities.map((c) => ({
     url: `${site.url}${cityPath(c)}`,
-    lastModified: new Date(c.last_verified),
+    lastModified: new Date([c.last_verified, LAST_VERIFIED_ISO].sort().at(-1)!),
     changeFrequency: "monthly" as const,
     priority: 0.6,
   }));
 
   const flyers = cityEntries.map((entry) => ({ ...entry, url: entry.url + "/flyer" }));
-  return [...staticEntries, ...districtEntries, ...caseEntries, ...cityEntries, ...flyers, { url: site.url + "/sources" }];
+  return [...staticEntries, ...districtEntries, ...caseEntries, ...cityEntries, ...flyers, { url: site.url + "/sources", lastModified: new Date("2026-12-01") }];
 }

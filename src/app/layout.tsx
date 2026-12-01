@@ -101,6 +101,7 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head>
+        <link rel="alternate" type="application/rss+xml" href="/rss.xml" title="TexasBitcoin RSS" />
         <link rel="alternate" type="application/atom+xml" href="/feed.xml" title="TexasBitcoin updates" />
         <script
           dangerouslySetInnerHTML={{
