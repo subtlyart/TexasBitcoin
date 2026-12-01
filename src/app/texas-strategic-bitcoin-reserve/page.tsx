@@ -545,8 +545,11 @@ export default function ReservePage() {
             keys.
           </p>
 
-          <ReservePositionFigure />
+        </GlossaryProse>
 
+        <ReservePositionFigure />
+
+        <GlossaryProse className="prose-tx mt-12">
           <h2>How is the reserve funded?</h2>
           <p>
             The Legislature appropriated <strong>$10 million</strong> to seed the
