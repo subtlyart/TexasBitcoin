@@ -8,7 +8,7 @@ import { CiteLine } from "@/components/cite-line";
 import { GlossaryProse } from "@/components/glossary-prose";
 
 const pageUrl = `${site.url}/buy-and-hold-bitcoin-texas`;
-const LAST_VERIFIED = "November 27, 2026";
+const UPDATED = "December 1, 2026";
 
 export const metadata: Metadata = {
   title: "Buy and Hold Bitcoin in Texas",
@@ -71,6 +71,11 @@ const sources = [
       "Texas SmartBuy ESBD — RFP 908-26-1778WS, read November 27, 2026: status Closed, Awards section “No awards available,” last modified July 10, 2026",
     url: "https://www.txsmartbuy.gov/esbd/908-26-1778WS",
   },
+  {
+    id: 8,
+    label: "Texas State Securities Board — Celsius Network consent order",
+    url: "https://ssb.texas.gov/sites/default/files/2024-07/ENF_24_CDO_1885.pdf",
+  },
 ];
 
 const faqs = [
@@ -124,7 +129,7 @@ export default function BuyAndHoldPage() {
     },
     mainEntityOfPage: pageUrl,
     datePublished: "2026-11-27",
-    dateModified: "2026-11-27",
+    dateModified: "2026-12-01",
   };
 
   const faqJsonLd = {
@@ -172,17 +177,16 @@ export default function BuyAndHoldPage() {
             Buy the coin. Then keep it.
           </h1>
           <p className="mt-5 text-lg leading-8 text-muted">
-            The ironic warning is the useful one. A large share of the industry
-            around Bitcoin is in the business of getting the coin out of your
-            hands and into a product. The practice on the other side of that
-            pitch is ordinary: buy bitcoin on a schedule, and hold the bitcoin.
+            Two accounts can show the same bitcoin balance while giving their
+            holders different rights. Who can move the coins, and what happens
+            if the company behind the balance stops paying?
           </p>
           <p className="mt-4 text-sm text-muted-2">
-            By {site.name} · Published {LAST_VERIFIED} · Updated {LAST_VERIFIED}
+            By {site.name} · Published November 27, 2026 · Updated {UPDATED}
           </p>
           <CiteLine
             title="Buy and Hold Bitcoin in Texas"
-            updated={LAST_VERIFIED}
+            updated={UPDATED}
             url={pageUrl}
           />
           <p className="mt-3 text-sm text-muted-2">
@@ -196,15 +200,22 @@ export default function BuyAndHoldPage() {
             The short answer
           </p>
           <p className="mt-3 leading-7">
-            Buy bitcoin, not a claim on bitcoin. Hold it somewhere the product
-            company cannot spend it. If you cannot judge whether today is a
-            good day — and almost no one can — spend the same dollars on a
-            schedule. Those dollars buy more coin when the price is low. That
-            is the whole of dollar-cost averaging. It does not promise a profit.
+            Holding bitcoin alone pays no interest. Its dollar value changes with
+            the market. When an account quotes a yield, the payment depends on
+            what the provider does with the assets and whether it can repay.
           </p>
         </div>
 
         <GlossaryProse className="prose-tx mt-12">
+          <table className="w-full table-fixed text-left text-sm">
+            <caption className="mb-3 text-left font-semibold">Who controls the asset and what can go wrong?</caption>
+            <thead><tr><th scope="col" className="w-1/3">Arrangement</th><th scope="col">Control and exposure</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Self-custody</th><td>The holder controls the signing keys. Losing the keys and backups can mean losing access.</td></tr>
+              <tr><th scope="row">Interest account</th><td>The provider owes repayment. Terms may allow lending or pledging customer assets again (rehypothecation). If the provider fails, recovery depends on the contract and insolvency proceedings.<C n={8} /></td></tr>
+              <tr><th scope="row">Cloud mining</th><td>The buyer pays for a claim on mining output. Payment depends on the operator having the promised computing power and honoring the contract.<C n={4} /><C n={5} /></td></tr>
+            </tbody>
+          </table>
           <h2>What are the products actually selling?</h2>
           <p>
             A platform balance is the company&apos;s promise to pay you bitcoin
@@ -301,16 +312,6 @@ export default function BuyAndHoldPage() {
             <Link href="/run-a-bitcoin-node-texas">running a node in Texas</Link>.
           </p>
 
-          <h2>What is the practice, stated without a pitch?</h2>
-          <p>
-            Decide an amount you can miss. Buy bitcoin with it on a date you
-            pick in advance. Withdraw to a hold you control, or to a custody
-            arrangement you have read. Ignore the next ticker. The companies
-            selling the next ticker are paid when you leave the coin. The Texas
-            pages linked above are the record of what leaving looks like when
-            it goes badly, and of a state that bought the claim first and is
-            still waiting on the coin.
-          </p>
         </GlossaryProse>
 
         <section className="mt-14">

@@ -1,3 +1,4 @@
+import { MechanicsDiagram } from "@/components/mechanics-diagram";
 import { jsonLd } from "@/lib/json-ld";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -34,7 +35,7 @@ export const metadata: Metadata = {
   },
 };
 
-const LAST_VERIFIED = "November 30, 2026";
+const LAST_VERIFIED = "December 1, 2026";
 
 const sources = [
   { id: 1, label: "Husch Blackwell — Integrating Bitcoin Miners into ERCOT: the Large Flexible Load Task Force, first meeting April 14, 2022", url: "https://www.huschblackwell.com/newsandinsights/integrating-bitcoin-miners-into-ercot-critical-issues-come-into-focus-for-large-flexible-load-task-force" },
@@ -118,7 +119,7 @@ export default function ErcotMiningPage() {
     publisher: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     mainEntityOfPage: pageUrl,
     datePublished: "2026-08-30",
-    dateModified: "2026-08-30",
+    dateModified: "2026-12-01",
   };
 
   const faqJsonLd = {
@@ -243,6 +244,20 @@ export default function ErcotMiningPage() {
             </li>
           </ul>
         </div>
+
+        <figure className="my-10 border-y border-rule py-5">
+          <MechanicsDiagram id="grid-load" title="How flexible demand changes"
+            description="When supply is plentiful and power is cheap, a mine can draw power. During peak stress, switching machines off reduces demand on the grid."
+            root="One mine, two grid conditions"
+            branches={[["Surplus generation", "Low prices can favor running machines."],
+              ["Peak stress", "Pausing machines reduces demand."]]} />
+          <figcaption className="max-w-prose text-sm leading-relaxed">
+            A mine that shuts down avoids buying power and gives up mining revenue.
+            A demand-response contract can pay an enrolled site to be available to cut load.
+            The payment depends on the contract. ERCOT documents both price-driven
+            shutdowns and contracted response.<C n={14} /><C n={17} />
+          </figcaption>
+        </figure>
 
         {/* Interactive: src/data/grid-scenarios.json */}
         <section id="curtailment-explorer" className="mt-12 scroll-mt-24" aria-labelledby="ce-title">
