@@ -77,8 +77,8 @@ function C({ n }: { n: number }) {
 // datasets the page cites (Sept 2026). Server-rendered SVG, no client JS.
 function LawTwoMapsFigure() {
   return (
-    <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
-<svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 300" role="img" aria-label="Two maps: what Texas asks of a Bitcoin business, and what Washington asks">
+    <figure className="mt-8 rounded-xl lg:overflow-x-auto border border-border bg-surface p-4 sm:p-6">
+<svg className="hidden h-auto w-full min-w-[640px] lg:block" viewBox="0 0 810 300" role="img" aria-label="Two maps: what Texas asks of a Bitcoin business, and what Washington asks">
 <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">TWO MAPS · IS BITCOIN LEGAL IN TEXAS? YES – AND THE STATE IS NOT THE WHOLE MAP</text>
 <rect x="28" y="52" width="370" height="196" rx="10" fill="var(--surface-2)" stroke="var(--star)" strokeWidth="1.25"/>
 <text x="44" y="76" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--star)">THE STATE MAP · TEXAS</text>
@@ -107,7 +107,17 @@ function LawTwoMapsFigure() {
 <text x="405.0" y="274" fontSize="12" textAnchor="middle" fill="var(--muted)">Legal to buy, sell, hold, and mine – and always has been. The state’s clarity is real; it is one of two maps.</text>
 <text x="405.0" y="290" fontSize="10.5" textAnchor="middle" fill="var(--muted-2)">Texas Department of Banking, SM 1037 (2014, rev. 2019, 2025); FinCEN; 18 U.S.C. § 1960 · schematic, not legal advice</text>
 </svg>
-      <figcaption className="mt-3 text-xs leading-relaxed text-muted-2">
+      <dl className="mb-4 grid gap-3 border-b border-border pb-4 text-sm leading-relaxed text-muted lg:hidden">
+          <div>
+            <dt className="font-semibold text-foreground">Texas</dt>
+            <dd className="mt-1">Memo 1037 distinguishes selling your own bitcoin from moving sovereign currency for others.</dd>
+          </div>
+          <div>
+            <dt className="font-semibold text-foreground">Federal</dt>
+            <dd className="mt-1">FinCEN registration can apply to customer money transmission. Federal § 1960 applies independently of state guidance.</dd>
+          </div>
+      </dl>
+      <figcaption className="text-sm leading-relaxed text-muted lg:mt-3">
         Two maps. What Texas asks of a Bitcoin business, drawn from the 2014 memo and the Money Services Act, beside what Washington asks under FinCEN registration and the federal unlicensed-transmission statute. Bitcoin is legal in Texas; the seam between the maps is where people get hurt.
       </figcaption>
     </figure>
@@ -116,8 +126,8 @@ function LawTwoMapsFigure() {
 
 function LawJune2021Figure() {
   return (
-    <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
-<svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 230" role="img" aria-label="June 2021: three moves in eight days, weeks after China banned mining">
+    <figure className="mt-8 rounded-xl lg:overflow-x-auto border border-border bg-surface p-4 sm:p-6">
+<svg className="hidden h-auto w-full min-w-[640px] lg:block" viewBox="0 0 810 230" role="img" aria-label="June 2021: three moves in eight days, weeks after China banned mining">
 <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">EIGHT DAYS IN JUNE 2021 · THE WELCOME MAT, WRITTEN INTO STATUTE</text>
 <line x1="66" x2="744" y1="120" y2="120" stroke="var(--muted-2)" strokeWidth="1.5"/>
 <line x1="66.0" x2="66.0" y1="116" y2="124" stroke="var(--muted-2)"/>
@@ -147,7 +157,21 @@ function LawJune2021Figure() {
 <rect x="405.0" y="110" width="117.9" height="20" rx="4" fill="var(--accent)" fillOpacity="0.12"/>
 <text x="405.0" y="220" fontSize="10.5" textAnchor="middle" fill="var(--muted-2)">Texas Legislature Online; Texas Department of Banking · to scale by day</text>
 </svg>
-      <figcaption className="mt-3 text-xs leading-relaxed text-muted-2">
+      <dl className="mb-4 grid gap-3 border-b border-border pb-4 text-sm leading-relaxed text-muted lg:hidden">
+          <div>
+            <dt className="font-semibold text-foreground">June 7</dt>
+            <dd className="mt-1">HB 1576 creates the Work Group on Blockchain Matters.</dd>
+          </div>
+          <div>
+            <dt className="font-semibold text-foreground">June 10</dt>
+            <dd className="mt-1">Industry Notice 2021-03 addresses Bitcoin custody by state-chartered banks.</dd>
+          </div>
+          <div>
+            <dt className="font-semibold text-foreground">June 15</dt>
+            <dd className="mt-1">HB 4474 adds virtual currency to the Texas UCC.</dd>
+          </div>
+      </dl>
+      <figcaption className="text-sm leading-relaxed text-muted lg:mt-3">
         Eight days in June 2021. Seventeen days after China banned mining, Texas made three moves in eight: a blockchain work group, a banking notice allowing state banks to custody Bitcoin, and the commercial-code definition that gave lenders and purchasers certainty. The timing was not a coincidence.
       </figcaption>
     </figure>
@@ -156,8 +180,8 @@ function LawJune2021Figure() {
 
 function LawSessionsFigure() {
   return (
-    <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
-<svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 356" role="img" aria-label="Three sessions: what passed and what died, 2021, 2023, 2025">
+    <figure className="mt-8 rounded-xl lg:overflow-x-auto border border-border bg-surface p-4 sm:p-6">
+<svg className="hidden h-auto w-full min-w-[640px] lg:block" viewBox="0 0 810 356" role="img" aria-label="Three sessions: what passed and what died, 2021, 2023, 2025">
 <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">THREE SESSIONS · RECOGNITION, PROTECTION, RESERVE – AND WHAT DIED ALONG THE WAY</text>
 <rect x="28" y="52" width="246" height="270" rx="10" fill="var(--surface-2)" stroke="var(--border)"/>
 <text x="44" y="78" fontSize="15" fontWeight="600" fill="var(--foreground)" fontFamily="var(--font-display)">Recognition</text>
@@ -189,7 +213,21 @@ function LawSessionsFigure() {
 <text x="560" y="283" fontSize="11"><tspan fill="var(--muted)" fontWeight="600" textDecoration="line-through">SB 778</tspan><tspan fill="var(--muted-2)"> · The original Texas Strategic Bit…</tspan></text>
 <text x="405.0" y="346" fontSize="10.5" textAnchor="middle" fill="var(--muted-2)">Texas Legislature Online bill histories · the 89th’s dead file is kept in full on its own page</text>
 </svg>
-      <figcaption className="mt-3 text-xs leading-relaxed text-muted-2">
+      <dl className="mb-4 grid gap-3 border-b border-border pb-4 text-sm leading-relaxed text-muted lg:hidden">
+          <div>
+            <dt className="font-semibold text-foreground">2021</dt>
+            <dd className="mt-1">Enacted: HB 1576 (blockchain work group) and HB 4474 (virtual currency in the UCC).</dd>
+          </div>
+          <div>
+            <dt className="font-semibold text-foreground">2023</dt>
+            <dd className="mt-1">Enacted: SB 895 (money services), HB 591 (flared gas) and HB 1666 (proof of reserves). SB 1751 (demand-response cap) died.</dd>
+          </div>
+          <div>
+            <dt className="font-semibold text-foreground">2025</dt>
+            <dd className="mt-1">Enacted: SB 21 (reserve) and HB 1056 (gold and silver). SB 1705, HJR 175, HB 2798, HB 1598, HB 4258 and SB 778 died.</dd>
+          </div>
+      </dl>
+      <figcaption className="text-sm leading-relaxed text-muted lg:mt-3">
         Three sessions. Recognition in 2021, protection in 2023, the reserve in 2025, each session moving further than the last, and beside each what died: the demand-response cap in 2023, and in 2025 the right-to-transact amendment, the kiosk bills, and the reserve designs not chosen.
       </figcaption>
     </figure>
@@ -198,8 +236,8 @@ function LawSessionsFigure() {
 
 function LawSb1751Figure() {
   return (
-    <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
-<svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 220" role="img" aria-label="SB 1751 in 2023: passed the Senate 31 to 0, died in a House committee">
+    <figure className="mt-8 rounded-xl lg:overflow-x-auto border border-border bg-surface p-4 sm:p-6">
+<svg className="hidden h-auto w-full min-w-[640px] lg:block" viewBox="0 0 810 220" role="img" aria-label="SB 1751 in 2023: passed the Senate 31 to 0, died in a House committee">
 <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">SB 1751, 2023 · HOW FAR THE COUNTERWEIGHT GOT</text>
 <line x1="70.0" x2="204.0" y1="100" y2="100" stroke="#6f9e6a" strokeWidth="2" strokeDasharray=""/>
 <circle cx="70.0" cy="100" r="7" fill="#6f9e6a" stroke="#6f9e6a" strokeWidth="2"/>
@@ -228,7 +266,7 @@ function LawSb1751Figure() {
 <text x="405.0" y="184" fontSize="11.5" textAnchor="middle" fill="var(--muted)">A 10% cap on miners in demand response and the end of their abatements: all 31 senators voted yes. Only the House kept it from law.</text>
 <text x="405.0" y="210" fontSize="10.5" textAnchor="middle" fill="var(--muted-2)">Texas Legislature Online, SB 1751 (88R); Cointelegraph, Apr 12, 2023; CoinDesk, May 30, 2023</text>
 </svg>
-      <figcaption className="mt-3 text-xs leading-relaxed text-muted-2">
+      <figcaption className="text-sm leading-relaxed text-muted lg:mt-3">
         How far the counterweight got. Senate Bill 1751 cleared committee and passed the Texas Senate 31 to 0 in April 2023, then stalled in a House committee and died without a floor vote. Texas friendliness to mining has a boundary, and this is where the record shows it.
       </figcaption>
     </figure>
@@ -237,8 +275,8 @@ function LawSb1751Figure() {
 
 function LawNextFigure() {
   return (
-    <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
-<svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 240" role="img" aria-label="What comes next: the road to the 90th Legislature, September 2026 to May 2027">
+    <figure className="mt-8 rounded-xl lg:overflow-x-auto border border-border bg-surface p-4 sm:p-6">
+<svg className="hidden h-auto w-full min-w-[640px] lg:block" viewBox="0 0 810 240" role="img" aria-label="What comes next: the road to the 90th Legislature, September 2026 to May 2027">
 <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">WHAT COMES NEXT · THE ROAD TO THE 90TH, SEPTEMBER 2026 → MAY 2027</text>
 <line x1="66" x2="744" y1="122" y2="122" stroke="var(--accent)" strokeWidth="2"/>
 <line x1="66.0" x2="66.0" y1="118" y2="126" stroke="var(--muted-2)"/>
@@ -285,7 +323,7 @@ function LawNextFigure() {
 <text x="741.5" y="64" fontSize="10" textAnchor="end" fill="var(--muted-2)">May 31, 2027</text>
 <text x="405.0" y="230" fontSize="10.5" textAnchor="middle" fill="var(--muted-2)">Texas Legislative Council session calendar; SB 21 and HB 1056 enrolled texts · to scale by month</text>
 </svg>
-      <figcaption className="mt-3 text-xs leading-relaxed text-muted-2">
+      <figcaption className="text-sm leading-relaxed text-muted lg:mt-3">
         The road to the 90th. Gold tender in force on September 1, 2026; pre-filing on November 9; the reserve&apos;s first statutory report by December 31; the Legislature convening January 12, 2027 with a March 12 filing deadline; the Bullion Depository&apos;s currency live May 1; sine die May 31.
       </figcaption>
     </figure>
