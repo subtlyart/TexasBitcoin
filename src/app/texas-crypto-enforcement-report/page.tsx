@@ -13,14 +13,14 @@ import {
   shortDistrict,
   themeLabel,
 } from "@/lib/enforcement-report";
-import { districtSlug, trackedCases } from "@/lib/case-tracker";
+import { districtSlug, reviewedForfeitureSummary, section1960Summary, trackedCases } from "@/lib/case-tracker";
 import { GlossaryProse } from "@/components/glossary-prose";
 
 const pageUrl = `${site.url}/texas-crypto-enforcement-report`;
 
 export const metadata: Metadata = {
   title: "The Enforcement Ledger: Texas Money Transmission and Cryptocurrency Announcements",
-  description: `What ${r.caseCount} DOJ releases show about money transmission and cryptocurrency matters in Texas: the acceleration from ${r.firstYear} to a ${r.peakYear.year} peak of ${r.peakYear.cases} announcements, ${formatUsd(r.totalForfeituresUsd)} in announced forfeitures, the money-laundering and unlicensed-transmission core, and which of the four federal districts carries the docket. Computed from the case tracker's dataset on every refresh.`,
+  description: `Federal money transmission and cryptocurrency announcements by year, district and theme. ${reviewedForfeitureSummary}`,
   alternates: { canonical: pageUrl },
   openGraph: {
     images: ogImages("The Enforcement Ledger: Texas Money Transmission and Cryptocurrency Announcements", {
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     type: "article",
     title: "The Enforcement Ledger: Texas Money Transmission and Cryptocurrency Announcements",
     description:
-      "The narrative layer on the Texas § 1960 case tracker: the acceleration, the forfeiture spikes, the charge mix, and the district map - every number computed from the dataset at build time.",
+      "Texas DOJ announcements by year, district and theme, with source-reviewed forfeiture amounts.",
     url: pageUrl,
   },
 };
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
 const faqs = [
   {
     q: "How many DOJ releases does the tracker cover?",
-    a: `The tracker holds ${r.caseCount} Department of Justice press releases covering money transmission or cryptocurrency matters across Texas's four federal districts, from ${r.firstYear} through the present, with ${formatUsd(r.totalForfeituresUsd)} in announced forfeitures. The count reflects DOJ announcements - charges, convictions, sentences, and seizures - not a docket census.`,
+    a: `The tracker holds ${r.caseCount} Department of Justice press releases covering money transmission or cryptocurrency matters across Texas's four federal districts, from ${r.firstYear} through the present, with ${formatUsd(r.totalForfeituresUsd)} in reviewed Texas forfeitures. The count reflects DOJ announcements - charges, convictions, sentences, and seizures - not a docket census.`,
   },
   {
     q: "How has announcement volume changed?",
@@ -47,11 +47,11 @@ const faqs = [
   },
   {
     q: "What is 18 U.S.C. § 1960?",
-    a: "Section 1960 is the federal statute criminalizing operation of an unlicensed money transmitting business. It is a registration offense - no fraud or victim loss is required - which is why it functions as federal prosecutors' workhorse charge against unregistered crypto exchangers, from industrial laundering operations to individual peer-to-peer traders.",
+    a: section1960Summary,
   },
   {
     q: "Which district has the most tracked announcements?",
-    a: `The ${r.districts[0].district} leads the dataset with ${r.districts[0].count} announcements, followed by the ${r.districts[1].district} with ${r.districts[1].count}. All four Texas districts are active; the Dallas-Fort Worth and Houston metros anchor the docket, matching where the state's population, money flows, and field offices concentrate.`,
+    a: `The ${r.districts[0].district} leads the dataset with ${r.districts[0].count} announcements, followed by the ${r.districts[1].district} with ${r.districts[1].count}.`,
   },
   {
     q: "What are the largest forfeitures in the tracker?",
@@ -182,8 +182,8 @@ function ChargeMixFigure() {
   const hot = new Set(["money_laundering", "unlicensed_money_transmitting_business"]);
   return (
     <figure className={FIG_FRAME}>
-      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`What prosecutors charge: the ${rows.length} most common themes across ${r.caseCount} Texas cases`} className="h-auto w-full min-w-[640px]">
-        <text x="28" y="30" {...KICKER}>THE CHARGE MIX · THEMES ACROSS {r.caseCount} ANNOUNCED CASES · A CASE CAN CARRY SEVERAL</text>
+      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Release themes: the ${rows.length} most common themes across ${r.caseCount} Texas announcements`} className="h-auto w-full min-w-[640px]">
+        <text x="28" y="30" {...KICKER}>THEMES ACROSS {r.caseCount} DOJ ANNOUNCEMENTS</text>
         {rows.map((t, i) => {
           const y = 56 + i * 30;
           const isHot = hot.has(t.theme);
@@ -198,7 +198,7 @@ function ChargeMixFigure() {
         <text x={W / 2} y={H - 10} fontSize="10.5" textAnchor="middle" fill="var(--muted-2)">the two in orange are the movement of money – laundering and § 1960 – not the asset · computed from the dataset, {formatDate(r.generatedAt)}</text>
       </svg>
       <figcaption className="mt-3 text-xs leading-relaxed text-muted-2">
-        The charge mix. Themes across every announced case, a case counting once per theme it carries. Money laundering and unlicensed money transmission lead: the federal caseload is about who moves money and whether they registered, not about the asset. Recomputed from the dataset on every refresh.
+        A release counts once for each theme it carries. Theme counts can therefore add up to more than the number of releases.
       </figcaption>
     </figure>
   );
@@ -216,7 +216,7 @@ function ForfeitureWeatherFigure() {
   const callouts = r.topForfeitures.slice(0, 3);
   return (
     <figure className={FIG_FRAME}>
-      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Announced forfeitures by year, ${r.firstYear} to ${r.generatedAt.slice(0, 4)}, with the largest cases marked`} className="h-auto w-full min-w-[640px]">
+      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Reviewed Texas forfeitures by year, ${r.firstYear} to ${r.generatedAt.slice(0, 4)}, with the largest cases marked`} className="h-auto w-full min-w-[640px]">
         <text x="28" y="30" {...KICKER}>FORFEITURES AS WEATHER · {formatUsd(r.totalForfeituresUsd)} ANNOUNCED, BY YEAR</text>
         <line x1={x0} x2={x1} y1={base} y2={base} stroke="var(--muted-2)" />
         {r.years.map((y, i) => {
@@ -247,10 +247,10 @@ function ForfeitureWeatherFigure() {
             </g>
           );
         })}
-        <text x={W / 2} y={H - 10} fontSize="10.5" textAnchor="middle" fill="var(--muted-2)">the three largest single matters, marked · years with no announced forfeiture shown flat · forfeitures as announced, not as collected</text>
+        <text x={W / 2} y={H - 10} fontSize="10.5" textAnchor="middle" fill="var(--muted-2)">the three largest single matters, marked · years with zero reviewed dollars shown flat · forfeitures as announced, not as collected</text>
       </svg>
       <figcaption className="mt-3 text-xs leading-relaxed text-muted-2">
-        Forfeitures as weather. Announced forfeitures by year, to scale, with the three largest single matters marked. Amounts shown use the reviewed release-level figures where available. Recomputed on every refresh.
+        Reviewed amounts are grouped by the year of the contributing announcement. An order can predate its announcement.
       </figcaption>
     </figure>
   );
@@ -265,8 +265,8 @@ function DistrictFigure() {
   const total = r.districts.reduce((s, d) => s + d.count, 0);
   return (
     <figure className={FIG_FRAME}>
-      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Cases by federal district: ${r.districts.map((d) => `${shortDistrict(d.district)} ${d.count}`).join(", ")}`} className="h-auto w-full min-w-[640px]">
-        <text x="28" y="30" {...KICKER}>THE DOCKET BY DISTRICT · {total} CASES ACROSS TEXAS&apos;S FOUR FEDERAL DISTRICTS</text>
+      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Announcements by federal district: ${r.districts.map((d) => `${shortDistrict(d.district)} ${d.count}`).join(", ")}`} className="h-auto w-full min-w-[640px]">
+        <text x="28" y="30" {...KICKER}>{total} DOJ RELEASES ACROSS TEXAS&apos;S FOUR FEDERAL DISTRICTS</text>
         {r.districts.map((d, i) => {
           const y = 56 + i * 40;
           const pct = Math.round((d.count / total) * 100);
@@ -280,10 +280,10 @@ function DistrictFigure() {
             </g>
           );
         })}
-        <text x={W / 2} y={H - 10} fontSize="10.5" textAnchor="middle" fill="var(--muted-2)">a population-and-infrastructure map, with the Eastern District as the overperformer · computed from the dataset</text>
+        <text x={W / 2} y={H - 10} fontSize="10.5" textAnchor="middle" fill="var(--muted-2)">district shares use the full set of tracked announcements</text>
       </svg>
       <figcaption className="mt-3 text-xs leading-relaxed text-muted-2">
-        The docket by district. Announced cases in each of Texas&apos;s four federal districts, with each district&apos;s share of the whole. The ranking tracks population and field offices; the Eastern District&apos;s outsized share reflects the Sherman–Plano corridor&apos;s fraud and botnet matters. Recomputed on every refresh.
+        Each bar gives the number of tracked DOJ announcements assigned to that district and its share of all tracked releases.
       </figcaption>
     </figure>
   );
@@ -299,13 +299,13 @@ function CoverageFigure() {
   const rows: [string, number, string][] = [
     ["Carry an announcement date", dated, "the year charts count these"],
     ["Carry at least one theme", withThemes, "the charge mix counts these"],
-    ["Announce a forfeiture", withForfeiture, "the rest report $0 – often because none was announced"],
+    ["Contribute a reviewed amount", withForfeiture, "reviewed Texas forfeitures"],
   ];
   const bx = 280;
   const wpc = (W - bx - 60) / n;
   return (
     <figure className={FIG_FRAME}>
-      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`What the dataset measures: of ${n} DOJ press releases, ${dated} carry a date, ${withThemes} carry a theme, ${withForfeiture} announce a forfeiture`} className="h-auto w-full min-w-[640px]">
+      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`What the dataset measures: of ${n} DOJ press releases, ${dated} carry a date, ${withThemes} carry a theme, ${withForfeiture} contribute a reviewed amount`} className="h-auto w-full min-w-[640px]">
         <text x="28" y="30" {...KICKER}>WHAT THE LEDGER MEASURES · OF {n} DOJ PRESS RELEASES, HOW MANY…</text>
         <rect x={bx} y="52" width={n * wpc} height="10" rx="2" fill="var(--surface-2)" stroke="var(--border)" />
         <text x={bx + n * wpc} y="48" fontSize="9.5" textAnchor="end" fill="var(--muted-2)">all {n}</text>
@@ -330,7 +330,7 @@ function CoverageFigure() {
         <text x={W / 2} y={H - 10} fontSize="10.5" textAnchor="middle" fill="var(--muted-2)">press releases, not dockets: announcement dates, prosecutor summaries, forfeitures as announced · counts recompute on every refresh</text>
       </svg>
       <figcaption className="mt-3 text-xs leading-relaxed text-muted-2">
-        What the ledger measures. The unit of count is a DOJ press release. Most carry a date and a theme; only a minority announce a forfeiture, so the dollar figures describe what prosecutors chose to say, not what courts collected. Every bar recomputes from the dataset on each refresh.
+        A zero dollar contribution can reflect pending review, an unpriced order, or an amount already counted on another release.
       </figcaption>
     </figure>
   );
@@ -342,7 +342,7 @@ export default function EnforcementReportPage() {
     "@context": "https://schema.org",
     "@type": "Article",
     headline: "The Enforcement Ledger: Texas Money Transmission and Cryptocurrency Announcements",
-    description: `What ${r.caseCount} DOJ releases show about money transmission and cryptocurrency matters in Texas - the acceleration, the forfeiture spikes, the charge mix, and the district map.`,
+    description: `What ${r.caseCount} DOJ releases show about money transmission and cryptocurrency matters in Texas - annual releases, reviewed forfeitures, themes and district counts.`,
     author: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     publisher: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     mainEntityOfPage: pageUrl,
@@ -419,12 +419,7 @@ export default function EnforcementReportPage() {
           </h1>
           <p className="mt-5 text-lg leading-relaxed text-muted">
             <Link href="/texas-bitcoin-case-tracker">The case tracker</Link>{" "}
-            holds the rows; this page reads them. Every number below is
-            computed from the tracker&apos;s dataset at build time and
-            re-derives itself on each data refresh - the acceleration curve,
-            the forfeiture spikes, the charge mix, and which of Texas&apos;s
-            four federal districts carries the docket. It is the narrative
-            layer on a data asset, not a frozen snapshot.
+            links each announcement to its DOJ source. This report groups those releases by date, district and subject.
           </p>
           <p className="mt-4 text-sm text-muted-2">
             By {site.name} · Published August 29, 2026 · Data refreshed{" "}
@@ -438,11 +433,11 @@ export default function EnforcementReportPage() {
             { value: String(r.caseCount), label: "DOJ announcements tracked" },
             {
               value: formatUsd(r.totalForfeituresUsd),
-              label: "Announced forfeitures",
+              label: "Reviewed Texas forfeitures",
             },
             {
               value: String(r.umtbCount),
-              label: "Unlicensed-transmission cases",
+              label: "Releases tagged for unlicensed transmission",
             },
             { value: String(r.districts.length), label: "Federal districts" },
           ].map((stat) => (
@@ -466,14 +461,7 @@ export default function EnforcementReportPage() {
             The short answer
           </p>
           <p className="mt-3 leading-relaxed">
-            The tracker includes {r.caseCount} DOJ announcements since{" "}
-            {r.firstYear} across all four Texas federal districts, rising from{" "}
-            {r.years[0].cases} announcements in {r.firstYear} to{" "}
-            {r.peakYear.cases} in {r.peakYear.year}, with{" "}
-            {formatUsd(r.totalForfeituresUsd)} in announced forfeitures. Money
-            laundering and unlicensed money transmission (18 U.S.C. § 1960)
-            anchor the charge mix, and the{" "}
-            {shortDistrict(r.districts[0].district)} district leads the docket.
+            {reviewedForfeitureSummary} The dataset covers public DOJ announcements since {r.firstYear}. One prosecution can generate several releases. The dollar total counts a reviewed obligation once.
           </p>
         </div>
 
@@ -493,13 +481,13 @@ export default function EnforcementReportPage() {
               .<C n={1} />
             </li>
             <li>
-              Money laundering appears in {r.launderingCount} cases and
+              Money laundering appears in {r.launderingCount} releases and
               unlicensed money transmission - the § 1960 offense - in{" "}
-              {r.umtbCount}, the two most common substantive themes.<C n={1} />
+              {r.umtbCount} tagged releases.<C n={1} />
             </li>
             <li>
               The {r.districts[0].district} leads with {r.districts[0].count}{" "}
-              cases; the {r.districts[1].district} follows with{" "}
+              releases; the {r.districts[1].district} follows with{" "}
               {r.districts[1].count}; all four Texas districts are active.
               <C n={1} />
             </li>
@@ -507,8 +495,7 @@ export default function EnforcementReportPage() {
               The largest announced forfeiture is{" "}
               {formatUsd(r.largestCase.forfeitureUsd)}, from a{" "}
               {r.largestCase.date ? r.largestCase.date.slice(0, 4) : ""}{" "}
-              {shortDistrict(r.largestCase.district)} case - a single matter
-              that dominates its year&apos;s total.<C n={1} /><C n={2} />
+              {shortDistrict(r.largestCase.district)} release.<C n={1} /><C n={2} />
             </li>
           </ul>
         </div>
@@ -516,7 +503,7 @@ export default function EnforcementReportPage() {
         {/* The chart - visual-first */}
         <section className="mt-10">
           <h2 className="font-display text-2xl font-semibold tracking-tight">
-            The acceleration, drawn
+            DOJ announcements by year
           </h2>
           <CasesPerYearChart />
         </section>
@@ -527,39 +514,8 @@ export default function EnforcementReportPage() {
             The tracker includes {r.years[0].cases} releases in {r.firstYear}. Its busiest completed year was {r.peakYear.year}, with {r.peakYear.cases} releases. Coverage and agency publication practices affect these counts.<C n={1} />
           </p>
 
-          <h2>What do prosecutors actually charge?</h2>
-          <p>
-            Two themes tower over the rest: <strong>money laundering</strong>{" "}
-            ({r.launderingCount} cases) and{" "}
-            <strong>unlicensed money transmission</strong> ({r.umtbCount}{" "}
-            cases) - the latter being 18 U.S.C. § 1960, the registration
-            offense this tracker is named for. The pattern matters for how
-            Texans should read the docket: the federal government&apos;s
-            tracked record is mostly about the <em>movement</em> of money -
-            who transmits it, whether they registered, what predicate crime
-            the funds trace to - rather than about the asset itself. Wire
-            fraud, darknet drug trafficking, and cryptocurrency-investment
-            fraud fill out the mix.<C n={1} /> Nothing in the dataset
-            prosecutes owning, mining, or transacting Bitcoin lawfully - the
-            legal baseline surveyed in{" "}
-            <Link href="/what-texas-law-says-about-bitcoin">
-              what Texas law says about Bitcoin
-            </Link>
-            .
-          </p>
-          <p>
-            The § 1960 count deserves its asterisk, and this site keeps it
-            attached: a registration offense requires no fraud and no victim.
-            The statute catches industrial laundering operations and
-            unregistered peer-to-peer exchangers alike, and the distance
-            between those two defendants is the distance the law does not
-            measure - the seam explored through one Texan&apos;s case in{" "}
-            <Link href="/doctor-bitcoin">Doctor Bitcoin</Link> and{" "}
-            <Link href="/doctor-bitcoin-interviews">
-              the Doctor Bitcoin Tapes
-            </Link>
-            .
-          </p>
+          <h2>Which subjects appear in the releases?</h2>
+          <p>Money laundering appears in {r.launderingCount} releases and unlicensed money transmission in {r.umtbCount}. A release can carry several tags. The linked DOJ source gives the charges and procedural stage.<C n={1} /></p>
 
           <ChargeMixFigure />
 
@@ -573,7 +529,7 @@ export default function EnforcementReportPage() {
 
           <h2>Where does the money go? Reading the forfeiture spikes</h2>
           <p>
-            Announced forfeitures total{" "}
+            Reviewed Texas forfeitures total{" "}
             <strong>{formatUsd(r.totalForfeituresUsd)}</strong>, but the
             total is the least informative number on this page - forfeitures
             are lumpy, and single cases dominate whole years. The largest
@@ -597,15 +553,14 @@ export default function EnforcementReportPage() {
                 </Link>
               </span>
             ))}
-            .<C n={1} /> Read case counts as the trend line and forfeitures
-            as weather.
+            .<C n={1} />
           </p>
 
           <ForfeitureWeatherFigure />
 
           <h2>Which district carries the docket?</h2>
           <p>
-            All four, but not equally.{" "}
+            Releases by district:{" "}
             {r.districts.map((d, i) => (
               <span key={d.district}>
                 {i > 0 ? (i === r.districts.length - 1 ? ", and " : ", ") : ""}
@@ -617,14 +572,7 @@ export default function EnforcementReportPage() {
                 holds {d.count}
               </span>
             ))}
-            .<C n={1} /> The ranking is a population-and-infrastructure map
-            more than a policy map: Dallas&ndash;Fort Worth and Houston
-            anchor the money flows, the field offices, and therefore the
-            cases. The notable overperformer is the Eastern District -
-            smaller metros, outsized docket - reflecting the
-            Sherman&ndash;Plano corridor&apos;s role in fraud and botnet
-            matters, including the dataset&apos;s largest forfeiture.
-            <C n={2} />
+            .<C n={1} /> Each count uses the district assigned to the release.
           </p>
 
           <DistrictFigure />
@@ -645,24 +593,6 @@ export default function EnforcementReportPage() {
 
           <CoverageFigure />
 
-          <h2>What should Texans take from the ledger?</h2>
-          <p>
-            Three things. First, the enforcement curve is a legitimacy curve:
-            prosecutions scale with adoption, and the state carrying
-            America&apos;s largest mining fleet and its first funded Bitcoin
-            reserve - told in{" "}
-            <Link href="/texas-strategic-bitcoin-reserve">
-              the reserve reference
-            </Link>{" "}
-            - will naturally carry a thick federal docket too. Second, the
-            charge mix says the perimeter is registration and provenance, not
-            possession: know what § 1960 is before moving money for others.
-            Third, the gap between the fraud the docket shows and the
-            consumer protections the Legislature has not yet passed - the
-            kiosk bills chronicled in{" "}
-            <Link href="/texas-bitcoin-bills-that-died">the dead file</Link> -
-            is where the next chapter of this report will likely be written.
-          </p>
         </GlossaryProse>
 
         {/* FAQ */}
@@ -701,7 +631,7 @@ export default function EnforcementReportPage() {
                 >
                   Texas Bitcoin &amp; Crypto Case Tracker
                 </Link>{" "}
-                dataset ({r.caseCount} cases, refreshed{" "}
+                dataset ({r.caseCount} releases, refreshed{" "}
                 {formatDate(r.generatedAt)}); every case row links its DOJ
                 press release.
               </span>

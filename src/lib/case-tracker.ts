@@ -59,6 +59,10 @@ export const trackerStats: TrackerStats = {
   ),
 };
 
+export const reviewedForfeitureSummary = `${trackedCases.filter((release) => release.forfeiture_usd > 0).length} of ${trackedCases.length} releases contribute to the reviewed Texas forfeiture total of ${trackerStats.total_forfeitures_usd.toLocaleString("en-US", { style: "currency", currency: "USD" })}.`;
+
+export const section1960Summary = "18 U.S.C. § 1960 covers knowingly conducting, controlling, managing, supervising, directing or owning an unlicensed money transmitting business. Its definition includes specified state licensing violations, failure to meet federal registration requirements, and transmission of funds known to come from crime or intended to support unlawful activity.";
+
 // "Southern District of Texas" -> "Southern Texas" for badges and filters.
 export function shortDistrict(district: string): string {
   return district.replace(" District of Texas", " Texas");
