@@ -60,7 +60,7 @@ export function ReserveLedger() {
         ))}
         <li>
           Appropriation: {funds.appropriation_note ? `${funds.appropriation_note} ` : ""}
-          <Src url={funds.appropriation_source_url} label={funds.appropriation_source_label} />
+          <Src url={funds.source_url} label={funds.appropriation_source_label} />
         </li>
       </ul>
 

@@ -71,7 +71,7 @@ Reserve **custody status** rows are *not* here. They come from
 
 - `metros[]`: display order of metro sections.
 - `meetups[]`: `name`, `metro` (must be in `metros`), `category` (`Community` · `Builders`), `cadence` (qualitative; never a specific date), `platform` (`Meetup` · `X` · `Web`), `bitcoin_only`, `focus`, `url` (organizer page), `source_url`, `last_verified`.
-- `conferences[]`: `name`, `location`, `category` (`Conference`), `status` (`confirmed` · `window` · `past`), `cadence`, `blurb`, `url`, `source_url`, `last_verified`. When an edition passes, say so in `cadence` rather than leaving a past date that reads as upcoming.
+- `conferences[]` records the organizer URL, verification date, edition year, ISO start/end dates (null when unknown), and next edition status. An announced window can be stored without guessing exact dates. Dates remain current through the end date in Texas. A completed edition links back to its organizer.
 
 ## `related-reference.json`
 

@@ -59,8 +59,9 @@
         "last_verified": "2026-11-23"
       }
     ],
-    "appropriation_source_url": "https://www.texaspolicyresearch.com/texas-house-approves-sb-21-paving-way-for-state-run-bitcoin-reserve/",
-    "appropriation_source_label": "Texas Policy Research, the $10M appropriation",
+    "source_url": "https://capitol.texas.gov/tlodocs/89R/billtext/pdf/SB00001F.pdf#page=1008",
+    "last_verified": "2026-12-01",
+    "appropriation_source_label": "Texas Legislature, enrolled SB 1 appropriation",
     "appropriation_note": "A $21 million Senate rider was trimmed to $10 million."
   },
   "stages": [

@@ -26,7 +26,6 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     title: `Printable Bitcoin Meetup Flyer — ${city.name}`,
     description: `A single-page printable flyer for Bitcoin meetups in ${city.name}, with a QR code to the city hub.`,
     alternates: { canonical: `${site.url}${cityPath(city)}/flyer` },
-    robots: { index: false, follow: true },
   };
 }
 

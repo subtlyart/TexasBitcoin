@@ -1,3 +1,6 @@
+import { watchUpdated } from "@/lib/reserve-ledger";
+import { formatIsoDate } from "@/lib/money-law";
+import { ReserveStatus } from "@/components/reserve-status";
 import { jsonLd } from "@/lib/json-ld";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -162,7 +165,7 @@ export default function TexasComptrollerBitcoinPage() {
     publisher: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     mainEntityOfPage: pageUrl,
     datePublished: "2026-09-30",
-    dateModified: "2026-11-23",
+    dateModified: watchUpdated,
     about: aboutGraph([
       { "@type": "Thing", name: "Bitcoin" },
       { "@type": "GovernmentOrganization", name: "Texas Comptroller of Public Accounts" },
@@ -243,9 +246,10 @@ export default function TexasComptrollerBitcoinPage() {
           </p>
           <p className="mt-4 text-sm text-muted-2">
             By {site.name} · Published September 30, 2026 · Updated{" "}
-            {COMPTROLLER_LAST_VERIFIED}
+            {formatIsoDate(watchUpdated)}
           </p>
         </header>
+        <ReserveStatus />
 
         {/* Direct Answer - self-contained, extractable */}
         <div className="mt-8 rounded-xl border border-accent/30 bg-surface p-6">

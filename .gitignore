@@ -31,3 +31,6 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 .hermes/
+
+/public/feed.xml
+/public/sources.html

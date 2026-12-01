@@ -100,6 +100,9 @@ export const siteIndex: SiteIndexEntry[] = [
   { title: "Invest in Texas Bitcoin", href: "/invest-in-texas-bitcoin", wing: "Builders & culture" },
   { title: "Texas Bitcoin Resources", href: "/texas-bitcoin-resources", wing: "Builders & culture" },
 
+  { title: "TexasBitcoin home", href: "/", wing: "Reference" },
+  { title: "Primary sources", href: "/sources", wing: "Reference" },
+  { title: "Submit a meetup", href: "/events/submit", wing: "Builders & culture" },
   // Reference
   { title: "Start Here", href: "/start-here", wing: "Reference" },
   { title: "Empieza aquí (español)", href: "/es/empieza-aqui", wing: "Reference", keywords: "spanish espanol" },

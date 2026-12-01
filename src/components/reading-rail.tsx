@@ -57,30 +57,6 @@ export function ReadingRail({ wing }: { wing?: string }) {
   return (
     <aside className="no-print hidden xl:block">
       <div className="sticky top-24 space-y-6 border-l border-border pl-5 text-xs">
-        {headings.length > 0 && (
-          <div>
-            <p className="mb-2.5 font-semibold tracking-wider text-muted-2 uppercase">
-              On this page
-            </p>
-            <ul className="space-y-1.5">
-              {headings.map((h) => (
-                <li key={h.id}>
-                  <a
-                    href={`#${h.id}`}
-                    className={`block leading-snug transition-colors ${
-                      activeId === h.id
-                        ? "font-medium text-accent"
-                        : "text-muted hover:text-foreground"
-                    }`}
-                  >
-                    {h.text}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
-
         {siblings.length > 0 && (
           <div>
             <p className="mb-2.5 font-semibold tracking-wider text-muted-2 uppercase">
@@ -111,6 +87,31 @@ export function ReadingRail({ wing }: { wing?: string }) {
             Print / Save PDF
           </button>
         </div>
+
+        {headings.length > 0 && (
+          <div>
+            <p className="mb-2.5 font-semibold tracking-wider text-muted-2 uppercase">
+              On this page
+            </p>
+            <ul className="space-y-1.5">
+              {headings.map((h) => (
+                <li key={h.id}>
+                  <a
+                    href={`#${h.id}`}
+                    className={`block leading-snug transition-colors ${
+                      activeId === h.id
+                        ? "text-accent"
+                        : "text-muted hover:text-foreground"
+                    }`}
+                  >
+                    {h.text}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
       </div>
     </aside>
   );

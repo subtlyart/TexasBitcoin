@@ -41,9 +41,10 @@ export const ledger = data as unknown as {
   committee: LedgerLink & { note: string; members: { name: string; role: string }[] };
   funds: {
     appropriated_usd: number;
+    last_verified: string;
     appropriation_note?: string;
     tranches: LedgerTranche[];
-    appropriation_source_url: string;
+    source_url: string;
     appropriation_source_label: string;
   };
   stages: LedgerStage[];
@@ -56,6 +57,12 @@ export const ledger = data as unknown as {
     assets: LedgerAsset[];
   };
 };
+
+// A filing or award changes the reference and feed together on the next build.
+export const watchUpdated = [
+  ledger.last_verified, ledger.funds.last_verified, ledger.office.last_verified,
+  ledger.reporting.last_verified, ...ledger.stages.map((stage) => stage.last_verified),
+].sort().at(-1)!;
 
 export const deployedUsd = ledger.funds.tranches.reduce((s, t) => s + t.amount_usd, 0);
 export const undeployedUsd = Math.max(0, ledger.funds.appropriated_usd - deployedUsd);

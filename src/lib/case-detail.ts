@@ -176,8 +176,8 @@ export function officials(detail: CaseDetail): Participant[] {
 
 // Case pages that are search-indexed, for the sitemap: every real case, keyed
 // off isCaseIndexable. Only non-case announcements are excluded.
-export function indexedCasePages(): { slug: string; date: string | null }[] {
+export function indexedCasePages() {
   return trackedCasesWithSlug
     .filter((c) => isCaseIndexable(c, detailById[c.id] ?? EMPTY_DETAIL))
-    .map((c) => ({ slug: c.slug, date: c.date }));
+    .map((c) => ({ slug: c.slug, date: c.date, title: c.title }));
 }
