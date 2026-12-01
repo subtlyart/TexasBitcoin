@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowRight, Zap, Scale, Layers, Cpu } from "lucide-react";
 import { LoneStar } from "@/components/lone-star";
 import { Monogram } from "@/components/monogram";
-import { HomepageMiningMap } from "@/components/homepage-mining-map";
+import { TexasStackIllustration } from "@/components/texas-stack-illustration";
 import { SeamMark } from "@/components/seam-mark";
 import { site } from "@/lib/site";
 
@@ -94,7 +94,7 @@ export default function Home() {
               </Link>
             </div>
           </div>
-          <HomepageMiningMap />
+          <TexasStackIllustration />
         </div>
       </section>
 
