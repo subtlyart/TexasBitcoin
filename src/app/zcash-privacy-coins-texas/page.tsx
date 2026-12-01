@@ -116,44 +116,30 @@ const compare = [
   { row: "Regulatory trajectory", z: "Barred in Dubai's DIFC (Jan 2026), covered by EU AMLR (Jul 10, 2027); accepted by US ETF issuers in transparent form", m: "Same Dubai and EU bans, no compliant mode to fall back on" },
 ];
 
-function Table({
-  kicker,
-  caption,
-  head,
-  rows,
-  minW,
-}: {
-  kicker: string;
-  caption: string;
-  head: string[];
-  rows: string[][];
-  minW: string;
-}) {
+function PrivacyComparison() {
   return (
-    <figure className="mt-6 overflow-x-auto rounded-xl border border-border bg-surface">
-      <figcaption className="border-b border-border px-5 py-4">
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">{kicker}</p>
-        <p className="mt-2 text-sm leading-relaxed text-muted">{caption}</p>
+    <figure aria-labelledby="privacy-comparison-title" className="mt-6 rounded-xl border border-border bg-surface">
+      <figcaption className="border-b border-border px-4 py-4 sm:px-5">
+        <p id="privacy-comparison-title" className="font-display text-xl font-semibold text-foreground">Zcash vs. Monero</p>
+        <p className="mt-1 text-sm text-muted">Optional, auditable privacy versus mandatory privacy.</p>
       </figcaption>
-      <table className={`w-full ${minW} text-left text-sm`}>
-        <thead>
-          <tr className="border-b border-border text-xs uppercase tracking-wider text-muted-2">
-            {head.map((h) => (
-              <th key={h} className="px-5 py-3 font-semibold">{h}</th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((r) => (
-            <tr key={r[0]} className="border-b border-border last:border-0">
-              <th className="px-5 py-3 align-top font-semibold text-foreground">{r[0]}</th>
-              {r.slice(1).map((c, i) => (
-                <td key={i} className="px-5 py-3 align-top text-muted">{c}</td>
-              ))}
-            </tr>
-          ))}
-        </tbody>
-      </table>
+      <div className="divide-y divide-border">
+        {compare.map(({ row, z, m }) => (
+          <div key={row} className="grid gap-2 px-4 py-4 sm:px-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-4">
+            <h3 className="text-sm font-semibold text-foreground">{row}</h3>
+            <dl className="grid gap-3 text-sm leading-relaxed text-muted sm:grid-cols-2">
+              <div>
+                <dt className="font-medium text-foreground">Zcash (ZEC)</dt>
+                <dd className="mt-1">{z}</dd>
+              </div>
+              <div>
+                <dt className="font-medium text-foreground">Monero (XMR)</dt>
+                <dd className="mt-1">{m}</dd>
+              </div>
+            </dl>
+          </div>
+        ))}
+      </div>
     </figure>
   );
 }
@@ -405,13 +391,7 @@ export default function ZcashPrivacyCoinsTexasPage() {
           </p>
         </GlossaryProse>
 
-        <Table
-          kicker="Zcash vs. Monero"
-          caption="Optional, auditable privacy versus mandatory privacy."
-          head={["", "Zcash (ZEC)", "Monero (XMR)"]}
-          rows={compare.map((c) => [c.row, c.z, c.m])}
-          minW="min-w-[640px]"
-        />
+        <PrivacyComparison />
 
         <GlossaryProse className="prose-tx mt-12">
           <h2>Why should Texans holding Bitcoin understand privacy coins?</h2>

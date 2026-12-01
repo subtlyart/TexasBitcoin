@@ -87,8 +87,8 @@ function C({ n }: { n: number }) {
 // Supporting figures for the reserve chapters.
 function ReserveGrowthFigure() {
   return (
-    <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
-<svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 250" role="img" aria-label="How the reserve is funded and how it can grow">
+    <figure className="mt-8 rounded-xl lg:overflow-x-auto border border-border bg-surface p-4 sm:p-6">
+<svg className="hidden h-auto w-full min-w-[640px] lg:block" viewBox="0 0 810 250" role="img" aria-label="How the reserve is funded and how it can grow">
 <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">HOW THE RESERVE GROWS · THE SEED, AND THE FOUR DOORS THE STATUTE LEAVES OPEN</text>
 <rect x="28" y="56" width="230" height="150" rx="10" fill="var(--surface-2)" stroke="var(--accent)" strokeWidth="1.5"/>
 <text x="44" y="80" fontSize="10.5" fontWeight="600" letterSpacing="2" fill="var(--accent)">THE SEED</text>
@@ -115,7 +115,7 @@ function ReserveGrowthFigure() {
 <text x="378.8" y="186" fontSize="10.5" fill="var(--muted-2)">in SB 778 and the House version; removed in conference</text>
 <text x="405.0" y="240" fontSize="10.5" textAnchor="middle" fill="var(--muted-2)">SB 21 enrolled text; Texas Policy Research on the $10M; Texas Observer on the conference · a fund designed to accumulate</text>
 </svg>
-      <figcaption className="mt-3 text-xs leading-relaxed text-muted-2">
+      <figcaption className="text-sm leading-relaxed text-muted lg:mt-3">
         How the reserve grows. A $10 million seed, trimmed from a $21 million Senate rider, and three doors the statute leaves open: further appropriations, open-market purchases by the Comptroller, and any forks or airdrops that land in the state&apos;s addresses. The fourth door, private donations, was in the early drafts and removed in conference.
       </figcaption>
     </figure>
@@ -124,8 +124,8 @@ function ReserveGrowthFigure() {
 
 function ReserveFloorFigure() {
   return (
-    <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
-<svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 280" role="img" aria-label="The $500 billion market-cap floor: which assets clear it">
+    <figure className="mt-8 rounded-xl lg:overflow-x-auto border border-border bg-surface p-4 sm:p-6">
+<svg className="hidden h-auto w-full min-w-[640px] lg:block" viewBox="0 0 810 280" role="img" aria-label="The $500 billion market-cap floor: which assets clear it">
 <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">THE $500 BILLION FLOOR · WHAT THE STATUTE ADMITS, AS OF OCTOBER 10, 2025</text>
 <line x1="64" x2="560" y1="180.5" y2="180.5" stroke="var(--accent)" strokeWidth="1.5" strokeDasharray="6 4"/>
 <text x="56" y="184.5" fontSize="10" textAnchor="end" fill="var(--accent)">$500B</text>
@@ -147,7 +147,17 @@ function ReserveFloorFigure() {
 <text x="566" y="236.5" fontSize="10.5" fill="var(--muted)">“A statutory door, not a plan.”</text>
 <text x="405.0" y="270" fontSize="10.5" textAnchor="middle" fill="var(--muted-2)">Cointelegraph, October 10, 2025 (Schwertner interview); SB 21 § 403 · bars to scale</text>
 </svg>
-      <figcaption className="mt-3 text-xs leading-relaxed text-muted-2">
+      <dl className="mb-4 grid gap-3 border-b border-border pb-4 text-sm leading-relaxed text-muted lg:hidden">
+          <div>
+            <dt className="font-semibold text-foreground">October 10, 2025</dt>
+            <dd className="mt-1">Bitcoin: about $2 trillion. Ether: about $494 billion.</dd>
+          </div>
+          <div>
+            <dt className="font-semibold text-foreground">Eligibility under SB 21</dt>
+            <dd className="mt-1">The $500 billion threshold is based on a 24-month average. These figures show one day.</dd>
+          </div>
+      </dl>
+      <figcaption className="text-sm leading-relaxed text-muted lg:mt-3">
         The $500 billion floor, to scale. Only an asset averaging half a trillion dollars in market capitalization over 24 months is eligible. Bitcoin clears it several times over; ether has crossed it only briefly. The threshold is asset-neutral in wording and Bitcoin-only in effect.
       </figcaption>
     </figure>
@@ -156,8 +166,8 @@ function ReserveFloorFigure() {
 
 function ReserveNextFigure() {
   return (
-    <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
-<svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 250" role="img" aria-label="What comes next for the reserve: September 2026 to January 2027">
+    <figure className="mt-8 rounded-xl lg:overflow-x-auto border border-border bg-surface p-4 sm:p-6">
+<svg className="hidden h-auto w-full min-w-[640px] lg:block" viewBox="0 0 810 250" role="img" aria-label="What comes next for the reserve: September 2026 to January 2027">
 <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">WHAT COMES NEXT · SEPTEMBER 2026 → JANUARY 2027</text>
 <line x1="66" x2="744" y1="120" y2="120" stroke="var(--accent)" strokeWidth="2"/>
 <line x1="66.0" x2="66.0" y1="116" y2="124" stroke="var(--muted-2)"/>
@@ -194,7 +204,7 @@ function ReserveNextFigure() {
 <text x="655.4" y="62" fontSize="10" textAnchor="end" fill="var(--muted-2)">does $10M stay the seed, or become the size?</text>
 <text x="405.0" y="240" fontSize="10.5" textAnchor="middle" fill="var(--muted-2)">the conversion date floats with the award · everything else is on the statute or the calendar</text>
 </svg>
-      <figcaption className="mt-3 text-xs leading-relaxed text-muted-2">
+      <figcaption className="text-sm leading-relaxed text-muted lg:mt-3">
         What comes next. The custody award is overdue against its own target and starts a 60-day conversion clock whenever it lands; the November 3 result makes Eckhardt the comptroller-elect for the next full term (certification due by December 7); the first biennial report is due December 31; the 90th Legislature convenes January 12, 2027 with the appropriation question open.
       </figcaption>
     </figure>
@@ -203,8 +213,8 @@ function ReserveNextFigure() {
 
 function ReserveStatesFigure() {
   return (
-    <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
-<svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 330" role="img" aria-label="Three state reserve laws compared: Texas, New Hampshire, Arizona">
+    <figure className="mt-8 rounded-xl lg:overflow-x-auto border border-border bg-surface p-4 sm:p-6">
+<svg className="hidden h-auto w-full min-w-[640px] lg:block" viewBox="0 0 810 330" role="img" aria-label="Three state reserve laws compared: Texas, New Hampshire, Arizona">
 <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">FIRST IN STRUCTURE · THREE STATE RESERVE LAWS, 2025</text>
 <rect x="28" y="52" width="246" height="236" rx="10" fill="var(--surface-2)" stroke="var(--accent)" strokeWidth="1.5"/>
 <text x="44" y="80" fontSize="16" fontWeight="600" fill="var(--foreground)" fontFamily="var(--font-display)">Texas</text>
@@ -247,7 +257,21 @@ function ReserveStatesFigure() {
 <text x="578" y="246" fontSize="10.5" fill="var(--muted-2)">Unclaimed property, not a reserve buy</text>
 <text x="405.0" y="320" fontSize="10.5" textAnchor="middle" fill="var(--muted-2)">Texas Legislature Online; The Hill and Bitcoin Magazine on HB 302; Arizona Senate fact sheet on HB 2749 · filled dots: what the law affirmatively does</text>
 </svg>
-      <figcaption className="mt-3 text-xs leading-relaxed text-muted-2">
+      <dl className="mb-4 grid gap-3 border-b border-border pb-4 text-sm leading-relaxed text-muted lg:hidden">
+          <div>
+            <dt className="font-semibold text-foreground">Texas · SB 21</dt>
+            <dd className="mt-1">A standalone fund outside the treasury with a $10 million appropriation, advisory committee and biennial report.</dd>
+          </div>
+          <div>
+            <dt className="font-semibold text-foreground">New Hampshire · HB 302</dt>
+            <dd className="mt-1">Authority to invest up to 5% of certain funds. No separate appropriation.</dd>
+          </div>
+          <div>
+            <dt className="font-semibold text-foreground">Arizona · HB 2749</dt>
+            <dd className="mt-1">A fund built from abandoned digital assets, with airdrops and staking rewards. The taxpayer-funded proposal was vetoed.</dd>
+          </div>
+      </dl>
+      <figcaption className="text-sm leading-relaxed text-muted lg:mt-3">
         First in structure. New Hampshire signed first, giving its treasurer authority to allocate up to 5% of certain funds; Arizona built a fund out of abandoned digital assets after its governor vetoed the taxpayer-funded version. Texas appropriated public money into a standalone reserve outside the treasury, with a committee and a reporting duty, and was the first state to actually buy.
       </figcaption>
     </figure>
