@@ -87,6 +87,8 @@ function C({ n }: { n: number }) {
 
 // reserve-figs:start
 // Supporting figures for the reserve chapters.
+const articleUpdated = [watchUpdated, "2026-12-01"].sort().at(-1)!;
+
 function ReserveGrowthFigure() {
   return (
     <figure className="mt-8 rounded-xl lg:overflow-x-auto border border-border bg-surface p-4 sm:p-6">
@@ -292,7 +294,7 @@ export default function ReservePage() {
     publisher: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     mainEntityOfPage: pageUrl,
     datePublished: "2026-08-09",
-    dateModified: watchUpdated,
+    dateModified: articleUpdated,
   };
 
   const faqJsonLd = {
@@ -355,11 +357,11 @@ export default function ReservePage() {
           </p>
           <p className="mt-4 text-sm text-muted-2">
             By {site.name} · Published August 9, 2026 · Updated{" "}
-            {formatIsoDate(watchUpdated)}
+            {formatIsoDate(articleUpdated)}
           </p>
           <CiteLine
             title="The Texas Strategic Bitcoin Reserve"
-            updated={formatIsoDate(watchUpdated)}
+            updated={formatIsoDate(articleUpdated)}
             url={pageUrl}
           />
         </header>
