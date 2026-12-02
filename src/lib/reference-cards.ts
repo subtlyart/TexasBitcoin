@@ -1,0 +1,23 @@
+import { trackerStats } from "@/lib/case-tracker";
+import { cities } from "@/lib/cities";
+import { socialCardSize } from "@/lib/graphic-theme";
+
+export const cards: Record<string, { title: string; kicker: string; stat?: string }> = {
+  "bitcoin-mining-ercot": { title: "Bitcoin Mining and ERCOT: How the Texas Grid Treats Miners", kicker: "The grid", stat: "54B kWh LFL · SB 6" },
+  "buy-and-hold-bitcoin-texas": { title: "Buy and Hold Bitcoin in Texas", kicker: "Reference", stat: "The coin, not the pitch" },
+  "ercot-bitcoin": { title: "ERCOT and Bitcoin: The Load It Counts as a Resource", kicker: "The grid" },
+  "start-here": { title: "Start Here — New to Bitcoin in Texas?", kicker: "Getting started" },
+  "texas-bitcoin-case-tracker": { title: "Texas Bitcoin Case Tracker", kicker: "Enforcement", stat: `${trackerStats.case_count} DOJ releases` },
+  "texas-bitcoin-law-timeline": { title: "The Texas Bitcoin Law Timeline", kicker: "Law & policy", stat: "2014 – 2026" },
+  "texas-comptroller-bitcoin": { title: "The Texas Comptroller and Bitcoin: The Office That Holds It", kicker: "Reserve custody" },
+  "texas-strategic-bitcoin-reserve": { title: "The Texas Strategic Bitcoin Reserve", kicker: "Law & policy", stat: "SB 21 · $10M" },
+  "who-holds-the-texas-bitcoin-reserve": { title: "Who Holds the Texas Bitcoin Reserve?", kicker: "Reserve custody" },
+  "zcash-privacy-coins-texas": { title: "Privacy Comes to Wall Street, and Maybe to Dallas", kicker: "The money law" },
+  ...Object.fromEntries(cities.map(city => ["events-" + city.slug, {
+    title: `Bitcoin Meetups in ${city.name}, Texas`, kicker: "Metro events",
+  }])),
+};
+
+export function cardImages(key: string) {
+  return [{ url: "/reference-card/" + key, ...socialCardSize, alt: cards[key].title }];
+}

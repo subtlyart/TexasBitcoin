@@ -33,7 +33,7 @@ async function qrSvg(text: string): Promise<string> {
   return QRCode.toString(text, {
     type: "svg",
     errorCorrectionLevel: "M",
-    margin: 0,
+    margin: 4,
     color: { dark: "#111111", light: "#ffffff" },
   });
 }
@@ -97,7 +97,7 @@ export default async function FlyerPage({ params }: Params) {
 
           <div className="flyer-qrs">
             <figure className="flyer-qr">
-              <div dangerouslySetInnerHTML={{ __html: hubQr }} />
+              <div role="img" aria-label="QR code for the local meetup hub" dangerouslySetInnerHTML={{ __html: hubQr }} />
               <figcaption>
                 <strong>{city.name} hub</strong>
                 <br />
@@ -105,7 +105,7 @@ export default async function FlyerPage({ params }: Params) {
               </figcaption>
             </figure>
             <figure className="flyer-qr flyer-qr-sm" lang="es">
-              <div dangerouslySetInnerHTML={{ __html: esQr }} />
+              <div role="img" aria-label="Código QR para la guía en español" dangerouslySetInnerHTML={{ __html: esQr }} />
               <figcaption>
                 <strong>¿Nuevo? Empieza aquí</strong>
                 <br />
