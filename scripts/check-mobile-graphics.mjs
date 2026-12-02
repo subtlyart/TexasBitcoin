@@ -11,6 +11,8 @@ try {
     ["/texas-bitcoin-reserve-report", "#filing-checklist"],
     ["/events/austin", 'section[aria-labelledby="quickstart"]'],
     ["/bitcoin-mining-map-texas", ".site-map"],
+    ["/bitcoin-mining-map-texas", "#site-capacity"],
+    ["/bitcoin-mining-map-texas", "#site-agreements"],
     ["/bitcoin-mining-ercot", "#grid-dispatch"],
   ]) {
     const response = await page.goto(new URL(path, process.argv[2] || "http://localhost:3000").href);

@@ -77,77 +77,24 @@ function C({ n }: { n: number }) {
 // Five figures, one per chapter, generated from lib/mining-sites.ts and the
 // figures the chapters cite (Sept 2026). Server-rendered SVG, no client JS.
 function MiningRankFigure() {
+  const ranked = [...miningSites].sort((a, b) => b.mw - a.mw);
   return (
-    <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
-<svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 448" role="img" aria-label="The mapped Texas sites ranked by capacity in megawatts">
-<text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">THE SITES BY MEGAWATT · THE 13 MAPPED SITES, RANKED</text>
-<rect x="28" y="42" width="10" height="10" rx="2" fill="var(--accent)" stroke="none"/>
-<text x="42" y="51" fontSize="10.5" fill="var(--muted)">Bitcoin mining</text>
-<rect x="143.39999999999998" y="42" width="10" height="10" rx="2" fill="var(--accent-soft)" stroke="none"/>
-<text x="157.39999999999998" y="51" fontSize="10.5" fill="var(--muted)">mining + AI pivot underway</text>
-<rect x="332.0" y="42" width="10" height="10" rx="2" fill="var(--muted)" stroke="none"/>
-<text x="346.0" y="51" fontSize="10.5" fill="var(--muted)">AI/HPC data center</text>
-<rect x="471.8" y="42" width="10" height="10" rx="2" fill="var(--muted-2)" stroke="none"/>
-<text x="485.8" y="51" fontSize="10.5" fill="var(--muted)">historic</text>
-<rect x="550.6" y="42" width="10" height="10" rx="2" fill="var(--border)" stroke="var(--muted-2)"/>
-<text x="564.6" y="51" fontSize="10.5" fill="var(--muted)">announced</text>
-<text x="238" y="83" fontSize="11.5" fontWeight="600" textAnchor="end" fill="var(--foreground)" fontFamily="var(--font-display)">MARA Matagorda</text>
-<rect x="250" y="70" width="310.0" height="18" rx="3" fill="var(--border)" stroke="var(--muted-2)" strokeDasharray="3 3"/>
-<text x="568.0" y="83" fontSize="10.5" fill="var(--muted)">2,000 MW</text>
-<text x="627.2" y="83" fontSize="10" fill="var(--muted-2)">Matagorda County · online 2027</text>
-<text x="238" y="109" fontSize="11.5" fontWeight="600" textAnchor="end" fill="var(--foreground)" fontFamily="var(--font-display)">Hut 8 Beacon Point</text>
-<rect x="250" y="96" width="155.0" height="18" rx="3" fill="var(--muted)"/>
-<text x="413.0" y="109" fontSize="10.5" fill="var(--muted)">1,000 MW</text>
-<text x="472.2" y="109" fontSize="10" fill="var(--muted-2)">Nueces County · online 2026</text>
-<text x="238" y="135" fontSize="11.5" fontWeight="600" textAnchor="end" fill="var(--foreground)" fontFamily="var(--font-display)">Galaxy Helios</text>
-<rect x="250" y="122" width="124.0" height="18" rx="3" fill="var(--muted)"/>
-<text x="382.0" y="135" fontSize="10.5" fill="var(--muted)">800 MW</text>
-<text x="428.4" y="135" fontSize="10" fill="var(--muted-2)">Dickens County · online 2022</text>
-<text x="238" y="161" fontSize="11.5" fontWeight="600" textAnchor="end" fill="var(--foreground)" fontFamily="var(--font-display)">Riot Rockdale</text>
-<rect x="250" y="148" width="108.5" height="18" rx="3" fill="var(--accent-soft)"/>
-<text x="366.5" y="161" fontSize="10.5" fill="var(--muted)">700 MW</text>
-<text x="412.9" y="161" fontSize="10" fill="var(--muted-2)">Rockdale · Milam County · online 2020</text>
-<text x="238" y="187" fontSize="11.5" fontWeight="600" textAnchor="end" fill="var(--foreground)" fontFamily="var(--font-display)">Bitdeer Rockdale</text>
-<rect x="250" y="174" width="87.3" height="18" rx="3" fill="var(--accent)"/>
-<text x="345.3" y="187" fontSize="10.5" fill="var(--muted)">563 MW</text>
-<text x="391.7" y="187" fontSize="10" fill="var(--muted-2)">Rockdale · Milam County · online 2019</text>
-<text x="238" y="213" fontSize="11.5" fontWeight="600" textAnchor="end" fill="var(--foreground)" fontFamily="var(--font-display)">Riot Corsicana</text>
-<rect x="250" y="200" width="62.0" height="18" rx="3" fill="var(--accent-soft)"/>
-<text x="320.0" y="213" fontSize="10.5" fill="var(--muted)">400 MW</text>
-<text x="366.4" y="213" fontSize="10" fill="var(--muted-2)">Corsicana · Navarro County · online 2024</text>
-<text x="238" y="239" fontSize="11.5" fontWeight="600" textAnchor="end" fill="var(--foreground)" fontFamily="var(--font-display)">MARA Granbury</text>
-<rect x="250" y="226" width="46.5" height="18" rx="3" fill="var(--accent)"/>
-<text x="304.5" y="239" fontSize="10.5" fill="var(--muted)">300 MW</text>
-<text x="350.9" y="239" fontSize="10" fill="var(--muted-2)">Granbury · Hood County · online 2022</text>
-<text x="238" y="265" fontSize="11.5" fontWeight="600" textAnchor="end" fill="var(--foreground)" fontFamily="var(--font-display)">Cipher Black Pearl</text>
-<rect x="250" y="252" width="46.5" height="18" rx="3" fill="var(--accent-soft)"/>
-<text x="304.5" y="265" fontSize="10.5" fill="var(--muted)">300 MW</text>
-<text x="350.9" y="265" fontSize="10" fill="var(--muted-2)">Wink · Winkler County · online 2025</text>
-<text x="238" y="291" fontSize="11.5" fontWeight="600" textAnchor="end" fill="var(--foreground)" fontFamily="var(--font-display)">Cipher Barber Lake</text>
-<rect x="250" y="278" width="46.5" height="18" rx="3" fill="var(--muted)"/>
-<text x="304.5" y="291" fontSize="10.5" fill="var(--muted)">300 MW</text>
-<text x="350.9" y="291" fontSize="10" fill="var(--muted-2)">Colorado City · Mitchell County · halls Q4 2026</text>
-<text x="238" y="317" fontSize="11.5" fontWeight="600" textAnchor="end" fill="var(--foreground)" fontFamily="var(--font-display)">Hut 8 King Mountain</text>
-<rect x="250" y="304" width="43.4" height="18" rx="3" fill="var(--accent)"/>
-<text x="301.4" y="317" fontSize="10.5" fill="var(--muted)">280 MW</text>
-<text x="347.8" y="317" fontSize="10" fill="var(--muted-2)">McCamey · Upton County · online 2022</text>
-<text x="238" y="343" fontSize="11.5" fontWeight="600" textAnchor="end" fill="var(--foreground)" fontFamily="var(--font-display)">Core Scientific Denton</text>
-<rect x="250" y="330" width="40.3" height="18" rx="3" fill="var(--muted)"/>
-<text x="298.3" y="343" fontSize="10.5" fill="var(--muted)">260 MW</text>
-<text x="344.7" y="343" fontSize="10" fill="var(--muted-2)">Denton · Denton County · online 2022</text>
-<text x="238" y="369" fontSize="11.5" fontWeight="600" textAnchor="end" fill="var(--foreground)" fontFamily="var(--font-display)">Cipher Odessa</text>
-<rect x="250" y="356" width="32.1" height="18" rx="3" fill="var(--accent)"/>
-<text x="290.1" y="369" fontSize="10.5" fill="var(--muted)">207 MW</text>
-<text x="336.5" y="369" fontSize="10" fill="var(--muted-2)">Odessa · Ector County · online 2022</text>
-<text x="238" y="395" fontSize="11.5" fontWeight="600" textAnchor="end" fill="var(--foreground)" fontFamily="var(--font-display)">Layer1</text>
-<rect x="250" y="382" width="15.5" height="18" rx="3" fill="var(--muted-2)"/>
-<text x="273.5" y="395" fontSize="10.5" fill="var(--muted)">100 MW</text>
-<text x="319.9" y="395" fontSize="10" fill="var(--muted-2)">Ward County · online 2020</text>
-<text x="405.0" y="438" fontSize="10.5" textAnchor="middle" fill="var(--muted-2)">operator-published capacity, developed or contracted · colored by 2026 status · not hashrate</text>
-</svg>
-      <figcaption className="mt-3 text-xs leading-relaxed text-muted-2">
-        The sites by megawatt. The mapped sites ranked by developed or contracted capacity, colored by what each is doing in 2026: still mining, pivoting, converted to AI, or announced. Rockdale&apos;s 700 MW led the mining era; the gigawatt campuses now above it are the AI turn.
-      </figcaption>
+    <figure id="site-capacity" className="my-8 border-y border-border py-5">
+      <figcaption className="font-display text-2xl">Mapped sites by reported capacity</figcaption>
+      <p className="mt-2 text-sm text-muted">Bars share a megawatt scale. The labels distinguish developed, contracted and planned capacity. Site records checked {MAP_LAST_VERIFIED}.</p>
+      <ol className="mt-4 divide-y divide-border">
+        {ranked.map(s => (
+          <li key={s.id} className="grid gap-1 py-3 sm:grid-cols-2 sm:gap-x-6">
+            <div><strong>{s.name}</strong><p className="text-sm text-muted">{s.location} · {STATUS_LABELS[s.status]}</p></div>
+            <div className="text-sm tabular-nums">
+              {s.mwLabel} {s.sourceIds.map(n => <C key={n} n={n} />)}
+              <div aria-hidden="true" className="mt-2 h-2 bg-surface-2">
+                <div className="h-full bg-accent" style={{ width: `${100 * s.mw / ranked[0].mw}%` }} />
+              </div>
+            </div>
+          </li>
+        ))}
+      </ol>
     </figure>
   );
 }
@@ -262,35 +209,24 @@ function MiningQueueFigure() {
 }
 
 function MiningDealsFigure() {
+  const deals = [
+    { site: "Hut 8 Beacon Point", amount: "$19.6 billion", basis: "Base-term value of two 15-year leases.", source: 21 },
+    { site: "Riot Rockdale", amount: "$9.1 billion", basis: "Initial term of a 20-year, 191 MW lease.", source: 25 },
+    { site: "Cipher Barber Lake", amount: "Over $9 billion", basis: "Contracted revenue following the September 2026 extension to 20 years.", source: 28 },
+    { site: "Core Scientific Denton", amount: "$1.2 billion", basis: "February 2025 expansion of the CoreWeave agreement at Denton.", source: 13 },
+  ];
   return (
-    <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
-<svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 280" role="img" aria-label="The deal board: contracted AI leases on Texas mining sites, by value">
-<text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">THE DEAL BOARD · AI LEASES ON MINER-BUILT POWER, BY CONTRACT VALUE</text>
-<text x="218" y="72" fontSize="12" fontWeight="600" textAnchor="end" fill="var(--foreground)" fontFamily="var(--font-display)">Hut 8 Beacon Point</text>
-<text x="218" y="86" fontSize="9.5" textAnchor="end" fill="var(--muted-2)">Nueces County · 2026</text>
-<rect x="230" y="58" width="520.0" height="22" rx="4" fill="var(--accent)" fillOpacity="1.00"/>
-<text x="758.0" y="73" fontSize="11.5" fontWeight="600" fill="var(--foreground)">$19.6B</text>
-<text x="230" y="94" fontSize="10" fill="var(--muted-2)">1 GW · two 15-yr, 352 MW leases · tenant unnamed</text>
-<text x="218" y="122" fontSize="12" fontWeight="600" textAnchor="end" fill="var(--foreground)" fontFamily="var(--font-display)">Riot Rockdale</text>
-<text x="218" y="136" fontSize="9.5" textAnchor="end" fill="var(--muted-2)">Milam County · Aug 10, 2026</text>
-<rect x="230" y="108" width="241.4" height="22" rx="4" fill="var(--accent)" fillOpacity="0.76"/>
-<text x="479.4" y="123" fontSize="11.5" fontWeight="600" fill="var(--foreground)">$9.1B</text>
-<text x="230" y="144" fontSize="10" fill="var(--muted-2)">191 MW · 20-yr lease, frontier AI lab · AMD first tenant</text>
-<text x="218" y="172" fontSize="12" fontWeight="600" textAnchor="end" fill="var(--foreground)" fontFamily="var(--font-display)">Core Scientific Denton</text>
-<text x="218" y="186" fontSize="9.5" textAnchor="end" fill="var(--muted-2)">Denton County · 2024 →</text>
-<rect x="230" y="158" width="161.8" height="22" rx="4" fill="var(--accent)" fillOpacity="0.69"/>
-<text x="399.8" y="173" fontSize="11.5" fontWeight="600" fill="var(--foreground)">$6.1B</text>
-<text x="230" y="194" fontSize="10" fill="var(--muted-2)">campus conversion for CoreWeave</text>
-<text x="218" y="222" fontSize="12" fontWeight="600" textAnchor="end" fill="var(--foreground)" fontFamily="var(--font-display)">Cipher Barber Lake</text>
-<text x="218" y="236" fontSize="9.5" textAnchor="end" fill="var(--muted-2)">Mitchell County · 2026</text>
-<rect x="230" y="208" width="79.6" height="22" rx="4" fill="var(--accent)" fillOpacity="0.62"/>
-<text x="317.6" y="223" fontSize="11.5" fontWeight="600" fill="var(--foreground)">$3.0B</text>
-<text x="230" y="244" fontSize="10" fill="var(--muted-2)">300 MW · Fluidstack, Google backstop</text>
-<text x="405.0" y="270" fontSize="10.5" textAnchor="middle" fill="var(--muted-2)">Hut 8, Riot, Core Scientific, and Cipher disclosures as cited on the map · Helios (133 MW to CoreWeave, over $1B a year projected) and Black Pearl (Amazon) not valued publicly</text>
-</svg>
-      <figcaption className="mt-3 text-xs leading-relaxed text-muted-2">
-        The deal board. The four publicly valued AI leases on Texas mining sites, by contract value: Hut 8&apos;s gigawatt at Beacon Point, Riot&apos;s 191 megawatts at Rockdale, Core Scientific&apos;s Denton conversion, and Cipher&apos;s Barber Lake. The machines Bitcoin installed are why Texas is the front line of the AI power crunch.
-      </figcaption>
+    <figure id="site-agreements" className="my-8 border-y border-border py-5">
+      <figcaption className="font-display text-2xl">What the operators disclosed</figcaption>
+      <p className="mt-2 text-sm text-muted">Each figure covers the agreement or expansion named below. Payments extend over the contract term.</p>
+      <dl className="mt-4 divide-y divide-border">
+        {deals.map(deal => (
+          <div key={deal.site} className="grid gap-1 py-3 sm:grid-cols-2">
+            <dt className="font-semibold">{deal.site}</dt>
+            <dd><strong className="tabular-nums">{deal.amount}</strong><p className="text-sm">{deal.basis} <C n={deal.source} /></p></dd>
+          </div>
+        ))}
+      </dl>
     </figure>
   );
 }
@@ -330,7 +266,7 @@ export default function MiningMapPage() {
     publisher: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     mainEntityOfPage: pageUrl,
     datePublished: "2026-07-22",
-    dateModified: "2026-10-27",
+    dateModified: "2026-12-02",
   };
 
   const faqJsonLd = {
@@ -392,12 +328,11 @@ export default function MiningMapPage() {
             timeline and watch the buildout since 2019.
           </p>
           <p className="mt-4 text-sm text-muted-2">
-            By {site.name} · Published July 22, 2026 · Updated{" "}
-            {MAP_LAST_VERIFIED}
+            By {site.name} · Published July 22, 2026 · Updated December 2, 2026
           </p>
           <CiteLine
             title="The Texas Bitcoin Mining Map"
-            updated={MAP_LAST_VERIFIED}
+            updated="December 2, 2026"
             url={`${site.url}/bitcoin-mining-map-texas`}
           />
         </header>
