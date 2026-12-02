@@ -20,6 +20,8 @@ import {
 export function CaseTracker({ cases }: { cases: TrackedCaseWithSlug[] }) {
   const [district, setDistrict] = useState("");
   const [year, setYear] = useState("");
+  const [chargeOnly, setChargeOnly] = useState(false);
+  const reviewedCount = cases.filter((c) => c.chargeReview).length;
   const [theme, setTheme] = useState("");
 
   const { districts, years, themes } = useMemo(() => {
@@ -46,6 +48,7 @@ export function CaseTracker({ cases }: { cases: TrackedCaseWithSlug[] }) {
   }, [cases]);
 
   const filtered = cases.filter((c) => {
+    if (chargeOnly && !c.chargeReview?.identified) return false;
     if (district && c.district !== district) return false;
     if (year && (!c.date || c.date.slice(0, 4) !== year)) return false;
     if (theme && !c.themes.includes(theme)) return false;
@@ -97,10 +100,17 @@ export function CaseTracker({ cases }: { cases: TrackedCaseWithSlug[] }) {
             </option>
           ))}
         </select>
-        {(district || year || theme) && (
+        {reviewedCount > 0 && (
+          <label className="flex items-center gap-2 text-sm">
+            <input type="checkbox" checked={chargeOnly} onChange={(e) => setChargeOnly(e.target.checked)} />
+            DOJ identifies a § 1960 charge ({reviewedCount} releases reviewed)
+          </label>
+        )}
+        {(district || year || theme || chargeOnly) && (
           <button
             type="button"
             onClick={() => {
+              setChargeOnly(false);
               setDistrict("");
               setYear("");
               setTheme("");

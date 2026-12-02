@@ -189,6 +189,12 @@ export default async function CaseDetailPage({ params }: Params) {
           <p className="mt-6 leading-relaxed text-foreground">{c.summary}</p>
         )}
 
+        {c.chargeReview?.identified && c.chargeReview.passage && (
+          <Section title="DOJ identifies a § 1960 charge">
+            <blockquote>{c.chargeReview.passage}</blockquote>
+            <a href={c.doj_url} className="underline">Read the DOJ press release</a>
+          </Section>
+        )}
         {forfeitureReviews[c.doj_url] && (
           <Section title="Reviewed forfeiture"><p>{forfeitureReviews[c.doj_url].note}</p></Section>
         )}
