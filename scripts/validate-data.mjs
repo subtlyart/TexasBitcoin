@@ -93,7 +93,7 @@ const SCHEMAS = [
     required: ["source_url", "source_label", "last_verified"],
     dates: ["last_verified"],
     urls: ["source_url"],
-    pick: (d) => [d.comptroller, d.committee],
+    pick: (d) => [d.comptroller, d.committee, d.structure, d.eligibility],
   },
   {
     file: "src/data/grid-scenarios.json",
@@ -121,11 +121,13 @@ const SCHEMAS = [
     list: "office+reporting",
     key: "title",
     required: ["title", "summary", "source_url", "source_label", "last_verified"],
-    dates: ["date", "due", "last_verified"],
+    dates: ["date", "due", "snapshot_date", "last_verified"],
     urls: ["source_url"],
     allowFuture: ["due"],
     pick: (d) => [d.office, d.reporting],
     check: (rows) =>
+      rows[1]?.status === "published" && !isHttpsUrl(rows[1]?.filing_url) ? ["published report requires official filing_url"] :
+      (!isIsoDate(rows[1]?.due) || !isIsoDate(rows[1]?.snapshot_date)) ? ["report requires due and snapshot_date"] :
       ["pending", "published", "late"].includes(rows[1]?.status) ? [] : ['reporting.status must be "pending", "published" or "late"'],
   },
   {
@@ -205,6 +207,17 @@ function checkHref(href) {
 const texasToday = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Chicago", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
 const today = new Date().toISOString().slice(0, 10);
 
+// Each independently editable record carries its own evidence, including new
+// nested records that have not yet acquired a field-specific schema.
+function checkProvenance(value, path) {
+  if (!value || typeof value !== "object") return;
+  if (!Array.isArray(value)) {
+    if (!isHttpsUrl(value.source_url) || !isIsoDate(value.last_verified) || value.last_verified > today)
+      errors.push(path + ": requires https source_url and valid last_verified");
+  }
+  for (const [key, child] of Object.entries(value)) checkProvenance(child, path + "." + key);
+}
+
 const topChecked = new Set();
 const get = (obj, path) => path.split(".").reduce((o, k) => o?.[k], obj);
 
@@ -219,6 +232,9 @@ for (const schema of SCHEMAS) {
   }
   if (!topChecked.has(file)) {
     topChecked.add(file);
+    if (file.endsWith("/reserve-ledger.json") || file.endsWith("/events.json")) {
+      for (const [key, value] of Object.entries(data)) checkProvenance(value, file + "." + key);
+    }
     if (!isIsoDate(data.last_verified)) errors.push(`${file}: top-level last_verified must be YYYY-MM-DD`);
   }
   const rows = schema.pick ? schema.pick(data) : get(data, schema.list);

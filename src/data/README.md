@@ -59,6 +59,12 @@ Reserve **custody status** rows are *not* here. They come from
 - `office`: the latest comptroller transition (`title`, `date`, `summary`, source fields).
 - `reporting`: the § 403.708 report (`statute`, `due`, `status`: `pending` · `published` · `late`, `summary`, source fields). `due` may be in the future.
 
+The `structure` record identifies Fund 1018 in the Comptroller’s Manual of Accounts.
+
+1. When the report appears, set `reporting.status` to `published`, add the official `filing_url`, and record the check date. Distinguish the `snapshot_date` holdings from subsequent purchases in the summary and report guide.
+2. When ESBD posts an award, update the `rfp` stage, its source and verification date. Record direct custody only when there is separate evidence of a transfer.
+3. Run `npm run validate` and `npm run build`, then review the shared status on the reserve, Comptroller, holding, investment and report pages.
+
 ## `grid-scenarios.json`
 
 - `constants[]`: sourced figures the model uses. The explorer requires `fleet_mw`, `curtail_share`, `eea` (`[EEA1, EEA2, EEA3]` MW thresholds) and `offer_cap`.

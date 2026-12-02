@@ -47,6 +47,7 @@ const referencePublished = new Map(Object.entries({
   "/texas-bitcoin-resources": "2026-07-27T18:18:56-05:00",
   "/bitcoin-mining-calculator-texas": "2026-10-31T15:41:37-05:00",
 }));
+const eventData = JSON.parse(await read("src/data/events.json"));
 for (const city of cities) {
   for (const suffix of ["", "/flyer"]) referencePublished.set("/events/" + city.slug + suffix, city.published);
 }
@@ -81,6 +82,12 @@ for (const [file, location] of artifacts) {
     for (const href of ["/texas-strategic-bitcoin-reserve#reserve-ledger", "/texas-bitcoin-law-timeline#money-law-tracker", "/who-holds-the-texas-bitcoin-reserve", "/texas-bitcoin-case-tracker"]) {
       if (!destinations.has(href)) errors.push(path + " tracker bar missing " + href);
     }
+  }
+  for (const event of eventData.conferences.filter(e => e.next_edition_status === "completed_awaiting_next")) {
+    const city = cities.find(c => c.metro === event.metro && event.metro);
+    if (path !== "/events" && (!city || path !== "/events/" + city.slug)) continue;
+    const label = `${event.edition_year} Edition Held — Check Organizer for ${event.edition_year + 1} Dates`;
+    if (!doc.text.includes(label)) errors.push(path + " missing completed edition label for " + event.name);
   }
   if (path === "/events") {
     for (const city of cities) {
@@ -152,9 +159,20 @@ ${entries.map((e) => `<entry><id>${origin}${e.path}</id><title>${escape(e.title)
 // Sitemaps expose lastmod; RSS uses pubDate and the Atom extension for updates.
 await writeFile(artifacts.get("sitemap.xml.body"), sitemap.toString());
 const rssItems = entries.map((e) => `<item><title>${escape(e.title)}</title><link>${origin}${e.path}</link><guid>${origin}${e.path}</guid><pubDate>${new Date(e.published).toUTCString()}</pubDate><atom:updated>${e.updated}</atom:updated></item>`);
+// Utility pages and case records lack verified site publication dates. RSS
+// permits undated items, so do not turn a DOJ announcement into a pubDate.
+for (const path of listed) {
+  if (feedPaths.has(path)) continue;
+  const url = origin + path;
+  rssItems.push(`<item><title>${escape(pages.get(path) || path)}</title><link>${url}</link><guid>${url}</guid></item>`);
+}
 await writeFile("public/rss.xml", `<?xml version="1.0" encoding="utf-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>TexasBitcoin</title><link>${origin}</link><description>Texas Bitcoin essays and reference updates</description><atom:link href="${origin}/rss.xml" rel="self" type="application/rss+xml"/><lastBuildDate>${new Date(entries[0].updated).toUTCString()}</lastBuildDate>
 ${rssItems.join("\n")}</channel></rss>`);
+const rssLinks = new Set(parse(await read("public/rss.xml")).querySelectorAll("item guid").map(el => el.text));
+for (const path of listed) {
+  if (!rssLinks.has(origin + path)) throw new Error("RSS missing canonical page " + path);
+}
 const groups = new Map();
 for (const [url, item] of records) {
   const u = new URL(url);

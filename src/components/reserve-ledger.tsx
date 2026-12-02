@@ -170,7 +170,7 @@ export function ReserveLedger() {
         SB 21 eligibility check
       </h3>
       <p className="mb-4 mt-2 text-sm leading-relaxed text-muted">
-        {eligibility.rule} <Src url={eligibility.rule_source_url} label={eligibility.rule_source_label} />
+        {eligibility.rule} <Src url={eligibility.source_url} label={eligibility.source_label} />
       </p>
       <EligibilityChecker
         assets={eligibility.assets}

@@ -1,3 +1,6 @@
+import { watchUpdated } from "@/lib/reserve-ledger";
+import { formatIsoDate } from "@/lib/money-law";
+import { ReserveStatus } from "@/components/reserve-status";
 import { jsonLd } from "@/lib/json-ld";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -5,7 +8,6 @@ import { site } from "@/lib/site";
 import { citations } from "@/lib/citation";
 import { ogImages } from "@/lib/og";
 import {
-  EXPOSURE_LAST_VERIFIED,
   exposureSources,
   exposureRoutes,
   type ExposureAccess,
@@ -86,7 +88,7 @@ export default function InvestInTexasBitcoinPage() {
     publisher: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     mainEntityOfPage: pageUrl,
     datePublished: "2026-08-30",
-    dateModified: "2026-08-30",
+    dateModified: watchUpdated,
     about: [
       { "@type": "Thing", name: "Bitcoin" },
       { "@type": "Thing", name: "Texas Strategic Bitcoin Reserve" },
@@ -147,9 +149,10 @@ export default function InvestInTexasBitcoinPage() {
           </p>
           <p className="mt-4 text-sm text-muted-2">
             By {site.name} · Published August 30, 2026 · Facts verified{" "}
-            {EXPOSURE_LAST_VERIFIED}
+            {formatIsoDate(watchUpdated)}
           </p>
         </header>
+        <ReserveStatus />
 
         {/* Direct Answer - self-contained, extractable */}
         <div className="mt-8 rounded-xl border border-accent/30 bg-surface p-6">
@@ -173,7 +176,7 @@ export default function InvestInTexasBitcoinPage() {
           </p>
           <ul className="mt-3 space-y-2.5 text-sm leading-relaxed text-muted">
             <li>
-              The Texas Strategic Bitcoin Reserve holds a $10 million position,
+              The reserve used its appropriation to purchase ETF shares,
               bought as the iShares Bitcoin Trust starting November 20, 2025 -
               and its enrolled statute accepts no private money.<C n={1} />
               <C n={2} /><C n={3} />
@@ -288,7 +291,7 @@ export default function InvestInTexasBitcoinPage() {
             it bought the iShares Bitcoin Trust - a spot ETF - as an explicit
             placeholder, then ran a procurement to convert the position into
             directly held, custodied Bitcoin.<C n={2} /><C n={3} /> ETF
-            first, self-custody as the destination: that is the state&apos;s
+            first, contracted custody as the proposed destination: that is the state&apos;s
             sequence, on the public record. What none of that gives you is
             anything Texas-specific - Bitcoin is Bitcoin everywhere. The
             Texas part of Bitcoin exposure is the company it keeps: the

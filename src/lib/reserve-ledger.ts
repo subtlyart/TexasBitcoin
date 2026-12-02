@@ -3,6 +3,7 @@
 import data from "@/data/reserve-ledger.json";
 
 export interface LedgerLink {
+  last_verified: string;
   source_url: string;
   source_label: string;
 }
@@ -34,8 +35,9 @@ export interface LedgerDated extends LedgerLink {
 }
 
 export const ledger = data as unknown as {
+  structure: LedgerDated;
   office: LedgerDated & { date: string };
-  reporting: LedgerDated & { statute: string; due: string; status: "pending" | "published" | "late" };
+  reporting: LedgerDated & { statute: string; due: string; snapshot_date: string; filing_url?: string; status: "pending" | "published" | "late" };
   last_verified: string;
   comptroller: LedgerLink & { name: string; since: string; note: string };
   committee: LedgerLink & { note: string; members: { name: string; role: string }[] };
@@ -49,11 +51,12 @@ export const ledger = data as unknown as {
   };
   stages: LedgerStage[];
   eligibility: {
+    last_verified: string;
     floor_usd: number;
     window_months: number;
     rule: string;
-    rule_source_url: string;
-    rule_source_label: string;
+    source_url: string;
+    source_label: string;
     assets: LedgerAsset[];
   };
 };
@@ -61,7 +64,9 @@ export const ledger = data as unknown as {
 // A filing or award changes the reference and feed together on the next build.
 export const watchUpdated = [
   ledger.last_verified, ledger.funds.last_verified, ledger.office.last_verified,
-  ledger.reporting.last_verified, ...ledger.stages.map((stage) => stage.last_verified),
+  ledger.eligibility.last_verified, ledger.committee.last_verified, ledger.comptroller.last_verified,
+  ...ledger.funds.tranches.map(t => t.last_verified), ...ledger.eligibility.assets.map(a => a.last_verified),
+  ledger.structure.last_verified, ledger.reporting.last_verified, ...ledger.stages.map((stage) => stage.last_verified),
 ].sort().at(-1)!;
 
 export const deployedUsd = ledger.funds.tranches.reduce((s, t) => s + t.amount_usd, 0);
