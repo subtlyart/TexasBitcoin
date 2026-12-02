@@ -192,3 +192,9 @@ ELECTION-2026.md               # Nov 3 / Dec 31 same-day update playbook, intern
   is certified, drop the "certification pending" caveats and cite the official
   canvass, per `ELECTION-2026.md`.
 - 2027 session bills – `/texas-bitcoin-bills-2027`; pre-filing opened November 9.
+
+### Deployment previews
+
+GitHub Actions checks each pull request. Vercel deploys production from `main`.
+Use a `preview/` branch (for example, `preview/metro-flyer`) when a change
+needs a hosted preview. Other working branches skip automatic deployments.
