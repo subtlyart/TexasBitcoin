@@ -1,9 +1,10 @@
+import { ClaimPlate, PurchasePlate } from "@/components/reference-plates";
 import { jsonLd } from "@/lib/json-ld";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { site } from "@/lib/site";
 import { citations } from "@/lib/citation";
-import { ogImages } from "@/lib/og";
+import { cardImages } from "@/lib/reference-cards";
 import { CiteLine } from "@/components/cite-line";
 import { GlossaryProse } from "@/components/glossary-prose";
 
@@ -16,10 +17,7 @@ export const metadata: Metadata = {
     "The products around Bitcoin are built to take the coin. A fixed buy, and then holding what you bought — with the Texas record as the examples. Not financial advice.",
   alternates: { canonical: pageUrl },
   openGraph: {
-    images: ogImages("Buy and Hold Bitcoin in Texas", {
-      kicker: "Reference",
-      stat: "The coin, not the pitch",
-    }),
+    images: cardImages("buy-and-hold-bitcoin-texas"),
     type: "article",
     title: "Buy and Hold Bitcoin in Texas",
     description:
@@ -207,6 +205,7 @@ export default function BuyAndHoldPage() {
         </div>
 
         <GlossaryProse className="prose-tx mt-12">
+          <ClaimPlate />
           <table className="w-full table-fixed text-left text-sm">
             <caption className="mb-3 text-left font-semibold">Who controls the asset and what can go wrong?</caption>
             <thead><tr><th scope="col" className="w-1/3">Arrangement</th><th scope="col">Control and exposure</th></tr></thead>
@@ -283,6 +282,7 @@ export default function BuyAndHoldPage() {
           </p>
 
           <h2>Why does a fixed purchase change the average?</h2>
+          <PurchasePlate />
           <p>
             Dollar-cost averaging is not a forecast. It is arithmetic. Spend
             the same dollars each time. The number of coins those dollars buy

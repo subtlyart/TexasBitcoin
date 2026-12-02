@@ -289,7 +289,7 @@ export function MiningMap() {
                 tabIndex={on ? 0 : -1}
                 role="button"
                 aria-label={`${site.name}, ${site.mwLabel}, online ${site.yearOnline}`}
-                className="cursor-pointer outline-none transition-[stroke-width] focus-visible:stroke-[3]"
+                className="cursor-pointer outline-none transition-[stroke-width] hover:stroke-[3] focus-visible:stroke-[4]"
                 onClick={() => setSelectedId(site.id)}
                 onMouseEnter={() => setHoveredId(site.id)}
                 onMouseLeave={() => setHoveredId((h) => (h === site.id ? null : h))}
@@ -359,7 +359,7 @@ export function MiningMap() {
       </svg>
 
       {/* Legend */}
-      <div className="mt-2 flex flex-wrap gap-x-5 gap-y-1.5 text-xs text-muted">
+      <div className="mt-2 border-t border-border pt-3 flex flex-wrap gap-x-5 gap-y-1.5 text-xs text-muted">
         {(Object.keys(STATUS_LABELS) as SiteStatus[]).map((s) => (
           <span key={s} className="inline-flex items-center gap-1.5">
             <span
@@ -369,7 +369,7 @@ export function MiningMap() {
             {STATUS_LABELS[s]}
           </span>
         ))}
-        <span className="text-muted-2">Pin size ∝ capacity</span>
+        <span className="text-muted-2">Larger pins indicate greater capacity</span>
       </div>
 
       {/* Selected site card */}

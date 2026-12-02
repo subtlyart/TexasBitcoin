@@ -1,10 +1,10 @@
-import { MechanicsDiagram } from "@/components/mechanics-diagram";
+import { GridPlate } from "@/components/reference-plates";
 import { jsonLd } from "@/lib/json-ld";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { site } from "@/lib/site";
 import { citations } from "@/lib/citation";
-import { ogImages } from "@/lib/og";
+import { cardImages } from "@/lib/reference-cards";
 import { ReadingRail } from "@/components/reading-rail";
 import { MobileReadingBar } from "@/components/mobile-reading-bar";
 import { CurtailmentExplorer } from "@/components/curtailment-explorer";
@@ -23,10 +23,7 @@ export const metadata: Metadata = {
     "How ERCOT actually treats Bitcoin miners — the energy-only market, demand response and ancillary services, 4CP, the Large Flexible Load rules, SB 6's kill switch, and the honest fights over it. The market companion to the Texas mining map.",
   alternates: { canonical: pageUrl },
   openGraph: {
-    images: ogImages("Bitcoin Mining and ERCOT: How the Texas Grid Treats Miners", {
-      kicker: "The grid",
-      stat: "54B kWh LFL · SB 6",
-    }),
+    images: cardImages("bitcoin-mining-ercot"),
     type: "article",
     title: "Bitcoin Mining and ERCOT: How the Texas Grid Treats Miners",
     description:
@@ -245,19 +242,7 @@ export default function ErcotMiningPage() {
           </ul>
         </div>
 
-        <figure className="my-10 border-y border-rule py-5">
-          <MechanicsDiagram id="grid-load" title="How flexible demand changes"
-            description="When supply is plentiful and power is cheap, a mine can draw power. During peak stress, switching machines off reduces demand on the grid."
-            root="One mine, two grid conditions"
-            branches={[["Surplus generation", "Low prices can favor running machines."],
-              ["Peak stress", "Pausing machines reduces demand."]]} />
-          <figcaption className="max-w-prose text-sm leading-relaxed">
-            A mine that shuts down avoids buying power and gives up mining revenue.
-            A demand-response contract can pay an enrolled site to be available to cut load.
-            The payment depends on the contract. ERCOT documents both price-driven
-            shutdowns and contracted response.<C n={14} /><C n={17} />
-          </figcaption>
-        </figure>
+        <GridPlate />
 
         {/* Interactive: src/data/grid-scenarios.json */}
         <section id="curtailment-explorer" className="mt-12 scroll-mt-24" aria-labelledby="ce-title">

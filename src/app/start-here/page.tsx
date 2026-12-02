@@ -1,3 +1,4 @@
+import { PaymentPlate } from "@/components/reference-plates";
 import { jsonLd } from "@/lib/json-ld";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -11,7 +12,7 @@ import {
   Layers,
 } from "lucide-react";
 import { site } from "@/lib/site";
-import { ogImages } from "@/lib/og";
+import { cardImages } from "@/lib/reference-cards";
 import { LoneStar } from "@/components/lone-star";
 import { meetups, METROS } from "@/lib/events";
 
@@ -23,7 +24,7 @@ export const metadata: Metadata = {
     "Learn how Bitcoin took root in Texas, explore mining and state law, or find a local Bitcoin meetup.",
   alternates: { canonical: pageUrl, languages: { "en-US": pageUrl, "es-US": `${site.url}/es/empieza-aqui` } },
   openGraph: {
-    images: ogImages("Start Here — New to Bitcoin in Texas?"),
+    images: cardImages("start-here"),
     type: "website",
     title: "Start Here — New to Bitcoin in Texas?",
     description:
@@ -212,6 +213,7 @@ export default function StartHerePage() {
       </section>
 
       {/* The 60-second version */}
+      <div className="mx-auto max-w-6xl px-5"><PaymentPlate /></div>
       <section id="grid-and-law" className="mx-auto max-w-6xl scroll-mt-24 px-5 pt-14">
         <div className="flex items-center gap-2 text-accent">
           <Layers className="h-5 w-5" strokeWidth={1.5} />

@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { site } from "@/lib/site";
 import { citations } from "@/lib/citation";
-import { ogImages } from "@/lib/og";
+import { cardImages } from "@/lib/reference-cards";
 import { LAW_LAST_VERIFIED, lawMilestones, lawSources } from "@/lib/law-timeline";
 import { LawReferenceFigure } from "@/components/law-reference-figure";
 import { LawTimeline } from "@/components/law-timeline";
@@ -22,10 +22,7 @@ export const metadata: Metadata = {
     "The interactive timeline of Bitcoin law in Texas — from the 2014 'not money' memo to the 2025 Strategic Bitcoin Reserve, every bill and memo verified.",
   alternates: { canonical: `${site.url}/texas-bitcoin-law-timeline` },
   openGraph: {
-    images: ogImages("The Texas Bitcoin Law Timeline", {
-      kicker: "Law & policy",
-      stat: "2014 – 2026",
-    }),
+    images: cardImages("texas-bitcoin-law-timeline"),
     type: "article",
     title: "The Texas Bitcoin Law Timeline",
     description:

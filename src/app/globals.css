@@ -513,3 +513,25 @@ ol.flyer-list {
     text-decoration: none;
   }
 }
+
+.reference-plate {
+  margin: 2rem 0;
+  padding: 1rem 0;
+  border-block: 1px solid var(--border);
+  color: var(--foreground);
+  break-inside: avoid;
+}
+.reference-plate h3 { margin: 0 0 1rem; font: 600 1.4rem var(--font-display); }
+.reference-plate svg { display: block; width: min(100%, 24rem); height: auto; fill: currentColor; font-family: var(--font-sans); font-variant-numeric: tabular-nums; }
+.reference-plate rect { fill: var(--accent-soft); }
+.reference-plate figcaption { margin-top: .6rem; max-width: 64ch; color: var(--muted); font-size: .875rem; }
+.reference-plate a { text-decoration: underline; text-underline-offset: .15em; }
+.law-timeline article:focus-within, .law-timeline article:hover { outline: 1px solid var(--muted); outline-offset: 2px; }
+.law-timeline a:focus-visible { outline: 2px solid currentColor; }
+@media print {
+  .reference-plate, .reference-plate figcaption { color: black; }
+  .reference-plate rect { fill: black; }
+  .flyer-head { border-bottom: 2pt solid black; }
+  .flyer-qr svg { outline: .5pt solid black; background: white; }
+  .flyer-foot { border-top: .75pt solid black; font-variant-numeric: tabular-nums; }
+}

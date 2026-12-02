@@ -2,7 +2,7 @@ import { jsonLd } from "@/lib/json-ld";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { site } from "@/lib/site";
-import { ogImages } from "@/lib/og";
+import { cardImages } from "@/lib/reference-cards";
 import {
   formatDate,
   formatUsd,
@@ -25,10 +25,7 @@ export const metadata: Metadata = {
   description: `DOJ releases on federal § 1960 and crypto matters in Texas's four federal districts — ${trackerStats.case_count} tracked announcements, updated nightly.`,
   alternates: { canonical: pageUrl },
   openGraph: {
-    images: ogImages("Texas Bitcoin Case Tracker", {
-      kicker: "Enforcement",
-      stat: `${trackerStats.case_count} DOJ releases`,
-    }),
+    images: cardImages("texas-bitcoin-case-tracker"),
     type: "article",
     title: "Texas Bitcoin Case Tracker",
     description: `DOJ releases on federal § 1960 and crypto matters in Texas on one filterable page — ${trackerStats.case_count} releases across all four federal districts, sourced to the DOJ record and updated nightly.`,

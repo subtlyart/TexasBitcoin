@@ -1,3 +1,4 @@
+import { PaymentPlate } from "@/components/reference-plates";
 import Link from "next/link";
 
 // Newcomer & Local Merchant Quickstart: a neutral, side-by-side comparison of
@@ -60,6 +61,7 @@ export function MerchantQuickstart() {
         </Link>{" "}
         territory.
       </p>
+      <PaymentPlate />
       <div className="mt-5 overflow-x-auto">
         <table className="w-full min-w-[640px] border-collapse text-left text-sm">
           <thead>

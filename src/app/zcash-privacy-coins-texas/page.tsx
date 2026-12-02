@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { site } from "@/lib/site";
 import { citations } from "@/lib/citation";
-import { ogImages } from "@/lib/og";
+import { cardImages } from "@/lib/reference-cards";
 import { ZcashEditorialGraphic, type ZcashSnapshot } from "@/components/zcash-editorial-graphic";
 import { GlossaryProse } from "@/components/glossary-prose";
 
@@ -29,11 +29,7 @@ export const metadata: Metadata = {
     "Bitwise filed to list a spot Zcash ETF on the Texas Stock Exchange in Dallas on November 17, 2026 — seven years after a Texas bill that critics said would have banned privacy coins. What Zcash and Monero are, how their privacy works and fails, the 2026 Orchard flaw, and why Texas Bitcoiners should understand them.",
   alternates: { canonical: pageUrl },
   openGraph: {
-    images: ogImages("Privacy Comes to Wall Street, and Maybe to Dallas", {
-      kicker: "The money law",
-      variant: "editorial",
-      snapshot: zcashSnapshot.date,
-    }),
+    images: cardImages("zcash-privacy-coins-texas"),
     type: "article",
     title: "Privacy Comes to Wall Street, and Maybe to Dallas: Zcash, Monero and Texas",
     description:

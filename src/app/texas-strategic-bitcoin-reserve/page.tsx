@@ -1,3 +1,4 @@
+import { ClaimPlate } from "@/components/reference-plates";
 import { watchUpdated } from "@/lib/reserve-ledger";
 import { formatIsoDate } from "@/lib/money-law";
 import { ReserveStatus } from "@/components/reserve-status";
@@ -6,7 +7,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { site } from "@/lib/site";
 import { citations } from "@/lib/citation";
-import { ogImages } from "@/lib/og";
+import { cardImages } from "@/lib/reference-cards";
 import { ReadingRail } from "@/components/reading-rail";
 import { CiteLine } from "@/components/cite-line";
 import { SourcePacket } from "@/components/source-packet";
@@ -27,10 +28,7 @@ export const metadata: Metadata = {
     "How the Texas Strategic Bitcoin Reserve works and where it stands — SB 21, the $10M appropriation, the $500B floor, and the road to direct custody.",
   alternates: { canonical: pageUrl },
   openGraph: {
-    images: ogImages("The Texas Strategic Bitcoin Reserve", {
-      kicker: "Law & policy",
-      stat: "SB 21 · $10M",
-    }),
+    images: cardImages("texas-strategic-bitcoin-reserve"),
     type: "article",
     title: "The Texas Strategic Bitcoin Reserve",
     description:
@@ -423,6 +421,7 @@ export default function ReservePage() {
           </ul>
         </div>
 
+        <ClaimPlate />
         <ReserveCustodyFigure />
 
         {/* Reserve timeline */}

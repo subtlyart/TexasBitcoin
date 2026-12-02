@@ -4,7 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowUpRight, MapPin, Printer } from "lucide-react";
 import { site } from "@/lib/site";
-import { ogImages } from "@/lib/og";
+import { cardImages } from "@/lib/reference-cards";
 import { LoneStar } from "@/components/lone-star";
 import { MerchantQuickstart } from "@/components/merchant-quickstart";
 import { cities, cityBySlug, cityPath, meetupsForCity } from "@/lib/cities";
@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     title,
     description,
     alternates: { canonical: url },
-    openGraph: { images: ogImages(title), type: "website", title, description, url },
+    openGraph: { images: cardImages("events-" + city.slug), type: "website", title, description, url },
   };
 }
 
