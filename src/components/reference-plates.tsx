@@ -61,6 +61,6 @@ export function PaymentPlate() {
   return <Plate id="merchant-settlement" title="How a merchant invoice settles" rows={[
     {label: "BTCPay Server issues the invoice", detail: "Customers can pay on either path."},
     {label: "On-chain payment", detail: "A transaction confirms in a block."},
-    {label: "Lightning payment", detail: "Payment moves through funded channels."},
+    {label: "Lightning payment", detail: "Uses funded payment channels."},
   ]} caption={<>BTCPay supplies the invoice software. The customer pays over the base layer or Lightning. <a href="https://docs.btcpayserver.org/">BTCPay Server documentation</a></>} />;
 }
