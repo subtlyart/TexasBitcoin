@@ -1,4 +1,4 @@
-import { watchUpdated } from "@/lib/reserve-ledger";
+import { ledger, watchUpdated } from "@/lib/reserve-ledger";
 import { formatIsoDate } from "@/lib/money-law";
 import { ReserveStatus } from "@/components/reserve-status";
 import { jsonLd } from "@/lib/json-ld";
@@ -67,42 +67,25 @@ function C({ n }: { n: number }) {
   );
 }
 
-// A single figure: the four § 403.708 clauses, each paired with what the record
-// says that clause will show for the first report. Server-rendered SVG, site
-// tokens, no client JS.
 function ReportClauseFigure() {
-  const rows = [
-    { tag: "§ 403.708(1)", req: "Amount held on the last day of the", req2: "preceding biennium (Aug 31, 2025)", show: "Zero — twelve weeks before the first buy", accent: "var(--star)" },
-    { tag: "§ 403.708(2)", req: "Estimated value on that same day", req2: "", show: "~$0 — the value of nothing held", accent: "var(--star)" },
-    { tag: "§ 403.708(3)", req: "Changes over the period held,", req2: "disaggregated by cryptocurrency type", show: "The real story: two ~$5M buys → $10M", accent: "var(--accent)" },
-    { tag: "§ 403.708(4)", req: "Actions taken to administer the", req2: "reserve", show: "ETF, committee, unawarded custody RFP", accent: "var(--accent)" },
-  ];
+  const { reporting } = ledger;
   return (
-    <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
-      <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 340" role="img" aria-label="The four clauses of SB 21 Section 403.708 and what the first report will show for each: clause 1, amount held on August 31, 2025, zero; clause 2, value on that day, about zero; clause 3, changes over the period held, the two purchases building to ten million dollars; clause 4, actions taken, the ETF placeholder, the advisory committee, and the unawarded custody RFP.">
-        <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">WHAT THE FIRST REPORT MUST SAY · SB 21 § 403.708, CLAUSE BY CLAUSE</text>
-        <text x="40" y="58" fontSize="10.5" fontWeight="600" letterSpacing="1.5" fill="var(--muted-2)">THE STATUTE REQUIRES</text>
-        <text x="430" y="58" fontSize="10.5" fontWeight="600" letterSpacing="1.5" fill="var(--muted-2)">WHAT THE RECORD WILL SHOW</text>
-        {rows.map((r, i) => {
-          const y = 76 + i * 62;
-          return (
-            <g key={r.tag}>
-              <rect x="28" y={y} width="372" height="52" rx="8" fill="var(--surface-2)" stroke="var(--border)" strokeWidth="1" />
-              <text x="44" y={y + 20} fontSize="10.5" fontWeight="600" fill={r.accent} fontFamily="var(--font-display)">{r.tag}</text>
-              <text x="44" y={y + 36} fontSize="10.5" fill="var(--muted)">{r.req}</text>
-              {r.req2 ? <text x="44" y={y + 49} fontSize="10.5" fill="var(--muted)">{r.req2}</text> : null}
-              <path d={`M402,${y + 26} L418,${y + 26}`} stroke="var(--muted-2)" strokeWidth="1.5" />
-              <path d={`M414,${y + 22} L418,${y + 26} L414,${y + 30}`} fill="none" stroke="var(--muted-2)" strokeWidth="1.5" />
-              <rect x="420" y={y} width="362" height="52" rx="8" fill="var(--surface-2)" stroke={r.accent} strokeWidth="1.25" />
-              <text x="436" y={y + 31} fontSize="11" fill="var(--foreground)">{r.show}</text>
-            </g>
-          );
-        })}
-        <text x="405" y="332" fontSize="10.5" textAnchor="middle" fill="var(--muted-2)">SB 21 enrolled text; the Bond Buyer and Dallas Morning News on the position · the measuring date predates the fund</text>
-      </svg>
-      <figcaption className="mt-3 text-xs leading-relaxed text-muted-2">
-        What the first report must say, clause by clause. Two of the four duties point at August 31, 2025, when the reserve held nothing; the other two — changes over the period held, and actions taken — carry the whole $10 million record. The statute&apos;s measuring date predates the fund&apos;s first purchase.
-      </figcaption>
+    <figure id="filing-checklist" className="mt-8 border-y border-border py-5">
+      <figcaption className="font-display text-2xl">What to check in the filing</figcaption>
+      <dl className="my-4 grid gap-4 sm:grid-cols-2">
+        {([["Holdings snapshot", reporting.snapshot_date], ["Filing deadline", reporting.due]] as const).map(([label, date]) => (
+          <div key={label}><dt className="text-sm text-muted">{label}</dt>
+            <dd><time className="tabular-nums" dateTime={date}>{formatIsoDate(date)}</time></dd></div>
+        ))}
+      </dl>
+      <ol className="divide-y divide-border">
+        {reportClauses.map(clause => (
+          <li key={clause.n} className="grid gap-1 py-3 text-base sm:grid-cols-[8rem_1fr]">
+            <span className="font-semibold tabular-nums">{clause.n}</span>
+            <span>{clause.requirement} <C n={1} /></span>
+          </li>
+        ))}
+      </ol>
     </figure>
   );
 }
