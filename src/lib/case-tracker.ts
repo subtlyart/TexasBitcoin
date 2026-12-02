@@ -1,7 +1,12 @@
 import { forfeitureReviews } from "./forfeiture-reviews";
 import rawData from "@/data/texas-cases.json";
 
+type ChargeReview = { identified: boolean; passage?: string; note?: string };
+// Older exports omit the review map. A missing entry means unreviewed.
+const exportData: { cases: unknown[]; section1960_reviews?: Record<string, ChargeReview> } = rawData;
+
 export type TrackedCase = {
+  chargeReview?: ChargeReview;
   id: string;
   title: string;
   date: string | null;
@@ -42,7 +47,7 @@ export const trackedCases: TrackedCase[] = rawData.cases
   .filter((c) => !EXCLUDED_DOJ_URLS.has(c.doj_url))
   .map((c) => {
     const review = forfeitureReviews[c.doj_url];
-    return { ...c, forfeiture_usd: review?.amount ?? 0 };
+    return { ...c, chargeReview: exportData.section1960_reviews?.[c.doj_url], forfeiture_usd: review?.amount ?? 0 };
   });
 
 // Page figures derive from the filtered set so every number is self-consistent.

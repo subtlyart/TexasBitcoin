@@ -1,4 +1,14 @@
 {
+  "section1960_reviews": {
+    "https://www.justice.gov/usao-ndtx/pr/doctor-bitcoin-pleads-guilty-illegal-cash-crypto-scheme": {
+      "identified": true,
+      "passage": "Mark Alexander Hopkins, 42, pleaded guilty Tuesday to one count of operation of an unlicensed money transmitting business."
+    },
+    "https://www.justice.gov/usao-sdtx/pr/id-thief-who-bought-personal-information-bitcoin-sent-prison": {
+      "identified": false,
+      "note": "DOJ describes Bitcoin as payment for identifying information. This release does not identify an unlicensed money transmission charge."
+    }
+  },
   "stats": {
     "case_count": 158,
     "total_forfeitures_usd": 255275850.44,
