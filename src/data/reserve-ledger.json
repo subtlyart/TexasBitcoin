@@ -14,23 +14,33 @@
     "members": [
       {
         "name": "The Comptroller (Don Huffines)",
-        "role": "Statutory seat"
+        "role": "Statutory seat",
+        "source_url": "https://comptroller.texas.gov/about/media-center/news/20260528-acting-texas-comptroller-kelly-hancock-names-strategic-bitcoin-reserve-advisory-committee-members-1778774749224",
+        "last_verified": "2026-11-23"
       },
       {
         "name": "Laurie Dotter",
-        "role": "Member"
+        "role": "Member",
+        "source_url": "https://comptroller.texas.gov/about/media-center/news/20260528-acting-texas-comptroller-kelly-hancock-names-strategic-bitcoin-reserve-advisory-committee-members-1778774749224",
+        "last_verified": "2026-11-23"
       },
       {
         "name": "Jamie McAvity",
-        "role": "Member (Cormint CEO)"
+        "role": "Member (Cormint CEO)",
+        "source_url": "https://comptroller.texas.gov/about/media-center/news/20260528-acting-texas-comptroller-kelly-hancock-names-strategic-bitcoin-reserve-advisory-committee-members-1778774749224",
+        "last_verified": "2026-11-23"
       },
       {
         "name": "Carla Reyes",
-        "role": "Member (SMU law professor)"
+        "role": "Member (SMU law professor)",
+        "source_url": "https://comptroller.texas.gov/about/media-center/news/20260528-acting-texas-comptroller-kelly-hancock-names-strategic-bitcoin-reserve-advisory-committee-members-1778774749224",
+        "last_verified": "2026-11-23"
       },
       {
         "name": "Gary Vecchiarelli",
-        "role": "Member (CleanSpark CFO)"
+        "role": "Member (CleanSpark CFO)",
+        "source_url": "https://comptroller.texas.gov/about/media-center/news/20260528-acting-texas-comptroller-kelly-hancock-names-strategic-bitcoin-reserve-advisory-committee-members-1778774749224",
+        "last_verified": "2026-11-23"
       }
     ],
     "source_url": "https://comptroller.texas.gov/about/media-center/news/20260528-acting-texas-comptroller-kelly-hancock-names-strategic-bitcoin-reserve-advisory-committee-members-1778774749224",
@@ -119,8 +129,6 @@
     "floor_usd": 500000000000,
     "window_months": 24,
     "rule": "SB 21 admits only a cryptocurrency whose average market capitalization over the most recent 24 months is at least $500 billion.",
-    "rule_source_url": "https://capitol.texas.gov/tlodocs/89R/billtext/html/SB00021F.htm",
-    "rule_source_label": "SB 21 (89R) enrolled text",
     "assets": [
       {
         "name": "Bitcoin",
@@ -140,7 +148,10 @@
         "source_label": "Cointelegraph (October 10, 2025)",
         "last_verified": "2026-11-23"
       }
-    ]
+    ],
+    "source_url": "https://capitol.texas.gov/tlodocs/89R/billtext/html/SB00021F.htm",
+    "source_label": "SB 21 (89R) enrolled text",
+    "last_verified": "2026-12-02"
   },
   "office": {
     "title": "Comptroller transition",
@@ -155,9 +166,17 @@
     "statute": "§ 403.708",
     "due": "2026-12-31",
     "status": "pending",
-    "summary": "The Comptroller must publish on its website, and submit to the Legislature, the reserve's holdings and estimated value, changes since the assets were first held, and actions taken to administer the fund. Due December 31 of each even-numbered year; none posted as of the last check.",
+    "summary": "The holdings and estimated value are measured on the last day of the preceding fiscal biennium. The report also covers changes by cryptocurrency and actions taken to administer the reserve.",
     "source_url": "https://capitol.texas.gov/tlodocs/89R/billtext/html/SB00021F.htm",
     "source_label": "SB 21 (89R) enrolled text, § 403.708",
-    "last_verified": "2026-11-23"
+    "last_verified": "2026-12-02",
+    "snapshot_date": "2025-08-31"
+  },
+  "structure": {
+    "title": "Fund 1018",
+    "summary": "Special fund outside the state treasury.",
+    "source_url": "https://fmcpa.cpa.state.tx.us/fiscalmoa/fund.jsp?num=1018",
+    "source_label": "Comptroller Manual of Accounts",
+    "last_verified": "2026-12-02"
   }
 }

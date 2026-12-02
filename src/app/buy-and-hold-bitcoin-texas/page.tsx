@@ -1,3 +1,6 @@
+import { watchUpdated } from "@/lib/reserve-ledger";
+import { formatIsoDate } from "@/lib/money-law";
+import { ReserveStatus } from "@/components/reserve-status";
 import { ClaimPlate, PurchasePlate } from "@/components/reference-plates";
 import { jsonLd } from "@/lib/json-ld";
 import type { Metadata } from "next";
@@ -9,7 +12,7 @@ import { CiteLine } from "@/components/cite-line";
 import { GlossaryProse } from "@/components/glossary-prose";
 
 const pageUrl = `${site.url}/buy-and-hold-bitcoin-texas`;
-const UPDATED = "December 1, 2026";
+const UPDATED = formatIsoDate(watchUpdated);
 
 export const metadata: Metadata = {
   title: "Buy and Hold Bitcoin in Texas",
@@ -127,7 +130,7 @@ export default function BuyAndHoldPage() {
     },
     mainEntityOfPage: pageUrl,
     datePublished: "2026-11-27",
-    dateModified: "2026-12-01",
+    dateModified: watchUpdated,
   };
 
   const faqJsonLd = {
@@ -192,6 +195,7 @@ export default function BuyAndHoldPage() {
             advice. Nothing here is for sale.
           </p>
         </header>
+        <ReserveStatus />
 
         <div className="mt-8 rounded-xl border border-accent/30 bg-surface p-6">
           <p className="text-xs font-semibold uppercase tracking-widest text-muted">
@@ -242,19 +246,9 @@ export default function BuyAndHoldPage() {
 
           <h2>Where does the state itself still hold a claim?</h2>
           <p>
-            The Strategic Bitcoin Reserve is the public version of the
-            distinction. The first purchase, about $5 million on November 20,
-            2025, was shares of the iShares Bitcoin Trust — a spot ETF, a claim
-            on coin a fund holds.<C n={6} /> The custody solicitation that would
-            move the state from that claim to coin in its own name was still
-            unawarded on the November 27, 2026 read: the ESBD page lists it
-            Closed, and the Awards section says no awards are available.
-            <C n={7} /> The living account is{" "}
-            <Link href="/who-holds-the-texas-bitcoin-reserve">
-              who holds the reserve
-            </Link>
-            . A resident does not have to wait on that award to learn the
-            order. End with the coin.
+            The reserve’s initial purchase was a shareholding in the iShares Bitcoin Trust.<C n={6} />
+            The filing and custody watch above lists both purchases and the latest check of the
+            custody solicitation.<C n={7} /> Read the <Link href="/who-holds-the-texas-bitcoin-reserve">custody record</Link>.
           </p>
 
           <h2>What does “hold” mean under Texas law?</h2>

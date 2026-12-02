@@ -110,7 +110,7 @@ function ComptrollerDutiesFigure() {
         <text x="405" y="240" fontSize="10" textAnchor="middle" fill="var(--muted-2)">SB 21 enrolled text · Manual of Accounts, Fund 1018 · ESBD 908-26-1778WS · Comptroller release, May 28, 2026 · as of September 30, 2026</text>
       </svg>
       <figcaption className="mt-3 text-xs leading-relaxed text-muted-2">
-        The desk. Four sections of one statute, addressed to one office. Two are done, one is half-done, and the one the Legislature will read first is due in three months. The holder&apos;s name changed once in the middle; the duties did not.
+        The desk. Four sections of one statute, addressed to one office. Two are done, one is half-done, and the one the Legislature will read first is due December 31, 2026. The holder&apos;s name changed once in the middle; the duties did not.
       </figcaption>
     </figure>
   );

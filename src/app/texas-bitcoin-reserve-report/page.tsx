@@ -1,3 +1,5 @@
+import { watchUpdated } from "@/lib/reserve-ledger";
+import { formatIsoDate } from "@/lib/money-law";
 import { ReserveStatus } from "@/components/reserve-status";
 import { jsonLd } from "@/lib/json-ld";
 import type { Metadata } from "next";
@@ -117,7 +119,7 @@ export default function ReserveReportPage() {
     publisher: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     mainEntityOfPage: pageUrl,
     datePublished: "2026-11-19",
-    dateModified: "2026-11-23",
+    dateModified: watchUpdated,
   };
 
   const faqJsonLd = {
@@ -187,7 +189,7 @@ export default function ReserveReportPage() {
           </p>
           <p className="mt-4 text-sm text-muted-2">
             By {site.name} · Published November 19, 2026 · Updated{" "}
-            {REPORT_LAST_VERIFIED}
+            {formatIsoDate(watchUpdated)}
           </p>
         </header>
         <ReserveStatus />

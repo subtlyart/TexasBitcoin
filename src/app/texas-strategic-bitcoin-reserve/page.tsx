@@ -41,7 +41,7 @@ export const metadata: Metadata = {
 const faqs = [
   {
     q: "Does Texas own Bitcoin?",
-    a: "Not directly yet. The Comptroller holds $10 million in the iShares Bitcoin Trust, a spot Bitcoin ETF, as an explicit placeholder: about $5 million bought November 20, 2025 and about $5 million more on December 15, 2025. That is a claim on Bitcoin held by the fund's custodian, not coin in the state's name. The custody contract meant to convert it had a late-August 2026 execution target; that target passed, and as of November 2026 the Comptroller has named no custodian.",
+    a: "Not directly yet. The Comptroller deployed about $10 million into the iShares Bitcoin Trust, a spot Bitcoin ETF, as an explicit placeholder: about $5 million bought November 20, 2025 and about $5 million more on December 15, 2025. That is a claim on Bitcoin held by the fund's custodian, not coin in the state's name. The custody contract meant to convert it had a late-August 2026 execution target; that target passed, and as of November 2026 the Comptroller has named no custodian.",
   },
   {
     q: "How much money is in the Texas Bitcoin Reserve?",
