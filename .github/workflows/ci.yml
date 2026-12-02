@@ -49,3 +49,10 @@ jobs:
 
       - name: Build
         run: npm run build
+
+      - name: Check mobile graphic labels
+        run: |
+          npm run start -- --port 3010 > /tmp/texasbitcoin-next.log 2>&1 &
+          trap 'kill $!' EXIT
+          curl -fsS --retry 15 --retry-connrefused --retry-delay 1 http://localhost:3010/start-here -o /dev/null
+          node scripts/check-mobile-graphics.mjs http://localhost:3010

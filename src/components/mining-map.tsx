@@ -214,9 +214,9 @@ export function MiningMap() {
       {/* The map */}
       <svg
         viewBox="0 0 700 675"
-        role="img"
+        role="group"
         aria-label={`Map of Texas showing industrial Bitcoin mining and AI sites online or announced by ${year}`}
-        className="mt-4 w-full"
+        className="site-map mt-4 w-full"
       >
         <path
           d={TEXAS_BORDER_PATH}
@@ -293,7 +293,7 @@ export function MiningMap() {
                 onClick={() => setSelectedId(site.id)}
                 onMouseEnter={() => setHoveredId(site.id)}
                 onMouseLeave={() => setHoveredId((h) => (h === site.id ? null : h))}
-                onFocus={() => setHoveredId(site.id)}
+                onFocus={() => { setHoveredId(site.id); setSelectedId(site.id); }}
                 onBlur={() => setHoveredId((h) => (h === site.id ? null : h))}
                 onKeyDown={(e) => {
                   if (e.key === "Enter" || e.key === " ") {
@@ -336,7 +336,7 @@ export function MiningMap() {
           const above = y - r - 10 - h;
           const by = above < 2 ? y + r + 10 : above;
           return (
-            <g pointerEvents="none">
+            <g pointerEvents="none" className="hidden sm:block">
               <rect
                 x={bx}
                 y={by}
@@ -373,18 +373,21 @@ export function MiningMap() {
       </div>
 
       {/* Selected site card */}
-      {selected && selectedVisible && (
-        <figcaption className="mt-4 rounded-xl border border-border bg-background p-5">
+      {selected && selectedVisible ? (
+        <figcaption aria-label="Selected site" className="mt-4 rounded-xl border border-border bg-background p-5">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <p className="font-display text-lg font-semibold">{selected.name}</p>
             <p className="text-xs text-muted-2">
-              {selected.location} · online {selected.yearOnline}
+              {selected.location} · {selected.yearOnline}
             </p>
           </div>
           <p className="mt-1 text-sm font-medium" style={{ color: STATUS_COLORS[statusAt(selected, year)] }}>
             {selected.mwLabel} · {STATUS_LABELS[statusAt(selected, year)]}
           </p>
           <p className="mt-2 text-sm leading-relaxed text-muted">{selected.story}</p>
+          <p className="mt-2 text-sm">Sources {selected.sourceIds.map(n => (
+            <a key={n} href={`#ms${n}`} className="mr-2 underline" aria-label={`Source ${n} for ${selected.name}`}>[{n}]</a>
+          ))}</p>
           {siteLaw[selected.id] && (
             <p className="mt-3 border-t border-border pt-3 text-sm leading-relaxed text-muted">
               <span className="font-medium text-foreground">{siteLaw[selected.id].rule}.</span>{" "}
@@ -395,6 +398,8 @@ export function MiningMap() {
             </p>
           )}
         </figcaption>
+      ) : (
+        <figcaption className="mt-4 rounded-xl border border-border p-5">Select a visible site to read its capacity and sources.</figcaption>
       )}
     </figure>
   );

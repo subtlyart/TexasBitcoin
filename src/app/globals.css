@@ -535,3 +535,9 @@ ol.flyer-list {
   .flyer-qr svg { outline: .5pt solid black; background: white; }
   .flyer-foot { border-top: .75pt solid black; font-variant-numeric: tabular-nums; }
 }
+
+@media (max-width: 639px) {
+  .site-map text { display: none; }
+  .site-map ~ figcaption { height: 20rem; overflow-y: auto; }
+  .site-map ~ figcaption p { font-size: 1rem; }
+}

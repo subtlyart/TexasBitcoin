@@ -62,7 +62,19 @@ export function MerchantQuickstart() {
         territory.
       </p>
       <PaymentPlate />
-      <div className="mt-5 overflow-x-auto">
+      <div className="mt-5 space-y-4 lg:hidden">
+        {rows.map(row => (
+          <section key={row.label} className="border-t border-border pt-3">
+            <h3 className="font-semibold">{row.label}</h3>
+            <dl className="mt-2 space-y-2 text-sm">
+              {([["On-chain", row.onchain], ["Lightning", row.lightning], ["BTCPay Server", row.btcpay]] as const).map(([label, value]) => (
+                <div key={label}><dt className="font-semibold">{label}</dt><dd>{value}</dd></div>
+              ))}
+            </dl>
+          </section>
+        ))}
+      </div>
+      <div className="mt-5 hidden lg:block">
         <table className="w-full min-w-[640px] border-collapse text-left text-sm">
           <thead>
             <tr className="border-b border-border text-xs uppercase tracking-wider text-muted-2">
