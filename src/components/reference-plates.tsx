@@ -47,9 +47,9 @@ export function PurchasePlate() {
 
 export function GridPlate() {
   return <Plate id="grid-dispatch" title="From generation to demand" rows={[
-    {label: "Generators supply the grid", detail: "ERCOT dispatch balances supply and demand."},
-    {label: "Surplus · low local price", detail: "A flexible mine can run alongside other loads."},
-    {label: "Peak stress · high local price", detail: "A mine can shed load while homes draw power."},
+    {label: "Generators supply the grid", detail: "ERCOT dispatch balances the grid."},
+    {label: "Surplus · low local price", detail: "Mines and homes both draw power."},
+    {label: "Peak stress · high local price", detail: "Mines can pause. Homes still draw power."},
   ]} caption={<>Curtailment reduces consumption. Payment for contracted response depends on the service agreement. <a href="https://www.ercot.com/files/docs/2023/03/27/December-2022-Cold-Weather-Operations-Public-Report.pdf">ERCOT cold-weather operations report</a></>} />;
 }
 
