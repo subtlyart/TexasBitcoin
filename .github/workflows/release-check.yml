@@ -1,0 +1,26 @@
+name: Verify public release
+on: deployment_status
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'Production'
+    concurrency:
+      group: verify-public-production
+      cancel-in-progress: true
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Verify the public domain after alias propagation
+        env:
+          EXPECTED_REVISION: ${{ github.event.deployment.sha }}
+        run: |
+          for delay in 0 10 30 60 120; do
+            sleep "$delay"
+            if python3 scripts/check-release.py --revision "$EXPECTED_REVISION"; then exit 0; fi
+          done
+          exit 1

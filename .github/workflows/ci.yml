@@ -55,4 +55,5 @@ jobs:
           npm run start -- --port 3010 > /tmp/texasbitcoin-next.log 2>&1 &
           trap 'kill $!' EXIT
           curl -fsS --retry 15 --retry-connrefused --retry-delay 1 http://localhost:3010/start-here -o /dev/null
+          python3 scripts/check-release.py --origin http://localhost:3010 --revision "$GITHUB_SHA"
           node scripts/check-mobile-graphics.mjs http://localhost:3010
