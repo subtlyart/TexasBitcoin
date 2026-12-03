@@ -159,7 +159,7 @@ export default function ReserveReportPage() {
 
         <header className="mt-6">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">
-            Reference · The money law
+            Reference · Texas law
           </p>
           <h1 className="mt-3 font-display text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl">
             The first Texas Bitcoin reserve report

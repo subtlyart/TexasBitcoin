@@ -12,7 +12,7 @@ export const cards: Record<string, { title: string; kicker: string; stat?: strin
   "texas-comptroller-bitcoin": { title: "The Texas Comptroller and Bitcoin: The Office That Holds It", kicker: "Reserve custody" },
   "texas-strategic-bitcoin-reserve": { title: "The Texas Strategic Bitcoin Reserve", kicker: "Law & policy", stat: "SB 21 · $10M" },
   "who-holds-the-texas-bitcoin-reserve": { title: "Who Holds the Texas Bitcoin Reserve?", kicker: "Reserve custody" },
-  "zcash-privacy-coins-texas": { title: "Privacy Comes to Wall Street, and Maybe to Dallas", kicker: "The money law" },
+  "zcash-privacy-coins-texas": { title: "Privacy Comes to Wall Street, and Maybe to Dallas", kicker: "Texas law" },
   ...Object.fromEntries(cities.map(city => ["events-" + city.slug, {
     title: `Bitcoin Meetups in ${city.name}, Texas`, kicker: "Metro events",
   }])),

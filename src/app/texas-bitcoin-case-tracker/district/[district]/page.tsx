@@ -98,7 +98,7 @@ export default async function DistrictPage({ params }: Params) {
 
         <header className="mt-6">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">
-            District docket · The money law
+            District docket · Texas law
           </p>
           <h1 className="mt-3 font-display text-3xl font-semibold leading-[1.15] tracking-tight sm:text-4xl">
             Money Transmission and Cryptocurrency Announcements in the {d.name}

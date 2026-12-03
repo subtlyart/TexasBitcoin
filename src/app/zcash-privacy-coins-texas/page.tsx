@@ -201,7 +201,7 @@ export default function ZcashPrivacyCoinsTexasPage() {
 
         <header className="mt-6">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">
-            Explainer · The money law
+            Explainer · Texas law
           </p>
           <h1 className="mt-3 font-display text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl">
             Privacy comes to Wall Street, and maybe to Dallas: Zcash, Monero and Texas

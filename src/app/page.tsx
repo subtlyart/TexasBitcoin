@@ -18,26 +18,26 @@ const focusRing =
 const layers = [
   {
     icon: Cpu,
-    kicker: "Base layer — principles",
-    title: "Trustless settlement, made physical",
+    kicker: "The money",
+    title: "Money you hold yourself",
     body: "Bitcoin is money you can hold yourself, locked down by proof-of-work, the computing that proves electricity was spent. In Texas, that electricity is not a metaphor. It is the grid.",
   },
   {
     icon: Zap,
     kicker: "The grid",
-    title: "Mining as a grid asset",
+    title: "Mines on the grid",
     body: "After China banned mining in 2021, cheap deregulated power made Texas the place the big mines moved. They buy when power is long and shut off when the grid is short.",
   },
   {
     icon: Scale,
-    kicker: "The money law",
+    kicker: "The statutes",
     title: "Where Texas drew the line",
     body: "In 2014 a state banking memo said Bitcoin is not \"money.\" In 2025 the Legislature put real dollars behind a Strategic Bitcoin Reserve. A separate bill built a gold-backed digital currency. Kin, not the same animal.",
   },
   {
     icon: Layers,
-    kicker: "Programmability — the frontier",
-    title: "Stablecoins & smart contracts, settling to Bitcoin",
+    kicker: "The payments",
+    title: "Payments that settle on Bitcoin",
     body: "The Lightning Network lets a Bitcoin payment settle while the coffee is still hot. We follow the tools that settle back to Bitcoin, and we leave the rest of the token fair alone.",
   },
 ];
@@ -281,7 +281,7 @@ export default function Home() {
             className={`${cardClass} flex flex-col`}
           >
             <p className={kickerClass}>
-              Interactive · The money law
+              Interactive · Texas law
             </p>
             <h3 className="mt-2 font-display text-xl font-semibold leading-snug transition-colors group-hover:text-accent-soft">
               The Texas Bitcoin Law Timeline

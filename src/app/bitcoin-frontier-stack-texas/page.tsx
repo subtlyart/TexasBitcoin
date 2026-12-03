@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   alternates: { canonical: pageUrl },
   openGraph: {
     images: ogImages("The Frontier Stack: Programmable Money That Settles to Bitcoin", {
-      kicker: "The frontier",
+      kicker: "The payments",
     }),
     type: "article",
     title: "The Frontier Stack: Programmable Money That Settles to Bitcoin",
@@ -143,7 +143,7 @@ export default function FrontierStackPage() {
 
         <header className="mt-6">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">
-            Essay · The frontier
+            Essay · The payments
           </p>
           <h1 className="mt-3 font-display text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl">
             The frontier stack, settled to Bitcoin
