@@ -364,15 +364,14 @@ for (const [from, to, hash] of links) {
   if (to === "/sources" && hash && !anchors.get(to).has(hash)) throw new Error(from + " missing source index anchor: " + hash);
 }
 // Palette entries, including fragment links, inherit their canonical page's revision.
-await writeFile(artifacts.get("search-index.json.body"), JSON.stringify(index.map(item => ({
+await writeFile("public/generated-search-index.json", JSON.stringify(index.map(item => ({
   ...item, lastmod: lastModified(new URL(item.href, origin).pathname),
 }))));
 // Vercel snapshots public assets before postbuild. Publish generated outputs
 // alongside the other static files in its Build Output API directory.
 if (await access(".next/output/config.json").then(() => true, () => false)) {
-  await copyFile(artifacts.get("search-index.json.body"), ".next/output/static/search-index.json");
   await copyFile(artifacts.get("sitemap.xml.body"), ".next/output/static/sitemap.xml");
-  for (const name of ["feed.xml", "rss.xml", "sources.html", "llms.txt"]) {
+  for (const name of ["feed.xml", "rss.xml", "sources.html", "llms.txt", "generated-search-index.json"]) {
     await copyFile("public/" + name, ".next/output/static/" + name);
   }
 }
