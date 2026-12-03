@@ -27,8 +27,8 @@ export const GLOSSARY_CATEGORIES: GlossaryCategory[] = [
 export const CATEGORY_LABELS: Record<GlossaryCategory, string> = {
   basics: "The basics",
   grid: "Mining & the grid",
-  law: "The money law",
-  frontier: "The frontier",
+  law: "Texas law",
+  frontier: "The payments",
 };
 
 export const CATEGORY_BLURBS: Record<GlossaryCategory, string> = {
@@ -201,7 +201,7 @@ export const terms: Term[] = [
     },
   },
 
-  // ── The money law ───────────────────────────────────────────────────────
+  // ── Texas law ───────────────────────────────────────────────────────
   {
     term: "Supervisory Memorandum 1037",
     category: "law",

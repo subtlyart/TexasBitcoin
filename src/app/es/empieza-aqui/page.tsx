@@ -85,7 +85,7 @@ const doors = [
 const layers = [
   {
     icon: Cpu,
-    kicker: "La capa base",
+    kicker: "El dinero",
     plain:
       "Bitcoin es dinero que puedes guardar tú mismo, protegido por electricidad y matemáticas en lugar de un banco, y en Texas esa electricidad es toda la historia.",
     href: "/history-of-bitcoin-in-texas",
@@ -101,7 +101,7 @@ const layers = [
   },
   {
     icon: Scale,
-    kicker: "La ley del dinero",
+    kicker: "Los estatutos",
     plain:
       "En 2025 la Legislatura financió una Reserva Estratégica de Bitcoin. Una ley aparte reconoció una moneda digital respaldada por oro. Son instrumentos distintos, y los dos ya son estatuto.",
     href: "/texas-strategic-bitcoin-reserve",
@@ -109,7 +109,7 @@ const layers = [
   },
   {
     icon: Layers,
-    kicker: "La frontera",
+    kicker: "Los pagos",
     plain:
       "Herramientas más nuevas como la Red Lightning permiten que Bitcoin liquide pagos al instante y casi sin costo: la parte de la historia que todavía se está construyendo.",
     href: "/texas-bitcoin-resources",

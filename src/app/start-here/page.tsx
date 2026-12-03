@@ -63,7 +63,7 @@ const readingPaths = [
 const layers = [
   {
     icon: Cpu,
-    kicker: "The base layer",
+    kicker: "The money",
     plain:
       "Bitcoin is money you can hold yourself, secured by electricity and math instead of a bank — and in Texas, that electricity is the whole story.",
     href: "/history-of-bitcoin-in-texas",
@@ -79,7 +79,7 @@ const layers = [
   },
   {
     icon: Scale,
-    kicker: "The money law",
+    kicker: "The statutes",
     plain:
       "In 2025 the Legislature funded a Strategic Bitcoin Reserve. A separate law recognized a gold-backed digital currency. Those are different instruments, and both are statute now.",
     href: "/texas-bitcoin-law-timeline",
@@ -87,7 +87,7 @@ const layers = [
   },
   {
     icon: Layers,
-    kicker: "The frontier",
+    kicker: "The payments",
     plain:
       "Newer tools like the Lightning Network let Bitcoin settle payments instantly and cheaply — the part of the story still being built.",
     href: "/texas-bitcoin-resources",
