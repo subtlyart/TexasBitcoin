@@ -106,6 +106,9 @@ export default function MiningCalculatorPage() {
   const faqJsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
+    datePublished: "2026-10-31",
+    dateModified: "2026-10-31",
+    citation: appJsonLd.citation,
     mainEntity: faqs.map((f) => ({
       "@type": "Question",
       name: f.q,

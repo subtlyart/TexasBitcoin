@@ -2,12 +2,14 @@ import { cities, cityPath } from "@/lib/cities";
 import { DISTRICTS } from "@/lib/case-tracker";
 import { indexedCasePages } from "@/lib/case-detail";
 
+import { terms, termSlug } from "@/lib/glossary";
 import { siteIndex } from "@/lib/site-index";
 
 export const dynamic = "force-static";
 export function GET() {
   return Response.json([
     ...siteIndex,
+    ...terms.map(t => ({ title: t.term, href: "/texas-bitcoin-glossary#" + termSlug(t.term), wing: "Reference", keywords: "glossary" })),
     ...cities.flatMap((c) => [
       { title: c.name + " Bitcoin meetups", href: cityPath(c), wing: "Builders & culture", keywords: c.slug === "dallas-fort-worth" ? "dfw" : "" },
       { title: c.name + " printable meetup flyer", href: cityPath(c) + "/flyer", wing: "Builders & culture", keywords: c.slug === "dallas-fort-worth" ? "dfw" : "" },

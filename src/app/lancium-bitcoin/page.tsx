@@ -89,7 +89,8 @@ function LanciumCampusesFigure() {
   const rowH = 52;
   return (
     <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
-      <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 300" role="img" aria-label="Lancium's Texas campuses, promised against built: Fort Stockton 325 megawatts promised, 25 built, for Bitcoin; Abilene 1.2 gigawatts promised and built, three of eight buildings live, for Stargate; Childress 1 gigawatt announced, construction from the third quarter of 2026; Hall County 1 gigawatt announced July 2026">
+      <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 300" role="img">
+        <title>{"Lancium's Texas campuses, promised against built: Fort Stockton 325 megawatts promised, 25 built, for Bitcoin; Abilene 1.2 gigawatts promised and built, three of eight buildings live, for Stargate; Childress 1 gigawatt announced, construction from the third quarter of 2026; Hall County 1 gigawatt announced July 2026"}</title>
         <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">THE CAMPUSES · PROMISED (OUTLINE) AGAINST BUILT OR UNDER WAY (FILLED), MEGAWATTS · SEPTEMBER 2026</text>
         {lanciumCampuses.map((c, i) => {
           const y = 52 + i * rowH;
@@ -137,7 +138,8 @@ function LanciumMoneyFigure() {
   const rowH = 44;
   return (
     <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
-      <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 250" role="img" aria-label="Lancium's financing by round: 150 million dollars led by Hanwha in November 2021, more than 500 million from Blackstone in November 2024, 600 million of debt from Santander in October 2025, and a reported up to 3 billion from Nvidia in August 2026">
+      <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 250" role="img">
+        <title>{"Lancium's financing by round: 150 million dollars led by Hanwha in November 2021, more than 500 million from Blackstone in November 2024, 600 million of debt from Santander in October 2025, and a reported up to 3 billion from Nvidia in August 2026"}</title>
         <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">THE MONEY · FINANCING BY ROUND, $ MILLIONS · 2021 → 2026</text>
         {rounds.map((r, i) => {
           const y = 52 + i * rowH;
@@ -183,6 +185,9 @@ export default function LanciumBitcoinPage() {
   const faqJsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
+    datePublished: articleJsonLd.datePublished,
+    dateModified: articleJsonLd.dateModified,
+    citation: articleJsonLd.citation,
     mainEntity: faqs.map((f) => ({
       "@type": "Question",
       name: f.q,

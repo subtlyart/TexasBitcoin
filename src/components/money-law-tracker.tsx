@@ -159,7 +159,7 @@ export function MoneyLawTracker({
           const color = CATEGORY_COLORS[m.category];
           const sources = [
             { label: m.source_label, url: m.source_url },
-            ...(m.additional_sources ?? []),
+            ...(m.additional_sources ?? []).map(s => ({ label: s.label, url: s.source_url })),
           ];
           return (
             <li

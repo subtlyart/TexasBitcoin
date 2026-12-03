@@ -77,7 +77,8 @@ function C({ n }: { n: number }) {
 function KusanoLedgerFigure() {
   return (
     <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
-<svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 280" role="img" aria-label="The Cryptomommi ledger: three claims and how well the record supports each">
+<svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 280" role="img">
+  <title>{"The Cryptomommi ledger: three claims and how well the record supports each"}</title>
 <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">THE CRYPTOMOMMI LEDGER · WHAT THE RECORD CONFIRMS, AND WHAT RESTS ON HER ACCOUNT</text>
 <rect x="28" y="48" width="754" height="56" rx="8" fill="var(--surface-2)" stroke="var(--border)"/>
 <rect x="28" y="48" width="6" height="56" rx="3" fill="var(--accent)"/>
@@ -131,6 +132,9 @@ export default function KarinKusanoBitcoinPage() {
   const faqJsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
+    datePublished: articleJsonLd.datePublished,
+    dateModified: articleJsonLd.dateModified,
+    citation: articleJsonLd.citation,
     mainEntity: faqs.map((f) => ({
       "@type": "Question",
       name: f.q,

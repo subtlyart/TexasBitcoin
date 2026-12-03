@@ -156,6 +156,7 @@ const SCHEMAS = [
     check: (rows) => rows.flatMap((c) => {
       const issues = [];
       if (!Number.isInteger(c.edition_year)) issues.push("invalid edition_year");
+      if (!isIsoDate(c.edition_record_published) || c.edition_record_published > today) issues.push("invalid edition_record_published");
       if (c.start_date !== null || c.end_date !== null || c.next_edition_status === "confirmed") {
         if (!isIsoDate(c.start_date) || !isIsoDate(c.end_date) || c.start_date > c.end_date || Number(c.start_date?.slice(0, 4)) !== c.edition_year) issues.push("invalid edition dates");
       }
@@ -178,7 +179,7 @@ const SCHEMAS = [
     check: (rows) =>
       rows.flatMap((r) => [
         ...(r.sources?.length ? [] : [`${r.path}: needs at least one primary source`]),
-        ...(r.sources ?? []).filter((x) => !nonEmpty(x.label) || !isHttpsUrl(x.source_url)).map(() => `${r.path}: each source needs a label and an https source_url`),
+        ...(r.sources ?? []).filter((x) => !nonEmpty(x.label) || (!isHttpsUrl(x.source_url) || !isIsoDate(x.last_verified) || x.last_verified > today)).map(() => `${r.path}: each source needs label, https source_url and valid last_verified`),
         ...(r.related ?? []).flatMap((x) => checkHref(x.href).map((e) => `${r.path}: ${e}`)),
       ]),
   },
@@ -263,7 +264,7 @@ for (const schema of SCHEMAS) {
     for (const f of schema.sitePaths ?? []) if (row[f] !== undefined) for (const e of checkHref(row[f])) errors.push(`${where}: ${e}`);
     for (const f of schema.slugs ?? []) if (row[f] !== undefined && !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(row[f])) errors.push(`${where}: "${f}" must be lowercase-kebab-case`);
     for (const s of row.additional_sources ?? []) {
-      if (!nonEmpty(s.label) || !isHttpsUrl(s.url)) errors.push(`${where}: each additional_sources item needs a label and an https:// url`);
+      if (!nonEmpty(s.label) || !isHttpsUrl(s.source_url) || !isIsoDate(s.last_verified) || s.last_verified > today) errors.push(`${where}: each additional_sources item needs label, https source_url and valid last_verified`);
     }
     for (const f of schema.numbers ?? []) if (typeof row[f] !== "number" || !Number.isFinite(row[f]) || row[f] < 0) errors.push(`${where}: "${f}" must be a non-negative number`);
     if (row[schema.key] !== undefined) {

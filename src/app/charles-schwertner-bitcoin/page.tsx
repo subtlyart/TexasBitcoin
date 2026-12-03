@@ -77,7 +77,8 @@ function C({ n }: { n: number }) {
 function SchwertnerVotesFigure() {
   return (
     <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
-<svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 280" role="img" aria-label="The vote ledger for SB 21: committee 10 to 0, Senate 25 to 5, House committee 8 to 4, House 101 to 42">
+<svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 280" role="img">
+  <title>{"The vote ledger for SB 21: committee 10 to 0, Senate 25 to 5, House committee 8 to 4, House 101 to 42"}</title>
 <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">THE VOTE LEDGER · SB 21 AT EVERY STOP, YES AGAINST NO</text>
 <text x="258" y="74" fontSize="12" fontWeight="600" textAnchor="end" fill="var(--foreground)" fontFamily="var(--font-display)">Senate Business &amp; Commerce</text>
 <text x="258" y="88" fontSize="9.5" textAnchor="end" fill="var(--muted-2)">Feb 18, 2025</text>
@@ -118,7 +119,8 @@ function SchwertnerVotesFigure() {
 function SchwertnerBothSidesFigure() {
   return (
     <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
-<svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 300" role="img" aria-label="Bullish on the coin, tough on the load: Schwertner's reserve bills beside his grid bills">
+<svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 300" role="img">
+  <title>{"Bullish on the coin, tough on the load: Schwertner's reserve bills beside his grid bills"}</title>
 <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">BULLISH ON THE COIN, TOUGH ON THE LOAD · THE SAME AUTHOR, BOTH SIDES OF THE METER</text>
 <rect x="28" y="52" width="370" height="196" rx="10" fill="var(--surface-2)" stroke="var(--accent)" strokeWidth="1.25"/>
 <text x="44" y="76" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">THE COIN</text>
@@ -174,6 +176,9 @@ export default function CharlesSchwertnerBitcoinPage() {
   const faqJsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
+    datePublished: articleJsonLd.datePublished,
+    dateModified: articleJsonLd.dateModified,
+    citation: articleJsonLd.citation,
     mainEntity: faqs.map((f) => ({
       "@type": "Question",
       name: f.q,

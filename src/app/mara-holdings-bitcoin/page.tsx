@@ -87,7 +87,8 @@ function MaraGranburyFigure() {
   const y = 150;
   return (
     <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
-      <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 300" role="img" aria-label="The Granbury record 2021 to 2026: above the line, the mine - the 67 million dollar loan, Compute North's bankruptcy, the half wall, MARA's purchase, the acquittal, the failed vote; below the line, the town - TIME's story, the nuisance suit, the remand, nine owners suing">
+      <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 300" role="img">
+        <title>{"The Granbury record 2021 to 2026: above the line, the mine - the 67 million dollar loan, Compute North's bankruptcy, the half wall, MARA's purchase, the acquittal, the failed vote; below the line, the town - TIME's story, the nuisance suit, the remand, nine owners suing"}</title>
         <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">THE GRANBURY RECORD · THE MINE ABOVE THE LINE, THE TOWN BELOW · 2021 → 2026</text>
         <line x1={x0} y1={y} x2={x1} y2={y} stroke="var(--muted-2)" strokeWidth="1.5" />
         {[2021, 2022, 2023, 2024, 2025, 2026].map((yr) => (
@@ -137,7 +138,8 @@ function MaraNumbersFigure() {
   const scale = 44 / 1000; // px per $M
   return (
     <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
-      <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 312" role="img" aria-label="MARA's numbers by year: net income of minus 37 million in 2021, minus 687 million in 2022, plus 261 million in 2023, plus 541 million in 2024, minus 1.31 billion in 2025, and minus 1.9 billion in the first half of 2026; bitcoin held 44,893, 53,822, then 35,577; hashrate 3.9 to 70.3 exahash">
+      <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 312" role="img">
+        <title>{"MARA's numbers by year: net income of minus 37 million in 2021, minus 687 million in 2022, plus 261 million in 2023, plus 541 million in 2024, minus 1.31 billion in 2025, and minus 1.9 billion in the first half of 2026; bitcoin held 44,893, 53,822, then 35,577; hashrate 3.9 to 70.3 exahash"}</title>
         <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">THE NUMBERS · NET INCOME, $ MILLIONS, WITH BITCOIN HELD AND HASHRATE · 2021 → MID-2026</text>
         <line x1={x0 - 14} y1={zeroY} x2={x0 + 6 * (bw + gap)} y2={zeroY} stroke="var(--muted-2)" strokeWidth="1.25" />
         <text x={x0 - 18} y={zeroY + 4} fontSize="9" textAnchor="end" fill="var(--muted-2)">$0</text>
@@ -188,6 +190,9 @@ export default function MaraHoldingsBitcoinPage() {
   const faqJsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
+    datePublished: articleJsonLd.datePublished,
+    dateModified: articleJsonLd.dateModified,
+    citation: articleJsonLd.citation,
     mainEntity: faqs.map((f) => ({
       "@type": "Question",
       name: f.q,

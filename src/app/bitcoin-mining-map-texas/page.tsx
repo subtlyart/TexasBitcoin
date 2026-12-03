@@ -102,7 +102,8 @@ function MiningRankFigure() {
 function MiningCurtailFigure() {
   return (
     <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
-<svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 300" role="img" aria-label="Mine cheap, curtail high: how a Texas mine responds to a grid price spike">
+<svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 300" role="img">
+  <title>{"Mine cheap, curtail high: how a Texas mine responds to a grid price spike"}</title>
 <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">MINE CHEAP, CURTAIL HIGH · A HOT TEXAS DAY, SCHEMATICALLY</text>
 <path d="M64.0,206.1 L180.0,212.7 L296.0,201.1 L412.0,184.5 L470.0,167.9 L499.0,109.8 L528.0,68.3 L557.0,60.0 L586.0,76.6 L615.0,126.4 L644.0,167.9 L702.0,196.1 L760.0,206.1" fill="none" stroke="var(--star)" strokeWidth="2"/>
 <path d="M64.0,134.7 L499.0,134.7 L504.8,217.7 L615.0,217.7 L620.8,134.7 L760.0,134.7" fill="none" stroke="var(--accent)" strokeWidth="2.5"/>
@@ -132,7 +133,8 @@ function MiningCurtailFigure() {
 function MiningAiTurnFigure() {
   return (
     <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
-<svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 262" role="img" aria-label="The AI turn in megawatts: mapped capacity by 2026 status, and the pivot timeline">
+<svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 262" role="img">
+  <title>{"The AI turn in megawatts: mapped capacity by 2026 status, and the pivot timeline"}</title>
 <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">THE AI TURN, IN MEGAWATTS · 6,817 MW MAPPED, BY WHAT IT IS DOING IN 2026</text>
 <rect x="28.0" y="56" width="105.8" height="34" fill="var(--accent)"/>
 <text x="80.9" y="77" fontSize="11" fontWeight="600" textAnchor="middle" fill="var(--surface)">957 MW</text>
@@ -185,7 +187,8 @@ function MiningAiTurnFigure() {
 function MiningQueueFigure() {
   return (
     <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
-<svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 260" role="img" aria-label="ERCOT interconnection queue, early 2026 versus August 2026, against the mapped sites">
+<svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 260" role="img">
+  <title>{"ERCOT interconnection queue, early 2026 versus August 2026, against the mapped sites"}</title>
 <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">THE QUEUE · WHAT THE AUGUST 2026 AUDIT IS SORTING</text>
 <text x="218" y="76" fontSize="12" fontWeight="600" textAnchor="end" fill="var(--foreground)" fontFamily="var(--font-display)">Queue, early 2026</text>
 <rect x="230" y="60" width="257.5" height="24" rx="4" fill="var(--muted)"/>
@@ -270,6 +273,9 @@ export default function MiningMapPage() {
   const faqJsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
+    datePublished: articleJsonLd.datePublished,
+    dateModified: articleJsonLd.dateModified,
+    citation: articleJsonLd.citation,
     mainEntity: faqs.map((f) => ({
       "@type": "Question",
       name: f.q,

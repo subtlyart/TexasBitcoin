@@ -7,6 +7,8 @@ import { cardImages } from "@/lib/reference-cards";
 import { LAW_LAST_VERIFIED, lawMilestones, lawSources } from "@/lib/law-timeline";
 import { LawReferenceFigure } from "@/components/law-reference-figure";
 import { LawTimeline } from "@/components/law-timeline";
+import { ReserveStatus } from "@/components/reserve-status";
+import { watchUpdated } from "@/lib/reserve-ledger";
 import { MoneyLawTracker } from "@/components/money-law-tracker";
 import { moneyLawMilestones, formatIsoDate, MONEY_LAW_LAST_VERIFIED } from "@/lib/money-law";
 import { custodyStatus, custodySources, CUSTODY_LAST_VERIFIED } from "@/lib/custody";
@@ -75,7 +77,8 @@ function C({ n }: { n: number }) {
 function LawTwoMapsFigure() {
   return (
     <figure className="mt-8 rounded-xl lg:overflow-x-auto border border-border bg-surface p-4 sm:p-6">
-<svg className="hidden h-auto w-full min-w-[640px] lg:block" viewBox="0 0 810 300" role="img" aria-label="Two maps: what Texas asks of a Bitcoin business, and what Washington asks">
+<svg className="hidden h-auto w-full min-w-[640px] lg:block" viewBox="0 0 810 300" role="img">
+  <title>{"Two maps: what Texas asks of a Bitcoin business, and what Washington asks"}</title>
 <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">TWO MAPS · IS BITCOIN LEGAL IN TEXAS? YES – AND THE STATE IS NOT THE WHOLE MAP</text>
 <rect x="28" y="52" width="370" height="196" rx="10" fill="var(--surface-2)" stroke="var(--star)" strokeWidth="1.25"/>
 <text x="44" y="76" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--star)">THE STATE MAP · TEXAS</text>
@@ -124,7 +127,8 @@ function LawTwoMapsFigure() {
 function LawJune2021Figure() {
   return (
     <figure className="mt-8 rounded-xl lg:overflow-x-auto border border-border bg-surface p-4 sm:p-6">
-<svg className="hidden h-auto w-full min-w-[640px] lg:block" viewBox="0 0 810 230" role="img" aria-label="June 2021: three moves in eight days, weeks after China banned mining">
+<svg className="hidden h-auto w-full min-w-[640px] lg:block" viewBox="0 0 810 230" role="img">
+  <title>{"June 2021: three moves in eight days, weeks after China banned mining"}</title>
 <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">EIGHT DAYS IN JUNE 2021 · THE WELCOME MAT, WRITTEN INTO STATUTE</text>
 <line x1="66" x2="744" y1="120" y2="120" stroke="var(--muted-2)" strokeWidth="1.5"/>
 <line x1="66.0" x2="66.0" y1="116" y2="124" stroke="var(--muted-2)"/>
@@ -178,7 +182,8 @@ function LawJune2021Figure() {
 function LawSessionsFigure() {
   return (
     <figure className="mt-8 rounded-xl lg:overflow-x-auto border border-border bg-surface p-4 sm:p-6">
-<svg className="hidden h-auto w-full min-w-[640px] lg:block" viewBox="0 0 810 356" role="img" aria-label="Three sessions: what passed and what died, 2021, 2023, 2025">
+<svg className="hidden h-auto w-full min-w-[640px] lg:block" viewBox="0 0 810 356" role="img">
+  <title>{"Three sessions: what passed and what died, 2021, 2023, 2025"}</title>
 <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">THREE SESSIONS · RECOGNITION, PROTECTION, RESERVE – AND WHAT DIED ALONG THE WAY</text>
 <rect x="28" y="52" width="246" height="270" rx="10" fill="var(--surface-2)" stroke="var(--border)"/>
 <text x="44" y="78" fontSize="15" fontWeight="600" fill="var(--foreground)" fontFamily="var(--font-display)">Recognition</text>
@@ -234,7 +239,8 @@ function LawSessionsFigure() {
 function LawSb1751Figure() {
   return (
     <figure className="mt-8 rounded-xl lg:overflow-x-auto border border-border bg-surface p-4 sm:p-6">
-<svg className="hidden h-auto w-full min-w-[640px] lg:block" viewBox="0 0 810 220" role="img" aria-label="SB 1751 in 2023: passed the Senate 31 to 0, died in a House committee">
+<svg className="hidden h-auto w-full min-w-[640px] lg:block" viewBox="0 0 810 220" role="img">
+  <title>{"SB 1751 in 2023: passed the Senate 31 to 0, died in a House committee"}</title>
 <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">SB 1751, 2023 · HOW FAR THE COUNTERWEIGHT GOT</text>
 <line x1="70.0" x2="204.0" y1="100" y2="100" stroke="#6f9e6a" strokeWidth="2" strokeDasharray=""/>
 <circle cx="70.0" cy="100" r="7" fill="#6f9e6a" stroke="#6f9e6a" strokeWidth="2"/>
@@ -273,7 +279,8 @@ function LawSb1751Figure() {
 function LawNextFigure() {
   return (
     <figure className="mt-8 rounded-xl lg:overflow-x-auto border border-border bg-surface p-4 sm:p-6">
-<svg className="hidden h-auto w-full min-w-[640px] lg:block" viewBox="0 0 810 240" role="img" aria-label="What comes next: the road to the 90th Legislature, September 2026 to May 2027">
+<svg className="hidden h-auto w-full min-w-[640px] lg:block" viewBox="0 0 810 240" role="img">
+  <title>{"What comes next: the road to the 90th Legislature, September 2026 to May 2027"}</title>
 <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">WHAT COMES NEXT · THE ROAD TO THE 90TH, SEPTEMBER 2026 → MAY 2027</text>
 <line x1="66" x2="744" y1="122" y2="122" stroke="var(--accent)" strokeWidth="2"/>
 <line x1="66.0" x2="66.0" y1="118" y2="126" stroke="var(--muted-2)"/>
@@ -328,6 +335,7 @@ function LawNextFigure() {
 }
 // law-figs:end
 export default function LawTimelinePage() {
+  const updated = [watchUpdated, "2026-12-02"].sort().at(-1)!;
   const answer = "Texas banking guidance distinguishes selling your own bitcoin from transmitting value for others. The state later amended its commercial code to address virtual currency, adopted customer asset requirements for covered digital asset service providers, and created the Texas Strategic Bitcoin Reserve. The timeline links each change to its legislation or regulatory guidance.";
   const pageUrl = `${site.url}/texas-bitcoin-law-timeline`;
 
@@ -341,12 +349,15 @@ export default function LawTimelinePage() {
     publisher: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     mainEntityOfPage: pageUrl,
     datePublished: "2026-07-22",
-    dateModified: "2026-12-02",
+    dateModified: updated,
   };
 
   const faqJsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
+    datePublished: articleJsonLd.datePublished,
+    dateModified: articleJsonLd.dateModified,
+    citation: articleJsonLd.citation,
     mainEntity: faqs.map((f) => ({
       "@type": "Question",
       name: f.q,
@@ -403,7 +414,7 @@ export default function LawTimelinePage() {
             against the primary record.
           </p>
           <p className="mt-4 text-sm text-muted-2">
-            By {site.name} · Published July 22, 2026 · Updated December 2, 2026
+            By {site.name} · Published July 22, 2026 · Updated {formatIsoDate(updated)}
           </p>
         </header>
 
@@ -480,6 +491,7 @@ export default function LawTimelinePage() {
             </Link>
             .
           </p>
+          <ReserveStatus />
           <MoneyLawTracker
             milestones={moneyLawMilestones}
             reserveVerified={CUSTODY_LAST_VERIFIED}

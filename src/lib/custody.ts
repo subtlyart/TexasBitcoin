@@ -1,3 +1,5 @@
+import { deployedUsd, ledger, usd, watchUpdated } from "@/lib/reserve-ledger";
+
 // Who holds the Texas Bitcoin reserve — the dataset behind the custody watch page.
 //
 // PHILOSOPHY: same as lib/reserve.ts — verified entries only, every datable
@@ -10,13 +12,15 @@
 // and the page's dateModified together. The reserve page's status panel links
 // here; keep the two consistent.
 
-export const CUSTODY_LAST_VERIFIED = "November 23, 2026";
+export const CUSTODY_LAST_VERIFIED = new Intl.DateTimeFormat("en-US", { dateStyle: "long", timeZone: "UTC" }).format(new Date(watchUpdated));
 
 export interface CustodySource {
   id: number;
   label: string;
   url: string;
 }
+
+const rfp = ledger.stages.find(stage => stage.id === "rfp")!;
 
 export const custodySources: CustodySource[] = [
   { id: 1, label: "Texas SmartBuy ESBD — RFP 908-26-1778WS: custody and liquidity services for the Texas Strategic Bitcoin Reserve (posted May 7, 2026; responses due July 10, 2026). The solicitation page is a JavaScript application; an unrendered shell is not treated here as an award notice", url: "https://www.txsmartbuy.gov/esbd/908-26-1778WS" },
@@ -34,6 +38,8 @@ export const custodySources: CustodySource[] = [
   { id: 13, label: "Texas Comptroller — News releases, reviewed November 19, 2026: still no release naming a Strategic Bitcoin Reserve custodian, and no biennial report; the last Bitcoin release remains the May 28, 2026 advisory-committee announcement, while Comptroller Huffines's November 2026 releases cover streaming and cloud-storage taxes, sales-tax distributions, and E-Verify", url: "https://comptroller.texas.gov/about/media-center/news/" },
   { id: 14, label: "HigherGov — mirror of solicitation 908-26-1778WS, read November 19, 2026: response deadline July 10, 2026, marked past due with posted documents no longer available; no award document", url: "https://www.highergov.com/sl/contract-opportunity/tx-texas-strategic-bitcoin-reserve-67282979/" },
   { id: 15, label: "Texas Secretary of State — November 3, 2026 general election, unofficial returns at 100% of polling locations reporting (November 4, 2026, 4:59 p.m.): Sarah Eckhardt (D) led Don Huffines (R) for comptroller, 5,014,496 (51.30%) to 4,511,185 (46.15%). Not certified", url: "https://electionresults.sos.state.tx.us/results.html" },
+  { id: 16, label: rfp.source_label, url: rfp.source_url },
+  ...ledger.funds.tranches.map((t, i) => ({ id: 17 + i, label: t.source_label, url: t.source_url })),
 ];
 
 // The custody watch — the scannable "who holds what, right now" panel.
@@ -44,9 +50,9 @@ export interface CustodyStatusRow {
 }
 
 export const custodyStatus: CustodyStatusRow[] = [
-  { label: "Custodian", value: "Not yet named. As of November 19, 2026, the Comptroller's newsroom contains no custodian announcement — the last Bitcoin release is still the May 28, 2026 advisory-committee notice — and HigherGov's mirror of RFP 908-26-1778WS lists the July 10 response deadline as past due and posts no award document.", sourceIds: [13, 14] },
-  { label: "Who signs", value: "Comptroller Don Huffines, sworn in August 1, 2026 after Kelly Hancock – who opened the search – resigned effective July 31. Under SB 21, custody of the reserve and the comptroller's committee seat pass with the office", sourceIds: [10, 11, 12] },
-  { label: "What Texas holds", value: "$10 million in the iShares Bitcoin Trust (IBIT), a spot Bitcoin ETF – a claim on Bitcoin held by BlackRock's custodian, not coin in the state's name", sourceIds: [4, 7] },
+  { label: "Custody procurement", value: rfp.summary, sourceIds: [16] },
+  { label: "Who signs", value: ledger.office.summary, sourceIds: [10, 12] },
+  { label: "Reported acquisition cost", value: `About ${usd(deployedUsd)} in IBIT shares across the reported purchases.`, sourceIds: ledger.funds.tranches.map((_, i) => 17 + i) },
   { label: "Legal owner of the fund", value: "The Strategic Bitcoin Reserve (Fund 1018), managed by the Texas Comptroller outside the state treasury", sourceIds: [6, 8] },
   { label: "Contracting entity", value: "The Comptroller of Public Accounts, on behalf of the Texas Treasury Safekeeping Trust Company – the state's investment arm", sourceIds: [1, 5] },
   { label: "Procurement", value: "RFP 908-26-1778WS posted May 7, 2026; the response deadline, first set for June 15, closed July 10, 2026", sourceIds: [1, 2] },

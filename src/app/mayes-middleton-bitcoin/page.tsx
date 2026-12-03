@@ -91,7 +91,8 @@ function MiddletonVotesFigure() {
   const rh = 24;
   return (
     <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
-      <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 330" role="img" aria-label="The votes: nine Bitcoin, mining, and hard-money roll calls from 2021 to 2025, eight yeas and one recorded no on the 2021 blockchain work group">
+      <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 330" role="img">
+        <title>{"The votes: nine Bitcoin, mining, and hard-money roll calls from 2021 to 2025, eight yeas and one recorded no on the 2021 blockchain work group"}</title>
         <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">THE VOTES · NINE ROLL CALLS, EIGHT YEAS, ONE NO · 2021 → 2025</text>
         <text x="28" y="62" fontSize="9.5" fontWeight="600" letterSpacing="1.5" fill="var(--muted-2)">DATE</text>
         <text x="150" y="62" fontSize="9.5" fontWeight="600" letterSpacing="1.5" fill="var(--muted-2)">BILL</text>
@@ -139,7 +140,8 @@ function MiddletonMoneyFigure() {
   ];
   return (
     <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
-      <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 260" role="img" aria-label="The self-funded campaign: announced April 15, 2025 with a $10 million pledge, a $10 million loan by July, about $15 million of his own money by the March 3, 2026 primary, the May 26 runoff win, $5.2 million in new loans by July 2026, and a 45 to 44 poll in September">
+      <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 260" role="img">
+        <title>{"The self-funded campaign: announced April 15, 2025 with a $10 million pledge, a $10 million loan by July, about $15 million of his own money by the March 3, 2026 primary, the May 26 runoff win, $5.2 million in new loans by July 2026, and a 45 to 44 poll in September"}</title>
         <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">THE CAMPAIGN · SEVENTEEN MONTHS, MOSTLY HIS OWN MONEY, NO POSITION ON THE ASSET</text>
         <rect x={mx(0)} y={y - 22} width={mx(17) - mx(0)} height="44" rx="6" fill="var(--accent)" fillOpacity="0.10" stroke="var(--accent)" strokeWidth="1" strokeDasharray="4 3" />
         <text x={(mx(0) + mx(17)) / 2} y={y - 30} fontSize="10" textAnchor="middle" fill="var(--accent)" fontWeight="600" letterSpacing="1.5">STATEMENTS ON BITCOIN, CRYPTO, OR GOLD LOCATED: 0</text>
@@ -193,6 +195,9 @@ export default function MayesMiddletonBitcoinPage() {
   const faqJsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
+    datePublished: articleJsonLd.datePublished,
+    dateModified: articleJsonLd.dateModified,
+    citation: articleJsonLd.citation,
     mainEntity: faqs.map((f) => ({
       "@type": "Question",
       name: f.q,

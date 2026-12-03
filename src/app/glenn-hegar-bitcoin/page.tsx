@@ -93,7 +93,8 @@ function HegarAuthorityFigure() {
   const y = 150;
   return (
     <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
-      <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 290" role="img" aria-label="The authority and the action: from the SEC's approval of spot Bitcoin ETFs in January 2024, the Texas comptroller could invest state funds in one; Hegar did not through eighteen months, told the Senate 'I can do that already' on February 18, 2025, created Fund 1018 on June 25, left July 1, and the first purchase was made by Hancock on November 20, 2025">
+      <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 290" role="img">
+        <title>{"The authority and the action: from the SEC's approval of spot Bitcoin ETFs in January 2024, the Texas comptroller could invest state funds in one; Hegar did not through eighteen months, told the Senate 'I can do that already' on February 18, 2025, created Fund 1018 on June 25, left July 1, and the first purchase was made by Hancock on November 20, 2025"}</title>
         <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">THE AUTHORITY AND THE ACTION · JANUARY 2024 → NOVEMBER 2025</text>
         {/* authority band: Jan 2024 → July 1 2025 (Hegar) */}
         <rect x={mx(0)} y={y - 22} width={mx(18) - mx(0)} height="44" rx="6" fill="#c98a4e" fillOpacity="0.14" stroke="#c98a4e" strokeWidth="1" strokeDasharray="4 3" />
@@ -153,7 +154,8 @@ function HegarTwoReservesFigure() {
   ];
   return (
     <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
-      <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 250" role="img" aria-label="Two state reserves in the comptroller's office: the Bullion Depository, opened by Hegar in 2018, holding private metal and none of the state's own gold; and the Bitcoin reserve, effective June 2025, whose fund Hegar opened and whose first purchase Hancock made">
+      <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 250" role="img">
+        <title>{"Two state reserves in the comptroller's office: the Bullion Depository, opened by Hegar in 2018, holding private metal and none of the state's own gold; and the Bitcoin reserve, effective June 2025, whose fund Hegar opened and whose first purchase Hancock made"}</title>
         <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">TWO RESERVES, ONE OFFICE · WHAT EACH ACTUALLY HOLDS</text>
         {cols.map((c, ci) => {
           const x = 28 + ci * 386;
@@ -207,6 +209,9 @@ export default function GlennHegarBitcoinPage() {
   const faqJsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
+    datePublished: articleJsonLd.datePublished,
+    dateModified: articleJsonLd.dateModified,
+    citation: articleJsonLd.citation,
     mainEntity: faqs.map((f) => ({
       "@type": "Question",
       name: f.q,

@@ -1,3 +1,4 @@
+import { watchUpdated } from "@/lib/reserve-ledger";
 import { ReserveStatus } from "@/components/reserve-status";
 import { jsonLd } from "@/lib/json-ld";
 import type { Metadata } from "next";
@@ -71,7 +72,8 @@ function C({ n }: { n: number }) {
 function CustodyChainFigure() {
   return (
     <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
-<svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 330" role="img" aria-label="The chain of custody: how many links stand between Texas and its Bitcoin, now and after the contract">
+<svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 330" role="img">
+  <title>{"The chain of custody: how many links stand between Texas and its Bitcoin, now and after the contract"}</title>
 <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">THE CHAIN OF CUSTODY · HOW MANY HANDS STAND BETWEEN TEXAS AND ITS BITCOIN</text>
 <text x="28" y="56" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">NOW · A CLAIM</text>
 <text x="28" y="72" fontSize="10.5" fill="var(--muted-2)">four hands, and the state holds shares</text>
@@ -120,7 +122,8 @@ function CustodyChainFigure() {
 function CustodyMandateFigure() {
   return (
     <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
-<svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 300" role="img" aria-label="The custodian's mandate: six duties from the RFP scope">
+<svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 300" role="img">
+  <title>{"The custodian's mandate: six duties from the RFP scope"}</title>
 <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">THE MANDATE · WHAT THE WINNING FIRM IS ON THE HOOK FOR, FROM THE RFP SCOPE</text>
 <rect x="28" y="50" width="246" height="104" rx="10" fill="var(--surface-2)" stroke="var(--border)"/>
 <text x="42" y="72" fontSize="10.5" fontWeight="600" letterSpacing="1.5" fill="var(--accent)">01</text>
@@ -168,7 +171,8 @@ function CustodyMandateFigure() {
 function CustodyWindowFigure() {
   return (
     <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
-<svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 260" role="img" aria-label="The procurement window, day by day: posted May 7, closed July 10, late-August target, and the September 19 checkpoint">
+<svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 260" role="img">
+  <title>{"The procurement window, day by day: posted May 7, closed July 10, late-August target, and the September 19 checkpoint"}</title>
 <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">THE WINDOW, DAY BY DAY · RFP 908-26-1778WS AGAINST ITS OWN CALENDAR</text>
 <rect x="86.5" y="106" width="219.2" height="24" rx="4" fill="var(--star)" fillOpacity="0.22"/>
 <rect x="435.8" y="106" width="47.9" height="24" rx="4" fill="var(--accent)" fillOpacity="0.28"/>
@@ -227,7 +231,8 @@ function CustodyWindowFigure() {
 function CustodyWatchersFigure() {
   return (
     <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
-<svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 320" role="img" aria-label="Who decides and who watches: the Comptroller, the advisory committee, and the statute">
+<svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 320" role="img">
+  <title>{"Who decides and who watches: the Comptroller, the advisory committee, and the statute"}</title>
 <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">WHO DECIDES, WHO WATCHES · THE SIGNATURE, THE BENCH, AND THE STATUTE</text>
 <rect x="285" y="80" width="240" height="84" rx="10" fill="var(--surface-2)" stroke="var(--accent)" strokeWidth="1.5"/>
 <text x="405" y="102" fontSize="10.5" fontWeight="600" letterSpacing="2" textAnchor="middle" fill="var(--accent)">DECIDES · THE COMPTROLLER</text>
@@ -260,7 +265,8 @@ function CustodyWatchersFigure() {
 function CustodyTradeFigure() {
   return (
     <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
-<svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 300" role="img" aria-label="The trade: what Texas gives up and takes on by moving from an ETF to direct custody">
+<svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 300" role="img">
+  <title>{"The trade: what Texas gives up and takes on by moving from an ETF to direct custody"}</title>
 <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">THE TRADE · WHAT CHANGES HANDS WHEN A CLAIM BECOMES THE KEYS</text>
 <rect x="28" y="52" width="370" height="200" rx="10" fill="var(--surface-2)" stroke="var(--muted)" strokeWidth="1.25"/>
 <text x="44" y="76" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--muted)">IN THE ETF · BLACKROCK&apos;S PROBLEM</text>
@@ -305,12 +311,15 @@ export default function CustodyPage() {
     publisher: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     mainEntityOfPage: pageUrl,
     datePublished: "2026-08-30",
-    dateModified: "2026-11-23",
+    dateModified: watchUpdated,
   };
 
   const faqJsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
+    datePublished: articleJsonLd.datePublished,
+    dateModified: articleJsonLd.dateModified,
+    citation: articleJsonLd.citation,
     mainEntity: faqs.map((f) => ({
       "@type": "Question",
       name: f.q,

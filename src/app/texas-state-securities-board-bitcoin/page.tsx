@@ -87,7 +87,8 @@ function TssbOrdersFigure() {
   const h = 140;
   return (
     <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
-      <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 300" role="img" aria-label="Crypto enforcement orders by year from the Board's own index: 1 in 2017, 15 in 2018, 9 in 2019, 18 in 2020, 15 in 2021, 5 in 2022, 11 in 2023, 5 in 2024, 1 in 2025, 5 in 2026 through September">
+      <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 300" role="img">
+        <title>{"Crypto enforcement orders by year from the Board's own index: 1 in 2017, 15 in 2018, 9 in 2019, 18 in 2020, 15 in 2021, 5 in 2022, 11 in 2023, 5 in 2024, 1 in 2025, 5 in 2026 through September"}</title>
         <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">THE ORDERS · CRYPTO ENFORCEMENT ACTIONS BY YEAR · THE BOARD&apos;S OWN INDEX</text>
         <line x1={x0 - 10} y1={baseY} x2={x0 + 10 * (bw + gap)} y2={baseY} stroke="var(--border)" strokeWidth="1" />
         {tssbOrdersByYear.map((d, i) => {
@@ -129,7 +130,8 @@ function TssbCasesFigure() {
   const rh = 22;
   return (
     <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
-      <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 310" role="img" aria-label="The big cases: BlockFi, Celsius, Voyager, FTX, Nexo, Abra, GS Partners, Apertum, and TEXITcoin - when the Board acted, the Texans exposed, and the outcome">
+      <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 310" role="img">
+        <title>{"The big cases: BlockFi, Celsius, Voyager, FTX, Nexo, Abra, GS Partners, Apertum, and TEXITcoin - when the Board acted, the Texans exposed, and the outcome"}</title>
         <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">THE CASES · WHEN THE BOARD ACTED, WHO WAS EXPOSED, HOW IT ENDED</text>
         <text x="28" y="62" fontSize="9.5" fontWeight="600" letterSpacing="1.5" fill="var(--muted-2)">RESPONDENT</text>
         <text x="190" y="62" fontSize="9.5" fontWeight="600" letterSpacing="1.5" fill="var(--muted-2)">ACTION</text>
@@ -182,6 +184,9 @@ export default function TexasStateSecuritiesBoardBitcoinPage() {
   const faqJsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
+    datePublished: articleJsonLd.datePublished,
+    dateModified: articleJsonLd.dateModified,
+    citation: articleJsonLd.citation,
     mainEntity: faqs.map((f) => ({
       "@type": "Question",
       name: f.q,

@@ -91,7 +91,8 @@ function CoreDentonFigure() {
   const y = 150;
   return (
     <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
-      <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 300" role="img" aria-label="The Denton record 2021 to 2026: above the line, the city - Uri's debt, the 2021 contract, the unanimous 2024 vote, the 2026 moratorium hearing; below the line, the company - the listing, Chapter 11, emergence, CoreWeave, the rejected sale, base-load status">
+      <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 300" role="img">
+        <title>{"The Denton record 2021 to 2026: above the line, the city - Uri's debt, the 2021 contract, the unanimous 2024 vote, the 2026 moratorium hearing; below the line, the company - the listing, Chapter 11, emergence, CoreWeave, the rejected sale, base-load status"}</title>
         <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">THE DENTON RECORD · THE CITY ABOVE THE LINE, THE COMPANY BELOW · 2021 → 2026</text>
         <line x1={x0} y1={y} x2={x1} y2={y} stroke="var(--muted-2)" strokeWidth="1.5" />
         {[2021, 2022, 2023, 2024, 2025, 2026].map((yr) => (
@@ -141,7 +142,8 @@ function CoreRevenueFigure() {
   const scale = 170 / 700; // px per $M
   return (
     <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
-      <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 312" role="img" aria-label="Core Scientific revenue by year, split between mining and colocation: 544 million in 2021, 640 million in 2022, 502 million in 2023, 511 million in 2024 of which 24 million colocation, 319 million in 2025 of which 65 million colocation, and 279 million in the first half of 2026 of which 214 million colocation; net income of plus 47 million, minus 2.15 billion, minus 247 million, minus 1.44 billion, minus 289 million, and minus 1.5 billion">
+      <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 312" role="img">
+        <title>{"Core Scientific revenue by year, split between mining and colocation: 544 million in 2021, 640 million in 2022, 502 million in 2023, 511 million in 2024 of which 24 million colocation, 319 million in 2025 of which 65 million colocation, and 279 million in the first half of 2026 of which 214 million colocation; net income of plus 47 million, minus 2.15 billion, minus 247 million, minus 1.44 billion, minus 289 million, and minus 1.5 billion"}</title>
         <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">THE MIX · REVENUE, $ MILLIONS, MINING AND HOSTING VS. COLOCATION · 2021 → MID-2026</text>
         <line x1={x0 - 14} y1={baseY} x2={x0 + 6 * (bw + gap)} y2={baseY} stroke="var(--muted-2)" strokeWidth="1.25" />
         {years.map((d, i) => {
@@ -196,6 +198,9 @@ export default function CoreScientificBitcoinPage() {
   const faqJsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
+    datePublished: articleJsonLd.datePublished,
+    dateModified: articleJsonLd.dateModified,
+    citation: articleJsonLd.citation,
     mainEntity: faqs.map((f) => ({
       "@type": "Question",
       name: f.q,

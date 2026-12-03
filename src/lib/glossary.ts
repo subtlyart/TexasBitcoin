@@ -9,7 +9,7 @@
 // Grouped by the site's editorial spine so the list teaches the stack, not just
 // the vocabulary. Seed written October 2026.
 
-export const GLOSSARY_LAST_UPDATED = "November 2026";
+export const GLOSSARY_LAST_UPDATED = "December 2, 2026";
 
 export type GlossaryCategory =
   | "basics"

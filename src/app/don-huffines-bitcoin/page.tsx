@@ -77,7 +77,8 @@ function C({ n }: { n: number }) {
 function HuffinesPlanFigure() {
   return (
     <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
-<svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 320" role="img" aria-label="Don Huffines's 2022 Bitcoin plan against what Texas law did by 2025">
+<svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 320" role="img">
+  <title>{"Don Huffines's 2022 Bitcoin plan against what Texas law did by 2025"}</title>
 <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">THE 2022 PLAN AGAINST THE 2025 STATUTE · SIX PLANKS, WHAT BECAME OF EACH</text>
 <rect x="28" y="48" width="754" height="30" rx="6" fill="var(--surface-2)" stroke="var(--border)"/>
 <text x="48" y="68" fontSize="14" fontWeight="600" fill="#6f9e6a">✓</text>
@@ -115,7 +116,8 @@ function HuffinesPlanFigure() {
 function HuffinesSilenceFigure() {
   return (
     <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
-<svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 300" role="img" aria-label="The silence, itemized: the Comptroller's releases in Huffines's first month by topic, none on the reserve">
+<svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 300" role="img">
+  <title>{"The silence, itemized: the Comptroller's releases in Huffines's first month by topic, none on the reserve"}</title>
 <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">THE SILENCE, ITEMIZED · THE OFFICE’S RELEASES, AUGUST 1 – SEPTEMBER 1, 2026, BY TOPIC</text>
 <text x="278" y="73" fontSize="12" fontWeight="600" textAnchor="end" fill="var(--foreground)" fontFamily="var(--font-display)">Sales tax collections</text>
 <rect x="290" y="60" width="280.0" height="18" rx="3" fill="var(--muted-2)"/>
@@ -176,6 +178,9 @@ export default function DonHuffinesBitcoinPage() {
   const faqJsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
+    datePublished: articleJsonLd.datePublished,
+    dateModified: articleJsonLd.dateModified,
+    citation: articleJsonLd.citation,
     mainEntity: faqs.map((f) => ({
       "@type": "Question",
       name: f.q,

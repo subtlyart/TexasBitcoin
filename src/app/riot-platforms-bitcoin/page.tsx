@@ -87,7 +87,8 @@ function RiotCreditsFigure() {
   const maxM = 80;
   return (
     <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
-      <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 300" role="img" aria-label="Riot's power credits by year beside bitcoin mined: 6.5 million dollars and 3,812 bitcoin in 2021; 27.3 million and 5,554 in 2022; 71.2 million and 6,626 in 2023; 33.7 million and 4,828 in 2024; 56.7 million and 5,686 in 2025">
+      <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 300" role="img">
+        <title>{"Riot's power credits by year beside bitcoin mined: 6.5 million dollars and 3,812 bitcoin in 2021; 27.3 million and 5,554 in 2022; 71.2 million and 6,626 in 2023; 33.7 million and 4,828 in 2024; 56.7 million and 5,686 in 2025"}</title>
         <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">THE SWITCH · POWER CREDITS, $ MILLIONS, BESIDE BITCOIN MINED, BY YEAR</text>
         <line x1={x0 - 10} y1={baseY} x2={x0 + 5 * (bw + gap)} y2={baseY} stroke="var(--border)" strokeWidth="1" />
         {riotCreditsByYear.map((d, i) => {
@@ -130,7 +131,8 @@ function RiotLedgerFigure() {
   ];
   return (
     <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
-      <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 250" role="img" aria-label="The three ledgers: the miner with 700 megawatts at Rockdale and 44 exahash; the landlord with AMD's 50 megawatts, a 191-megawatt 9.1 billion dollar frontier-lab lease, and a 756-megawatt letter of intent; the shareholder with four and a half times the shares, a 663 million dollar loss, bitcoin holdings down from 18,005 to 11,380, and chief executive pay of 83.5 million in 2024">
+      <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 250" role="img">
+        <title>{"The three ledgers: the miner with 700 megawatts at Rockdale and 44 exahash; the landlord with AMD's 50 megawatts, a 191-megawatt 9.1 billion dollar frontier-lab lease, and a 756-megawatt letter of intent; the shareholder with four and a half times the shares, a 663 million dollar loss, bitcoin holdings down from 18,005 to 11,380, and chief executive pay of 83.5 million in 2024"}</title>
         <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">THE LEDGERS · THE MINER, THE LANDLORD, THE SHAREHOLDER · SEPTEMBER 2026</text>
         {cols.map((col, ci) => {
           const x = 28 + ci * 256;
@@ -179,6 +181,9 @@ export default function RiotPlatformsBitcoinPage() {
   const faqJsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
+    datePublished: articleJsonLd.datePublished,
+    dateModified: articleJsonLd.dateModified,
+    citation: articleJsonLd.citation,
     mainEntity: faqs.map((f) => ({
       "@type": "Question",
       name: f.q,

@@ -87,7 +87,8 @@ const sources = [
 function LegalActivityFigure() {
   return (
     <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
-<svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 400" role="img" aria-label="What you can do with bitcoin in Texas, and which activities need a state license or federal registration">
+<svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 400" role="img">
+  <title>{"What you can do with bitcoin in Texas, and which activities need a state license or federal registration"}</title>
 <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">WHAT YOU CAN DO · WHICH ACTIVITIES NEED A TEXAS LICENSE, AND WHICH NEED FINCEN</text>
 <text x="390" y="64" fontSize="10" fontWeight="600" letterSpacing="1.5" textAnchor="middle" fill="var(--star)">TEXAS LICENSE</text>
 <text x="520" y="64" fontSize="10" fontWeight="600" letterSpacing="1.5" textAnchor="middle" fill="var(--accent)">FINCEN MSB</text>
@@ -153,7 +154,8 @@ function LegalActivityFigure() {
 function LegalTriggerFigure() {
   return (
     <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
-<svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 300" role="img" aria-label="The Texas license trigger as three questions: does sovereign currency move, for a third party, in a transmitting capacity">
+<svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 300" role="img">
+  <title>{"The Texas license trigger as three questions: does sovereign currency move, for a third party, in a transmitting capacity"}</title>
 <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">THE TRIGGER · WHEN A TEXAS MONEY-TRANSMISSION LICENSE ATTACHES, IN THREE QUESTIONS</text>
 <rect x="28" y="70" width="176" height="74" rx="10" fill="var(--surface-2)" stroke="var(--star)" strokeWidth="1.25"/>
 <text x="116.0" y="100" fontSize="11.5" fontWeight="600" textAnchor="middle" fill="var(--foreground)" fontFamily="var(--font-display)">Does sovereign currency move?</text>
@@ -195,7 +197,8 @@ function LegalTriggerFigure() {
 function LegalFincenFigure() {
   return (
     <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
-<svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 300" role="img" aria-label="FinCEN's three categories: users, exchangers, administrators, and which must register">
+<svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 300" role="img">
+  <title>{"FinCEN's three categories: users, exchangers, administrators, and which must register"}</title>
 <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">THE FEDERAL MAP · FINCEN’S THREE CATEGORIES, AND THE STATUTE BEHIND THEM</text>
 <rect x="28" y="52" width="246" height="150" rx="10" fill="var(--surface-2)" stroke="#6f9e6a" strokeWidth="1.25"/>
 <text x="44" y="80" fontSize="16" fontWeight="600" fill="var(--foreground)" fontFamily="var(--font-display)">User</text>
@@ -228,7 +231,8 @@ function LegalFincenFigure() {
 function LegalPlumbingFigure() {
   return (
     <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
-<svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 290" role="img" aria-label="The institutional plumbing of 2021 and 2023: custody, commercial code, proof of reserves, and whom each protects">
+<svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 290" role="img">
+  <title>{"The institutional plumbing of 2021 and 2023: custody, commercial code, proof of reserves, and whom each protects"}</title>
 <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">THE PLUMBING · THREE LAYERS BUILT IN 2021 AND 2023, AND WHOM EACH ONE PROTECTS</text>
 <rect x="28" y="52" width="246" height="190" rx="10" fill="var(--surface-2)" stroke="var(--star)" strokeWidth="1.25"/>
 <text x="44" y="76" fontSize="10.5" fontWeight="600" letterSpacing="1.5" fill="var(--star)">CUSTODY</text>
@@ -269,7 +273,8 @@ function LegalPlumbingFigure() {
 function LegalStatusBoardFigure() {
   return (
     <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
-<svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 300" role="img" aria-label="What bitcoin is and is not under Texas law: a status board">
+<svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 300" role="img">
+  <title>{"What bitcoin is and is not under Texas law: a status board"}</title>
 <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">WHAT BITCOIN IS, AND ISN’T, UNDER TEXAS LAW · THE STATUS BOARD</text>
 <rect x="28" y="50" width="754" height="30" rx="6" fill="var(--surface-2)" stroke="var(--border)"/>
 <text x="48" y="70" fontSize="14" fontWeight="600" fill="#c98a4e">✕</text>
@@ -320,6 +325,9 @@ export default function TexasLawPage() {
   const faqJsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
+    datePublished: articleJsonLd.datePublished,
+    dateModified: articleJsonLd.dateModified,
+    citation: articleJsonLd.citation,
     mainEntity: faqs.map((f) => ({
       "@type": "Question",
       name: f.q,

@@ -1,3 +1,4 @@
+import { ledger } from "@/lib/reserve-ledger";
 import { PaymentPlate } from "@/components/reference-plates";
 import { jsonLd } from "@/lib/json-ld";
 import type { Metadata } from "next";
@@ -104,7 +105,7 @@ const faqs = [
   },
   {
     q: "Does Texas really own Bitcoin?",
-    a: "Yes. Senate Bill 21, passed in 2025, created a state-held Strategic Bitcoin Reserve managed by the comptroller and kept outside the general treasury. It's funded by the legislature, not private donations — there's no citizen share or token tied to it. Who holds it and how is covered in detail on our reserve pages.",
+    a: "The reported 2025 purchases were shares in the iShares Bitcoin Trust. Senate Bill 21, passed in 2025, created a state-held Strategic Bitcoin Reserve managed by the comptroller and kept outside the general treasury. It's funded by the legislature, not private donations — there's no citizen share or token tied to it. Who holds it and how is covered in detail on our reserve pages.",
   },
   {
     q: "Where can I actually spend or find Bitcoin in Texas?",
@@ -134,6 +135,9 @@ export default function StartHerePage() {
   const faqJsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
+    datePublished: "2026-10-13",
+    dateModified: "2026-12-02",
+    citation: [ledger.reporting.source_url, "https://docs.btcpayserver.org/"],
     mainEntity: faqs.map((f) => ({
       "@type": "Question",
       name: f.q,
@@ -329,7 +333,7 @@ export default function StartHerePage() {
           </Link>.
         </p>
         <p className="mt-8 text-xs text-muted-2">
-          By TexasBitcoin · Updated November 30, 2026
+          <a href={ledger.reporting.source_url} className="underline">Enrolled Senate Bill 21</a> · By TexasBitcoin · Published October 13, 2026 · Updated December 2, 2026
         </p>
       </section>
     </>

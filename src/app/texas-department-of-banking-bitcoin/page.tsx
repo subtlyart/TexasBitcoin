@@ -87,7 +87,8 @@ function BankingMemoFigure() {
   const labels = ["Bitcoin", "Fiat-backed stablecoin", "Safe harbors", "Kiosks"];
   return (
     <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
-      <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 260" role="img" aria-label="What is money under the Texas Money Services Act, in the memo's three lives: Bitcoin not money in 2014, 2019, and 2025; fiat-backed stablecoins money from 2019 and by statute from 2023; the five safe harbors kept in 2019 and removed in 2025; kiosks usually transmission in 2014, and two-party bitcoin-for-cash outside Chapter 152 by 2026">
+      <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 260" role="img">
+        <title>{"What is money under the Texas Money Services Act, in the memo's three lives: Bitcoin not money in 2014, 2019, and 2025; fiat-backed stablecoins money from 2019 and by statute from 2023; the five safe harbors kept in 2019 and removed in 2025; kiosks usually transmission in 2014, and two-party bitcoin-for-cash outside Chapter 152 by 2026"}</title>
         <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">WHAT IS MONEY · SUPERVISORY MEMORANDUM 1037 IN ITS THREE LIVES</text>
         {labels.map((l, i) => (
           <text key={l} x="28" y={96 + i * 36} fontSize="11" fontWeight="600" fill="var(--foreground)" fontFamily="var(--font-display)">{l}</text>
@@ -118,7 +119,8 @@ function BankingLedgerFigure() {
   const rh = 17;
   return (
     <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
-      <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 356" role="img" aria-label="The enforcement ledger: thirteen crypto money-services orders 2020 to 2026, from Bitstamp's $120,708 to OKX's $95,000, with Block's $1.65 million share the largest and the three kiosk orders all resting on stablecoin">
+      <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 356" role="img">
+        <title>{"The enforcement ledger: thirteen crypto money-services orders 2020 to 2026, from Bitstamp's $120,708 to OKX's $95,000, with Block's $1.65 million share the largest and the three kiosk orders all resting on stablecoin"}</title>
         <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">THE LEDGER · CRYPTO MONEY-SERVICES ORDERS 2020–2026 · DOLLARS OR STABLECOIN, NEVER BITCOIN</text>
         <text x="28" y="62" fontSize="9.5" fontWeight="600" letterSpacing="1.5" fill="var(--muted-2)">DATE</text>
         <text x="130" y="62" fontSize="9.5" fontWeight="600" letterSpacing="1.5" fill="var(--muted-2)">RESPONDENT</text>
@@ -171,6 +173,9 @@ export default function TexasDepartmentOfBankingBitcoinPage() {
   const faqJsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
+    datePublished: articleJsonLd.datePublished,
+    dateModified: articleJsonLd.dateModified,
+    citation: articleJsonLd.citation,
     mainEntity: faqs.map((f) => ({
       "@type": "Question",
       name: f.q,

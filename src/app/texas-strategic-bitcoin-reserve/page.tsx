@@ -91,7 +91,8 @@ const articleUpdated = [watchUpdated, "2026-12-02"].sort().at(-1)!;
 function ReserveGrowthFigure() {
   return (
     <figure className="mt-8 rounded-xl lg:overflow-x-auto border border-border bg-surface p-4 sm:p-6">
-<svg className="hidden h-auto w-full min-w-[640px] lg:block" viewBox="0 0 810 250" role="img" aria-label="How the reserve is funded and how it can grow">
+<svg className="hidden h-auto w-full min-w-[640px] lg:block" viewBox="0 0 810 250" role="img">
+  <title>{"How the reserve is funded and how it can grow"}</title>
 <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">HOW THE RESERVE GROWS · THE SEED, AND THE FOUR DOORS THE STATUTE LEAVES OPEN</text>
 <rect x="28" y="56" width="230" height="150" rx="10" fill="var(--surface-2)" stroke="var(--accent)" strokeWidth="1.5"/>
 <text x="44" y="80" fontSize="10.5" fontWeight="600" letterSpacing="2" fill="var(--accent)">THE SEED</text>
@@ -128,7 +129,8 @@ function ReserveGrowthFigure() {
 function ReserveFloorFigure() {
   return (
     <figure className="mt-8 rounded-xl lg:overflow-x-auto border border-border bg-surface p-4 sm:p-6">
-<svg className="hidden h-auto w-full min-w-[640px] lg:block" viewBox="0 0 810 280" role="img" aria-label="The $500 billion market-cap floor: which assets clear it">
+<svg className="hidden h-auto w-full min-w-[640px] lg:block" viewBox="0 0 810 280" role="img">
+  <title>{"The $500 billion market-cap floor: which assets clear it"}</title>
 <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">THE $500 BILLION FLOOR · WHAT THE STATUTE ADMITS, AS OF OCTOBER 10, 2025</text>
 <line x1="64" x2="560" y1="180.5" y2="180.5" stroke="var(--accent)" strokeWidth="1.5" strokeDasharray="6 4"/>
 <text x="56" y="184.5" fontSize="10" textAnchor="end" fill="var(--accent)">$500B</text>
@@ -170,7 +172,8 @@ function ReserveFloorFigure() {
 function ReserveNextFigure() {
   return (
     <figure className="mt-8 rounded-xl lg:overflow-x-auto border border-border bg-surface p-4 sm:p-6">
-<svg className="hidden h-auto w-full min-w-[640px] lg:block" viewBox="0 0 810 250" role="img" aria-label="What comes next for the reserve: September 2026 to January 2027">
+<svg className="hidden h-auto w-full min-w-[640px] lg:block" viewBox="0 0 810 250" role="img">
+  <title>{"What comes next for the reserve: September 2026 to January 2027"}</title>
 <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">WHAT COMES NEXT · SEPTEMBER 2026 → JANUARY 2027</text>
 <line x1="66" x2="744" y1="120" y2="120" stroke="var(--accent)" strokeWidth="2"/>
 <line x1="66.0" x2="66.0" y1="116" y2="124" stroke="var(--muted-2)"/>
@@ -217,7 +220,8 @@ function ReserveNextFigure() {
 function ReserveStatesFigure() {
   return (
     <figure className="mt-8 rounded-xl lg:overflow-x-auto border border-border bg-surface p-4 sm:p-6">
-<svg className="hidden h-auto w-full min-w-[640px] lg:block" viewBox="0 0 810 330" role="img" aria-label="Three state reserve laws compared: Texas, New Hampshire, Arizona">
+<svg className="hidden h-auto w-full min-w-[640px] lg:block" viewBox="0 0 810 330" role="img">
+  <title>{"Three state reserve laws compared: Texas, New Hampshire, Arizona"}</title>
 <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">FIRST IN STRUCTURE · THREE STATE RESERVE LAWS, 2025</text>
 <rect x="28" y="52" width="246" height="236" rx="10" fill="var(--surface-2)" stroke="var(--accent)" strokeWidth="1.5"/>
 <text x="44" y="80" fontSize="16" fontWeight="600" fill="var(--foreground)" fontFamily="var(--font-display)">Texas</text>
@@ -298,6 +302,9 @@ export default function ReservePage() {
   const faqJsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
+    datePublished: articleJsonLd.datePublished,
+    dateModified: articleJsonLd.dateModified,
+    citation: articleJsonLd.citation,
     mainEntity: faqs.map((f) => ({
       "@type": "Question",
       name: f.q,

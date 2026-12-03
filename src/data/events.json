@@ -121,6 +121,7 @@
   "conferences": [
     {
       "name": "Mining Disrupt",
+      "edition_record_published": "2026-11-30",
       "location": "Irving, TX",
       "category": "Conference",
       "blurb": "Bitcoin mining conference and expo at the Irving Convention Center at Las Colinas.",
@@ -135,6 +136,7 @@
     },
     {
       "name": "BitBlockBoom",
+      "edition_record_published": "2026-11-30",
       "location": "Fort Worth, TX",
       "category": "Conference",
       "blurb": "One of Texas's longest-running Bitcoin-only conferences, with workshops, speakers, and socials.",
@@ -149,6 +151,7 @@
     },
     {
       "name": "BitBlockMine",
+      "edition_record_published": "2026-11-30",
       "location": "Check organizer for venue",
       "category": "Conference",
       "blurb": "Bitcoin mining conference. Exact dates and venue are pending.",
@@ -164,6 +167,7 @@
     },
     {
       "name": "North American Blockchain Summit (NABS)",
+      "edition_record_published": "2026-11-29",
       "location": "Arlington, TX",
       "category": "Conference",
       "blurb": "The Digital Infrastructure Network summit covered energy, AI, digital assets, and Bitcoin. Check the organizer for the next edition.",

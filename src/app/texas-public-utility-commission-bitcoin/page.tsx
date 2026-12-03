@@ -92,7 +92,8 @@ function PucRuleBoardFigure() {
   const rh = 24;
   return (
     <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
-      <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 300" role="img" aria-label="The rule board: the commission's SB 6 projects and the 2024 mining registry - forecasting and co-location adopted, interconnection and demand management pending, the 12CP proposal due December 2026, Batch Zero approved then paused, ride-through adopted">
+      <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 300" role="img">
+        <title>{"The rule board: the commission's SB 6 projects and the 2024 mining registry - forecasting and co-location adopted, interconnection and demand management pending, the 12CP proposal due December 2026, Batch Zero approved then paused, ride-through adopted"}</title>
         <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">THE RULE BOARD · WHAT THE COMMISSION HAS WRITTEN FOR THE LOAD · SEPTEMBER 2026</text>
         <text x="28" y="62" fontSize="9.5" fontWeight="600" letterSpacing="1.5" fill="var(--muted-2)">PROJECT</text>
         <text x="150" y="62" fontSize="9.5" fontWeight="600" letterSpacing="1.5" fill="var(--muted-2)">RULE</text>
@@ -140,7 +141,8 @@ function PucQueueFigure() {
   const path = pts.map((p, i) => `${i === 0 ? "M" : "L"}${dx(i)},${dy(p.gw)}`).join(" ");
   return (
     <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
-      <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 290" role="img" aria-label="The ERCOT large-load queue while the rules were written: 63 gigawatts at the end of 2024, 189 in October 2025, 226 in November, 233 in December, 410 in April 2026, 438 in June, 474 in August 2026 - against a record peak of about 91 gigawatts">
+      <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 290" role="img">
+        <title>{"The ERCOT large-load queue while the rules were written: 63 gigawatts at the end of 2024, 189 in October 2025, 226 in November, 233 in December, 410 in April 2026, 438 in June, 474 in August 2026 - against a record peak of about 91 gigawatts"}</title>
         <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">THE QUEUE THE RULES CHASED · LARGE LOADS SEEKING INTERCONNECTION, GIGAWATTS</text>
         {[100, 200, 300, 400, 500].map((g) => (
           <g key={g}>
@@ -197,6 +199,9 @@ export default function TexasPublicUtilityCommissionBitcoinPage() {
   const faqJsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
+    datePublished: articleJsonLd.datePublished,
+    dateModified: articleJsonLd.dateModified,
+    citation: articleJsonLd.citation,
     mainEntity: faqs.map((f) => ({
       "@type": "Question",
       name: f.q,

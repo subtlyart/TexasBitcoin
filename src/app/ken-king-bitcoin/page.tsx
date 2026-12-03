@@ -102,7 +102,8 @@ function KenKingAmendmentFigure() {
   const rh = 46;
   return (
     <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
-      <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 330" role="img" aria-label="What the House amendment changed in SB 6: the kill switch narrowed to customers with backup generation, the fast-track struck, co-location decisions moved from ERCOT to the PUC, customers held harmless; adopted 136 to 3 on May 26, 2025">
+      <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 330" role="img">
+        <title>{"What the House amendment changed in SB 6: the kill switch narrowed to customers with backup generation, the fast-track struck, co-location decisions moved from ERCOT to the PUC, customers held harmless; adopted 136 to 3 on May 26, 2025"}</title>
         <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">SENATE BILL 6 · WHAT THE HOUSE AMENDMENT CHANGED · MAY 26, 2025</text>
         <text x="200" y="66" fontSize="11" fontWeight="600" letterSpacing="2" textAnchor="middle" fill="#c98a4e">AS THE SENATE PASSED IT · 31–0</text>
         <text x="600" y="66" fontSize="11" fontWeight="600" letterSpacing="2" textAnchor="middle" fill="var(--accent)">AS KING AMENDED IT · 136–3</text>
@@ -160,7 +161,8 @@ function KenKingLedgerFigure() {
   );
   return (
     <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
-      <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 300" role="img" aria-label="The chairman's ledger: eight yea votes on every Bitcoin bill that reached the House floor, one large-load law carried, zero digital-asset bills authored beside five grid and wildfire bills">
+      <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 300" role="img">
+        <title>{"The chairman's ledger: eight yea votes on every Bitcoin bill that reached the House floor, one large-load law carried, zero digital-asset bills authored beside five grid and wildfire bills"}</title>
         <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">THE CHAIRMAN&apos;S LEDGER · VOTED, CARRIED, WROTE</text>
         <rect x="28" y="50" width="240" height="222" rx="10" fill="var(--surface-2)" stroke="var(--border)" strokeWidth="1.25" />
         <text x="44" y="74" fontSize="11" fontWeight="600" letterSpacing="2" fill="#6f9e6a">VOTED · 8 YEAS, 0 NAYS</text>
@@ -214,6 +216,9 @@ export default function KenKingBitcoinPage() {
   const faqJsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
+    datePublished: articleJsonLd.datePublished,
+    dateModified: articleJsonLd.dateModified,
+    citation: articleJsonLd.citation,
     mainEntity: faqs.map((f) => ({
       "@type": "Question",
       name: f.q,

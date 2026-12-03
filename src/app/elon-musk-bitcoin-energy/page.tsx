@@ -90,8 +90,8 @@ function EnergyScale() {
         viewBox="0 0 680 250"
         className="h-auto w-full min-w-[560px]"
         role="img"
-        aria-label="Bar chart: the entire global Bitcoin network draws about 138 terawatt-hours a year, while a single two-gigawatt AI campus run continuously would use about 17.5 terawatt-hours a year, roughly one-eighth of the whole network."
       >
+        <title>{"Bar chart: the entire global Bitcoin network draws about 138 terawatt-hours a year, while a single two-gigawatt AI campus run continuously would use about 17.5 terawatt-hours a year, roughly one-eighth of the whole network."}</title>
         <text x="0" y="22" fill="var(--accent)" fontSize="13" fontWeight="600" letterSpacing="2">
           ANNUAL ELECTRICITY DRAW
         </text>
@@ -157,6 +157,9 @@ export default function MuskBitcoinEnergyPage() {
   const faqJsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
+    datePublished: articleJsonLd.datePublished,
+    dateModified: articleJsonLd.dateModified,
+    citation: articleJsonLd.citation,
     mainEntity: faqs.map((f) => ({
       "@type": "Question",
       name: f.q,

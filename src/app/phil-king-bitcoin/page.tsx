@@ -85,7 +85,8 @@ function KingMechanismFigure() {
   ];
   return (
     <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
-      <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 250" role="img" aria-label="SB 6 as a mechanism in five tools for every load over 75 megawatts: prove you are real, show your backup, run it or cut it, the kill switch, and pay for the wires">
+      <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 250" role="img">
+        <title>{"SB 6 as a mechanism in five tools for every load over 75 megawatts: prove you are real, show your backup, run it or cut it, the kill switch, and pay for the wires"}</title>
         <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">SB 6 AS A MECHANISM · FIVE TOOLS FOR EVERY LOAD OVER 75 MEGAWATTS</text>
         {tools.map((t, i) => {
           const x = 28 + i * 152;
@@ -123,7 +124,8 @@ function KingQueueFigure() {
   const peak = 91.1;
   return (
     <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
-      <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 300" role="img" aria-label="The ERCOT large-load queue from 63 gigawatts in December 2024 to 474 in August 2026, against a record peak demand of about 91 gigawatts">
+      <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 300" role="img">
+        <title>{"The ERCOT large-load queue from 63 gigawatts in December 2024 to 474 in August 2026, against a record peak demand of about 91 gigawatts"}</title>
         <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">THE QUEUE THAT OUTRAN THE LAW · ERCOT LARGE-LOAD REQUESTS, GIGAWATTS</text>
         {bars.map((b, i) => {
           const y = 58 + i * 40;
@@ -172,6 +174,9 @@ export default function PhilKingBitcoinPage() {
   const faqJsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
+    datePublished: articleJsonLd.datePublished,
+    dateModified: articleJsonLd.dateModified,
+    citation: articleJsonLd.citation,
     mainEntity: faqs.map((f) => ({
       "@type": "Question",
       name: f.q,

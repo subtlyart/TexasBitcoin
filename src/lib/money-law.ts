@@ -34,7 +34,8 @@ export const STATUS_LABELS: Record<MoneyLawStatus, string> = {
 
 export interface MoneyLawSource {
   label: string;
-  url: string;
+  source_url: string;
+  last_verified: string;
 }
 
 export interface MoneyLawMilestone {
