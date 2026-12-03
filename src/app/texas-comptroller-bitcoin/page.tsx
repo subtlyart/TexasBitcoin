@@ -557,11 +557,8 @@ export default function TexasComptrollerBitcoinPage() {
             stands, the award that would retire it is past its own target,
             and the office has said nothing public about why.<C n={4} />
             <C n={7} /><C n={8} /><C n={11} /><C n={17} /> Second, the
-            price. The Dallas Morning News marked the $10 million position
-            at about $7.8 million on March 2, 2026 – the first public
-            accounting of the reserve was a loss, reported by a newspaper
-            rather than the office, nine months before the statute
-            requires one.<C n={9} /> Third, what the Legislature would
+            price. The two reported purchases had a combined acquisition cost of about $10 million.
+            The Dallas Morning News valued the shares at about $7.8 million on March 2, 2026.<C n={9} /> Third, what the Legislature would
             have given the office and did not. HB 4258 would have let the
             comptroller and local governments invest in cryptocurrency at
             real scale; it was referred April 1, 2025 and never

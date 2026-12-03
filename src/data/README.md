@@ -51,7 +51,7 @@ Reserve **custody status** rows are *not* here. They come from
 
 ## `reserve-ledger.json`
 
-- `stages[]`: `id`, `title`, `state` (`done` · `current` · `upcoming`; exactly one `current`), `summary`, `source_url`, `source_label`, `last_verified`, optional `date`.
+- `stages[]`: `id`, `title`, `state` (`done` · `current` · `upcoming`; one `current`, or none after a documented award), `summary`, `source_url`, `source_label`, `last_verified`, optional `date`.
 - `funds.appropriated_usd`; `funds.tranches[]`: `title`, `date`, `amount_usd`, `summary`, source fields. Deployed and undeployed totals are computed from these.
 - `comptroller`, `committee.members[]`: who holds custody and who advises; each block has source fields.
 - `eligibility`: `floor_usd`, `window_months`, the statutory `rule` with its source, and `assets[]` (`name`, `market_cap_usd`, `as_of`, `summary`, source fields).
@@ -61,7 +61,7 @@ Reserve **custody status** rows are *not* here. They come from
 
 The `structure` record identifies Fund 1018 in the Comptroller’s Manual of Accounts.
 
-1. When the report appears, set `reporting.status` to `published`, add the official `filing_url`, and record the check date. Distinguish the `snapshot_date` holdings from subsequent purchases in the summary and report guide.
+1. When the report appears, set `reporting.status` to `published`, add the official `filing_url`, and record the check date. Distinguish the `snapshot_date` holdings from subsequent purchases in `reporting.summary`. The reserve, Comptroller and report pages display that summary beside the official filing link.
 2. When ESBD posts an award, update the `rfp` stage, its source and verification date. Record direct custody only when there is separate evidence of a transfer.
 3. Run `npm run validate` and `npm run build`, then review the shared status on the reserve, Comptroller, holding, investment and report pages.
 

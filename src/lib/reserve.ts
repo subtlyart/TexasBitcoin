@@ -1,3 +1,4 @@
+import { ledger } from "@/lib/reserve-ledger";
 // The Texas Strategic Bitcoin Reserve — the dataset behind the tracker page.
 //
 // PHILOSOPHY: same as the law timeline and mining map — verified entries only,
@@ -25,7 +26,7 @@ export const reserveSources: ReserveSource[] = [
   { id: 4, label: "The Bond Buyer — Texas makes first purchase for state's Bitcoin reserve: ~$5M in the iShares Bitcoin Trust, November 20, 2025, held as a placeholder", url: "https://www.bondbuyer.com/news/texas-makes-first-purchase-for-states-bitcoin-reserve" },
   { id: 5, label: "Texas Comptroller — Acting Comptroller Kelly Hancock Names Strategic Bitcoin Reserve Advisory Committee Members (May 28, 2026)", url: "https://comptroller.texas.gov/about/media-center/news/20260528-acting-texas-comptroller-kelly-hancock-names-strategic-bitcoin-reserve-advisory-committee-members-1778774749224" },
   { id: 6, label: "Texas Comptroller — Manual of Accounts: Strategic Bitcoin Reserve fund (Fund 1018, Fiscal 2026)", url: "https://fmcpa.cpa.state.tx.us/fiscalmoa/fund.jsp?num=1018" },
-  { id: 7, label: "Texas Policy Research — Texas House Approves SB 21 (context on the $10M appropriation)", url: "https://www.texaspolicyresearch.com/texas-house-approves-sb-21-paving-way-for-state-run-bitcoin-reserve/" },
+  { id: 7, label: ledger.funds.appropriation_source_label, url: ledger.funds.source_url },
   { id: 8, label: "Texas SmartBuy ESBD — RFP 908-26-1778WS: custody and liquidity services for the Texas Strategic Bitcoin Reserve", url: "https://www.txsmartbuy.gov/esbd/908-26-1778WS" },
   { id: 9, label: "Crypto Briefing — Texas plans to shift $10M Bitcoin holdings from IBIT to direct custody; bids due June 15, 2026, contract execution targeted for late August", url: "https://cryptobriefing.com/texas-expands-bitcoin-strategic-reserve/" },
   { id: 10, label: "Texas Comptroller — Don Huffines Sworn in as Texas Comptroller, Refuses Salary, Calls for Property Tax Relief (August 1, 2026)", url: "https://comptroller.texas.gov/about/media-center/news/20260801-don-huffines-sworn-in-as-texas-comptroller-refuses-salary-calls-for-property-tax-relief-1785512488796" },  { id: 11, label: "Cointelegraph — Texas lawmaker behind state's crypto reserve bill: Ether may be next (October 10, 2025): Bitcoin ≈ $2T, ether ≈ $494B against the $500B floor", url: "https://cointelegraph.com/news/texas-senator-crypto-reserve-bill-ether-next" },
@@ -94,17 +95,17 @@ export const reserveTimeline: ReserveEvent[] = [
     dateLabel: "Late August 2026",
     title: "Custody contract execution — the move to the keys",
     detail:
-      "The RFP targeted contract execution for late August 2026; the window passed with no award, still unposted as of November 19, 2026, and the contract now executes under Comptroller Don Huffines, sworn in August 1. Once the custodian is under contract, the $10 million ETF placeholder converts to directly held Bitcoin — the moment the reserve stops holding a claim and starts holding the asset.",
-    done: false,
+      "The RFP targeted contract execution for late August 2026; the window passed with no award, still unposted as of November 19, 2026, and the procurement passed to Comptroller Don Huffines, sworn in August 1. Once the custodian is under contract, the $10 million ETF placeholder converts to directly held Bitcoin — the moment the reserve stops holding a claim and starts holding the asset.",
+    done: ledger.stages.some(s => s.id === "rfp" && s.state === "done"),
     sourceIds: [8, 9],
   },
   {
     date: "2026-12-31",
     dateLabel: "December 31, 2026",
-    title: "The first biennial report — due",
+    title: "First biennial report deadline",
     detail:
-      "SB 21 § 403.708 requires the Comptroller to publish on the office's website, and submit to the Legislature, a report stating the amount and estimated value of the reserve's holdings as of the last day of the preceding state fiscal biennium, the changes since the assets were first held, and the actions taken to administer the fund. It is the first statutory account of the reserve and lands six weeks before the 90th Legislature convenes.",
-    done: false,
+      "SB 21 § 403.708 requires the Comptroller to publish on the office's website, and submit to the Legislature, a report stating the amount and estimated value of the reserve's holdings as of the last day of the preceding state fiscal biennium, the changes since the assets were first held, and the actions taken to administer the fund.",
+    done: ledger.reporting.status === "published",
     sourceIds: [16],
   },
 ];

@@ -8,27 +8,26 @@ import { site } from "@/lib/site";
 import { citations } from "@/lib/citation";
 import { ogImages } from "@/lib/og";
 import {
-  REPORT_LAST_VERIFIED,
   reportSources,
   reportClauses,
-  reportStatus,
   reportWatch,
 } from "@/lib/reserve-report";
 import { GlossaryProse } from "@/components/glossary-prose";
 
+const articleUpdated = [watchUpdated, "2026-12-02"].sort().at(-1)!;
 const pageUrl = `${site.url}/texas-bitcoin-reserve-report`;
 
 export const metadata: Metadata = {
   title: "The First Texas Bitcoin Reserve Report (Due December 31, 2026)",
   description:
-    "What the first Texas Strategic Bitcoin Reserve report must contain, when it is due, and what it will and will not show — SB 21 § 403.708, clause by clause.",
+    "The first Texas Strategic Bitcoin Reserve report under SB 21 § 403.708: filing deadline, holdings date and the evidence for the later IBIT purchases.",
   alternates: { canonical: pageUrl },
   openGraph: {
     images: ogImages("The First Texas Bitcoin Reserve Report"),
     type: "article",
     title: "The First Texas Bitcoin Reserve Report (Due December 31, 2026)",
     description:
-      "The sourced breakdown of the first biennial report on Texas's state Bitcoin reserve — the SB 21 § 403.708 duty, the August 31, 2025 measuring date, and what to watch when it posts.",
+      "The sourced breakdown of the first biennial report on Texas's state Bitcoin reserve — the SB 21 § 403.708 duty, the August 31, 2025 measuring date, and how to interpret the later purchases.",
     url: pageUrl,
   },
 };
@@ -37,23 +36,23 @@ export const metadata: Metadata = {
 const faqs = [
   {
     q: "When is the first Texas Bitcoin reserve report due?",
-    a: "By December 31, 2026. SB 21 § 403.708 requires the Texas Comptroller to publish on the office's website, and submit to the Legislature, a report by December 31 of each even-numbered year. As of November 19, 2026, no report had been posted.",
+    a: "By December 31, 2026. SB 21 § 403.708 requires the Texas Comptroller to publish on the office's website, and submit to the Legislature, a report by December 31 of each even-numbered year.",
   },
   {
     q: "What must the Texas Bitcoin reserve report contain?",
     a: "Four things: the amount of Bitcoin held on the last day of the preceding state fiscal biennium; an estimate of its value on that day; the changes in amount and value over the period the assets have been held, disaggregated by cryptocurrency type; and a description of the Comptroller's actions to administer the reserve.",
   },
   {
-    q: "Why might the first report show zero Bitcoin?",
-    a: "The statute measures holdings 'on the last day of the preceding state fiscal biennium.' For a December 2026 report that date is August 31, 2025 — twelve weeks before the first purchase on November 20, 2025. Read literally, the snapshot clause reports a reserve that held nothing on its measuring date; the 'changes over the period held' clause carries the $10 million story.",
+    q: "Which purchases fall after the snapshot?",
+    a: "The statute measures holdings 'on the last day of the preceding state fiscal biennium.' For a December 2026 report that date is August 31, 2025 — twelve weeks before the first purchase on November 20, 2025. The reported November and December 2025 purchases fall after that date. The filing is the source for the balance and estimated value on the snapshot date.",
   },
   {
     q: "Who has to file the first report?",
-    a: "Comptroller Don Huffines, sworn in August 1, 2026. Sarah Eckhardt (D) defeated him on November 3, 2026 for the term beginning January 2027 (certification due by December 7), so the first report falls in a lame-duck window before any handover.",
+    a: "The duty belongs to the Texas Comptroller of Public Accounts. SB 21 requires the office to publish the report on its website and submit it to the Legislature.",
   },
   {
     q: "Where is the Texas Bitcoin reserve report published?",
-    a: "On the Texas Comptroller's website and submitted to the Legislature, which convenes January 12, 2027 — about two weeks after the December 31 deadline. This page links the filing the day it posts.",
+    a: "On the Texas Comptroller's website and submitted to the Legislature, which convenes January 12, 2027 — about two weeks after the December 31 deadline. The filing and custody watch above tracks publication.",
   },
 ];
 
@@ -100,7 +99,7 @@ export default function ReserveReportPage() {
     publisher: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     mainEntityOfPage: pageUrl,
     datePublished: "2026-11-19",
-    dateModified: watchUpdated,
+    dateModified: articleUpdated,
   };
 
   const faqJsonLd = {
@@ -165,12 +164,11 @@ export default function ReserveReportPage() {
           <p className="mt-5 text-lg leading-relaxed text-muted">
             The first statutory account of the Texas Strategic Bitcoin Reserve is
             due December 31, 2026. Here is what SB 21 § 403.708 requires it to
-            say, what the primary record shows it will and will not contain, and
-            what to read for the day it posts.
+            say, how to read the holdings date, and where the later purchases fit.
           </p>
           <p className="mt-4 text-sm text-muted-2">
             By {site.name} · Published November 19, 2026 · Updated{" "}
-            {formatIsoDate(watchUpdated)}
+            {formatIsoDate(articleUpdated)}
           </p>
         </header>
         <ReserveStatus />
@@ -188,10 +186,8 @@ export default function ReserveReportPage() {
             value, changes, and administration. Because the statute measures
             holdings as of the last day of the preceding state fiscal biennium —
             August 31, 2025, before the first purchase on November 20, 2025 — the
-            first report&apos;s snapshot clause reports a reserve that held no
-            Bitcoin, while its &ldquo;changes over the period held&rdquo; clause
-            carries the full $10 million record. As of November 19, 2026, no
-            report had been posted.
+            reported November and December purchases belong to the subsequent history. Read the filing for the
+            balance and estimated value on the snapshot date.<C n={1} /><C n={5} />
           </p>
         </div>
 
@@ -211,52 +207,19 @@ export default function ReserveReportPage() {
             </li>
             <li>
               The reserve made its first purchase on November 20, 2025, twelve
-              weeks after that measuring date, so a literal snapshot reads zero.
+              weeks after that measuring date.
               <C n={4} />
             </li>
             <li>
-              A separate clause requires the changes over the whole period the
-              assets have been held — the two ~$5 million purchases that built the
-              $10 million position.<C n={1} /><C n={5} />
+              A separate clause covers changes over the holding period. The two reported IBIT purchases had a combined acquisition cost of about $10 million.<C n={1} /><C n={5} />
             </li>
             <li>
-              Comptroller Don Huffines, sworn in August 1, 2026, owes the first
-              report; Sarah Eckhardt defeated him on November 3, 2026 for
-              the term beginning January 2027, with certification due by December 7.<C n={9} /><C n={10} />
-            </li>
-            <li>
-              As of November 19, 2026, the Comptroller&apos;s newsroom has posted
-              no reserve report.<C n={11} />
+              The Comptroller must publish the report on the office’s website and submit it to the Legislature.<C n={1} />
             </li>
           </ul>
         </div>
 
         <ReportClauseFigure />
-
-        {/* Status panel — where the report stands right now */}
-        <section className="mt-10">
-          <div className="flex items-baseline justify-between gap-3">
-            <h2 className="font-display text-2xl font-semibold tracking-tight">
-              Report status
-            </h2>
-            <span className="text-xs text-muted-2">As of {REPORT_LAST_VERIFIED}</span>
-          </div>
-          <dl className="mt-5 grid gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-2">
-            {reportStatus.map((row) => (
-              <div key={row.label} className="bg-surface p-5">
-                <dt className="text-xs font-semibold uppercase tracking-[0.16em] text-accent">
-                  {row.label}
-                </dt>
-                <dd className="mt-1.5 text-sm leading-relaxed text-muted">
-                  {row.value}{" "}
-                  {row.sourceIds.map((n) => (
-                    <C key={n} n={n} />
-                  ))}
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </section>
 
         <GlossaryProse className="prose-tx mt-12">
           <h2>What is the Texas Bitcoin reserve report?</h2>
@@ -271,8 +234,7 @@ export default function ReserveReportPage() {
             The first one in the statute&apos;s life is due{" "}
             <strong>December 31, 2026</strong>. It is the first time the state is
             required to put the reserve&apos;s holdings, value, and management on
-            the public record in one document — the accountability half of a law
-            whose spending half, the $10 million appropriation, is already spent.
+            the public record in one document — the reporting duty established by SB 21.<C n={1} />
           </p>
 
           <h2>What must the report contain?</h2>
@@ -284,76 +246,37 @@ export default function ReserveReportPage() {
             amount and value over the period the cryptocurrency has been held,
             disaggregated by cryptocurrency type; and a description of the actions
             the Comptroller took to administer and manage the reserve.<C n={1} />{" "}
-            The figure above pairs each clause with what the primary record shows
-            it will carry. Two of the four point at a single date; the other two
+            The figure above pairs each clause with the records readers can use to interpret it. Two of the four point at a single date; the other two
             point at the whole history.
           </p>
 
-          <h2>Why might the first report show zero Bitcoin?</h2>
+          <h2>Which purchases fall after the snapshot?</h2>
           <p>
-            Because of the measuring date. A Texas fiscal year runs September 1
+            A Texas fiscal year runs September 1
             through August 31, and the <strong>2024–25 biennium ended August 31,
             2025</strong>.<C n={3} /> That is the &ldquo;last day of the preceding
             state fiscal biennium&rdquo; for a report due in December 2026 — and
             it falls <strong>twelve weeks before</strong> the reserve&apos;s first
-            purchase on November 20, 2025.<C n={4} /> Read literally, the first
-            two clauses report a reserve that held nothing on its measuring date:
-            zero coin, zero value. SB 21 was already law by then — signed June 20,
-            2025 — so the fund existed; it simply had not been funded with Bitcoin
-            yet.<C n={2} /> The substance lands in the third and fourth clauses,
-            which are not bounded to the preceding biennium: the two ~$5 million
-            IBIT purchases that built the $10 million position, the mark near $7.8
-            million by March 2, 2026, the advisory committee, and the custody
-            procurement.<C n={5} /><C n={7} /> Whether the Comptroller reports the
-            literal zero snapshot or a present-day figure is the first thing this
-            page will check when the report posts.
+            purchase on November 20, 2025.<C n={4} /> The December 15 purchase also falls after the snapshot.
+            Together the two reported purchases cost about $10 million. The Dallas Morning News
+            valued the shares at roughly $7.8 million on March 2, 2026.<C n={5} /> Each
+            figure answers a different question: how much the purchases cost, or what the shares
+            were worth on a specified date.
           </p>
 
           <h2>Who has to file it, and when?</h2>
           <p>
-            The duty runs with the office. <Link href="/don-huffines-bitcoin">Don Huffines</Link>,
-            sworn in as Comptroller on <strong>August 1, 2026</strong>, owes the
-            first report.<C n={9} /> The timing is unusual: on November 3,
-            2026, at 100% of polling locations reporting,{" "}
-            <strong>Sarah Eckhardt (D) defeated Huffines</strong> for the full
-            term that begins in January 2027 — county canvasses complete, statewide certification due by December 7.<C n={10} />{" "}
-            So the first statutory account of the reserve is due in a{" "}
-            <strong>lame-duck window</strong>, from an appointed incumbent who
-            appears to have lost the office, roughly two weeks before the{" "}
-            <Link href="/texas-bitcoin-bills-2027">90th Legislature</Link>{" "}
-            convenes on January 12, 2027 to weigh whether to add to the fund.<C n={12} />{" "}
-            Who holds the coin while that plays out is tracked on{" "}
+            The duty runs with the office. Don Huffines was sworn in as Comptroller on August 1, 2026.<C n={9} />
+            {" "}The December 31 filing deadline precedes the start of the next regular legislative session
+            on January 12, 2027.<C n={12} /> For the custody procurement record, see{" "}
             <Link href="/who-holds-the-texas-bitcoin-reserve">
               who holds the Texas Bitcoin reserve
             </Link>
             .
           </p>
 
-          <h2>The honest counterweight: an anticlimax by design</h2>
-          <p>
-            The temptation is to read the first report as a verdict on the
-            reserve. It is not built to be one. By the letter of § 403.708 its
-            headline figures — holdings and value on August 31, 2025 — are zero,
-            not because the program failed but because the statute&apos;s clock
-            started before the fund bought anything.<C n={1} /><C n={4} /> A
-            reader looking for a win or a loss in the top-line number will find
-            neither. And the report arrives with the operational story still
-            unfinished: the custody contract that would move the $10 million from
-            the ETF placeholder into coin held in the state&apos;s own name was{" "}
-            <strong>still unawarded on November 19, 2026</strong>, so the actions
-            clause most likely describes a reserve that, more than a year after
-            its first purchase, still holds a claim rather than the keys.<C n={8} /><C n={11} />{" "}
-            The document to watch is not this one but the next — the December 2028
-            report, whose measuring date, August 31, 2027, will finally fall
-            inside a biennium the reserve spent fully invested.
-          </p>
-
-          <h2>What to watch when the report posts</h2>
-          <p>
-            This page flips the moment the report lands on the Comptroller&apos;s
-            site. These are the questions it answers first, each read against the
-            primary record:
-          </p>
+          <h2>How to read the filing</h2>
+          <p>Check the date, asset and unit beside each figure in the Comptroller’s report.</p>
           <ul>
             {reportWatch.map((w) => (
               <li key={w.question}>

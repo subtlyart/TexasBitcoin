@@ -39,8 +39,8 @@ export function ReserveLedger() {
       <dl className="mt-3 grid grid-cols-3 gap-px overflow-hidden rounded-xl border border-border bg-border text-center">
         {[
           ["Appropriated", usd(funds.appropriated_usd)],
-          ["Deployed (IBIT)", usd(deployedUsd)],
-          ["Undeployed", usd(undeployedUsd)],
+          ["Reported IBIT acquisition cost", `≈${usd(deployedUsd)}`],
+          ["Estimated remainder", `≈${usd(undeployedUsd)}`],
         ].map(([k, v]) => (
           <div key={k} className="bg-surface-2/60 p-3">
             <dt className="text-[11px] uppercase tracking-wider text-muted-2">{k}</dt>
@@ -55,7 +55,7 @@ export function ReserveLedger() {
         {funds.tranches.map((t) => (
           <li key={t.date}>
             <time dateTime={t.date} className="tabular-nums text-muted-2">{formatIsoDate(t.date)}</time>{" "}
-            · {usd(t.amount_usd)}: {t.summary} <Src url={t.source_url} label={t.source_label} />
+            · {t.summary} <Src url={t.source_url} label={t.source_label} />
           </li>
         ))}
         <li>
