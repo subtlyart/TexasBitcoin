@@ -1,5 +1,6 @@
 """Verify the public discovery files and a flagship answer after deployment."""
 import argparse
+import json
 import re
 from datetime import datetime
 from html.parser import HTMLParser
@@ -43,18 +44,33 @@ def check(base, revision):
         raise ValueError("/llms.txt has missing or duplicate canonical entries")
 
     items = ElementTree.fromstring(read("/rss.xml")).findall("./channel/item")
+    timestamps = {}
     for item in items:
         updated = item.findtext("{http://www.w3.org/2005/Atom}updated")
         if not updated or datetime.fromisoformat(updated.replace("Z", "+00:00")).tzinfo is None:
             raise ValueError(f"Invalid RSS update timestamp for {item.findtext('link')}")
+        timestamps[item.findtext("link")] = updated
     if len(items) != len(urls) or {item.findtext("link") for item in items} != set(urls):
         raise ValueError("RSS and llms.txt list different canonical routes")
+
+    entries = json.loads(read("/search-index.json"))
+    paths = {ORIGIN + entry["href"] for entry in entries}
+    if not set(urls).issubset(paths) or len(paths) != len(entries):
+        raise ValueError("Incomplete or duplicate search destinations")
+    for entry in entries:
+        url = ORIGIN + entry["href"].partition("#")[0]
+        if url not in timestamps or entry.get("lastmod") != timestamps[url]:
+            raise ValueError(f"Search timestamp differs from RSS for {entry['href']}")
+    glossary = next(item for item in items if item.findtext("link") == ORIGIN + "/texas-bitcoin-glossary")
+    terms = set(re.findall(r'href="([^"]+#term-[^"]+)"', glossary.findtext("description") or ""))
+    if not terms or terms != {url for url in paths if "#term-" in url}:
+        raise ValueError("Glossary destinations differ between search and RSS")
 
     answer = AnswerParser()
     answer.feed(read(ARTICLE))
     if not 45 <= len("".join(answer.text).split()) <= 60:
         raise ValueError(f"{ARTICLE} is missing its 45–60 word answer")
-    print(f"Verified {len(urls)} canonical entries, RSS timestamps and the Comptroller answer.")
+    print(f"Verified {len(urls)} canonical entries, {len(entries)} dated search destinations and the Comptroller answer.")
 
 
 if __name__ == "__main__":

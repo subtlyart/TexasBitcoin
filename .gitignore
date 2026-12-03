@@ -36,3 +36,5 @@ next-env.d.ts
 /public/feed.xml
 /public/sources.html
 /public/llms.txt
+
+/public/generated-search-index.json

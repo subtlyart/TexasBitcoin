@@ -55,7 +55,13 @@ const nextConfig: NextConfig = {
     }));
   },
   async rewrites() {
-    return [{ source: "/sources", destination: "/sources.html" }];
+    return {
+      beforeFiles: process.env.NODE_ENV === "production"
+        ? [{ source: "/search-index.json", destination: "/generated-search-index.json" }]
+        : [],
+      afterFiles: [{ source: "/sources", destination: "/sources.html" }],
+      fallback: [],
+    };
   },
   async headers() {
     return [{ source: "/(.*)", headers: securityHeaders }];
