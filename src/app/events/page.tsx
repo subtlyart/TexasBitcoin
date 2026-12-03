@@ -19,14 +19,14 @@ import { cities, cityPath, meetupsForCity } from "@/lib/cities";
 export const metadata: Metadata = {
   title: "Texas Bitcoin Events — Meetups & Conferences",
   description:
-    "A free, open directory of Bitcoin meetups and conferences across Texas with direct organizer links.",
+    "Active Bitcoin meetups and conferences across Texas, each one linked to the organizer. Free, and open for the ones we missed.",
   alternates: { canonical: `${site.url}/events` },
   openGraph: {
     images: ogImages("Texas Bitcoin Events — Meetups & Conferences"),
     type: "website",
     title: "Texas Bitcoin Events — Meetups & Conferences",
     description:
-      "Every Bitcoin meetup and conference in Texas, curated and linked straight to the source. Free and open.",
+      "Active Bitcoin meetups and conferences across Texas, each one linked to the organizer. Free, and open for the ones we missed.",
     url: `${site.url}/events`,
   },
 };
@@ -93,7 +93,8 @@ export default function EventsPage() {
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted">
             Find active, Bitcoin-focused meetups across Texas. Browse free
             without an account, then confirm the exact date, venue, and RSVP
-            requirements on the organizer’s page.
+            requirements on the organizer’s page. Dates change. The
+            organizer’s page is the one that counts.
           </p>
           <p className="mt-3 text-sm text-muted-2">Last verified {LAST_VERIFIED}</p>
           <nav aria-label="Browse by region" className="mt-6">

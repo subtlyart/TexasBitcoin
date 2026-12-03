@@ -22,14 +22,14 @@ const pageUrl = `${site.url}/start-here`;
 export const metadata: Metadata = {
   title: "Start Here — New to Bitcoin in Texas?",
   description:
-    "Learn how Bitcoin took root in Texas, explore mining and state law, or find a local Bitcoin meetup.",
+    "New to Bitcoin in Texas? Read the history, see the grid and the statutes, or find a meetup. Nothing here asks you to buy.",
   alternates: { canonical: pageUrl, languages: { "en-US": pageUrl, "es-US": `${site.url}/es/empieza-aqui` } },
   openGraph: {
     images: cardImages("start-here"),
     type: "website",
     title: "Start Here — New to Bitcoin in Texas?",
     description:
-      "The welcoming front door to Bitcoin in Texas: find your nearest meetup, get the plain-English version, and start wherever you like.",
+      "New to Bitcoin in Texas? Read the history, see the grid and the statutes, or find a meetup. Nothing here asks you to buy.",
     url: pageUrl,
   },
 };
@@ -38,21 +38,21 @@ const readingPaths = [
   {
     icon: Compass,
     title: "Learn about Bitcoin in Texas",
-    body: "How Texas power, towns like Rockdale, and state policy shaped the story.",
+    body: "How Texas power, a town called Rockdale, and a stack of statutes made this the place.",
     href: "/history-of-bitcoin-in-texas",
     id: "path-history",
   },
   {
     icon: Zap,
     title: "Explore the grid and the law",
-    body: "See where mining happens and follow the laws that govern Bitcoin in Texas.",
+    body: "Where the machines sit, and the laws that tell them what they may do.",
     href: "#grid-and-law",
     id: "path-grid-law",
   },
   {
     icon: Users,
     title: "Find a local meetup",
-    body: "Browse recurring groups and check the organizer’s schedule for the next gathering.",
+    body: "Recurring groups, with the organizer’s own page for the next night. Pull up a chair.",
     href: "/events",
     id: "path-meetups",
   },
@@ -81,7 +81,7 @@ const layers = [
     icon: Scale,
     kicker: "The money law",
     plain:
-      "Texas wrote real rules — a state Bitcoin reserve and a gold-backed digital currency — so what the state does with Bitcoin is now a matter of statute, not opinion.",
+      "In 2025 the Legislature funded a Strategic Bitcoin Reserve. A separate law recognized a gold-backed digital currency. Those are different instruments, and both are statute now.",
     href: "/texas-bitcoin-law-timeline",
     anchor: "open the Texas law timeline",
   },
@@ -101,7 +101,7 @@ const layers = [
 const faqs = [
   {
     q: "Is Bitcoin legal in Texas?",
-    a: "Yes. Owning, buying, selling, and mining Bitcoin are all legal in Texas. The state went further than most: it has funded a Strategic Bitcoin Reserve and recognized a gold-backed digital currency. What the law actually says, and where the lines are, is laid out on our law pages.",
+    a: "Yes. Owning, buying, selling, and mining Bitcoin are legal in Texas. In 2025 the state funded a Strategic Bitcoin Reserve. A separate law recognized a gold-backed digital currency. What the statutes actually say is on the law pages.",
   },
   {
     q: "Does Texas really own Bitcoin?",
@@ -183,8 +183,9 @@ export default function StartHerePage() {
             Start Here
           </h1>
           <p className="mt-3 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
-            Learn how Bitcoin took root in Texas, what it means for the grid
-            and state law, or where to meet people who use it.
+            New to this? Good. You can read how Bitcoin took root in Texas, see
+            what it does to the grid and the statutes, or go sit with people who
+            already use it. Nothing here asks you to buy a thing.
           </p>
 
           <nav aria-label="Choose a starting point" className="relative mt-6">
@@ -224,9 +225,8 @@ export default function StartHerePage() {
           </h2>
         </div>
         <p className="mt-2 max-w-2xl text-sm text-muted">
-          The whole Texas Bitcoin story is four layers stacked on each other.
-          Here&apos;s each one in a sentence — follow any link to go deeper, or
-          keep the{" "}
+          Four parts, and you can start at any post. Hold any line to go
+          deeper, or keep the{" "}
           <Link
             href="/texas-bitcoin-glossary"
             className="underline decoration-accent/40 underline-offset-2 transition-colors hover:text-accent-soft"

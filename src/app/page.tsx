@@ -20,25 +20,25 @@ const layers = [
     icon: Cpu,
     kicker: "Base layer — principles",
     title: "Trustless settlement, made physical",
-    body: "Bitcoin's cypherpunk core — self-custody and proof-of-work — touches the real world in Texas through mining and the grid. This is where the energy meets the ledger.",
+    body: "Bitcoin is money you can hold yourself, locked down by proof-of-work, the computing that proves electricity was spent. In Texas, that electricity is not a metaphor. It is the grid.",
   },
   {
     icon: Zap,
     kicker: "The grid",
     title: "Mining as a grid asset",
-    body: "Deregulated ERCOT power, stranded gas and wind, and demand-response programs turned Texas into the post-China-ban capital of Bitcoin mining. The economics are the story.",
+    body: "After China banned mining in 2021, cheap deregulated power made Texas the place the big mines moved. They buy when power is long and shut off when the grid is short.",
   },
   {
     icon: Scale,
     kicker: "The money law",
     title: "Where Texas drew the line",
-    body: "From the 2014 Supervisory Memo that said Bitcoin isn't 'money,' to a now-funded state Strategic Bitcoin Reserve and a gold-backed digital currency — Texas keeps defining the rules.",
+    body: "In 2014 a state banking memo said Bitcoin is not \"money.\" In 2025 the Legislature put real dollars behind a Strategic Bitcoin Reserve. A separate bill built a gold-backed digital currency. Kin, not the same animal.",
   },
   {
     icon: Layers,
     kicker: "Programmability — the frontier",
     title: "Stablecoins & smart contracts, settling to Bitcoin",
-    body: "Lightning, Taproot Assets, and Bitcoin-settling layers are pulling programmable money onto the hardest base. We cover the frontier without drifting into altcoin noise.",
+    body: "The Lightning Network lets a Bitcoin payment settle while the coffee is still hot. We follow the tools that settle back to Bitcoin, and we leave the rest of the token fair alone.",
   },
 ];
 
@@ -101,8 +101,8 @@ export default function Home() {
       {/* The layered thesis */}
       <section aria-labelledby="latest-updates" className="mx-auto max-w-6xl space-y-3 px-5 py-10">
         <h2 id="latest-updates" className="font-display text-2xl">Latest updates</h2>
-        <p><time dateTime="2026-11-30">November 30</time> · <Link className="underline" href="/zcash-privacy-coins-texas">A proposed Dallas Zcash listing</Link> brings privacy coins into the Texas exchange debate.</p>
-        <p><time dateTime="2026-11-29">November 29</time> · <Link className="underline" href="/texas-crypto-enforcement-report">The enforcement ledger</Link> now covers DOJ announcements through November 24.</p>
+        <p><time dateTime="2026-11-30">November 30, 2026</time> · <Link className="underline" href="/zcash-privacy-coins-texas">A proposed Dallas Zcash listing</Link> brings privacy coins into the Texas exchange debate.</p>
+        <p><time dateTime="2026-11-29">November 29, 2026</time> · <Link className="underline" href="/texas-crypto-enforcement-report">The enforcement ledger</Link> now covers DOJ announcements through November 24, 2026.</p>
       </section>
 
       <section id="coverage" className="scroll-mt-20 border-b border-border bg-surface">
@@ -112,10 +112,10 @@ export default function Home() {
             One stack, anchored in Texas
           </h2>
           <p className="mt-4 text-muted">
-            We don&apos;t flatten everything into &ldquo;crypto.&rdquo; We walk the
-            stack like a fence line — post by post, from the cypherpunk base to
-            the programmable frontier — and let the ground truth of Texas keep
-            it honest.
+            We don&apos;t flatten this into &ldquo;crypto.&rdquo; We walk it like a
+            fence line, post by post: from money you hold yourself, to the mines
+            China lost and Texas took, to the statutes in Austin, to payments
+            that still settle on Bitcoin.
           </p>
         </div>
         {/* One fence line runs through every number so 01–04 read as a sequence. */}
@@ -314,8 +314,8 @@ export default function Home() {
               Bitcoin meetups and conferences across Texas
             </h2>
             <p className="mt-2 max-w-xl text-muted">
-              Find verified groups by region, check organizer links, or submit a local meetup.
-              Come say howdy in person.
+              Verified meetups by region, the organizer&apos;s own link, and a way
+              to send in the one we missed. Pull up a chair.
             </p>
           </div>
           <span className="inline-flex shrink-0 items-center gap-2 font-medium text-accent-soft">
@@ -353,7 +353,7 @@ export default function Home() {
               href="/texas-bitcoin-case-tracker"
               className={`text-foreground underline decoration-accent/30 underline-offset-4 hover:text-accent-soft ${focusRing} rounded-sm`}
             >
-              federal § 1960 case tracker
+              federal cases against Texans who cashed in and out of bitcoin without a license
             </Link>
             .
           </p>
@@ -375,7 +375,7 @@ export default function Home() {
               This is <span className="text-accent">Bitcoin country</span>.
             </h2>
             <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-muted">
-              Y&apos;all come back now — we keep the record fresh, sourced, and
+              Y&apos;all come back now. We keep the record fresh, sourced, and
               plain as day.
             </p>
           </div>
