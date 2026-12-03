@@ -1,5 +1,5 @@
 import { ClaimPlate } from "@/components/reference-plates";
-import { watchUpdated } from "@/lib/reserve-ledger";
+import { ledger, usd, watchUpdated } from "@/lib/reserve-ledger";
 import { formatIsoDate } from "@/lib/money-law";
 import { ReserveStatus } from "@/components/reserve-status";
 import { jsonLd } from "@/lib/json-ld";
@@ -20,6 +20,7 @@ import { ReserveCustodyFigure } from "@/components/reserve-custody-figure";
 import { ReservePositionFigure } from "@/components/reserve-position-figure";
 import { ReserveLedger } from "@/components/reserve-ledger";
 
+const answer = `Texas established the Strategic Bitcoin Reserve as a special fund outside the state treasury. The Legislature appropriated ${usd(ledger.funds.appropriated_usd)}. The first reported purchase was about ${usd(ledger.funds.tranches[0].amount_usd)} in shares of the iShares Bitcoin Trust in November 2025. A second reported purchase in December brought the estimated acquisition cost to about ${usd(ledger.funds.tranches[0].amount_usd + ledger.funds.tranches[1].amount_usd)}.`;
 const pageUrl = `${site.url}/texas-strategic-bitcoin-reserve`;
 
 export const metadata: Metadata = {
@@ -85,7 +86,7 @@ function C({ n }: { n: number }) {
 
 // reserve-figs:start
 // Supporting figures for the reserve chapters.
-const articleUpdated = [watchUpdated, "2026-12-01"].sort().at(-1)!;
+const articleUpdated = [watchUpdated, "2026-12-02"].sort().at(-1)!;
 
 function ReserveGrowthFigure() {
   return (
@@ -286,8 +287,7 @@ export default function ReservePage() {
     "@type": "Article",
     citation: citations(reserveSources),
     headline: "The Texas Strategic Bitcoin Reserve",
-    description:
-      "How Texas's state Bitcoin reserve works and where it stands — SB 21, funding, the $500B market-cap floor, the first purchase, and the move to direct custody.",
+    description: answer,
     author: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     publisher: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     mainEntityOfPage: pageUrl,
@@ -373,16 +373,7 @@ export default function ReservePage() {
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">
             The short answer
           </p>
-          <p className="mt-3 leading-relaxed">
-            The Texas Strategic Bitcoin Reserve is a state-owned Bitcoin fund
-            created by Senate Bill 21, signed June 20, 2025. The Comptroller
-            manages it outside the treasury and may hold only digital assets
-            averaging at least $500 billion in market cap over 24 months — a bar
-            only Bitcoin clears. The Legislature appropriated $10 million, all of
-            it now deployed into a spot Bitcoin ETF as a placeholder — a position
-            begun November 20, 2025 — with a custody contract targeted for late
-            August 2026 to convert it to directly held Bitcoin.
-          </p>
+          <p id="short-answer" className="mt-3 leading-relaxed">{answer}</p>
         </div>
 
         {/* Key facts — one claim per sentence, each dated and sourced */}

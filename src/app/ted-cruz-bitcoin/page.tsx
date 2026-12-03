@@ -182,8 +182,6 @@ export default function TedCruzBitcoinPage() {
     citation: citations(cruzSources),
     headline:
       "Ted Cruz and Bitcoin: From Skeptic to the Senate's Loudest Champion",
-    description:
-      "Did Ted Cruz fall out of Bitcoin, or sell out? The sourced record: the self-described skeptic, the August 2021 infrastructure-bill floor fight, his disclosed bitcoin purchases, the CBDC ban that became law July 11, 2026 - and the industry money that followed.",
     author: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     publisher: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     mainEntityOfPage: pageUrl,

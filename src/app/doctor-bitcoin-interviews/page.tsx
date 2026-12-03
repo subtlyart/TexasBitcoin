@@ -94,9 +94,7 @@ export default function DoctorBitcoinTapesPage() {
     "@context": "https://schema.org",
     "@type": "Article",
     citation: citations(sources),
-    headline: "The Doctor Bitcoin Tapes — The Lore of Mark Hopkins, In His Own Words",
-    description:
-      "The blended story of Mark 'Doctor Bitcoin' Hopkins, drawn from every interview he's given about his case — and the open questions only he can answer.",
+    headline: "The Doctor Bitcoin Tapes",
     author: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     publisher: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     mainEntityOfPage: pageUrl,
@@ -116,7 +114,7 @@ export default function DoctorBitcoinTapesPage() {
   const itemListJsonLd = {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    name: "The Doctor Bitcoin tapes",
+    name: "The Doctor Bitcoin Tapes",
     itemListElement: tapes.map((t, i) => ({
       "@type": "ListItem",
       position: i + 1,

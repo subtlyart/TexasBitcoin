@@ -93,12 +93,10 @@ export default function MiningCalculatorPage() {
   const appJsonLd = {
     "@context": "https://schema.org",
     "@type": "WebApplication",
-    name: "Bitcoin Mining Calculator (Texas)",
+    name: "Bitcoin mining calculator, built for Texas power",
     applicationCategory: "FinanceApplication",
     operatingSystem: "Web",
     url: pageUrl,
-    description:
-      "A sourced Bitcoin mining profitability calculator built for Texas power rates: BTC mined per day, net profit, profit per watt, break-even electricity price, and hardware payback.",
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
     publisher: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     citation: citations(CALC_SOURCES),

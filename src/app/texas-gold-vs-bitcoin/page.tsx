@@ -80,9 +80,7 @@ export default function GoldVsBitcoinPage() {
     "@context": "https://schema.org",
     "@type": "Article",
     citation: citations(sources),
-    headline: "Gold as Tender, Bitcoin as Reserve: How Texas Split Hard Money",
-    description:
-      "HB 1056 and SB 21, signed two days apart in June 2025, gave Texas's two hard-money traditions opposite jobs: one to spend, one to hold.",
+    headline: "Gold as tender, Bitcoin as reserve",
     author: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     publisher: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     mainEntityOfPage: pageUrl,

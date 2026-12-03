@@ -172,8 +172,6 @@ export default function CipherMiningBitcoinPage() {
     "@type": "Article",
     citation: citations(cipherSources),
     headline: "Cipher: The Miner That Dropped the Word",
-    description:
-      "The Texas record of Cipher Mining, now Cipher Digital, from its filings and the county record: the Bitfury origin, the Odessa power contract and the Luminant suit, the wind-farm joint ventures, Black Pearl and Barber Lake, the Fluidstack, Google, and Amazon leases, the debt, the Bratcher hire, the rename, the Batch Zero designations, and the counties.",
     author: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     publisher: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     mainEntityOfPage: pageUrl,

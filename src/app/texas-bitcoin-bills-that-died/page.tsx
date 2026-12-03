@@ -304,8 +304,6 @@ export default function DeadBillsPage() {
     "@type": "Article",
     citation: citations(deadBillSources),
     headline: "The Dead File: Texas Bitcoin Bills That Didn't Become Law",
-    description:
-      "The 89th Legislature's Bitcoin dead file, verified against the official record: HJR 175, SB 1705, HB 2798, HB 1598, HB 4258, SB 778 - where each stopped, and what each leaves on the 90th's agenda.",
     author: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     publisher: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     mainEntityOfPage: pageUrl,
@@ -379,8 +377,7 @@ export default function DeadBillsPage() {
             Read it as a map of the frontier the 90th Legislature inherits.
           </p>
           <p className="mt-4 text-sm text-muted-2">
-            By {site.name} · Published August 28, 2026 · Updated{" "}
-            {DEAD_BILLS_LAST_VERIFIED}
+            By {site.name} · Published August 28, 2026 · Updated September 1, 2026 · Bills verified {DEAD_BILLS_LAST_VERIFIED}
           </p>
         </header>
 

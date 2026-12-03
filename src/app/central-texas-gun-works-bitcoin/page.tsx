@@ -159,8 +159,6 @@ export default function CentralTexasGunWorksBitcoinPage() {
     "@type": "Article",
     citation: citations(gunworksSources),
     headline: "Central Texas Gun Works: The First Gun Store in America to Take Bitcoin",
-    description:
-      "The sourced record of the South Austin firearms retailer that began accepting Bitcoin on January 27, 2014: the first legal Bitcoin firearm sale, the Robocoin ATM, the BitPay de-platforming, and owner Michael Cargill's road to Garland v. Cargill.",
     author: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     publisher: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     mainEntityOfPage: pageUrl,

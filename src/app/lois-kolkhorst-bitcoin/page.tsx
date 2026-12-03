@@ -182,8 +182,6 @@ export default function LoisKolkhorstBitcoinPage() {
     "@type": "Article",
     citation: citations(kolkhorstSources),
     headline: "Lois Kolkhorst: The Senator Who Wrote the Brake",
-    description:
-      "The Bitcoin record of the Texas senator who authored Senate Bill 1751: the 2022 interim hearing, the three-part bill, the committee quotes, the 11–0 and 31–0 votes, the industry campaign and the open letter, the death in House State Affairs, Riot's $31.7 million August, the registration half that became law under other names, and the 2015 Bullion Depository she sponsored.",
     author: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     publisher: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     mainEntityOfPage: pageUrl,

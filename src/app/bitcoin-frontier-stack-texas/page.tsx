@@ -81,9 +81,7 @@ export default function FrontierStackPage() {
     "@type": "Article",
     citation: citations(sources),
     headline:
-      "The Frontier Stack: Lightning, Taproot Assets, and Stablecoins That Settle to Bitcoin",
-    description:
-      "The programmable-money layer on Bitcoin — Lightning, Taproot, and Taproot Assets — and the Austin builders shipping it.",
+      "The frontier stack, settled to Bitcoin",
     author: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     publisher: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     mainEntityOfPage: pageUrl,

@@ -188,8 +188,6 @@ export default function GregAbbottBitcoinPage() {
     "@type": "Article",
     citation: citations(abbottSources),
     headline: "Greg Abbott and Bitcoin: The Governor Who Took It First",
-    description:
-      "Greg Abbott's Bitcoin record, sourced: the 2014 campaign that took bitcoin donations, the 2021 legal foundation, the post-Uri miners-as-grid-asset thesis, the SB 21 signature - and the 2026 ratepayer directive.",
     author: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     publisher: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     mainEntityOfPage: pageUrl,

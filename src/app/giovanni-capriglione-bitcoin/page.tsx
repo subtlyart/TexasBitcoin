@@ -168,8 +168,6 @@ export default function GiovanniCapriglioneBitcoinPage() {
     "@type": "Article",
     citation: citations(capriglioneSources),
     headline: "Giovanni Capriglione: The Chairman Who Carried the Reserve",
-    description:
-      "The Bitcoin record of the Texas House member who sponsored Senate Bill 21: the 2015 Bullion Depository, the 2021 UCC definition, the 2023 flared-gas exemption and commingling ban, HB 1598 filed first and never heard, SB 21 through his own committee 8–4 and the floor 101–42, the conference he chaired, the retirement, and the turn to the Texas Blockchain Council.",
     author: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     publisher: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     mainEntityOfPage: pageUrl,

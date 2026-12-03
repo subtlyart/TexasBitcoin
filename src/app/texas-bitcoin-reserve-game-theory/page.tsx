@@ -75,9 +75,7 @@ export default function ReserveGameTheoryPage() {
     "@context": "https://schema.org",
     "@type": "Article",
     citation: citations(sources),
-    headline: "The Game Theory of the Texas Strategic Bitcoin Reserve",
-    description:
-      "SB 21 as a credible commitment, the $500B eligibility floor as a Schelling point, and the state-by-state cascade it sets up.",
+    headline: "The game theory of the Texas Bitcoin reserve",
     author: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     publisher: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     mainEntityOfPage: pageUrl,

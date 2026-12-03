@@ -95,9 +95,7 @@ export default function ReserveReportPage() {
     "@context": "https://schema.org",
     "@type": "Article",
     citation: citations(reportSources),
-    headline: "The First Texas Bitcoin Reserve Report (Due December 31, 2026)",
-    description:
-      "What the first biennial report on the Texas Strategic Bitcoin Reserve must contain under SB 21 § 403.708, when it is due, and what it will and will not show.",
+    headline: "The first Texas Bitcoin reserve report",
     author: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     publisher: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     mainEntityOfPage: pageUrl,

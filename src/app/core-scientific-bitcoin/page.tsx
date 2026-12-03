@@ -180,8 +180,6 @@ export default function CoreScientificBitcoinPage() {
     "@type": "Article",
     citation: citations(coreSources),
     headline: "Core Scientific: The Dimmer Switch That Became a Data Center",
-    description:
-      "The Texas record of Core Scientific, from its filings, the bankruptcy docket, and the City of Denton's record: the Austin headquarters, the Denton power contract, the Houston Chapter 11, the emergence, CoreWeave, the conversion, the rejected sale, Pecos and Hunt County, AMD, the Governor's standards, Batch Zero, and the Denton moratorium.",
     author: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     publisher: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     mainEntityOfPage: pageUrl,

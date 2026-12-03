@@ -78,9 +78,10 @@ export default async function CaseDetailPage({ params }: Params) {
   const dSlug = districtSlug(c.district);
   const url = `${site.url}/texas-bitcoin-case-tracker/${slug}`;
 
-  const articleJsonLd = {
+  const casePageJsonLd = {
     "@context": "https://schema.org",
-    "@type": "Article",
+    "@type": "WebPage",
+    citation: [c.doj_url],
     headline: c.title,
     description: c.summary ?? undefined,
     isBasedOn: c.doj_url,
@@ -92,10 +93,8 @@ export default async function CaseDetailPage({ params }: Params) {
       logo: { "@type": "ImageObject", url: site.logo },
     },
     mainEntityOfPage: url,
-    datePublished: c.date ?? undefined,
-    dateModified: c.date ?? undefined,
+    url,
     isAccessibleForFree: true,
-    license: "https://creativecommons.org/licenses/by-sa/4.0/",
   };
 
   const breadcrumbJsonLd = {
@@ -115,7 +114,7 @@ export default async function CaseDetailPage({ params }: Params) {
 
   return (
     <>
-      {[articleJsonLd, breadcrumbJsonLd].map((schema, i) => (
+      {[casePageJsonLd, breadcrumbJsonLd].map((schema, i) => (
         <script
           key={i}
           type="application/ld+json"
@@ -159,7 +158,7 @@ export default async function CaseDetailPage({ params }: Params) {
             {c.title}
           </h1>
           <p className="mt-4 text-sm text-muted-2">
-            {formatDate(c.date)} · Sourced to the U.S. Department of Justice
+            DOJ announcement: {formatDate(c.date)} · Sourced to the U.S. Department of Justice
           </p>
         </header>
 

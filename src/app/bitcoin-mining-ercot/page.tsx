@@ -109,9 +109,7 @@ export default function ErcotMiningPage() {
     "@context": "https://schema.org",
     "@type": "Article",
     citation: citations(sources),
-    headline: "Bitcoin Mining and ERCOT: How the Texas Grid Treats Miners",
-    description:
-      "How ERCOT treats Bitcoin miners — the energy-only market, demand response, 4CP, Large Flexible Load rules, and SB 6's kill switch.",
+    headline: "Bitcoin mining and ERCOT, in one page",
     author: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     publisher: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     mainEntityOfPage: pageUrl,

@@ -82,9 +82,7 @@ export default function RunANodePage() {
     "@type": "Article",
     citation: citations(sources),
     headline:
-      "Run a Bitcoin Node: Why, When, and What Your Uptime Actually Does",
-    description:
-      "The sourced case for running a full Bitcoin node — verification, privacy, and economic-node rule enforcement — and the honest limits of what one node's uptime contributes.",
+      "Run a node: why, when, and what your uptime does",
     author: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     publisher: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     mainEntityOfPage: pageUrl,

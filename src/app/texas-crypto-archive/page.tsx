@@ -102,9 +102,7 @@ export default function ArchivePage() {
     "@context": "https://schema.org",
     "@type": "Article",
     citation: citations(sources),
-    headline: "The Wider Ledger — Texas Crypto Archive",
-    description:
-      "The wider Texas digital-asset story — altcoins, developers, and venture capital — sourced and on the record.",
+    headline: "The Wider Ledger",
     author: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     publisher: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     mainEntityOfPage: `${site.url}/texas-crypto-archive`,

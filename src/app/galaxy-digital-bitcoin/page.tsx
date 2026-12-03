@@ -90,8 +90,6 @@ export default function GalaxyHeliosPage() {
     "@type": "Article",
     citation: citations(sources),
     headline: "Galaxy and Helios: The Distressed Mine That Became the Lease",
-    description:
-      "Argo sold Helios in Dickens County to Galaxy for $65 million on December 28, 2022. On July 6, 2026 Galaxy delivered 133 MW of critical IT load to CoreWeave. The billion-dollar line is a projection.",
     author: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     publisher: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     mainEntityOfPage: pageUrl,

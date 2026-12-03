@@ -107,8 +107,6 @@ export default function KioskPage() {
     "@type": "Article",
     citation: citations(sources),
     headline: "Texas Crypto Kiosks: The Ledger, Not the Advice",
-    description:
-      "FBI IC3 2025: Texas led the states in adjusted losses involving cryptocurrency kiosks, at $56,802,197 across 1,179 complaints. Florida filed more complaints. Two Texas bills died in 2025.",
     author: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     publisher: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     mainEntityOfPage: pageUrl,

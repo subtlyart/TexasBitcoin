@@ -18,6 +18,7 @@ const origin = "https://texasbitcoin.com";
 const read = (path) => readFile(path, "utf8");
 const escape = (value) => String(value).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&apos;" })[c]);
 const pages = new Map();
+const descriptions = new Map();
 const records = new Map();
 const entries = [];
 const inbound = new Set();
@@ -74,7 +75,10 @@ for (const [file, location] of artifacts) {
   const doc = parse(await read(location));
   const title = doc.querySelector("h1")?.text.trim() || path;
   pages.set(path, title);
+  const description = doc.querySelector("#short-answer")?.text || doc.querySelector('meta[name="description"]')?.getAttribute("content");
+  if (description) descriptions.set(path, description.replace(/\s+/g, " ").trim());
   anchors.set(path, new Set(doc.querySelectorAll("[id]").map((el) => el.id)));
+  const schemas = doc.querySelectorAll('script[type="application/ld+json"]').map(script => JSON.parse(script.innerHTML));
   if (doc.querySelector('meta[name="robots"]')?.getAttribute("content")?.includes("noindex")) continue;
   if (flagshipPages.has(path)) {
     const bar = doc.querySelector('nav[aria-label="Stack layer"]');
@@ -108,11 +112,63 @@ for (const [file, location] of artifacts) {
     else if (official(u)) record(u.href, a.text.trim(), path);
   }
   if (referencePublished.has(path)) addEntry(path, title, referencePublished.get(path), lastModified(path));
-  for (const script of doc.querySelectorAll('script[type="application/ld+json"]')) {
-    const root = JSON.parse(script.innerHTML);
+  const visible = parse(doc.toString());
+  for (const el of visible.querySelectorAll("script, style, template, .gloss-pop, [hidden]")) el.remove();
+  const normalize = value => value.replace(/\s+/g, " ").trim();
+  const copy = normalize(visible.querySelector("body").text);
+  const visibleLinks = new Set(visible.querySelectorAll("a[href]").map(a => new URL(a.getAttribute("href"), origin + path).href));
+  const checkText = (field, value) => {
+    if (typeof value !== "string" || !value || !copy.includes(normalize(value))) errors.push(path + " invisible " + field + ": " + value);
+  };
+  if (flagshipPages.has(path) && path !== "/zcash-privacy-coins-texas" && !doc.querySelector("#short-answer")) errors.push(path + " missing answer capsule");
+  for (const root of schemas) {
     for (const obj of root["@graph"] ?? (Array.isArray(root) ? root : [root])) {
       for (const ref of [].concat(obj.citation || [])) record(ref.url || ref, ref.name, path);
       const article = ["Article", "NewsArticle", "BlogPosting", "Report", "TechArticle"].includes(obj["@type"]);
+      for (const field of ["name", "headline", "description"]) {
+        if (obj[field]) checkText(field, obj[field]);
+      }
+      if (article) {
+        if (!obj.headline) errors.push(path + " missing article headline");
+        for (const field of ["datePublished", "dateModified"]) {
+          const date = new Date(obj[field]);
+          const formats = ["long", "short"].map(month => date.toLocaleDateString("en-US", {
+            month, day: "numeric", year: "numeric", timeZone: "UTC",
+          }));
+          if (!Number.isFinite(date.getTime()) || ![obj[field], ...formats].some(label => copy.includes(label))) {
+            errors.push(path + " missing visible " + field + ": " + obj[field]);
+          }
+        }
+        if (!Array.isArray(obj.citation) || !obj.citation.length) errors.push(path + " missing citations");
+        for (const ref of obj.citation ?? []) {
+          if (!visibleLinks.has(ref.url || ref)) errors.push(path + " invisible citation URL: " + (ref.url || ref));
+          if (ref.name) checkText("citation label", ref.name);
+        }
+      }
+      if (obj["@type"] === "FAQPage") for (const q of obj.mainEntity) {
+        checkText("question", q.name);
+        checkText("answer", q.acceptedAnswer.text);
+      }
+      if (obj["@type"] === "DefinedTermSet") for (const term of obj.hasDefinedTerm) {
+        checkText("term", term.name);
+        checkText("definition", term.description);
+        if ([].concat(term.sameAs ?? []).some(url => !visibleLinks.has(new URL(url).href))) errors.push(path + " missing glossary reference: " + term.name);
+      }
+      if (obj["@type"] === "ItemList") for (const entry of obj.itemListElement ?? []) {
+        if (entry.item?.["@type"] !== "EventSeries") continue;
+        checkText("meetup series", entry.item.name);
+        if (!visibleLinks.has(entry.item.url)) errors.push(path + " missing meetup organizer link");
+      }
+      if (obj["@type"] === "Event") {
+        for (const value of [obj.name, obj.startDate, obj.endDate, obj.location.name]) checkText("event", value);
+        if (!visibleLinks.has(obj.url)) errors.push(path + " invisible organizer URL");
+        if (obj.endDate < new Date().toISOString().slice(0, 10) && obj.eventStatus?.endsWith("EventScheduled")) errors.push(path + " expired scheduled event");
+      }
+      if (article && descriptions.has(path) && doc.querySelector("#short-answer")) {
+        const capsule = doc.querySelector("#short-answer").text.trim();
+        const count = capsule.split(/\s+/).length;
+        if (count < 45 || count > 60 || capsule !== obj.description) errors.push(path + " invalid answer capsule");
+      }
       const datedReference = ["WebPage", "CollectionPage"].includes(obj["@type"]) && obj.datePublished;
       if (!article && !datedReference) continue;
       if (path.startsWith("/texas-bitcoin-case-tracker/")) continue;
@@ -164,7 +220,9 @@ const rssItems = entries.map((e) => `<item><title>${escape(e.title)}</title><lin
 for (const path of listed) {
   if (feedPaths.has(path)) continue;
   const url = origin + path;
-  rssItems.push(`<item><title>${escape(pages.get(path) || path)}</title><link>${url}</link><guid>${url}</guid></item>`);
+  const modified = lastModified(path);
+  if (!Number.isFinite(Date.parse(modified))) throw new Error("Missing sitemap lastmod: " + path);
+  rssItems.push(`<item><title>${escape(pages.get(path) || path)}</title><link>${url}</link><guid>${url}</guid><atom:updated>${new Date(modified).toISOString()}</atom:updated></item>`);
 }
 await writeFile("public/rss.xml", `<?xml version="1.0" encoding="utf-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>TexasBitcoin</title><link>${origin}</link><description>Texas Bitcoin essays and reference updates</description><atom:link href="${origin}/rss.xml" rel="self" type="application/rss+xml"/><lastBuildDate>${new Date(entries[0].updated).toUTCString()}</lastBuildDate>
@@ -181,11 +239,22 @@ for (const [url, item] of records) {
   groups.get(group).push(`<li><a href="${escape(url)}">${escape(item.label)}</a><small> Cited in ${[...item.pages].sort().map((p) => `<a href="${escape(p)}">${escape(pages.get(p))}</a>`).join(", ")}</small></li>`);
 }
 await writeFile("public/sources.html", `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Primary Record &amp; Docket Index · TexasBitcoin</title><link rel="canonical" href="${origin}/sources"><link rel="alternate" type="application/atom+xml" href="/feed.xml"><style>html{color-scheme:light dark}body{font:1rem/1.55 system-ui;max-width:65rem;margin:2rem auto;padding:0 1rem}details{padding:.4rem 0}summary{cursor:pointer;font-weight:600}li{margin:.65rem 0;overflow-wrap:anywhere}small{display:block}</style></head><body><nav><a href="/">TexasBitcoin</a> · <a href="/feed.xml">Article feed</a></nav><main><h1>Primary Record &amp; Docket Index</h1><nav aria-label="Find an agency">${[["capitol.texas.gov","Texas Legislature"],["dob.texas.gov","Department of Banking"],["txsmartbuy.gov","ESBD"],["sec.gov","SEC"],["fincen.gov","FinCEN"],["justice.gov","DOJ"],["ercot.com","ERCOT"]].filter(([host]) => groups.has("Primary records · " + host)).map(([host,label]) => `<a href="#${host}">${label}</a>`).join(" · ")}</nav><p>Open a publisher to find a record and the TexasBitcoin pages that cite it. Government and grid records appear first.</p>${[...groups].sort(([a],[b]) => Number(b.startsWith("Primary")) - Number(a.startsWith("Primary")) || a.localeCompare(b)).map(([group, rows]) => `<details id="${escape(group.split(" · ")[1])}"><summary>${escape(group)} (${rows.length})</summary><ul>${rows.sort().join("")}</ul></details>`).join("")}</main></body></html>`);
-// Vercel snapshots public assets before postbuild. Publish these two outputs
+descriptions.set("/sources", "Primary records and other cited sources, grouped by publisher.");
+const directory = [...listed].sort().map(path => {
+  const description = descriptions.get(path);
+  if (!description) throw new Error("Missing discovery description: " + path);
+  return `- [${pages.get(path) || "Primary Record & Docket Index"}](${origin}${path}): ${description}`;
+});
+await writeFile("public/llms.txt", [
+  "# TexasBitcoin", "", "> Independent research and reference on Bitcoin, Texas law, public funds, mining and the electrical grid.",
+  "Free to read. No logins, sales or referral fees. No financial, investment, legal or tax advice.",
+  "", "## Canonical pages", "", ...directory, "",
+].join("\n"));
+// Vercel snapshots public assets before postbuild. Publish generated outputs
 // alongside the other static files in its Build Output API directory.
 if (await access(".next/output/config.json").then(() => true, () => false)) {
   await copyFile(artifacts.get("sitemap.xml.body"), ".next/output/static/sitemap.xml");
-  for (const name of ["feed.xml", "rss.xml", "sources.html"]) {
+  for (const name of ["feed.xml", "rss.xml", "sources.html", "llms.txt"]) {
     await copyFile("public/" + name, ".next/output/static/" + name);
   }
 }

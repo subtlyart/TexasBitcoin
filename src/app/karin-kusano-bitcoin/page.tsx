@@ -116,8 +116,6 @@ export default function KarinKusanoBitcoinPage() {
     "@type": "Article",
     citation: citations(kusanoSources),
     headline: "Karin Kusano: Teaching Self-Custody as Financial Sovereignty",
-    description:
-      "The Bitcoin-relevant record of the Dallas-Fort Worth self-custody educator known as Cryptomommi: the lockout that led her to key ownership, the Cryptomommi education platform, her women-in-crypto advocacy, and an honest accounting of the claims the record cannot yet confirm.",
     author: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     publisher: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     mainEntityOfPage: pageUrl,

@@ -14,12 +14,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const routes = [
     { path: "/", priority: 1, changeFrequency: "weekly" as const, lastMod: "2026-08-09" },
     { path: "/start-here", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-11-27" },
-    { path: "/buy-and-hold-bitcoin-texas", priority: 0.7, changeFrequency: "monthly" as const, lastMod: watchUpdated },
-    { path: "/texas-bitcoin-glossary", priority: 0.7, changeFrequency: "monthly" as const, lastMod: "2026-11-30" },
+    { path: "/buy-and-hold-bitcoin-texas", priority: 0.7, changeFrequency: "monthly" as const, lastMod: [watchUpdated, "2026-12-02"].sort().at(-1)! },
+    { path: "/texas-bitcoin-glossary", priority: 0.7, changeFrequency: "monthly" as const, lastMod: "2026-12-02" },
     { path: "/history-of-bitcoin-in-texas", priority: 0.9, changeFrequency: "monthly" as const, lastMod: "2026-11-30" },
     { path: "/bitcoin-mining-map-texas", priority: 0.9, changeFrequency: "monthly" as const, lastMod: "2026-12-02" },
-    { path: "/texas-bitcoin-law-timeline", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-11-30" },
-    { path: "/texas-strategic-bitcoin-reserve", priority: 0.8, changeFrequency: "monthly" as const, lastMod: [watchUpdated, "2026-12-01"].sort().at(-1)! },
+    { path: "/texas-bitcoin-law-timeline", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-12-02" },
+    { path: "/texas-strategic-bitcoin-reserve", priority: 0.8, changeFrequency: "monthly" as const, lastMod: [watchUpdated, "2026-12-02"].sort().at(-1)! },
     { path: "/texas-bitcoin-reserve-game-theory", priority: 0.7, changeFrequency: "monthly" as const, lastMod: "2026-10-22" },
     { path: "/who-holds-the-texas-bitcoin-reserve", priority: 0.8, changeFrequency: "weekly" as const, lastMod: "2026-11-30" },
     { path: "/texas-bitcoin-reserve-report", priority: 0.7, changeFrequency: "weekly" as const, lastMod: watchUpdated },
@@ -49,7 +49,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/texas-state-securities-board-bitcoin", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-09-30" },
     { path: "/texas-public-utility-commission-bitcoin", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-09-30" },
     { path: "/texas-department-of-banking-bitcoin", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-10-26" },
-    { path: "/texas-comptroller-bitcoin", priority: 0.8, changeFrequency: "monthly" as const, lastMod: watchUpdated },
+    { path: "/texas-comptroller-bitcoin", priority: 0.8, changeFrequency: "monthly" as const, lastMod: [watchUpdated, "2026-12-02"].sort().at(-1)! },
     { path: "/ercot-bitcoin", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-09-30" },
     { path: "/riot-platforms-bitcoin", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-09-30" },
     { path: "/mara-holdings-bitcoin", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-09-30" },
@@ -65,17 +65,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/central-texas-gun-works-bitcoin", priority: 0.7, changeFrequency: "monthly" as const, lastMod: "2026-11-14" },
     { path: "/early-bitcoin-merchants-texas", priority: 0.7, changeFrequency: "monthly" as const, lastMod: "2026-09-05" },
     { path: "/texas-bitcoin-bills-that-died", priority: 0.7, changeFrequency: "monthly" as const, lastMod: "2026-09-01" },
-    { path: "/invest-in-texas-bitcoin", priority: 0.7, changeFrequency: "monthly" as const, lastMod: watchUpdated },
+    { path: "/invest-in-texas-bitcoin", priority: 0.7, changeFrequency: "monthly" as const, lastMod: [watchUpdated, "2026-12-02"].sort().at(-1)! },
     { path: "/texas-bitcoin-case-tracker", priority: 0.8, changeFrequency: "daily" as const, lastMod: trackerDerived.lastUpdated },
     { path: "/texas-crypto-enforcement-report", priority: 0.7, changeFrequency: "weekly" as const, lastMod: trackerDerived.lastUpdated },
     { path: "/what-texas-law-says-about-bitcoin", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-11-30" },
-    { path: "/rockdale-texas-bitcoin", priority: 0.7, changeFrequency: "monthly" as const, lastMod: "2026-07-22" },
+    { path: "/rockdale-texas-bitcoin", priority: 0.7, changeFrequency: "monthly" as const, lastMod: "2026-10-26" },
     { path: "/fort-worth-bitcoin", priority: 0.7, changeFrequency: "monthly" as const, lastMod: "2026-10-27" },
     { path: "/did-bitcoin-mining-cause-the-2021-blackout", priority: 0.7, changeFrequency: "monthly" as const, lastMod: "2026-10-26" },
     { path: "/texas-crypto-kiosk-scams", priority: 0.7, changeFrequency: "monthly" as const, lastMod: "2026-11-15" },
     { path: "/doctor-bitcoin", priority: 0.6, changeFrequency: "yearly" as const, lastMod: "2026-07-22" },
     { path: "/doctor-bitcoin-interviews", priority: 0.6, changeFrequency: "monthly" as const, lastMod: "2026-07-22" },
-    { path: "/events", priority: 0.8, changeFrequency: "weekly" as const, lastMod: [LAST_VERIFIED_ISO, "2026-12-01"].sort().at(-1)! },
+    { path: "/events", priority: 0.8, changeFrequency: "weekly" as const, lastMod: [LAST_VERIFIED_ISO, "2026-12-02"].sort().at(-1)! },
     { path: "/events/submit", priority: 0.4, changeFrequency: "yearly" as const, lastMod: "2026-11-30" },
     { path: "/es/empieza-aqui", priority: 0.6, changeFrequency: "monthly" as const, lastMod: "2026-11-30" },
     { path: "/texas-bitcoin-resources", priority: 0.7, changeFrequency: "monthly" as const, lastMod: "2026-07-27" },
@@ -114,10 +114,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   // Per-case pages — every search-indexed case (adjudicated, charge-only, and
   // genuine asset-seizure announcements alike; only non-case announcements are
-  // excluded). Each carries its DOJ announcement date as a truthful lastModified.
+  // excluded). Track changes to the dataset and the case record template.
   const caseEntries = indexedCasePages().map((c) => ({
     url: `${site.url}/texas-bitcoin-case-tracker/${c.slug}`,
-    lastModified: new Date(c.date ?? trackerDerived.lastUpdated),
+    lastModified: new Date([trackerDerived.lastUpdated, "2026-12-02"].sort().at(-1)!),
     changeFrequency: "yearly" as const,
     priority: 0.4,
   }));

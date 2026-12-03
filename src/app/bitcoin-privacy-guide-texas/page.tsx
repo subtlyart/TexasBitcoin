@@ -181,9 +181,7 @@ export default function BitcoinPrivacyGuidePage() {
     "@context": "https://schema.org",
     "@type": "Article",
     citation: citations(sources),
-    headline: "Bitcoin Privacy in Practice: A 2026 Field Manual for Node Runners",
-    description:
-      "A field manual for experienced Bitcoiners: transport hardening, CoinJoin after Samourai, PayJoin, Silent Payments, non-custodial swaps, Texas Memo 1037, and operational failure modes.",
+    headline: "Bitcoin privacy in practice: a field manual for node runners",
     author: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     publisher: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     mainEntityOfPage: pageUrl,

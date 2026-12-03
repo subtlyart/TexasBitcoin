@@ -328,6 +328,7 @@ function LawNextFigure() {
 }
 // law-figs:end
 export default function LawTimelinePage() {
+  const answer = "Texas banking guidance distinguishes selling your own bitcoin from transmitting value for others. The state later amended its commercial code to address virtual currency, adopted customer asset requirements for covered digital asset service providers, and created the Texas Strategic Bitcoin Reserve. The timeline links each change to its legislation or regulatory guidance.";
   const pageUrl = `${site.url}/texas-bitcoin-law-timeline`;
 
   const articleJsonLd = {
@@ -335,13 +336,12 @@ export default function LawTimelinePage() {
     "@type": "Article",
     citation: citations(lawSources),
     headline: "The Texas Bitcoin Law Timeline",
-    description:
-      "The interactive, sourced timeline of Bitcoin law in Texas — every bill, memo, and failed vote from Supervisory Memorandum 1037 (2014) to the Strategic Bitcoin Reserve (2025).",
+    description: answer,
     author: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     publisher: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     mainEntityOfPage: pageUrl,
     datePublished: "2026-07-22",
-    dateModified: "2026-09-01",
+    dateModified: "2026-12-02",
   };
 
   const faqJsonLd = {
@@ -403,7 +403,7 @@ export default function LawTimelinePage() {
             against the primary record.
           </p>
           <p className="mt-4 text-sm text-muted-2">
-            By {site.name} · Published July 22, 2026 · Updated September 1, 2026
+            By {site.name} · Published July 22, 2026 · Updated December 2, 2026
           </p>
         </header>
 
@@ -412,15 +412,7 @@ export default function LawTimelinePage() {
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">
             The short answer
           </p>
-          <p className="mt-3 leading-relaxed">
-            Bitcoin is legal in Texas, and the law keeps compounding in its
-            favor. Supervisory Memorandum 1037 (April 2014) holds that Bitcoin
-            is not &ldquo;money&rdquo; under the Texas Money Services Act, so
-            selling your own bitcoin requires no state license. HB 4474 (2021)
-            wrote virtual currency into the Texas UCC, HB 1666 (2023) required
-            proof of reserves, and Senate Bill 21 (June 2025) created the first
-            publicly funded state Bitcoin reserve.
-          </p>
+          <p id="short-answer" className="mt-3 leading-relaxed">{answer}</p>
         </div>
 
         {/* Key facts — one claim per sentence, each dated and sourced */}

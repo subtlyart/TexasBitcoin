@@ -69,7 +69,7 @@ Rules:
 
 ## 4. Site-level plumbing
 
-- **`llms.txt` at the root** — a plain-markdown map of the site's key pages with one-line descriptions, so crawling LLMs know what's authoritative here. Keep it updated when pages ship.
+- **`llms.txt` at the root** — a plain-markdown map of the site's key pages with one-line descriptions, so crawling LLMs know what's authoritative here. The postbuild generates it from canonical routes and page descriptions.
 - **Static HTML always** (already true — SSG). Content must never require JS to read.
 - **Descriptive URLs** that state the query: `/history-of-bitcoin-in-texas`, `/bitcoin-mining-map-texas`. No slugs like `/post-7`.
 - **Hub-and-spoke internal linking:** every new page links to the cornerstone and at least one sibling, with descriptive anchor text ("the 2014 Supervisory Memo 1037" — never "read more").
@@ -92,5 +92,5 @@ Engines trust entities corroborated across independent domains. The site's moat 
 - [ ] Sources numbered, primary-first, every datable claim cited
 - [ ] `datePublished` / `dateModified` in schema + visible "Updated" line
 - [ ] Internal links: cornerstone + ≥1 sibling, descriptive anchors
-- [ ] `llms.txt` and sitemap updated
+- [ ] Sitemap updated and generated `llms.txt` entry checked
 - [ ] Read the Direct Answer and Key Facts out of context — do they stand alone?

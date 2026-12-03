@@ -142,8 +142,6 @@ export default function MuskBitcoinEnergyPage() {
     "@type": "Article",
     citation: citations(muskSources),
     headline: "Elon Musk, Tesla, and the Bitcoin Energy Question",
-    description:
-      "The sourced account of Tesla's Bitcoin treasury, Musk's 2021 energy reversal, and how his AI data centers now collide with Bitcoin mining on the Texas grid.",
     author: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     publisher: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     mainEntityOfPage: pageUrl,

@@ -338,8 +338,6 @@ export default function HistoryPage() {
     "@type": "Article",
     citation: citations(sources),
     headline: "The History of Bitcoin in Texas",
-    description:
-      "The definitive, sourced account of how Texas became the center of gravity for Bitcoin — from the 2014 Supervisory Memo to the 2025 Strategic Bitcoin Reserve.",
     author: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     publisher: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     mainEntityOfPage: `${site.url}/history-of-bitcoin-in-texas`,

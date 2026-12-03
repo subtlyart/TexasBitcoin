@@ -145,9 +145,7 @@ export default function ZcashPrivacyCoinsTexasPage() {
     "@context": "https://schema.org",
     "@type": "Article",
     citation: citations(sources),
-    headline: "Privacy Comes to Wall Street, and Maybe to Dallas: Zcash, Monero and Texas",
-    description:
-      "Bitwise's Zcash ETF filing for the Texas Stock Exchange, Texas's 2019 privacy-coin bill, how Zcash and Monero work, the 2026 Orchard flaw, and why Texas Bitcoiners should understand privacy coins.",
+    headline: "Privacy comes to Wall Street, and maybe to Dallas: Zcash, Monero and Texas",
     author: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     publisher: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     mainEntityOfPage: pageUrl,

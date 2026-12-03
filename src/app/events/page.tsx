@@ -1,3 +1,4 @@
+import { ConferenceRecord } from "@/components/conference-record";
 import { jsonLd } from "@/lib/json-ld";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -12,7 +13,6 @@ import {
   LAST_VERIFIED,
   formatVerified,
   type Meetup,
-  conferenceLabel,
 } from "@/lib/events";
 import { cities, cityPath, meetupsForCity } from "@/lib/cities";
 
@@ -64,8 +64,9 @@ export default function EventsPage() {
     itemListElement: [...meetups, ...conferences].map((e, i) => ({
       "@type": "ListItem",
       position: i + 1,
-      name: e.name,
-      url: e.url,
+      ...("cadence" in e
+        ? { item: { "@type": "EventSeries", name: e.name, url: e.url } }
+        : { name: e.name, url: e.url }),
     })),
   };
 
@@ -209,7 +210,7 @@ export default function EventsPage() {
                       {conference.name}
                     </h3>
                     <p className="mt-1 text-sm text-muted">
-                      {conferenceLabel(conference)} · {conference.location}
+                      <ConferenceRecord event={conference} />
                     </p>
                     <p className="mt-1 text-sm text-muted-2">{conference.blurb}</p>
                   </div>

@@ -75,9 +75,7 @@ export default function EnergyEngineeringPage() {
     "@type": "Article",
     citation: citations(sources),
     headline:
-      "Bitcoin as a Thermodynamic Battery: Heat Reuse, Flare Capture, and Off-Grid Mining in Texas",
-    description:
-      "The engineering view of Texas Bitcoin mining: heat reuse, flare capture, off-grid solar, and miners as a flexible, interruptible load.",
+      "Bitcoin as a thermodynamic battery",
     author: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     publisher: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     mainEntityOfPage: pageUrl,
