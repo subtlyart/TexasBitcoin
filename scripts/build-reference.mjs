@@ -1,5 +1,5 @@
 // Read the HTML readers receive, so citation lists and feed dates have one editor.
-import { readdir, readFile, writeFile, access, copyFile } from "node:fs/promises";
+import { mkdir, readdir, readFile, writeFile, access, copyFile } from "node:fs/promises";
 import htmlParser from "next/dist/compiled/node-html-parser/index.js";
 
 const { parse } = htmlParser;
@@ -209,6 +209,7 @@ for (const path of searchable) if (!listed.has(path)) errors.push("Search route 
 for (const path of referencePublished.keys()) if (!entries.some((entry) => entry.path === path)) errors.push("Missing reference feed entry: " + path);
 if (errors.length) throw new Error([...new Set(errors)].join("\n"));
 entries.sort((a,b) => b.updated.localeCompare(a.updated) || a.path.localeCompare(b.path));
+await mkdir("public", { recursive: true });
 await writeFile("public/feed.xml", `<?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom"><title>TexasBitcoin articles and references</title><id>${origin}/feed.xml</id><updated>${entries[0].updated}</updated><author><name>TexasBitcoin</name></author><link rel="self" href="${origin}/feed.xml"/><link href="${origin}/"/>
 ${entries.map((e) => `<entry><id>${origin}${e.path}</id><title>${escape(e.title)}</title><link href="${origin}${e.path}"/><published>${e.published}</published><updated>${e.updated}</updated><summary>${escape(e.title)}</summary></entry>`).join("\n")}</feed>`);
