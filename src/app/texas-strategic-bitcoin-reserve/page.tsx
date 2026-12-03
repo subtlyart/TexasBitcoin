@@ -42,11 +42,11 @@ export const metadata: Metadata = {
 const faqs = [
   {
     q: "Does Texas own Bitcoin?",
-    a: "Not directly yet. The Comptroller deployed about $10 million into the iShares Bitcoin Trust, a spot Bitcoin ETF, as an explicit placeholder: about $5 million bought November 20, 2025 and about $5 million more on December 15, 2025. That is a claim on Bitcoin held by the fund's custodian, not coin in the state's name. The custody contract meant to convert it had a late-August 2026 execution target; that target passed, and as of November 2026 the Comptroller has named no custodian.",
+    a: "The two reported 2025 purchases put about $10 million into the iShares Bitcoin Trust, a spot Bitcoin ETF, as an explicit placeholder: about $5 million bought November 20, 2025 and about $5 million more on December 15, 2025. That is a claim on Bitcoin held by the fund's custodian, not coin in the state's name. The custody contract meant to convert it had a late-August 2026 execution target; that target passed, and as of November 2026 the Comptroller has named no custodian.",
   },
   {
     q: "How much money is in the Texas Bitcoin Reserve?",
-    a: "The Legislature appropriated $10 million (a $21 million Senate rider was cut to $10 million), and the Comptroller has deployed all of it into the ETF placeholder. SB 21 also lets the reserve grow through open-market purchases, forks, and airdrops.",
+    a: "The Legislature appropriated $10 million (a $21 million Senate rider was cut to $10 million), and reporting puts the acquisition cost of the two 2025 IBIT purchases at about $10 million. The shares change in value with the market. SB 21 also lets the reserve grow through open-market purchases, forks, and airdrops.",
   },
   {
     q: "Who manages the Texas Strategic Bitcoin Reserve?",
@@ -58,7 +58,7 @@ const faqs = [
   },
   {
     q: "Is a single custodian a concentration risk?",
-    a: "Today the exposure sits with the ETF's own custodian. RFP 908-26-1778WS seeks one firm for both custody and liquidity, so whoever wins would hold the keys and run the purchases and sales. The solicitation's security scope names cold storage, encryption, and multifactor authentication, and requires a public transparency website showing the holdings.",
+    a: "IBIT shares give the holder exposure to bitcoin held by the trust’s custodian. RFP 908-26-1778WS seeks one firm for both custody and liquidity, so whoever wins would hold the keys and run the purchases and sales. The solicitation's security scope names cold storage, encryption, and multifactor authentication, and requires a public transparency website showing the holdings.",
   },
   {
     q: "Could the reserve's money be swept back into general revenue?",
@@ -401,13 +401,12 @@ export default function ReservePage() {
               <C n={4} />
             </li>
             <li>
-              The ETF position has reached the full $10 million appropriation,
-              per the custody RFP filed in May 2026.<C n={8} /><C n={9} />
+              The two reported purchases had a combined acquisition cost of about $10 million.<C n={13} />
             </li>
             <li>
               On May 28, 2026, the Comptroller completed the five-seat advisory
               committee and opened a custody-and-liquidity RFP; contract
-              execution is targeted for late August 2026.<C n={5} /><C n={9} />
+              execution was targeted for late August 2026.<C n={5} /><C n={9} />
             </li>
           </ul>
         </div>
@@ -506,12 +505,9 @@ export default function ReservePage() {
             Comptroller&apos;s office bought roughly $5 million of the{" "}
             <strong>iShares Bitcoin Trust</strong> — a spot Bitcoin ETF — at
             $51.8694 a share, with Bitcoin near $91,300, and described the
-            position as a temporary placeholder.<C n={4} /> By the time the
-            Comptroller posted the custody RFP in May 2026, the position had grown to the
-            full <strong>$10 million appropriation</strong>, all of it in
-            IBIT – a second purchase of about $5 million on December 15, 2025
-            completed it, and by March 2, 2026 the position was marked at
-            roughly $7.8 million.<C n={8} /><C n={9} /><C n={13} /> The state deliberately started with an
+            position as a temporary placeholder.<C n={4} /> The second reported purchase, about $5 million on December 15, 2025,
+            brought the combined acquisition cost to about $10 million. The Dallas Morning News
+            valued the shares at roughly $7.8 million on March 2, 2026.<C n={13} /> The state deliberately started with an
             ETF to establish a position while it built the plumbing to hold the
             asset itself. That plumbing is the custody question below — and it
             is the difference between owning a claim on Bitcoin and owning the
@@ -624,7 +620,7 @@ export default function ReservePage() {
             <ReserveStatesFigure />
 
           <SourcePacket
-            claim="The custody award is still open. These are the two documents to re-read."
+            claim="Custody procurement: the November 2026 record."
             note="Re-read November 27, 2026. The ESBD page lists the solicitation as Closed, last modified July 10, 2026, and its Awards section says “No awards available.” The Comptroller’s news list, through the November 25, 2026 release, still has no custodian announcement. The last Bitcoin release is the May 28, 2026 advisory-committee notice. Re-check both before treating the question as closed."
             items={[
               {
@@ -675,9 +671,7 @@ export default function ReservePage() {
             cryptocurrency type; and a description of the actions the
             Comptroller took to administer and manage the reserve.
             <C n={16} /> The first report in the statute&apos;s life is due by{" "}
-            <strong>December 31, 2026</strong>, under Comptroller{" "}
-            <Link href="/don-huffines-bitcoin">Don Huffines</Link>, the appointed incumbent pending a handover after Eckhardt defeated him on November 3, 2026 (certification due by December 7), and six weeks before the 90th
-            Legislature convenes.<C n={10} /><C n={16} />
+            <strong>December 31, 2026</strong>.<C n={16} />
           </p>
           <p>
             The honest reading of the text has a wrinkle. Texas&apos;s fiscal
@@ -685,17 +679,9 @@ export default function ReservePage() {
             years later, so the &ldquo;preceding state fiscal biennium&rdquo;
             for a December 2026 report ended on <strong>August 31, 2025</strong>{" "}
             — twelve weeks before the first purchase on November 20, 2025.
-            <C n={4} /><C n={16} /> Read literally, the snapshot clause reports
-            a reserve that held nothing on its measuring date; it is the
-            third clause — changes over the period held, by asset — and the
-            fourth — actions taken — that would carry the two purchases, the
-            ETF placeholder, the advisory committee, and the custody
-            procurement. Whether the Comptroller reports against the literal
-            date or the date of publication is the first thing this page
-            checks when the report posts. We will read it against the primary
-            record and update the status panel above the same day. The full
-            clause-by-clause breakdown — and the checklist we run the day it
-            lands — lives on{" "}
+            <C n={4} /><C n={16} /> The two later purchases fall outside that snapshot.
+            The statute separately asks for changes by asset and actions taken to administer the reserve.
+            See the filing checklist in{" "}
             <Link href="/texas-bitcoin-reserve-report">
               the first Texas Bitcoin reserve report
             </Link>

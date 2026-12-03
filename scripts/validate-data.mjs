@@ -65,8 +65,12 @@ const SCHEMAS = [
     enums: { state: ["done", "current", "upcoming"] },
     dates: ["date", "last_verified"],
     urls: ["source_url"],
-    check: (rows) =>
-      rows.filter((r) => r.state === "current").length === 1 ? [] : ["exactly one stage must have state \"current\""],
+    check: (rows) => {
+      const current = rows.filter((r) => r.state === "current").length;
+      const awarded = rows.some((r) => r.id === "rfp" && r.state === "done");
+      return current === 1 || (current === 0 && awarded) ? [] :
+        ["expected one current stage, or none after a documented custody award"];
+    },
   },
   {
     file: "src/data/reserve-ledger.json",

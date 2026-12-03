@@ -1,24 +1,4 @@
 import { ledger } from "@/lib/reserve-ledger";
-import { formatIsoDate } from "@/lib/money-law";
-// The first Texas Strategic Bitcoin Reserve biennial report — the dataset behind
-// the countdown/explainer spoke page.
-//
-// PHILOSOPHY: same as lib/reserve.ts and lib/custody.ts — verified entries only,
-// every datable claim sourced to the primary record (SB 21 enrolled text,
-// comptroller.texas.gov) or reputable reporting. This page owns one question:
-// what the first § 403.708 report is required to say, when, and what it will and
-// will not show. It is a forward-looking spoke of the reserve explainer.
-//
-// Re-verify whenever the Comptroller posts the report, or the status of the
-// custody award or the office changes — and bump REPORT_LAST_VERIFIED and the
-// page's dateModified together. When the report posts, flip reportStatus's
-// "Published" row and add the filing to the sources.
-
-export const REPORT_LAST_VERIFIED = formatIsoDate(ledger.reporting.last_verified);
-
-// The statutory deadline and the measuring date it points back to.
-export const REPORT_DUE_ISO = ledger.reporting.due;
-export const PRECEDING_BIENNIUM_END = formatIsoDate(ledger.reporting.snapshot_date);
 
 export interface ReportSource {
   id: number;
@@ -41,6 +21,9 @@ export const reportSources: ReportSource[] = [
   { id: 10, label: "Texas Secretary of State — November 3, 2026 general election, unofficial returns at 100% of polling locations reporting (November 4, 2026, 4:59 p.m.): Sarah Eckhardt (D) led Don Huffines (R), 5,014,496 (51.30%) to 4,511,185 (46.15%). Not certified", url: "https://electionresults.sos.state.tx.us/results.html" },
   { id: 11, label: "Texas Comptroller — News releases, reviewed November 19, 2026: no release posting the Strategic Bitcoin Reserve report and none naming a custodian; the last Bitcoin release remains the May 28, 2026 advisory-committee announcement", url: "https://comptroller.texas.gov/about/media-center/news/" },
   { id: 12, label: "Texas Legislature Online — the 90th Legislature convenes in regular session January 12, 2027 (second Tuesday in January, per Tex. Const. art. III, § 5)", url: "https://capitol.texas.gov/" },
+  ...(ledger.reporting.status === "published" && ledger.reporting.filing_url
+    ? [{ id: 13, label: "Texas Comptroller — first Strategic Bitcoin Reserve biennial report", url: ledger.reporting.filing_url }]
+    : []),
 ];
 
 // The four things § 403.708 requires the report to contain, each paired with what
@@ -58,7 +41,7 @@ export const reportClauses: ReportClause[] = [
     requirement:
       "The amount of bitcoin and other cryptocurrency held in the reserve on the last day of the preceding state fiscal biennium.",
     willShow:
-      "Read literally, zero. The preceding biennium ended August 31, 2025 — twelve weeks before the first purchase on November 20, 2025 — so on the measuring date the reserve held no Bitcoin.",
+      "Read the amount and unit as of August 31, 2025. Both reported IBIT purchases took place later.",
     sourceIds: [1, 3, 4],
   },
   {
@@ -66,7 +49,7 @@ export const reportClauses: ReportClause[] = [
     requirement:
       "An estimate of the monetary value of that holding on the last day of the preceding state fiscal biennium.",
     willShow:
-      "On the same literal reading, about $0 — the value of nothing held on August 31, 2025.",
+      "Look for the Comptroller’s estimate as of August 31, 2025 and the valuation method, if supplied.",
     sourceIds: [1, 3],
   },
   {
@@ -74,7 +57,7 @@ export const reportClauses: ReportClause[] = [
     requirement:
       "The changes, if any, in amount and estimated value over the period the cryptocurrency has been held, disaggregated by cryptocurrency type.",
     willShow:
-      "This clause carries the real story: two ~$5 million IBIT purchases (November 20 and December 15, 2025) building to the $10 million appropriation, and a mark near $7.8 million by March 2, 2026. It is not bounded to the preceding biennium.",
+      "Compare changes by asset with the two reported IBIT purchases. Their combined acquisition cost was about $10 million.",
     sourceIds: [1, 4, 5],
   },
   {
@@ -87,24 +70,6 @@ export const reportClauses: ReportClause[] = [
   },
 ];
 
-// The scannable status panel — where the report itself stands right now.
-export interface ReportStatusRow {
-  label: string;
-  value: string;
-  sourceIds: number[];
-}
-
-export const reportStatus: ReportStatusRow[] = [
-  { label: "Statutory deadline", value: "December 31, 2026 — the first report required under SB 21 § 403.708, due by December 31 of each even-numbered year", sourceIds: [1] },
-  { label: "Published", value: `Report ${ledger.reporting.status} as of ${formatIsoDate(ledger.reporting.last_verified)}`, sourceIds: [11] },
-  { label: "Who owes it", value: "Comptroller Don Huffines, sworn in August 1, 2026. Sarah Eckhardt (D) defeated him on November 3, 2026 for the term that begins in January 2027, so the first report falls in a lame-duck window", sourceIds: [9, 10] },
-  { label: "Where it goes", value: "Published on the Comptroller's website and submitted to the Legislature, which convenes January 12, 2027 — about two weeks after the report is due", sourceIds: [1, 12] },
-  { label: "Measuring date", value: "The last day of the preceding state fiscal biennium — August 31, 2025 — on which the reserve held no Bitcoin, the first purchase coming November 20, 2025", sourceIds: [3, 4] },
-  { label: "Custody at report time", value: ledger.stages.find(stage => stage.id === "rfp")!.summary, sourceIds: [8, 11] },
-];
-
-// What to read for when the report posts — the checklist this page flips through
-// on the day, and the reason each line matters.
 export interface ReportWatchItem {
   question: string;
   why: string;
@@ -112,16 +77,16 @@ export interface ReportWatchItem {
 
 export const reportWatch: ReportWatchItem[] = [
   {
-    question: "Does it report the literal August 31, 2025 snapshot (zero), or current holdings?",
-    why: "The statute's measuring date predates the fund's first purchase. How the Comptroller resolves that — a zero snapshot plus a changes narrative, or a present-day figure — sets the template for every future report.",
+    question: "What balance and estimated value does the filing give for August 31, 2025?",
+    why: "The statute's measuring date predates the fund's first purchase. Record any later balance with its own date.",
   },
   {
     question: "Is the Bitcoin still in the ETF, or has the custody contract executed?",
     why: "If RFP 908-26-1778WS has been awarded by report time, the actions clause should name the custodian — the first official word on who holds the state's coin.",
   },
   {
-    question: "What value does it put on the $10 million position?",
-    why: "The last public mark, about $7.8 million on March 2, 2026, was under water. The report is the first official valuation of a position written for a ten-year horizon.",
+    question: "What valuation dates does the filing use?",
+    why: "The reported acquisition cost and a later market value measure different things.",
   },
   {
     question: "Does it signal anything about a 2027 appropriation?",
