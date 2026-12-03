@@ -89,7 +89,8 @@ function CipherSitesFigure() {
   const useColor = { mining: "#c98a4e", ai: "#6f9e6a", conditional: "#8a7fb5" } as const;
   return (
     <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
-      <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 300" role="img" aria-label="Cipher's Texas sites by megawatts: Odessa 207 still mining; Black Pearl 300, Barber Lake 300, and Stingray 100 leased to AI tenants; Colchis 1,000, Apollo 900, McLennan 500, and Mikeska 500 conditionally classed by ERCOT">
+      <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 300" role="img">
+        <title>{"Cipher's Texas sites by megawatts: Odessa 207 still mining; Black Pearl 300, Barber Lake 300, and Stingray 100 leased to AI tenants; Colchis 1,000, Apollo 900, McLennan 500, and Mikeska 500 conditionally classed by ERCOT"}</title>
         <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">THE PORTFOLIO · TEXAS SITES BY MEGAWATTS AND WHAT EACH IS FOR · SEPTEMBER 2026</text>
         {cipherSites.map((s, i) => {
           const y = 52 + i * rowH;
@@ -136,7 +137,8 @@ function CipherNumbersFigure() {
   const scale = 100 / 850; // px per $M
   return (
     <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
-      <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 312" role="img" aria-label="Cipher's numbers by year: revenue of 3 million in 2022, 127 million in 2023, 151 million in 2024, 224 million in 2025, and 60 million in the first half of 2026; net losses of 72, 39, 26, 45, 822, and 382 million; hashrate 5.2 to 23.6 exahash, then 11.6; total debt 2.7 billion at the end of 2025 and 6.0 billion in June 2026">
+      <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 312" role="img">
+        <title>{"Cipher's numbers by year: revenue of 3 million in 2022, 127 million in 2023, 151 million in 2024, 224 million in 2025, and 60 million in the first half of 2026; net losses of 72, 39, 26, 45, 822, and 382 million; hashrate 5.2 to 23.6 exahash, then 11.6; total debt 2.7 billion at the end of 2025 and 6.0 billion in June 2026"}</title>
         <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">THE NUMBERS · REVENUE ABOVE, NET LOSS BELOW, $ MILLIONS · 2021 → MID-2026</text>
         <line x1={x0 - 14} y1={zeroY} x2={x0 + 6 * (bw + gap)} y2={zeroY} stroke="var(--muted-2)" strokeWidth="1.25" />
         <text x={x0 - 18} y={zeroY + 4} fontSize="9" textAnchor="end" fill="var(--muted-2)">$0</text>
@@ -188,6 +190,9 @@ export default function CipherMiningBitcoinPage() {
   const faqJsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
+    datePublished: articleJsonLd.datePublished,
+    dateModified: articleJsonLd.dateModified,
+    citation: articleJsonLd.citation,
     mainEntity: faqs.map((f) => ({
       "@type": "Question",
       name: f.q,

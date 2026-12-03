@@ -29,7 +29,7 @@ Each file also has a top-level `last_verified` (YYYY-MM-DD).
 | `summary` | yes | 1–3 self-contained sentences |
 | `source_url` | yes | https, **primary source first** (capitol.texas.gov, dob.texas.gov, comptroller.texas.gov, justice.gov) |
 | `source_label` | yes | What the link is |
-| `additional_sources` | no | `[{ "label", "url" }]` corroboration |
+| `additional_sources` | no | `[{ "label", "source_url", "last_verified" }]` corroboration |
 | `related_href` | no | On-site path to the deep page |
 | `last_verified` | yes | `YYYY-MM-DD` you last checked the source |
 
@@ -78,7 +78,7 @@ The `structure` record identifies Fund 1018 in the Comptroller’s Manual of Acc
 
 - `metros[]`: display order of metro sections.
 - `meetups[]`: `name`, `metro` (must be in `metros`), `category` (`Community` · `Builders`), `cadence` (qualitative; never a specific date), `platform` (`Meetup` · `X` · `Web`), `bitcoin_only`, `focus`, `url` (organizer page), `source_url`, `last_verified`.
-- `conferences[]` records the organizer URL, verification date, edition year, ISO start/end dates (null when unknown), and next edition status. An announced window can be stored without guessing exact dates. Dates remain current through the end date in Texas. A completed edition links back to its organizer.
+- `conferences[]` records the organizer URL, verification date, edition year, the directory publication date for that edition (`edition_record_published`), ISO start/end dates (null when unknown), and next edition status. An announced window can be stored without guessing exact dates. Dates remain current through the end date in Texas. A completed edition links back to its organizer.
 
 ## `related-reference.json`
 

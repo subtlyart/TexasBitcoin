@@ -92,6 +92,7 @@ function CasesPerYearChart() {
         aria-label={`Bar chart of tracked DOJ announcements in Texas per year, ${r.firstYear} to ${nowYear}, rising from ${r.years[0].cases} to a peak of ${r.peakYear.cases} in ${r.peakYear.year}.`}
         className="min-w-[560px]"
       >
+        <title>{`Bar chart of tracked DOJ announcements in Texas per year, ${r.firstYear} to ${nowYear}, rising from ${r.years[0].cases} to a peak of ${r.peakYear.cases} in ${r.peakYear.year}.`}</title>
         {[0.25, 0.5, 0.75, 1].map((f) => {
           const v = Math.round(max * f);
           const y = padT + chartH - chartH * f;
@@ -183,6 +184,7 @@ function ChargeMixFigure() {
   return (
     <figure className={FIG_FRAME}>
       <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Release themes: the ${rows.length} most common themes across ${r.caseCount} Texas announcements`} className="h-auto w-full min-w-[640px]">
+        <title>{`Release themes: the ${rows.length} most common themes across ${r.caseCount} Texas announcements`}</title>
         <text x="28" y="30" {...KICKER}>THEMES ACROSS {r.caseCount} DOJ ANNOUNCEMENTS</text>
         {rows.map((t, i) => {
           const y = 56 + i * 30;
@@ -217,6 +219,7 @@ function ForfeitureWeatherFigure() {
   return (
     <figure className={FIG_FRAME}>
       <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Reviewed Texas forfeitures by year, ${r.firstYear} to ${r.generatedAt.slice(0, 4)}, with the largest cases marked`} className="h-auto w-full min-w-[640px]">
+        <title>{`Reviewed Texas forfeitures by year, ${r.firstYear} to ${r.generatedAt.slice(0, 4)}, with the largest cases marked`}</title>
         <text x="28" y="30" {...KICKER}>FORFEITURES AS WEATHER · {formatUsd(r.totalForfeituresUsd)} ANNOUNCED, BY YEAR</text>
         <line x1={x0} x2={x1} y1={base} y2={base} stroke="var(--muted-2)" />
         {r.years.map((y, i) => {
@@ -266,6 +269,7 @@ function DistrictFigure() {
   return (
     <figure className={FIG_FRAME}>
       <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Announcements by federal district: ${r.districts.map((d) => `${shortDistrict(d.district)} ${d.count}`).join(", ")}`} className="h-auto w-full min-w-[640px]">
+        <title>{`Announcements by federal district: ${r.districts.map((d) => `${shortDistrict(d.district)} ${d.count}`).join(", ")}`}</title>
         <text x="28" y="30" {...KICKER}>{total} DOJ RELEASES ACROSS TEXAS&apos;S FOUR FEDERAL DISTRICTS</text>
         {r.districts.map((d, i) => {
           const y = 56 + i * 40;
@@ -306,6 +310,7 @@ function CoverageFigure() {
   return (
     <figure className={FIG_FRAME}>
       <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`What the dataset measures: of ${n} DOJ press releases, ${dated} carry a date, ${withThemes} carry a theme, ${withForfeiture} contribute a reviewed amount`} className="h-auto w-full min-w-[640px]">
+        <title>{`What the dataset measures: of ${n} DOJ press releases, ${dated} carry a date, ${withThemes} carry a theme, ${withForfeiture} contribute a reviewed amount`}</title>
         <text x="28" y="30" {...KICKER}>WHAT THE LEDGER MEASURES · OF {n} DOJ PRESS RELEASES, HOW MANY…</text>
         <rect x={bx} y="52" width={n * wpc} height="10" rx="2" fill="var(--surface-2)" stroke="var(--border)" />
         <text x={bx + n * wpc} y="48" fontSize="9.5" textAnchor="end" fill="var(--muted-2)">all {n}</text>
@@ -361,6 +366,9 @@ export default function EnforcementReportPage() {
   const faqJsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
+    datePublished: articleJsonLd.datePublished,
+    dateModified: articleJsonLd.dateModified,
+    citation: articleJsonLd.citation,
     mainEntity: faqs.map((f) => ({
       "@type": "Question",
       name: f.q,

@@ -81,7 +81,8 @@ function LewisSeriesFigure() {
   const span = 512;
   return (
     <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
-<svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 250" role="img" aria-label="Sixteen essay publication dates from July 2019 to December 2020 as ticks on a timeline, plus three count tiles">
+<svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 250" role="img">
+  <title>{"Sixteen essay publication dates from July 2019 to December 2020 as ticks on a timeline, plus three count tiles"}</title>
 <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">THE SERIES · SEVENTEEN ESSAYS, EIGHTEEN MONTHS, ONE LENDER’S BLOG</text>
 <line x1={x0} y1="96" x2={x1} y2="96" stroke="var(--border)" strokeWidth="1.5"/>
 {days.map((d, i) => {
@@ -119,7 +120,8 @@ function LewisSeriesFigure() {
 function LewisLedgerFigure() {
   return (
     <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
-<svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 280" role="img" aria-label="The essayist's ledger: three claims and what the record says about each">
+<svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 280" role="img">
+  <title>{"The essayist's ledger: three claims and what the record says about each"}</title>
 <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">THE ESSAYIST’S LEDGER · THREE CLAIMS, AND WHAT THE RECORD SAYS</text>
 <rect x="28" y="48" width="754" height="56" rx="8" fill="var(--surface-2)" stroke="var(--border)"/>
 <rect x="28" y="48" width="6" height="56" rx="3" fill="var(--accent)"/>
@@ -167,6 +169,9 @@ export default function ParkerLewisBitcoinPage() {
   const faqJsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
+    datePublished: articleJsonLd.datePublished,
+    dateModified: articleJsonLd.dateModified,
+    citation: articleJsonLd.citation,
     mainEntity: faqs.map((f) => ({
       "@type": "Question",
       name: f.q,

@@ -83,7 +83,8 @@ function JohnsonRegistryFigure() {
   ];
   return (
     <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
-      <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 290" role="img" aria-label="The registry as built, in three steps: SB 1929 in 2023, the Public Utility Commission rule in November 2024, and SB 6 in 2025 extending the model to all large loads">
+      <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 290" role="img">
+        <title>{"The registry as built, in three steps: SB 1929 in 2023, the Public Utility Commission rule in November 2024, and SB 6 in 2025 extending the model to all large loads"}</title>
         <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">THE REGISTRY, AS BUILT · FROM HIS STATUTE TO THE RULE TO THE LARGE-LOAD LAW</text>
         {steps.map((s, i) => {
           const x = 28 + i * 262;
@@ -124,7 +125,8 @@ function JohnsonClauseFigure() {
   const yeas = "Alvarado · Bettencourt · Birdwell · Blanco · Campbell · Cook · Eckhardt · Flores · Hagenbuch · A. Hinojosa · J. Hinojosa · Huffman · Hughes · Johnson · King · Kolkhorst · Menéndez · Middleton · Parker · Paxton · Perry · Schwertner · Sparks · West · Zaffirini";
   return (
     <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
-      <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 330" role="img" aria-label="The donation clause's five stops in 2025, dead three times, and the March 6 Senate roll call: 25 yeas including Johnson, 5 nays including Hancock">
+      <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 330" role="img">
+        <title>{"The donation clause's five stops in 2025, dead three times, and the March 6 Senate roll call: 25 yeas including Johnson, 5 nays including Hancock"}</title>
         <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">THE CLAUSE AND THE ROLL CALL · WHAT HE CUT, AND HOW HE VOTED</text>
         <text x="28" y="60" fontSize="11" fontWeight="600" letterSpacing="2" fill="#c98a4e">THE DONATION CLAUSE, 2025</text>
         <line x1="60" y1="98" x2="750" y2="98" stroke="var(--border)" strokeWidth="2" />
@@ -184,6 +186,9 @@ export default function NathanJohnsonBitcoinPage() {
   const faqJsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
+    datePublished: articleJsonLd.datePublished,
+    dateModified: articleJsonLd.dateModified,
+    citation: articleJsonLd.citation,
     mainEntity: faqs.map((f) => ({
       "@type": "Question",
       name: f.q,

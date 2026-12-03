@@ -109,7 +109,8 @@ function PaxtonSenatePathFigure() {
   const ticks = [1, 6, 11, 16, 21, 26, 31];
   return (
     <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
-      <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 300" role="img" aria-label="Three weeks in May 2021: HB 1576 referred May 6, committee May 11, Senate May 19, House concurrence May 24; HB 4474 referred May 13, heard May 18, committee May 20, Senate May 27; both on the Local and Uncontested Calendar, 31 to 0">
+      <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 300" role="img">
+        <title>{"Three weeks in May 2021: HB 1576 referred May 6, committee May 11, Senate May 19, House concurrence May 24; HB 4474 referred May 13, heard May 18, committee May 20, Senate May 27; both on the Local and Uncontested Calendar, 31 to 0"}</title>
         <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">THREE WEEKS IN MAY 2021 · TWO HOUSE BILLS, ONE SENATE SPONSOR</text>
         {/* axis */}
         <line x1={x0} y1="62" x2={x1} y2="62" stroke="var(--border)" strokeWidth="1" />
@@ -177,7 +178,8 @@ function PaxtonLedgerFigure() {
   );
   return (
     <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
-      <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 250" role="img" aria-label="The sponsor's ledger: four bills she authored on the subject, none enacted; three House bills she carried, two enacted; five pro-industry yea votes from 2023 to 2025">
+      <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 250" role="img">
+        <title>{"The sponsor's ledger: four bills she authored on the subject, none enacted; three House bills she carried, two enacted; five pro-industry yea votes from 2023 to 2025"}</title>
         <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">THE SPONSOR&apos;S LEDGER · WROTE, CARRIED, VOTED</text>
         <rect x="28" y="50" width="272" height="176" rx="10" fill="var(--surface-2)" stroke="var(--border)" strokeWidth="1.25" />
         <text x="44" y="74" fontSize="11" fontWeight="600" letterSpacing="2" fill="#c98a4e">AUTHORED · 4, 0 ENACTED</text>
@@ -224,6 +226,9 @@ export default function AngelaPaxtonBitcoinPage() {
   const faqJsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
+    datePublished: articleJsonLd.datePublished,
+    dateModified: articleJsonLd.dateModified,
+    citation: articleJsonLd.citation,
     mainEntity: faqs.map((f) => ({
       "@type": "Question",
       name: f.q,

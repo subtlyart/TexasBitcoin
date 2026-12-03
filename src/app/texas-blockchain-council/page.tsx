@@ -89,7 +89,8 @@ function TbcBillsFigure() {
   const stanceLabel = { for: "FOR", against: "AGAINST", on: "ON" } as const;
   return (
     <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
-      <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 290" role="img" aria-label="The council's legislative ledger: for HB 1576 and HB 4474 in 2021, both signed; against SB 1751 in 2023, which passed the Senate 31 to 0 and died in the House; for HB 591 and HB 1666 in 2023, both signed; for HB 1598 in 2025, never heard; for SB 21 in 2025, signed; on SB 6 in 2025, signed">
+      <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 290" role="img">
+        <title>{"The council's legislative ledger: for HB 1576 and HB 4474 in 2021, both signed; against SB 1751 in 2023, which passed the Senate 31 to 0 and died in the House; for HB 591 and HB 1666 in 2023, both signed; for HB 1598 in 2025, never heard; for SB 21 in 2025, signed; on SB 6 in 2025, signed"}</title>
         <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">THE LEDGER · WHAT THE COUNCIL WANTED, AND WHAT THE LEGISLATURE DID · 2021 → 2025</text>
         <text x="40" y="52" fontSize="8.5" fontWeight="600" letterSpacing="1" fill="var(--muted-2)">SESSION</text>
         <text x="120" y="52" fontSize="8.5" fontWeight="600" letterSpacing="1" fill="var(--muted-2)">BILL</text>
@@ -129,7 +130,8 @@ function TbcMoneyFigure() {
   const scale = 150 / 2500000; // px per $
   return (
     <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
-      <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 300" role="img" aria-label="The council's finances from its Form 990s: revenue of 859 thousand in 2021, 2.02 million in 2022, 949 thousand in 2023, 2.25 million in 2024, and 2.37 million in 2025; expenses of 556 thousand, 2.19 million, 2.03 million, 1.79 million, and 2.25 million; president's compensation of 153 thousand rising to 480 thousand">
+      <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 300" role="img">
+        <title>{"The council's finances from its Form 990s: revenue of 859 thousand in 2021, 2.02 million in 2022, 949 thousand in 2023, 2.25 million in 2024, and 2.37 million in 2025; expenses of 556 thousand, 2.19 million, 2.03 million, 1.79 million, and 2.25 million; president's compensation of 153 thousand rising to 480 thousand"}</title>
         <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">THE MONEY · REVENUE AND EXPENSES FROM THE FORM 990S, WITH THE PRESIDENT&apos;S PAY · 2021 → 2025</text>
         <line x1={x0 - 14} y1={baseY} x2={x0 + 5 * (bw + gap)} y2={baseY} stroke="var(--muted-2)" strokeWidth="1.25" />
         {tbcMoney.map((d, i) => {
@@ -182,6 +184,9 @@ export default function TexasBlockchainCouncilPage() {
   const faqJsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
+    datePublished: articleJsonLd.datePublished,
+    dateModified: articleJsonLd.dateModified,
+    citation: articleJsonLd.citation,
     mainEntity: faqs.map((f) => ({
       "@type": "Question",
       name: f.q,

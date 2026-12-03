@@ -97,7 +97,8 @@ function C({ n }: { n: number }) {
 function HistoryStackFigure() {
   return (
     <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
-<svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 490" role="img" aria-label="The Texas Bitcoin stack: base, law, energy, money future">
+<svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 490" role="img">
+  <title>{"The Texas Bitcoin stack: base, law, energy, money future"}</title>
 <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">THE STACK · HOW TEXAS BECAME THE CENTER OF GRAVITY, LAYER BY LAYER</text>
 <rect x="28" y="52" width="754" height="94" rx="10" fill="var(--surface-2)" stroke="var(--accent)" strokeWidth="1.25" strokeOpacity="0.8"/>
 <rect x="28" y="52" width="6" height="94" rx="3" fill="var(--accent)"/>
@@ -151,7 +152,8 @@ function HistoryStackFigure() {
 function HistorySeamFigure() {
   return (
     <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
-<svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 330" role="img" aria-label="Supervisory Memorandum 1037: what sits outside and inside the Texas Money Services Act">
+<svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 330" role="img">
+  <title>{"Supervisory Memorandum 1037: what sits outside and inside the Texas Money Services Act"}</title>
 <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">THE SEAM · SUPERVISORY MEMORANDUM 1037, APRIL 3, 2014</text>
 <line x1="405.0" x2="405.0" y1="52" y2="232" stroke="var(--accent)" strokeWidth="2" strokeDasharray="6 5"/>
 <rect x="347.0" y="132" width="116" height="22" rx="11" fill="var(--surface)" stroke="var(--accent)" strokeWidth="1.25"/>
@@ -192,7 +194,8 @@ function HistorySeamFigure() {
 function HistoryMegawattsFigure() {
   return (
     <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
-<svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 400" role="img" aria-label="Texas mining capacity by year online, the thirteen mapped sites">
+<svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 400" role="img">
+  <title>{"Texas mining capacity by year online, the thirteen mapped sites"}</title>
 <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">THE MIGRATION IN MEGAWATTS · NEW CAPACITY BY YEAR ONLINE, THE 13 MAPPED SITES</text>
 <rect x="28" y="42" width="10" height="10" rx="2" fill="var(--accent)" stroke="none"/>
 <text x="42" y="51" fontSize="10.5" fill="var(--muted)">still mining</text>
@@ -276,7 +279,8 @@ function HistoryMegawattsFigure() {
 function HistoryCurtailmentFigure() {
   return (
     <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
-<svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 250" role="img" aria-label="Riot Rockdale, August 2023: power credits versus bitcoin mined">
+<svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 250" role="img">
+  <title>{"Riot Rockdale, August 2023: power credits versus bitcoin mined"}</title>
 <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">AUGUST 2023 AT ROCKDALE · WHAT THE LARGEST MINE IN NORTH AMERICA EARNED, AND FROM WHOM</text>
 <text x="236" y="89" fontSize="13" fontWeight="600" textAnchor="end" fill="var(--foreground)" fontFamily="var(--font-display)">Power credits from ERCOT</text>
 <rect x="250" y="72" width="500.0" height="26" rx="4" fill="var(--accent)"/>
@@ -298,7 +302,8 @@ function HistoryCurtailmentFigure() {
 function HistoryTwoDirectionsFigure() {
   return (
     <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
-<svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 300" role="img" aria-label="June 2025: the Bitcoin reserve and the gold-backed currency, side by side">
+<svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 300" role="img">
+  <title>{"June 2025: the Bitcoin reserve and the gold-backed currency, side by side"}</title>
 <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">TWO DIRECTIONS, ONE JUNE · HARD MONEY IN TWO FLAVORS, SIGNED TWO DAYS APART</text>
 <rect x="28" y="52" width="370" height="196" rx="10" fill="var(--surface-2)" stroke="var(--accent)" strokeWidth="1.25"/>
 <text x="44" y="78" fontSize="15" fontWeight="600" fill="var(--foreground)" fontFamily="var(--font-display)">Senate Bill 21 · the Strategic Bitcoin Reserve</text>
@@ -348,6 +353,9 @@ export default function HistoryPage() {
   const faqJsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
+    datePublished: articleJsonLd.datePublished,
+    dateModified: articleJsonLd.dateModified,
+    citation: articleJsonLd.citation,
     mainEntity: faqs.map((f) => ({
       "@type": "Question",
       name: f.q,

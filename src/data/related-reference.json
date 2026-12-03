@@ -5,9 +5,9 @@
     {
       "path": "/texas-strategic-bitcoin-reserve",
       "sources": [
-        { "label": "SB 21 (89R) enrolled text", "source_url": "https://capitol.texas.gov/tlodocs/89R/billtext/html/SB00021F.htm" },
-        { "label": "RFP 908-26-1778WS, Texas SmartBuy ESBD", "source_url": "https://www.txsmartbuy.gov/esbd/908-26-1778WS" },
-        { "label": "Comptroller: advisory committee named (May 28, 2026)", "source_url": "https://comptroller.texas.gov/about/media-center/news/20260528-acting-texas-comptroller-kelly-hancock-names-strategic-bitcoin-reserve-advisory-committee-members-1778774749224" }
+        { "label": "SB 21 (89R) enrolled text", "source_url": "https://capitol.texas.gov/tlodocs/89R/billtext/html/SB00021F.htm", "last_verified": "2026-11-30" },
+        { "label": "RFP 908-26-1778WS, Texas SmartBuy ESBD", "source_url": "https://www.txsmartbuy.gov/esbd/908-26-1778WS", "last_verified": "2026-11-30" },
+        { "label": "Comptroller: advisory committee named (May 28, 2026)", "source_url": "https://comptroller.texas.gov/about/media-center/news/20260528-acting-texas-comptroller-kelly-hancock-names-strategic-bitcoin-reserve-advisory-committee-members-1778774749224", "last_verified": "2026-11-30" }
       ],
       "related": [
         { "href": "/who-holds-the-texas-bitcoin-reserve", "label": "Custody watch" },
@@ -20,9 +20,9 @@
     {
       "path": "/what-texas-law-says-about-bitcoin",
       "sources": [
-        { "label": "Supervisory Memorandum 1037 (PDF)", "source_url": "https://www.dob.texas.gov/sites/default/files/files/Laws-Regulations/New-Actions/sm1037.pdf" },
-        { "label": "Industry Notice 2021-03 (PDF)", "source_url": "https://www.dob.texas.gov/sites/default/files/files/news/Industrynotices/in2021-03.pdf" },
-        { "label": "HB 4474 (87R) bill history", "source_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=87R&Bill=HB4474" }
+        { "label": "Supervisory Memorandum 1037 (PDF)", "source_url": "https://www.dob.texas.gov/sites/default/files/files/Laws-Regulations/New-Actions/sm1037.pdf", "last_verified": "2026-11-30" },
+        { "label": "Industry Notice 2021-03 (PDF)", "source_url": "https://www.dob.texas.gov/sites/default/files/files/news/Industrynotices/in2021-03.pdf", "last_verified": "2026-11-30" },
+        { "label": "HB 4474 (87R) bill history", "source_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=87R&Bill=HB4474", "last_verified": "2026-11-30" }
       ],
       "related": [
         { "href": "/texas-bitcoin-law-timeline", "label": "Law timeline" },
@@ -34,9 +34,9 @@
     {
       "path": "/history-of-bitcoin-in-texas",
       "sources": [
-        { "label": "Comptroller Fiscal Notes: Cryptocurrency in Texas (2022)", "source_url": "https://comptroller.texas.gov/economy/fiscal-notes/archive/2022/aug/crypto-tx.php" },
-        { "label": "Supervisory Memorandum 1037 (PDF)", "source_url": "https://www.dob.texas.gov/sites/default/files/files/Laws-Regulations/New-Actions/sm1037.pdf" },
-        { "label": "SB 21 (89R) bill history", "source_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=SB21" }
+        { "label": "Comptroller Fiscal Notes: Cryptocurrency in Texas (2022)", "source_url": "https://comptroller.texas.gov/economy/fiscal-notes/archive/2022/aug/crypto-tx.php", "last_verified": "2026-11-30" },
+        { "label": "Supervisory Memorandum 1037 (PDF)", "source_url": "https://www.dob.texas.gov/sites/default/files/files/Laws-Regulations/New-Actions/sm1037.pdf", "last_verified": "2026-11-30" },
+        { "label": "SB 21 (89R) bill history", "source_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=SB21", "last_verified": "2026-11-30" }
       ],
       "related": [
         { "href": "/texas-bitcoin-law-timeline", "label": "Law timeline" },
@@ -48,9 +48,9 @@
     {
       "path": "/bitcoin-mining-ercot",
       "sources": [
-        { "label": "ERCOT December 2022 cold-weather operations report (PDF)", "source_url": "https://www.ercot.com/files/docs/2023/03/27/December-2022-Cold-Weather-Operations-Public-Report.pdf" },
-        { "label": "ERCOT 2026 Energy Emergency Alert overview (PDF)", "source_url": "https://www.ercot.com/files/docs/2023/06/20/2026-Energy-Emergency-Alert-Overview.pdf" },
-        { "label": "16 Tex. Admin. Code § 25.509 (offer caps)", "source_url": "https://www.law.cornell.edu/regulations/texas/16-Tex-Admin-Code-SS-25-509" }
+        { "label": "ERCOT December 2022 cold-weather operations report (PDF)", "source_url": "https://www.ercot.com/files/docs/2023/03/27/December-2022-Cold-Weather-Operations-Public-Report.pdf", "last_verified": "2026-11-30" },
+        { "label": "ERCOT 2026 Energy Emergency Alert overview (PDF)", "source_url": "https://www.ercot.com/files/docs/2023/06/20/2026-Energy-Emergency-Alert-Overview.pdf", "last_verified": "2026-11-30" },
+        { "label": "16 Tex. Admin. Code § 25.509 (offer caps)", "source_url": "https://www.law.cornell.edu/regulations/texas/16-Tex-Admin-Code-SS-25-509", "last_verified": "2026-11-30" }
       ],
       "related": [
         { "href": "/bitcoin-mining-map-texas", "label": "Mining map" },
@@ -62,8 +62,8 @@
     {
       "path": "/did-bitcoin-mining-cause-the-2021-blackout",
       "sources": [
-        { "label": "FERC final report on the February 2021 freeze", "source_url": "https://www.ferc.gov/news-events/news/final-report-february-2021-freeze-underscores-winterization-recommendations" },
-        { "label": "ERCOT 2026 Energy Emergency Alert overview (PDF)", "source_url": "https://www.ercot.com/files/docs/2023/06/20/2026-Energy-Emergency-Alert-Overview.pdf" }
+        { "label": "FERC final report on the February 2021 freeze", "source_url": "https://www.ferc.gov/news-events/news/final-report-february-2021-freeze-underscores-winterization-recommendations", "last_verified": "2026-11-30" },
+        { "label": "ERCOT 2026 Energy Emergency Alert overview (PDF)", "source_url": "https://www.ercot.com/files/docs/2023/06/20/2026-Energy-Emergency-Alert-Overview.pdf", "last_verified": "2026-11-30" }
       ],
       "related": [
         { "href": "/bitcoin-mining-ercot#curtailment-explorer", "label": "Curtailment explorer" },
@@ -74,7 +74,7 @@
     {
       "path": "/run-a-bitcoin-node-texas",
       "sources": [
-        { "label": "Bitcoin.org: Running a full node", "source_url": "https://bitcoin.org/en/full-node" }
+        { "label": "Bitcoin.org: Running a full node", "source_url": "https://bitcoin.org/en/full-node", "last_verified": "2026-11-30" }
       ],
       "related": [
         { "href": "/texas-bitcoin-glossary#term-node", "label": "Glossary: node" },
@@ -86,7 +86,7 @@
     {
       "path": "/bitcoin-frontier-stack-texas",
       "sources": [
-        { "label": "Lightning Labs: Taproot Assets on mainnet (2023)", "source_url": "https://lightning.engineering/posts/2023-10-18-taproot-assets-v0.3/" }
+        { "label": "Lightning Labs: Taproot Assets on mainnet (2023)", "source_url": "https://lightning.engineering/posts/2023-10-18-taproot-assets-v0.3/", "last_verified": "2026-11-30" }
       ],
       "related": [
         { "href": "/texas-bitcoin-glossary#term-taproot-assets", "label": "Glossary: Taproot Assets" },
@@ -98,8 +98,8 @@
     {
       "path": "/buy-and-hold-bitcoin-texas",
       "sources": [
-        { "label": "SEC press release 2015-271 (cloud-mining fraud)", "source_url": "https://www.sec.gov/newsroom/press-releases/2015-271" },
-        { "label": "Supervisory Memorandum 1037 (PDF)", "source_url": "https://www.dob.texas.gov/sites/default/files/files/Laws-Regulations/New-Actions/sm1037.pdf" }
+        { "label": "SEC press release 2015-271 (cloud-mining fraud)", "source_url": "https://www.sec.gov/newsroom/press-releases/2015-271", "last_verified": "2026-11-30" },
+        { "label": "Supervisory Memorandum 1037 (PDF)", "source_url": "https://www.dob.texas.gov/sites/default/files/files/Laws-Regulations/New-Actions/sm1037.pdf", "last_verified": "2026-11-30" }
       ],
       "related": [
         { "href": "/texas-bitcoin-glossary#term-self-custody", "label": "Glossary: self-custody" },

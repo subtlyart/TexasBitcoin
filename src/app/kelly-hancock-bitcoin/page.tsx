@@ -77,7 +77,8 @@ function C({ n }: { n: number }) {
 function HancockThreeMovesFigure() {
   return (
     <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
-<svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 260" role="img" aria-label="Kelly Hancock's three moves: the first purchase, the build to $10 million, the committee and RFP">
+<svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 260" role="img">
+  <title>{"Kelly Hancock's three moves: the first purchase, the build to $10 million, the committee and RFP"}</title>
 <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">THREE MOVES IN TWELVE MONTHS · WHAT THE ACTING COMPTROLLER ACTUALLY DID</text>
 <rect x="28" y="52" width="246" height="150" rx="10" fill="var(--surface-2)" stroke="var(--accent)" strokeWidth="1.25"/>
 <text x="44" y="76" fontSize="10.5" fontWeight="600" letterSpacing="2" fill="var(--accent)">01</text>
@@ -114,7 +115,8 @@ function HancockThreeMovesFigure() {
 function HancockHandoffFigure() {
   return (
     <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
-<svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 280" role="img" aria-label="The handoff of August 1, 2026: what transferred in structure and what did not in substance">
+<svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 280" role="img">
+  <title>{"The handoff of August 1, 2026: what transferred in structure and what did not in substance"}</title>
 <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">THE HANDOFF · AUGUST 1, 2026 · STRUCTURE TRANSFERRED, SUBSTANCE STILL IN PROCUREMENT</text>
 <rect x="28" y="52" width="370" height="196" rx="10" fill="var(--surface-2)" stroke="#6f9e6a" strokeWidth="1.25"/>
 <text x="44" y="76" fontSize="11" fontWeight="600" letterSpacing="2" fill="#6f9e6a">TRANSFERRED WITH THE OFFICE</text>
@@ -175,6 +177,9 @@ export default function KellyHancockBitcoinPage() {
   const faqJsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
+    datePublished: articleJsonLd.datePublished,
+    dateModified: articleJsonLd.dateModified,
+    citation: articleJsonLd.citation,
     mainEntity: faqs.map((f) => ({
       "@type": "Question",
       name: f.q,

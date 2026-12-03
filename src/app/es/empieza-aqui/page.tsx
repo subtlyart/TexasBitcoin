@@ -1,3 +1,4 @@
+import { ledger } from "@/lib/reserve-ledger";
 import { jsonLd } from "@/lib/json-ld";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -123,7 +124,7 @@ const faqs = [
   },
   {
     q: "¿De verdad Texas tiene Bitcoin?",
-    a: "Sí. La Ley del Senado 21 (SB 21), aprobada en 2025, creó una Reserva Estratégica de Bitcoin que administra el Contralor, fuera del tesoro general. La financia la Legislatura, no donaciones privadas, y no hay ninguna participación ni ficha para los ciudadanos. Quién la guarda y cómo está explicado a detalle en nuestras páginas sobre la reserva (en inglés).",
+    a: "Las compras comunicadas en 2025 fueron de acciones del fideicomiso IBIT. La Ley del Senado 21 (SB 21), aprobada en 2025, creó una Reserva Estratégica de Bitcoin que administra el Contralor, fuera del tesoro general. La financia la Legislatura, no donaciones privadas, y no hay ninguna participación ni ficha para los ciudadanos. Quién la guarda y cómo está explicado a detalle en nuestras páginas sobre la reserva (en inglés).",
   },
   {
     q: "¿Dónde puedo gastar o encontrar Bitcoin en Texas?",
@@ -162,6 +163,9 @@ export default function EmpiezaAquiPage() {
     {
       "@context": "https://schema.org",
       "@type": "FAQPage",
+      datePublished: "2026-11-29",
+      dateModified: "2026-12-02",
+      citation: [ledger.reporting.source_url],
       inLanguage: "es-US",
       mainEntity: faqs.map((f) => ({
         "@type": "Question",
@@ -354,7 +358,7 @@ export default function EmpiezaAquiPage() {
           directo a la fuente y ninguno te va a pedir nada.
         </p>
         <p className="mt-8 text-xs text-muted-2">
-          Por TexasBitcoin · Actualizado el 30 de noviembre de 2026 · Traducción de{" "}
+          <a href={ledger.reporting.source_url} className={link}>Ley del Senado 21 (texto aprobado, en inglés)</a> · Publicado el 29 de noviembre de 2026 · Actualizado el 2 de diciembre de 2026 · Traducción de{" "}
           <Link href="/start-here" lang="en" className={link}>Start Here</Link>
         </p>
       </section>

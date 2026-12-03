@@ -88,7 +88,8 @@ function CapriglioneStatutesFigure() {
   ];
   return (
     <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
-      <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 250" role="img" aria-label="Ten years of Capriglione statutes on a timeline: the Bullion Depository in 2015, the blockchain work group and UCC definition in 2021, the flared-gas exemption and commingling ban in 2023, HB 1598 filed December 2024, and SB 21 carried in 2025">
+      <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 250" role="img">
+        <title>{"Ten years of Capriglione statutes on a timeline: the Bullion Depository in 2015, the blockchain work group and UCC definition in 2021, the flared-gas exemption and commingling ban in 2023, HB 1598 filed December 2024, and SB 21 carried in 2025"}</title>
         <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">THE STATUTES UNDERNEATH · TEN YEARS OF ONE REPRESENTATIVE&apos;S HARD-MONEY BILLS</text>
         <line x1="60" y1="118" x2="760" y2="118" stroke="var(--border)" strokeWidth="2" />
         {[2015, 2017, 2019, 2021, 2023, 2025].map((yr) => {
@@ -137,7 +138,8 @@ function CapriglioneTwoDesignsFigure() {
   ];
   return (
     <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
-      <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 310" role="img" aria-label="Two reserve designs side by side: Capriglione's HB 1598 against Schwertner's SB 21 on location, hold period, donations, eligibility, money, and fate">
+      <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 310" role="img">
+        <title>{"Two reserve designs side by side: Capriglione's HB 1598 against Schwertner's SB 21 on location, hold period, donations, eligibility, money, and fate"}</title>
         <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">TWO DESIGNS · THE BILL HE FILED AGAINST THE BILL HE CARRIED</text>
         <text x="300" y="66" fontSize="12" fontWeight="600" letterSpacing="1.5" fill="#c98a4e" fontFamily="var(--font-display)">HB 1598 · Dec 12, 2024</text>
         <text x="550" y="66" fontSize="12" fontWeight="600" letterSpacing="1.5" fill="var(--accent)" fontFamily="var(--font-display)">SB 21 · signed June 20, 2025</text>
@@ -186,6 +188,9 @@ export default function GiovanniCapriglioneBitcoinPage() {
   const faqJsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
+    datePublished: articleJsonLd.datePublished,
+    dateModified: articleJsonLd.dateModified,
+    citation: articleJsonLd.citation,
     mainEntity: faqs.map((f) => ({
       "@type": "Question",
       name: f.q,

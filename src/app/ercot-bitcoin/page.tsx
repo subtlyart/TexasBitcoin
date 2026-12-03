@@ -89,7 +89,8 @@ function ErcotMiningFigure() {
   const h = 130;
   return (
     <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
-      <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 300" role="img" aria-label="Bitcoin mining as an ERCOT load by year: about 850 megawatts in 2021, 1,530 registered at the 2022 winter peak, about 2,300 in 2023, 3,600 in 2024, 4,600 in 2025, and 4,100 shed in Winter Storm Fern in January 2026">
+      <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 300" role="img">
+        <title>{"Bitcoin mining as an ERCOT load by year: about 850 megawatts in 2021, 1,530 registered at the 2022 winter peak, about 2,300 in 2023, 3,600 in 2024, 4,600 in 2025, and 4,100 shed in Winter Storm Fern in January 2026"}</title>
         <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">THE LOAD · BITCOIN MINING ON THE ERCOT GRID, MEGAWATTS, BY YEAR</text>
         <line x1={x0 - 10} y1={baseY} x2={x0 + 6 * (bw + gap)} y2={baseY} stroke="var(--border)" strokeWidth="1" />
         {ercotMiningByYear.map((d, i) => {
@@ -129,7 +130,8 @@ function ErcotReserveFigure() {
   ];
   return (
     <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
-      <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 270" role="img" aria-label="The reserve board: all twelve registered controllable load resources are crypto mines; crypto holds 64 percent of emergency reserve service capacity, up from nine resources to 75, inside a fixed 75 million dollar budget; about 60 percent self-deployed before instruction in September 2023; ERCOT's share of Riot's 31.7 million dollar month was about 7 million; the 12 billion dollar ECRS critique did not name the mines; NPRR1337 would exclude price-responsive loads">
+      <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 270" role="img">
+        <title>{"The reserve board: all twelve registered controllable load resources are crypto mines; crypto holds 64 percent of emergency reserve service capacity, up from nine resources to 75, inside a fixed 75 million dollar budget; about 60 percent self-deployed before instruction in September 2023; ERCOT's share of Riot's 31.7 million dollar month was about 7 million; the 12 billion dollar ECRS critique did not name the mines; NPRR1337 would exclude price-responsive loads"}</title>
         <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">THE RESERVE · THE MINES INSIDE ERCOT&apos;S SERVICES, AND WHAT THE MONITOR SAID</text>
         {tiles.map((t, i) => {
           const col = i % 4;
@@ -178,6 +180,9 @@ export default function ErcotBitcoinPage() {
   const faqJsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
+    datePublished: articleJsonLd.datePublished,
+    dateModified: articleJsonLd.dateModified,
+    citation: articleJsonLd.citation,
     mainEntity: faqs.map((f) => ({
       "@type": "Question",
       name: f.q,

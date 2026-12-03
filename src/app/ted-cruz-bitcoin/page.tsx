@@ -82,7 +82,8 @@ function C({ n }: { n: number }) {
 function CruzSkinFigure() {
   return (
     <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
-<svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 330" role="img" aria-label="Ted Cruz and Bitcoin: the legislative record and the disclosed purchases on one strip">
+<svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 330" role="img">
+  <title>{"Ted Cruz and Bitcoin: the legislative record and the disclosed purchases on one strip"}</title>
 <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">SKIN IN THE GAME · THE FLOOR, THE FILINGS, AND THE PURCHASES, 2021 → 2026</text>
 <line x1="66" x2="744" y1="130" y2="130" stroke="var(--muted-2)" strokeWidth="1.5"/>
 <line x1="158.8" x2="158.8" y1="126" y2="134" stroke="var(--muted-2)"/>
@@ -131,7 +132,8 @@ function CruzSkinFigure() {
 function CruzMoneyFigure() {
   return (
     <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
-<svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 290" role="img" aria-label="The money question: positions taken before the 2024 crypto PAC money arrived">
+<svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 290" role="img">
+  <title>{"The money question: positions taken before the 2024 crypto PAC money arrived"}</title>
 <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">THE MONEY QUESTION · WHAT CAME FIRST, THE POSITIONS OR THE MONEY</text>
 <line x1="66" x2="744" y1="122" y2="122" stroke="var(--muted-2)" strokeWidth="1.5"/>
 <line x1="193.6" x2="193.6" y1="118" y2="126" stroke="var(--muted-2)"/>
@@ -197,6 +199,9 @@ export default function TedCruzBitcoinPage() {
   const faqJsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
+    datePublished: articleJsonLd.datePublished,
+    dateModified: articleJsonLd.dateModified,
+    citation: articleJsonLd.citation,
     mainEntity: faqs.map((f) => ({
       "@type": "Question",
       name: f.q,

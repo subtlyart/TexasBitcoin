@@ -83,7 +83,8 @@ function ParkerDefinitionFigure() {
   ];
   return (
     <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
-      <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 330" role="img" aria-label="HB 4474 as a mechanism: virtual currency defined, control as three powers that may be shared, and two consequences - perfection by control and a purchaser who takes free of adverse claims">
+      <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 330" role="img">
+        <title>{"HB 4474 as a mechanism: virtual currency defined, control as three powers that may be shared, and two consequences - perfection by control and a purchaser who takes free of adverse claims"}</title>
         <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">THE DEFINITION · HB 4474 (2021), CHAPTER 12 OF THE BUSINESS &amp; COMMERCE CODE, AS A MECHANISM</text>
         {/* definition box */}
         <rect x="28" y="52" width="754" height="54" rx="10" fill="var(--surface-2)" stroke="var(--accent)" strokeWidth="1.25" />
@@ -153,7 +154,8 @@ function ParkerLedgerFigure() {
   );
   return (
     <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
-      <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 360" role="img" aria-label="The author's ledger: eleven Bitcoin and hard-money bills Parker authored, two enacted, beside four he carried for others, three enacted">
+      <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 360" role="img">
+        <title>{"The author's ledger: eleven Bitcoin and hard-money bills Parker authored, two enacted, beside four he carried for others, three enacted"}</title>
         <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">THE AUTHOR&apos;S LEDGER · WHAT HE WROTE, AND WHAT HE CARRIED</text>
         <rect x="28" y="50" width="440" height="286" rx="10" fill="var(--surface-2)" stroke="var(--border)" strokeWidth="1.25" />
         <text x="44" y="74" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">AUTHORED · 11 BILLS, 2 ENACTED</text>
@@ -202,6 +204,9 @@ export default function TanParkerBitcoinPage() {
   const faqJsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
+    datePublished: articleJsonLd.datePublished,
+    dateModified: articleJsonLd.dateModified,
+    citation: articleJsonLd.citation,
     mainEntity: faqs.map((f) => ({
       "@type": "Question",
       name: f.q,

@@ -30,6 +30,7 @@ export interface Conference {
   start_date: string | null;
   end_date: string | null;
   edition_year: number;
+  edition_record_published: string;
   next_edition_status: "confirmed" | "completed_awaiting_next" | "tba";
   announced_window?: string;
   metro: Metro | null;

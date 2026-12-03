@@ -91,7 +91,8 @@ function BitdeerRockdaleFigure() {
   const y = 150;
   return (
     <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
-      <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 300" role="img" aria-label="Rockdale's two neighbors 2018 to 2026: above the line, Bitmain and Bitdeer - the 2018 promise, the 2019 suspension and the 25-megawatt launch, the 2021 spin-off, CNBC's aloof, 563 megawatts, 200 acres bought; below the line, Whinstone and Riot - the 300-megawatt site, Riot's purchase, the 31.7 million dollar August, the 9.1 billion dollar AI lease">
+      <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 300" role="img">
+        <title>{"Rockdale's two neighbors 2018 to 2026: above the line, Bitmain and Bitdeer - the 2018 promise, the 2019 suspension and the 25-megawatt launch, the 2021 spin-off, CNBC's aloof, 563 megawatts, 200 acres bought; below the line, Whinstone and Riot - the 300-megawatt site, Riot's purchase, the 31.7 million dollar August, the 9.1 billion dollar AI lease"}</title>
         <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">ROCKDALE&apos;S TWO NEIGHBORS · BITMAIN AND BITDEER ABOVE THE LINE, WHINSTONE AND RIOT BELOW · 2018 → 2026</text>
         <line x1={x0} y1={y} x2={x1} y2={y} stroke="var(--muted-2)" strokeWidth="1.5" />
         {[2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026].map((yr) => (
@@ -141,7 +142,8 @@ function BitdeerNumbersFigure() {
   const scale = 105 / 650; // px per $M
   return (
     <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
-      <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 312" role="img" aria-label="Bitdeer's numbers by year: revenue of 395 million in 2021, 333 million in 2022, 369 million in 2023, 350 million in 2024, 620 million in 2025, and 418 million in the first half of 2026; net income of plus 83 million, minus 60, minus 57, minus 599, plus 66, and minus 252 million; self-mining hashrate 8.7 exahash at the start of 2025, 55.2 at the end, 73 in June 2026">
+      <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 312" role="img">
+        <title>{"Bitdeer's numbers by year: revenue of 395 million in 2021, 333 million in 2022, 369 million in 2023, 350 million in 2024, 620 million in 2025, and 418 million in the first half of 2026; net income of plus 83 million, minus 60, minus 57, minus 599, plus 66, and minus 252 million; self-mining hashrate 8.7 exahash at the start of 2025, 55.2 at the end, 73 in June 2026"}</title>
         <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">THE NUMBERS · REVENUE ABOVE, NET INCOME BELOW, $ MILLIONS, WITH SELF-MINING HASHRATE · 2021 → MID-2026</text>
         <line x1={x0 - 14} y1={zeroY} x2={x0 + 6 * (bw + gap)} y2={zeroY} stroke="var(--muted-2)" strokeWidth="1.25" />
         <text x={x0 - 18} y={zeroY + 4} fontSize="9" textAnchor="end" fill="var(--muted-2)">$0</text>
@@ -193,6 +195,9 @@ export default function BitdeerBitcoinPage() {
   const faqJsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
+    datePublished: articleJsonLd.datePublished,
+    dateModified: articleJsonLd.dateModified,
+    citation: articleJsonLd.citation,
     mainEntity: faqs.map((f) => ({
       "@type": "Question",
       name: f.q,

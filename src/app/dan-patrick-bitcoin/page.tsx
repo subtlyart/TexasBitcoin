@@ -77,7 +77,8 @@ function C({ n }: { n: number }) {
 function PatrickTwoSidesFigure() {
   return (
     <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
-<svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 290" role="img" aria-label="Dan Patrick and Bitcoin: the brake on the load beside the priority on the asset">
+<svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 290" role="img">
+  <title>{"Dan Patrick and Bitcoin: the brake on the load beside the priority on the asset"}</title>
 <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">THE ASSET, NOT THE MEGAWATTS · ONE RECORD, TWO SIDES</text>
 <rect x="28" y="52" width="370" height="200" rx="10" fill="var(--surface-2)" stroke="#c98a4e" strokeWidth="1.25"/>
 <text x="44" y="76" fontSize="11" fontWeight="600" letterSpacing="2" fill="#c98a4e">THE BRAKE · THE LOAD</text>
@@ -113,7 +114,8 @@ function PatrickTwoSidesFigure() {
 function PatrickSettlementFigure() {
   return (
     <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
-<svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 270" role="img" aria-label="Service or subsidy: the industry's case against SB 1751, the ratepayer case for it, and how Texas split the difference">
+<svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 270" role="img">
+  <title>{"Service or subsidy: the industry's case against SB 1751, the ratepayer case for it, and how Texas split the difference"}</title>
 <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">SERVICE OR SUBSIDY · THE INDUSTRY’S CASE, THE RATEPAYER’S CASE, AND THE SETTLEMENT</text>
 <rect x="28" y="52" width="370" height="140" rx="10" fill="var(--surface-2)" stroke="var(--accent)" strokeWidth="1.25"/>
 <text x="44" y="76" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">THE INDUSTRY’S CASE</text>
@@ -164,6 +166,9 @@ export default function DanPatrickBitcoinPage() {
   const faqJsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
+    datePublished: articleJsonLd.datePublished,
+    dateModified: articleJsonLd.dateModified,
+    citation: articleJsonLd.citation,
     mainEntity: faqs.map((f) => ({
       "@type": "Question",
       name: f.q,

@@ -209,8 +209,8 @@ function SeizedBitcoinScale() {
         viewBox="0 0 680 250"
         className="h-auto w-full min-w-[560px]"
         role="img"
-        aria-label="Bar chart of reported fiat value for the November 2020 Silk Road seizure: over $1 billion on November 4, 2020, and about $6.5 billion in early 2025 reporting. The complaint does not state a coin count. The March 6, 2025 order does not name this lot."
       >
+        <title>{"Bar chart of reported fiat value for the November 2020 Silk Road seizure: over $1 billion on November 4, 2020, and about $6.5 billion in early 2025 reporting. The complaint does not state a coin count. The March 6, 2025 order does not name this lot."}</title>
         <text x="0" y="22" fill="var(--accent)" fontSize="13" fontWeight="600" letterSpacing="2">
           THE 2020 SILK ROAD SEIZURE
         </text>
@@ -273,6 +273,9 @@ export default function RossUlbrichtPage() {
   const faqJsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
+    datePublished: articleJsonLd.datePublished,
+    dateModified: articleJsonLd.dateModified,
+    citation: articleJsonLd.citation,
     mainEntity: faqs.map((f) => ({
       "@type": "Question",
       name: f.q,

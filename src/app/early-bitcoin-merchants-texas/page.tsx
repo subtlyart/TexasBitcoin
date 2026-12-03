@@ -86,7 +86,8 @@ function GrassrootsStripFigure() {
   const axisY = 150;
   return (
     <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
-<svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 280" role="img" aria-label="Texas's grassroots Bitcoin economy from June 2013 to March 2015: one bookstore, a meetup, eleven merchants and the first US ATM, the first Texas Bitcoin Conference, a taco truck's one sale a week, Houston's 15 to 17 merchants, the SXSW pedicab and the Houston embassy">
+<svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 280" role="img">
+  <title>{"Texas's grassroots Bitcoin economy from June 2013 to March 2015: one bookstore, a meetup, eleven merchants and the first US ATM, the first Texas Bitcoin Conference, a taco truck's one sale a week, Houston's 15 to 17 merchants, the SXSW pedicab and the Houston embassy"}</title>
 <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">THE GRASSROOTS ERA · JUNE 2013 TO MARCH 2015</text>
 <line x1="40" y1={axisY} x2="770" y2={axisY} stroke="var(--border)" strokeWidth="1.5"/>
 {nodes.map((n) => {
@@ -125,7 +126,8 @@ function GrassrootsLedgerFigure() {
   ];
   return (
     <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
-<svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 260" role="img" aria-label="The grassroots ledger in five counted tiles: two customers, 189 meetup members, eleven merchants, about one Bitcoin sale a week, one video">
+<svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 260" role="img">
+  <title>{"The grassroots ledger in five counted tiles: two customers, 189 meetup members, eleven merchants, about one Bitcoin sale a week, one video"}</title>
 <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">THE GRASSROOTS LEDGER · WHAT THE RECORD ACTUALLY COUNTS</text>
 {tiles.map((t, i) => {
   const w = 142.8;
@@ -172,6 +174,9 @@ export default function EarlyBitcoinMerchantsTexasPage() {
   const faqJsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
+    datePublished: articleJsonLd.datePublished,
+    dateModified: articleJsonLd.dateModified,
+    citation: articleJsonLd.citation,
     mainEntity: faqs.map((f) => ({
       "@type": "Question",
       name: f.q,

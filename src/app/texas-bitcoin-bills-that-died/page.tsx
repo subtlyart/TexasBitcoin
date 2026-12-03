@@ -77,7 +77,8 @@ function C({ n }: { n: number }) {
 function DeadPipelineFigure() {
   return (
     <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
-<svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 380" role="img" aria-label="Where the six dead bills of the 89th Legislature stopped, on the path from filing to the governor">
+<svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 380" role="img">
+  <title>{"Where the six dead bills of the 89th Legislature stopped, on the path from filing to the governor"}</title>
 <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">WHERE THEY DIED · SIX BILLS ON THE ROAD TO THE GOVERNOR, 89TH LEGISLATURE</text>
 <line x1="190.0" x2="190.0" y1="52" y2="322" stroke="var(--border)"/>
 <text x="190.0" y="62" fontSize="9" textAnchor="middle" fill="var(--muted-2)">Filed</text>
@@ -155,7 +156,8 @@ function DeadPipelineFigure() {
 function DeadHjr175Figure() {
   return (
     <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
-<svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 250" role="img" aria-label="HJR 175: the two-thirds path to the ballot, and where it stopped">
+<svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 250" role="img">
+  <title>{"HJR 175: the two-thirds path to the ballot, and where it stopped"}</title>
 <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">HJR 175 · THE RIGHT TO TRANSACT, FIVE VOTES FROM THE BALLOT</text>
 <line x1="90.0" x2="300.0" y1="110" y2="110" stroke="#6f9e6a" strokeWidth="2" strokeDasharray=""/>
 <circle cx="90.0" cy="110" r="7" fill="#6f9e6a" stroke="#6f9e6a" strokeWidth="2"/>
@@ -190,7 +192,8 @@ function DeadHjr175Figure() {
 function DeadKioskFigure() {
   return (
     <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
-<svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 290" role="img" aria-label="The kiosk bills: two one-chamber majorities that crossed and both died">
+<svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 290" role="img">
+  <title>{"The kiosk bills: two one-chamber majorities that crossed and both died"}</title>
 <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">TWO MAJORITIES, ZERO LAWS · THE KIOSK BILLS CROSSED IN THE MIDDLE</text>
 <rect x="28" y="56" width="330" height="170" rx="10" fill="var(--surface-2)" stroke="var(--border)"/>
 <rect x="452" y="56" width="330" height="170" rx="10" fill="var(--surface-2)" stroke="var(--border)"/>
@@ -218,7 +221,8 @@ function DeadKioskFigure() {
 function DeadReserveDesignsFigure() {
   return (
     <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
-<svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 320" role="img" aria-label="Four reserve designs of the 89th: the three that died beside the one enacted">
+<svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 320" role="img">
+  <title>{"Four reserve designs of the 89th: the three that died beside the one enacted"}</title>
 <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">FOUR RESERVE DESIGNS · THE THREE THAT DIED, BESIDE THE ONE THAT PASSED</text>
 <rect x="28" y="52" width="183" height="226" rx="10" fill="var(--surface-2)" stroke="var(--muted-2)" strokeWidth="1"/>
 <text x="42" y="78" fontSize="15" fontWeight="600" fill="var(--foreground)" fontFamily="var(--font-display)">SB 778</text>
@@ -276,7 +280,8 @@ function DeadReserveDesignsFigure() {
 function DeadCutsFigure() {
   return (
     <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
-<svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 196" role="img" aria-label="SB 21 as filed versus as enacted: what the Legislature cut">
+<svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 196" role="img">
+  <title>{"SB 21 as filed versus as enacted: what the Legislature cut"}</title>
 <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">WHAT WAS CUT FROM SB 21 ITSELF · AS FILED, AS ENACTED</text>
 <text x="250" y="60" fontSize="10.5" fontWeight="600" letterSpacing="1.5" fill="var(--muted-2)">AS FILED</text>
 <text x="540" y="60" fontSize="10.5" fontWeight="600" letterSpacing="1.5" fill="var(--accent)">AS ENACTED</text>
@@ -319,6 +324,9 @@ export default function DeadBillsPage() {
   const faqJsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
+    datePublished: articleJsonLd.datePublished,
+    dateModified: articleJsonLd.dateModified,
+    citation: articleJsonLd.citation,
     mainEntity: faqs.map((f) => ({
       "@type": "Question",
       name: f.q,

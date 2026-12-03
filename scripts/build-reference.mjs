@@ -21,6 +21,7 @@ const pages = new Map();
 const descriptions = new Map();
 const records = new Map();
 const entries = [];
+const glossaryTerms = [];
 const inbound = new Set();
 const links = [];
 const anchors = new Map();
@@ -48,6 +49,8 @@ const referencePublished = new Map(Object.entries({
   "/texas-bitcoin-resources": "2026-07-27T18:18:56-05:00",
   "/bitcoin-mining-calculator-texas": "2026-10-31T15:41:37-05:00",
 }));
+const texasToday = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Chicago", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+const ledger = JSON.parse(await read("src/data/reserve-ledger.json"));
 const eventData = JSON.parse(await read("src/data/events.json"));
 for (const city of cities) {
   for (const suffix of ["", "/flyer"]) referencePublished.set("/events/" + city.slug + suffix, city.published);
@@ -78,8 +81,48 @@ for (const [file, location] of artifacts) {
   const description = doc.querySelector("#short-answer")?.text || doc.querySelector('meta[name="description"]')?.getAttribute("content");
   if (description) descriptions.set(path, description.replace(/\s+/g, " ").trim());
   anchors.set(path, new Set(doc.querySelectorAll("[id]").map((el) => el.id)));
-  const schemas = doc.querySelectorAll('script[type="application/ld+json"]').map(script => JSON.parse(script.innerHTML));
-  if (doc.querySelector('meta[name="robots"]')?.getAttribute("content")?.includes("noindex")) continue;
+  const schemas = doc.querySelectorAll('script[type="application/ld+json"]').map(script => {
+    try {
+      const root = JSON.parse(script.innerHTML);
+      for (const graph of [].concat(root)) {
+        if (graph["@context"] !== "https://schema.org") throw new Error("missing schema.org context");
+        for (const node of graph["@graph"] ?? [graph]) {
+          if (typeof node["@type"] !== "string" || !node["@type"]) throw new Error("missing node type");
+          if (["BreadcrumbList", "ItemList"].includes(node["@type"]) &&
+              !(Array.isArray(node.itemListElement) && node.itemListElement.every((item, i) =>
+                item["@type"] === "ListItem" && item.position === i + 1 && (item.name || item.item?.name)))) throw new Error("invalid list entries");
+        }
+      }
+      return root;
+    } catch (cause) {
+      throw new Error("Invalid JSON-LD on " + path, { cause });
+    }
+  });
+  for (const svg of doc.querySelectorAll("svg")) {
+    const box = (svg.getAttribute("viewBox") ?? "").trim().split(/[ ,]+/).map(Number);
+    if (box.length !== 4 || !box.every(Number.isFinite) || box[2] <= 0 || box[3] <= 0) errors.push(path + " invalid SVG viewBox");
+    if (svg.getAttribute("role") === "img" && !svg.querySelector("title")?.text.trim()) errors.push(path + " unnamed graphic");
+  }
+  for (const img of doc.querySelectorAll("img")) if (!img.hasAttribute("alt")) errors.push(path + " image missing alt");
+  for (const a of doc.querySelectorAll("a[href]")) {
+    const u = new URL(a.getAttribute("href"), origin + path);
+    if (u.origin === origin) {
+      links.push([path, u.pathname, decodeURIComponent(u.hash.slice(1))]);
+      if (u.pathname !== path) inbound.add(u.pathname);
+    }
+    else if (official(u)) record(u.href, a.text.trim(), path);
+  }
+  if (doc.querySelector('meta[name="robots"]')?.getAttribute("content")?.includes("noindex")) {
+    if (path !== "/the-seam" && !/^\/texas-bitcoin-case-tracker\/[^/]+$/.test(path)) errors.push("Unexpected noindex directive: " + path);
+    if (listed.has(path) || searchable.has(path)) errors.push(path + " indexed despite noindex");
+    continue;
+  }
+  if (["/texas-strategic-bitcoin-reserve", "/texas-bitcoin-law-timeline", "/texas-comptroller-bitcoin", "/buy-and-hold-bitcoin-texas", "/invest-in-texas-bitcoin"].includes(path)) {
+    const panel = doc.querySelector('aside[aria-label="Reserve status"]');
+    if (!panel || !panel.querySelectorAll("a").some(a => a.getAttribute("href") === ledger.funds.source_url) ||
+        !panel.text.includes(ledger.stages.find(s => s.id === "rfp").summary) ||
+        !panel.text.includes("Report " + ledger.reporting.status)) errors.push(path + " divergent reserve status");
+  }
   if (flagshipPages.has(path)) {
     const bar = doc.querySelector('nav[aria-label="Stack layer"]');
     const destinations = new Set(bar?.querySelectorAll("a").map((link) => link.getAttribute("href")));
@@ -87,11 +130,19 @@ for (const [file, location] of artifacts) {
       if (!destinations.has(href)) errors.push(path + " tracker bar missing " + href);
     }
   }
-  for (const event of eventData.conferences.filter(e => e.next_edition_status === "completed_awaiting_next")) {
+  for (const event of eventData.conferences) {
     const city = cities.find(c => c.metro === event.metro && event.metro);
     if (path !== "/events" && (!city || path !== "/events/" + city.slug)) continue;
+    const row = doc.querySelectorAll("li").find(li => li.querySelectorAll("a").some(a => a.getAttribute("href") === event.url && a.text.includes(event.name)));
+    if (!row) { errors.push(path + " missing conference: " + event.name); continue; }
     const label = `${event.edition_year} Edition Held — Check Organizer for ${event.edition_year + 1} Dates`;
-    if (!doc.text.includes(label)) errors.push(path + " missing completed edition label for " + event.name);
+    const record = row.querySelector('script[type="application/ld+json"]');
+    if (Boolean(event.start_date && event.end_date) !== Boolean(record)) errors.push(path + " missing or undated Event: " + event.name);
+    if (record) {
+      const data = JSON.parse(record.innerHTML);
+      if (data["@type"] !== "Event" || data.name !== event.name || data.startDate !== event.start_date || data.endDate !== event.end_date || data.url !== event.url) errors.push(path + " conference schema drift: " + event.name);
+    }
+    if ((event.end_date && event.end_date < texasToday || event.next_edition_status === "completed_awaiting_next") && !row.text.includes(label)) errors.push(path + " missing completed edition label for " + event.name);
   }
   if (path === "/events") {
     for (const city of cities) {
@@ -103,14 +154,6 @@ for (const [file, location] of artifacts) {
   }
   if (!searchable.has(path)) errors.push("Missing from command palette: " + path);
   if (!listed.has(path)) errors.push("Missing from sitemap: " + path);
-  for (const a of doc.querySelectorAll("a[href]")) {
-    const u = new URL(a.getAttribute("href"), origin + path);
-    if (u.origin === origin) {
-      links.push([path, u.pathname, decodeURIComponent(u.hash.slice(1))]);
-      if (u.pathname !== path) inbound.add(u.pathname);
-    }
-    else if (official(u)) record(u.href, a.text.trim(), path);
-  }
   if (referencePublished.has(path)) addEntry(path, title, referencePublished.get(path), lastModified(path));
   const visible = parse(doc.toString());
   for (const el of visible.querySelectorAll("script, style, template, .gloss-pop, [hidden]")) el.remove();
@@ -121,35 +164,57 @@ for (const [file, location] of artifacts) {
     if (typeof value !== "string" || !value || !copy.includes(normalize(value))) errors.push(path + " invisible " + field + ": " + value);
   };
   if (flagshipPages.has(path) && path !== "/zcash-privacy-coins-texas" && !doc.querySelector("#short-answer")) errors.push(path + " missing answer capsule");
+  if (visible.querySelectorAll("h2").some(h => /^(frequently asked questions|preguntas frecuentes)$/i.test(h.text.trim())) &&
+      !schemas.flatMap(s => s["@graph"] ?? s).some(s => s["@type"] === "FAQPage")) errors.push(path + " missing FAQ schema");
+  if (path === "/texas-bitcoin-glossary" && !schemas.some(s => s["@type"] === "DefinedTermSet")) errors.push(path + " missing glossary schema");
   for (const root of schemas) {
     for (const obj of root["@graph"] ?? (Array.isArray(root) ? root : [root])) {
+      if (typeof obj["@type"] !== "string" || !obj["@type"]) errors.push(path + " schema node missing type");
       for (const ref of [].concat(obj.citation || [])) record(ref.url || ref, ref.name, path);
       const article = ["Article", "NewsArticle", "BlogPosting", "Report", "TechArticle"].includes(obj["@type"]);
       for (const field of ["name", "headline", "description"]) {
         if (obj[field]) checkText(field, obj[field]);
       }
-      if (article) {
-        if (!obj.headline) errors.push(path + " missing article headline");
+      const kind = obj["@type"];
+      if (kind === "Event" && (obj.location?.["@type"] !== "Place" || obj.subjectOf?.["@type"] !== "CreativeWork")) errors.push(path + " invalid event record");
+      if (article || ["FAQPage", "DefinedTermSet", "Event"].includes(kind)) {
+        const work = kind === "Event" ? obj.subjectOf : obj;
+        if (!work || !Array.isArray(work.citation) || !work.citation.length) errors.push(path + " missing " + kind + " citations");
+        for (const ref of work?.citation ?? []) {
+          if (ref.name) checkText("citation label", ref.name);
+          const url = ref.url || ref;
+          if (!URL.canParse(url) || !["https:", "http:"].includes(new URL(url).protocol) || !visibleLinks.has(new URL(url).href)) errors.push(path + " invalid or invisible citation: " + url);
+        }
+        if (Date.parse(work?.dateModified) < Date.parse(work?.datePublished)) errors.push(path + " update precedes publication");
         for (const field of ["datePublished", "dateModified"]) {
-          const date = new Date(obj[field]);
-          const formats = ["long", "short"].map(month => date.toLocaleDateString("en-US", {
+          const value = work?.[field];
+          const date = new Date(value);
+          if (!/^\d{4}-\d{2}-\d{2}/.test(value) || !Number.isFinite(date.getTime()) || date.toISOString().slice(0, 10) !== value.slice(0, 10)) {
+            errors.push(path + " invalid " + field);
+            continue;
+          }
+          const formats = ["long", "short"].map(month => date.toLocaleDateString(path.startsWith("/es/") ? "es" : "en-US", {
             month, day: "numeric", year: "numeric", timeZone: "UTC",
           }));
-          if (!Number.isFinite(date.getTime()) || ![obj[field], ...formats].some(label => copy.includes(label))) {
-            errors.push(path + " missing visible " + field + ": " + obj[field]);
-          }
+          if (![value, ...formats].some(label => copy.includes(label))) errors.push(path + " missing visible " + field + ": " + value);
         }
-        if (!Array.isArray(obj.citation) || !obj.citation.length) errors.push(path + " missing citations");
-        for (const ref of obj.citation ?? []) {
-          if (!visibleLinks.has(ref.url || ref)) errors.push(path + " invisible citation URL: " + (ref.url || ref));
-          if (ref.name) checkText("citation label", ref.name);
-        }
+      }
+      if (kind === "FAQPage" && !(Array.isArray(obj.mainEntity) && obj.mainEntity.length && obj.mainEntity.every(q => q["@type"] === "Question" && q.acceptedAnswer?.["@type"] === "Answer"))) errors.push(path + " malformed FAQ");
+      if (kind === "DefinedTermSet" && !(Array.isArray(obj.hasDefinedTerm) && obj.hasDefinedTerm.length && obj.hasDefinedTerm.every(t => t["@type"] === "DefinedTerm"))) errors.push(path + " malformed term set");
+      if (article) {
+        if (!obj.headline) errors.push(path + " missing article headline");
       }
       if (obj["@type"] === "FAQPage") for (const q of obj.mainEntity) {
         checkText("question", q.name);
         checkText("answer", q.acceptedAnswer.text);
+        if (!copy.replace(/\s/g, "").includes(normalize(q.name + q.acceptedAnswer.text).replace(/\s/g, ""))) {
+          errors.push(path + " FAQ answer is not paired with its visible question: " + q.name);
+        }
       }
       if (obj["@type"] === "DefinedTermSet") for (const term of obj.hasDefinedTerm) {
+        const url = new URL(term.url);
+        if (url.origin !== origin || url.pathname !== path || !anchors.get(path).has(url.hash.slice(1))) errors.push(path + " glossary anchor: " + term.name);
+        glossaryTerms.push({ url: url.href, name: term.name });
         checkText("term", term.name);
         checkText("definition", term.description);
         if ([].concat(term.sameAs ?? []).some(url => !visibleLinks.has(new URL(url).href))) errors.push(path + " missing glossary reference: " + term.name);
@@ -162,7 +227,7 @@ for (const [file, location] of artifacts) {
       if (obj["@type"] === "Event") {
         for (const value of [obj.name, obj.startDate, obj.endDate, obj.location.name]) checkText("event", value);
         if (!visibleLinks.has(obj.url)) errors.push(path + " invisible organizer URL");
-        if (obj.endDate < new Date().toISOString().slice(0, 10) && obj.eventStatus?.endsWith("EventScheduled")) errors.push(path + " expired scheduled event");
+        if (obj.endDate < texasToday && obj.eventStatus?.endsWith("EventScheduled")) errors.push(path + " expired scheduled event");
       }
       if (article && descriptions.has(path) && doc.querySelector("#short-answer")) {
         const capsule = doc.querySelector("#short-answer").text.trim();
@@ -183,6 +248,8 @@ for (const [file, location] of artifacts) {
 for (const path of [...listed].filter((p) => p.startsWith("/events/") || ["/es/empieza-aqui", "/buy-and-hold-bitcoin-texas", "/texas-comptroller-bitcoin", "/sources"].includes(p))) {
   if (!inbound.has(path)) errors.push("Missing internal navigation to " + path);
 }
+if (sitemapRows.size !== sitemap.querySelectorAll("url").length) errors.push("Duplicate sitemap entry");
+if (searchable.size !== index.length) errors.push("Duplicate command-menu destination");
 if (!searchable.has("/sources") || !listed.has("/sources")) errors.push("Sources must appear in search and sitemap");
 for (const [from, to, hash] of links) {
   // The submission form reads this fragment to preselect a city.
@@ -205,7 +272,20 @@ for (const path of listed) {
   if (!utility && !path.startsWith("/texas-bitcoin-case-tracker/") && !feedPaths.has(path)) errors.push("Missing dated feed entry: " + path);
   if (!searchable.has(path) || (!pages.has(path) && path !== "/sources")) errors.push("Sitemap route missing from search or build: " + path);
 }
-for (const path of searchable) if (!listed.has(path)) errors.push("Search route missing from sitemap: " + path);
+for (const href of searchable) {
+  const { pathname, hash } = new URL(href, origin);
+  if (!listed.has(pathname) || (hash && !anchors.get(pathname)?.has(decodeURIComponent(hash.slice(1))))) errors.push("Invalid search destination: " + href);
+}
+for (const id of anchors.get("/texas-bitcoin-glossary") ?? []) {
+  if (id.startsWith("term-") && !searchable.has("/texas-bitcoin-glossary#" + id)) errors.push("Missing glossary search entry: " + id);
+}
+for (const file of await readdir("src/app", { recursive: true })) {
+  if (!/(^|\/)page\.tsx$/.test(file) || file.includes("[")) continue;
+  const route = "/" + file.replace(/(^|\/)page\.tsx$/, "");
+  if (!pages.has(route)) errors.push("Page missing static output: " + route);
+}
+const robots = await read(artifacts.get("robots.txt.body"));
+if (!/^Allow: \/$/mi.test(robots) || !robots.includes("Sitemap: " + origin + "/sitemap.xml")) errors.push("robots.txt missing crawl or sitemap directive");
 for (const path of referencePublished.keys()) if (!entries.some((entry) => entry.path === path)) errors.push("Missing reference feed entry: " + path);
 if (errors.length) throw new Error([...new Set(errors)].join("\n"));
 entries.sort((a,b) => b.updated.localeCompare(a.updated) || a.path.localeCompare(b.path));
@@ -215,7 +295,8 @@ await writeFile("public/feed.xml", `<?xml version="1.0" encoding="utf-8"?>
 ${entries.map((e) => `<entry><id>${origin}${e.path}</id><title>${escape(e.title)}</title><link href="${origin}${e.path}"/><published>${e.published}</published><updated>${e.updated}</updated><summary>${escape(e.title)}</summary></entry>`).join("\n")}</feed>`);
 // Sitemaps expose lastmod; RSS uses pubDate and the Atom extension for updates.
 await writeFile(artifacts.get("sitemap.xml.body"), sitemap.toString());
-const rssItems = entries.map((e) => `<item><title>${escape(e.title)}</title><link>${origin}${e.path}</link><guid>${origin}${e.path}</guid><pubDate>${new Date(e.published).toUTCString()}</pubDate><atom:updated>${e.updated}</atom:updated></item>`);
+const glossaryFeedIndex = "<ul>" + glossaryTerms.map(t => `<li><a href="${escape(t.url)}">${escape(t.name)}</a></li>`).join("") + "</ul>";
+const rssItems = entries.map((e) => `<item><title>${escape(e.title)}</title><link>${origin}${e.path}</link><guid>${origin}${e.path}</guid>${e.path === "/texas-bitcoin-glossary" ? "<description>" + escape(glossaryFeedIndex) + "</description>" : ""}<pubDate>${new Date(e.published).toUTCString()}</pubDate><atom:updated>${e.updated}</atom:updated></item>`);
 // Utility pages and case records lack verified site publication dates. RSS
 // permits undated items, so do not turn a DOJ announcement into a pubDate.
 for (const path of listed) {
@@ -253,9 +334,43 @@ await writeFile("public/llms.txt", [
   ...(/^[a-f0-9]{40}$/.test(revision ?? "") ? [`<!-- Revision: ${revision} -->`] : []),
   "", "## Canonical pages", "", ...directory, "",
 ].join("\n"));
+// Read the generated artifacts back before the deployment adapter collects them.
+const directoryPaths = new Set();
+for (const line of (await read("public/llms.txt")).split("\n").filter(line => line.startsWith("- ["))) {
+  const match = line.match(/^- \[.*\]\((https:\/\/texasbitcoin\.com\/[^)]*)\): .+$/);
+  if (!match || directoryPaths.has(match[1])) throw new Error("Invalid or duplicate llms.txt entry: " + line);
+  directoryPaths.add(match[1]);
+}
+const rssDates = new Map();
+for (const item of parse(await read("public/rss.xml")).querySelectorAll("item")) {
+  const url = item.querySelector("guid")?.text;
+  const updated = item.childNodes.find(node => node.rawTagName === "atom:updated")?.text;
+  if (!url || rssDates.has(url) || !Number.isFinite(Date.parse(updated))) throw new Error("Invalid RSS entry: " + url);
+  rssDates.set(url, updated);
+}
+if (rssDates.size !== listed.size || directoryPaths.size !== listed.size) throw new Error("Discovery route counts differ");
+for (const path of listed) {
+  const url = origin + path;
+  if (!directoryPaths.has(url) || !rssDates.has(url) || Date.parse(rssDates.get(url)) !== Date.parse(lastModified(path))) throw new Error("Discovery mismatch: " + path);
+}
+const sourcesDoc = parse(await read("public/sources.html"));
+anchors.set("/sources", new Set(sourcesDoc.querySelectorAll("[id]").map(el => el.id)));
+for (const a of sourcesDoc.querySelectorAll("a[href]")) {
+  const u = new URL(a.getAttribute("href"), origin + "/sources");
+  if (u.origin === origin && ((!pages.has(u.pathname) && u.pathname !== "/sources" && u.pathname !== "/feed.xml") ||
+    (u.hash && !anchors.get(u.pathname)?.has(decodeURIComponent(u.hash.slice(1)))))) throw new Error("Broken source index link: " + u.href);
+}
+for (const [from, to, hash] of links) {
+  if (to === "/sources" && hash && !anchors.get(to).has(hash)) throw new Error(from + " missing source index anchor: " + hash);
+}
+// Palette entries, including fragment links, inherit their canonical page's revision.
+await writeFile(artifacts.get("search-index.json.body"), JSON.stringify(index.map(item => ({
+  ...item, lastmod: lastModified(new URL(item.href, origin).pathname),
+}))));
 // Vercel snapshots public assets before postbuild. Publish generated outputs
 // alongside the other static files in its Build Output API directory.
 if (await access(".next/output/config.json").then(() => true, () => false)) {
+  await copyFile(artifacts.get("search-index.json.body"), ".next/output/static/search-index.json");
   await copyFile(artifacts.get("sitemap.xml.body"), ".next/output/static/sitemap.xml");
   for (const name of ["feed.xml", "rss.xml", "sources.html", "llms.txt"]) {
     await copyFile("public/" + name, ".next/output/static/" + name);

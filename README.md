@@ -118,11 +118,11 @@ coverage and describe the wider scope in the listing.
    the preferred schedule is unclear, record the lead in the PR so it can be
    restored when the organizer confirms it. A reachable page alone does not
    establish that a series is still running.
-3. For conferences, use `confirmed` for organizer-confirmed dates, `window`
-   for an announced period without exact dates, and `past` after the edition
-   ends. Check dates, venue, and scope before changing status. Advance the
-   directory-wide `last_verified` after a full review.
-4. Run `npm run validate`, `npm run lint`, and `npm run build`. Review
+3. Use `confirmed` for exact organizer-confirmed dates, `tba` for an unconfirmed edition
+   (optionally include `announced_window`), and `completed_awaiting_next` after the end date.
+   Record when this directory first published the edition record in `edition_record_published`.
+   Keep the organizer verification date separate. Static output changes on the next build.
+4. Run `npm run verify`. Review
    `/events`, affected city hubs and flyers, and the regional counts on
    `/start-here`. Run `npm run check-links` and manually review any organizer
    pages that return a bot wall or timeout.
@@ -140,7 +140,7 @@ eslint can load; typescript-eslint does not support 7.0.
 npm ci
 npm run dev      # http://localhost:3000
 npm run build    # production build
-npm run lint
+npm run verify   # same gate as CI: lint, types, validated data, build and generated output
 ```
 
 ## Adding a page

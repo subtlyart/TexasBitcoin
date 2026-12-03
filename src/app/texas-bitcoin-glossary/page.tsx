@@ -37,6 +37,9 @@ export default function GlossaryPage() {
   const definedTermSetJsonLd = {
     "@context": "https://schema.org",
     "@type": "DefinedTermSet",
+    datePublished: "2026-10-14",
+    dateModified: "2026-12-02",
+    citation: ["https://www.ercot.com"],
     "@id": `${pageUrl}#glossary`,
     name: "Texas Bitcoin Glossary",
     url: pageUrl,
@@ -49,6 +52,7 @@ export default function GlossaryPage() {
     hasDefinedTerm: terms.map((t) => ({
       "@type": "DefinedTerm",
       name: t.term,
+      url: `${pageUrl}#${termSlug(t.term)}`,
       description: t.definition,
       inDefinedTermSet: `${pageUrl}#glossary`,
       // Canonical external identity, where the term maps to one unambiguously.
@@ -179,7 +183,7 @@ export default function GlossaryPage() {
           collects the free tools. All plain, all free.
         </p>
         <p className="mt-8 text-xs text-muted-2">
-          By TexasBitcoin · Updated October 14, 2026
+          By TexasBitcoin · Published October 14, 2026 · Updated {GLOSSARY_LAST_UPDATED}
         </p>
       </section>
     </>

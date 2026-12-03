@@ -79,8 +79,8 @@ function EckhardtTensionFigure() {
         className="h-auto w-full min-w-[640px]"
         viewBox="0 0 810 280"
         role="img"
-        aria-label="Two sourced acts: Eckhardt's March 6, 2025 yea on CSSB 21, and her February 14, 2026 Star-Telegram answer on state crypto investment"
       >
+        <title>{"Two sourced acts: Eckhardt's March 6, 2025 yea on CSSB 21, and her February 14, 2026 Star-Telegram answer on state crypto investment"}</title>
         <text
           x="28"
           y="30"
@@ -191,8 +191,8 @@ function EckhardtReturnsFigure() {
         className="h-auto w-full min-w-[640px]"
         viewBox="0 0 810 250"
         role="img"
-        aria-label="November 3, 2026 Secretary of State returns for Texas comptroller at 100 percent of polling locations reporting; county canvasses complete, statewide certification pending"
       >
+        <title>{"November 3, 2026 Secretary of State returns for Texas comptroller at 100 percent of polling locations reporting; county canvasses complete, statewide certification pending"}</title>
         <text
           x="28"
           y="30"
@@ -338,6 +338,9 @@ export default function SarahEckhardtBitcoinPage() {
   const faqJsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
+    datePublished: articleJsonLd.datePublished,
+    dateModified: articleJsonLd.dateModified,
+    citation: articleJsonLd.citation,
     mainEntity: faqs.map((f) => ({
       "@type": "Question",
       name: f.q,

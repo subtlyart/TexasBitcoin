@@ -17,7 +17,8 @@
       "additional_sources": [
         {
           "label": "Texas Department of Banking press release, April 3, 2014 (PDF)",
-          "url": "https://www.dob.texas.gov/sites/default/files/files/news/press-releases/2014/04-03-14pr.pdf"
+          "source_url": "https://www.dob.texas.gov/sites/default/files/files/news/press-releases/2014/04-03-14pr.pdf",
+          "last_verified": "2026-11-30"
         }
       ]
     },
@@ -86,7 +87,8 @@
       "additional_sources": [
         {
           "label": "SB 21 (89R) enrolled text",
-          "url": "https://capitol.texas.gov/tlodocs/89R/billtext/html/SB00021F.htm"
+          "source_url": "https://capitol.texas.gov/tlodocs/89R/billtext/html/SB00021F.htm",
+          "last_verified": "2026-11-23"
         }
       ],
       "related_href": "/texas-strategic-bitcoin-reserve",
@@ -105,7 +107,8 @@
       "additional_sources": [
         {
           "label": "HB 1056 (89R) bill analysis",
-          "url": "https://capitol.texas.gov/tlodocs/89R/analysis/html/HB01056S.htm"
+          "source_url": "https://capitol.texas.gov/tlodocs/89R/analysis/html/HB01056S.htm",
+          "last_verified": "2026-09-01"
         }
       ],
       "related_href": "/texas-gold-vs-bitcoin",
@@ -124,7 +127,8 @@
       "additional_sources": [
         {
           "label": "Comptroller Manual of Accounts, Fund 1018 (Strategic Bitcoin Reserve)",
-          "url": "https://fmcpa.cpa.state.tx.us/fiscalmoa/fund.jsp?num=1018"
+          "source_url": "https://fmcpa.cpa.state.tx.us/fiscalmoa/fund.jsp?num=1018",
+          "last_verified": "2026-11-23"
         }
       ],
       "related_href": "/who-holds-the-texas-bitcoin-reserve",
@@ -143,7 +147,8 @@
       "additional_sources": [
         {
           "label": "Comptroller news release, May 28, 2026: advisory committee named and custody RFP opened",
-          "url": "https://comptroller.texas.gov/about/media-center/news/20260528-acting-texas-comptroller-kelly-hancock-names-strategic-bitcoin-reserve-advisory-committee-members-1778774749224"
+          "source_url": "https://comptroller.texas.gov/about/media-center/news/20260528-acting-texas-comptroller-kelly-hancock-names-strategic-bitcoin-reserve-advisory-committee-members-1778774749224",
+          "last_verified": "2026-11-23"
         }
       ],
       "related_href": "/who-holds-the-texas-bitcoin-reserve",

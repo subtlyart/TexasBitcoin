@@ -76,7 +76,8 @@ function C({ n }: { n: number }) {
 function SongShelfFigure() {
   return (
     <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
-<svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 260" role="img" aria-label="Jimmy Song's record in five tiles: books, repository, Core commits, seminar, UT course">
+<svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 260" role="img">
+  <title>{"Jimmy Song's record in five tiles: books, repository, Core commits, seminar, UT course"}</title>
 <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">THE SHELF AND THE LOG · WHAT THE RECORD CONTAINS, COUNTED</text>
 <rect x="28.0" y="52" width="142.8" height="150" rx="10" fill="var(--surface-2)" stroke="var(--accent)" strokeWidth="1.25"/>
 <text x="99.4" y="104" fontSize="30" fontWeight="600" textAnchor="middle" fill="var(--foreground)" fontFamily="var(--font-display)">5</text>
@@ -114,7 +115,8 @@ function SongShelfFigure() {
 function SongLedgerFigure() {
   return (
     <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
-<svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 280" role="img" aria-label="The maximalist's ledger: three claims and how each resolved">
+<svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 280" role="img">
+  <title>{"The maximalist's ledger: three claims and how each resolved"}</title>
 <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">THE MAXIMALIST’S LEDGER · THREE CLAIMS, AND HOW EACH RESOLVED</text>
 <rect x="28" y="48" width="754" height="56" rx="8" fill="var(--surface-2)" stroke="var(--border)"/>
 <rect x="28" y="48" width="6" height="56" rx="3" fill="var(--star)"/>
@@ -162,6 +164,9 @@ export default function JimmySongBitcoinPage() {
   const faqJsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
+    datePublished: articleJsonLd.datePublished,
+    dateModified: articleJsonLd.dateModified,
+    citation: articleJsonLd.citation,
     mainEntity: faqs.map((f) => ({
       "@type": "Question",
       name: f.q,

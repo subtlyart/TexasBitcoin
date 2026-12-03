@@ -88,7 +88,8 @@ function GunworksSixWeeksFigure() {
   const axisY = 150;
   return (
     <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
-<svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 280" role="img" aria-label="Six weeks in early 2014: Bitcoin accepted January 27, first firearm sale February 4, the HandleBar ATM February 20, the store's ATM March 2, Forbes March 9, BitPay drop March 12">
+<svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 280" role="img">
+  <title>{"Six weeks in early 2014: Bitcoin accepted January 27, first firearm sale February 4, the HandleBar ATM February 20, the store's ATM March 2, Forbes March 9, BitPay drop March 12"}</title>
 <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">SIX WEEKS · JANUARY 27 TO MARCH 12, 2014</text>
 <line x1="40" y1={axisY} x2="770" y2={axisY} stroke="var(--border)" strokeWidth="1.5"/>
 {nodes.map((n) => {
@@ -120,7 +121,8 @@ function GunworksSixWeeksFigure() {
 function GunworksRailsFigure() {
   return (
     <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
-<svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 250" role="img" aria-label="Three payment rails from a customer's wallet to the store: through BitPay, refused in March 2014; through Coinvoice, accepted; and directly wallet to wallet, which no intermediary can refuse">
+<svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 250" role="img">
+  <title>{"Three payment rails from a customer's wallet to the store: through BitPay, refused in March 2014; through Coinvoice, accepted; and directly wallet to wallet, which no intermediary can refuse"}</title>
 <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">THE RAILS · WHO CAN SAY NO BETWEEN A WALLET AND A STORE</text>
 <rect x="28" y="60" width="130" height="150" rx="10" fill="var(--surface-2)" stroke="var(--border)"/>
 <text x="93" y="128" fontSize="12.5" fontWeight="600" textAnchor="middle" fill="var(--foreground)" fontFamily="var(--font-display)">Customer</text>
@@ -174,6 +176,9 @@ export default function CentralTexasGunWorksBitcoinPage() {
   const faqJsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
+    datePublished: articleJsonLd.datePublished,
+    dateModified: articleJsonLd.dateModified,
+    citation: articleJsonLd.citation,
     mainEntity: faqs.map((f) => ({
       "@type": "Question",
       name: f.q,

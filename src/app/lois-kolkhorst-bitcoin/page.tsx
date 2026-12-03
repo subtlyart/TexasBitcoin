@@ -101,7 +101,8 @@ function KolkhorstThreePartsFigure() {
   ];
   return (
     <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
-      <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 300" role="img" aria-label="SB 1751 in three parts and what became of each: registration became law twice under other authors, the 10 percent demand-response cap died, the abatement ban died">
+      <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 300" role="img">
+        <title>{"SB 1751 in three parts and what became of each: registration became law twice under other authors, the 10 percent demand-response cap died, the abatement ban died"}</title>
         <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">THREE PARTS, THREE FATES · SB 1751 (2023) AND WHAT THE LEGISLATURE DID WITH EACH</text>
         {cols.map((c, i) => {
           const x = 28 + i * 256;
@@ -137,7 +138,8 @@ function KolkhorstVotesFigure() {
   ];
   return (
     <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
-      <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 230" role="img" aria-label="The vote ledger for SB 1751: committee 11 to 0, Senate 31 to 0, House State Affairs no hearing">
+      <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 230" role="img">
+        <title>{"The vote ledger for SB 1751: committee 11 to 0, Senate 31 to 0, House State Affairs no hearing"}</title>
         <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">THE VOTE LEDGER · SB 1751 AT EVERY STOP, THEN THE STOP THAT NEVER CAME</text>
         {rows.map((r, i) => {
           const y = 62 + i * 52;
@@ -199,6 +201,9 @@ export default function LoisKolkhorstBitcoinPage() {
   const faqJsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
+    datePublished: articleJsonLd.datePublished,
+    dateModified: articleJsonLd.dateModified,
+    citation: articleJsonLd.citation,
     mainEntity: faqs.map((f) => ({
       "@type": "Question",
       name: f.q,

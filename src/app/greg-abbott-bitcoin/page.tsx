@@ -82,7 +82,8 @@ function C({ n }: { n: number }) {
 function AbbottArcFigure() {
   return (
     <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
-<svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 330" role="img" aria-label="Greg Abbott and Bitcoin: the arc from 2014 donations to the 2026 ratepayer directive">
+<svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 330" role="img">
+  <title>{"Greg Abbott and Bitcoin: the arc from 2014 donations to the 2026 ratepayer directive"}</title>
 <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">THE ARC · RECRUIT, THEN CONDITION · 2014 → 2026</text>
 <line x1="66" x2="744" y1="130" y2="130" stroke="var(--muted-2)" strokeWidth="1.5"/>
 <line x1="78.9" x2="78.9" y1="126" y2="134" stroke="var(--muted-2)"/>
@@ -148,7 +149,8 @@ function AbbottArcFigure() {
 function AbbottRatepayerFigure() {
   return (
     <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
-<svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 290" role="img" aria-label="The ratepayer turn: the 2021 recruiting pitch beside the 2026 directive">
+<svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 290" role="img">
+  <title>{"The ratepayer turn: the 2021 recruiting pitch beside the 2026 directive"}</title>
 <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">THE RATEPAYER TURN · THE 2021 PITCH, AND THE 2026 DIRECTIVE THAT HOLDS IT TO ITS WORD</text>
 <rect x="28" y="52" width="370" height="200" rx="10" fill="var(--surface-2)" stroke="var(--accent)" strokeWidth="1.25"/>
 <text x="44" y="76" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">FALL 2021 · THE PITCH</text>
@@ -203,6 +205,9 @@ export default function GregAbbottBitcoinPage() {
   const faqJsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
+    datePublished: articleJsonLd.datePublished,
+    dateModified: articleJsonLd.dateModified,
+    citation: articleJsonLd.citation,
     mainEntity: faqs.map((f) => ({
       "@type": "Question",
       name: f.q,
