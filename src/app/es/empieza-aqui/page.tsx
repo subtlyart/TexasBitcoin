@@ -29,7 +29,7 @@ const pageUrl = `${site.url}/es/empieza-aqui`;
 export const metadata: Metadata = {
   title: "Empieza aquí: ¿nuevo en Bitcoin en Texas?",
   description:
-    "Una forma amigable y en español sencillo de entrar al mundo de Bitcoin en Texas. Encuentra la reunión más cercana, lee la versión de 60 segundos y escoge la puerta que te quede.",
+    "¿Nuevo en Bitcoin en Texas? Lee la historia, mira la red y los estatutos, o busca una reunión. Aquí nadie te pide que compres nada.",
   alternates: { canonical: pageUrl, languages: { "en-US": `${site.url}/start-here`, "es-US": pageUrl } },
   openGraph: {
     images: ogImages("Empieza aquí: ¿nuevo en Bitcoin en Texas?"),
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     locale: "es_US",
     title: "Empieza aquí: ¿nuevo en Bitcoin en Texas?",
     description:
-      "La puerta de entrada a Bitcoin en Texas: encuentra tu reunión, lee la versión sencilla y empieza donde quieras.",
+      "¿Nuevo en Bitcoin en Texas? Lee la historia, mira la red y los estatutos, o busca una reunión. Aquí nadie te pide que compres nada.",
     url: pageUrl,
   },
 };
@@ -48,28 +48,28 @@ const doors = [
   {
     icon: Users,
     title: "Solo quiero conocer gente",
-    body: "La forma más rápida de entrar es un cuarto lleno de texanos. Busca el grupo más cercano y ve a saludar: la mayoría se reúne cada mes y recibe con gusto a los nuevos.",
+    body: "Grupos que se reúnen con regularidad, con la página del organizador para la próxima noche. Siéntate.",
     href: "/events",
     cta: "Busca la reunión más cercana",
   },
   {
     icon: Compass,
     title: "Soy un texano curioso",
-    body: "Empieza con la historia de cómo Bitcoin y Texas se encontraron: la energía, la llegada a Rockdale y la ley que vino después.",
+    body: "La energía de Texas, un pueblo llamado Rockdale y un montón de estatutos hicieron de este el lugar.",
     href: "/history-of-bitcoin-in-texas",
     cta: "Lee la historia" + EN,
   },
   {
     icon: Zap,
     title: "Me interesa la minería y la red eléctrica",
-    body: "Texas convirtió energía desaprovechada en poder de minado y volvió a los mineros una herramienta para estabilizar la red. Mira dónde están las máquinas y cómo funcionan los números.",
+    body: "Dónde están las máquinas, y qué hacen cuando la red está holgada o apretada.",
     href: "/bitcoin-mining-map-texas",
     cta: "Ve el mapa de minería" + EN,
   },
   {
     icon: Scale,
     title: "Sigo la política",
-    body: "Del memorándum de 2014 que dijo que Bitcoin no es “dinero” a una reserva estatal con fondos, Texas sigue trazando las líneas. La cronología registra cada paso.",
+    body: "Las leyes que les dicen qué pueden hacer, del memorándum de 2014 a la reserva de 2025.",
     href: "/texas-bitcoin-law-timeline",
     cta: "Abre la cronología de la ley" + EN,
   },
@@ -103,7 +103,7 @@ const layers = [
     icon: Scale,
     kicker: "La ley del dinero",
     plain:
-      "Texas escribió reglas de verdad, una reserva estatal de Bitcoin y una moneda digital respaldada por oro, así que lo que el estado hace con Bitcoin ahora es cuestión de ley, no de opinión.",
+      "En 2025 la Legislatura financió una Reserva Estratégica de Bitcoin. Una ley aparte reconoció una moneda digital respaldada por oro. Son instrumentos distintos, y los dos ya son estatuto.",
     href: "/texas-strategic-bitcoin-reserve",
     anchor: "la reserva estatal",
   },
@@ -120,7 +120,7 @@ const layers = [
 const faqs = [
   {
     q: "¿Bitcoin es legal en Texas?",
-    a: "Sí. Tener, comprar, vender y minar Bitcoin es legal en Texas. El estado fue más allá que la mayoría: financió una Reserva Estratégica de Bitcoin y reconoció una moneda digital respaldada por oro. Lo que dice la ley, y dónde están los límites, está en nuestras páginas de leyes (en inglés).",
+    a: "Sí. Tener, comprar, vender y minar Bitcoin es legal en Texas. En 2025 el estado financió una Reserva Estratégica de Bitcoin. Una ley aparte reconoció una moneda digital respaldada por oro. Lo que dicen los estatutos está en nuestras páginas de leyes (en inglés).",
   },
   {
     q: "¿De verdad Texas tiene Bitcoin?",
@@ -201,12 +201,9 @@ export default function EmpiezaAquiPage() {
             Empieza aquí
           </h1>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted">
-            Bitcoin en Texas es más que una gráfica de precios. Son las minas en
-            la red eléctrica, la ley del dinero que sale de Austin y la gente que
-            se reúne en cada ciudad grande para platicar del tema. Esta página es
-            la forma amigable de entrar: sin palabras raras y sin nada que
-            comprar. Escoge la puerta que te quede y{" "}
-            <strong className="text-foreground">empieza donde quieras</strong>.
+            ¿Nuevo en esto? Qué bueno. Puedes leer cómo Bitcoin echó raíces en
+            Texas, ver qué hace con la red y los estatutos, o sentarte con gente
+            que ya lo usa. Aquí nadie te pide que compres nada.
           </p>
           <p className="mt-3 text-sm text-muted-2">
             Una publicación de investigación y referencia. No es asesoría
@@ -289,9 +286,8 @@ export default function EmpiezaAquiPage() {
           <h2 className="font-display text-2xl font-semibold tracking-tight text-foreground">La versión de 60 segundos</h2>
         </div>
         <p className="mt-2 max-w-2xl text-sm text-muted">
-          Toda la historia de Bitcoin en Texas son cuatro capas, una encima de
-          otra. Aquí va cada una en una oración. Sigue cualquier enlace para
-          profundizar (en inglés) o ten a la mano el{" "}
+          Cuatro partes, y puedes empezar en cualquiera. Sigue una línea para
+          profundizar (en inglés), o ten abierto el{" "}
           <Link href="/texas-bitcoin-glossary" lang="en" className={link}>glosario</Link> mientras lees.
         </p>
         <div className="mt-7 space-y-px overflow-hidden rounded-2xl border border-border bg-border">
