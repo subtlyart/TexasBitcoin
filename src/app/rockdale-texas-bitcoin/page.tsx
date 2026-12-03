@@ -183,8 +183,6 @@ export default function RockdalePage() {
     citation: citations(sources),
     headline:
       "The Rockdale Story: How a Dying Aluminum Town Became the Bitcoin Mining Capital of North America",
-    description:
-      "The sourced story of Rockdale, Texas: Alcoa's smelter era, the 2008 curtailment, Bitmain's arrival, Whinstone's build, Riot's ~$651 million acquisition, and the 700 MW flagship today.",
     author: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     publisher: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     mainEntityOfPage: pageUrl,
@@ -248,7 +246,7 @@ export default function RockdalePage() {
             turning cheap power into the hardest money ever made.
           </p>
           <p className="mt-4 text-sm text-muted-2">
-            By {site.name} · Published July 22, 2026 · Updated July 22, 2026
+            By {site.name} · Published July 22, 2026 · Updated October 26, 2026
           </p>
         </header>
 

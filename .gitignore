@@ -35,3 +35,4 @@ next-env.d.ts
 /public/rss.xml
 /public/feed.xml
 /public/sources.html
+/public/llms.txt

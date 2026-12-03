@@ -85,9 +85,7 @@ export default function AiPivotPage() {
     "@context": "https://schema.org",
     "@type": "Article",
     citation: citations(sources),
-    headline: "The Second Life of the Texas Mines: Bitcoin's AI Pivot",
-    description:
-      "Why Texas Bitcoin miners are converting to AI data centers, deal by deal — and what the grid loses when the most flexible load stops flexing.",
+    headline: "The second life of the Texas mines",
     author: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     publisher: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     mainEntityOfPage: pageUrl,

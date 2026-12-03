@@ -258,8 +258,6 @@ export default function RossUlbrichtPage() {
     "@type": "Article",
     citation: citations(ulbrichtSources),
     headline: "Ross Ulbricht, Silk Road, and the seized Bitcoin",
-    description:
-      "Ross Ulbricht, the Austin-born founder of Silk Road: the seized Bitcoin, the double-life sentence, the January 21, 2025 pardon, and his September 10, 2026 speech in Dallas.",
     author: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     publisher: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     mainEntityOfPage: pageUrl,

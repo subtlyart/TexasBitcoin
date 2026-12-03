@@ -149,8 +149,6 @@ export default function DanPatrickBitcoinPage() {
     "@type": "Article",
     citation: citations(patrickSources),
     headline: "Dan Patrick and Bitcoin: The Asset, Not the Megawatts",
-    description:
-      "Dan Patrick's Bitcoin record, sourced: the SB 1751 brake on miners (2023), the 'Wild Wild West' grid warning (2024), the Texas Bitcoin Reserve priority and 'digital gold' statement (2025) - one coherent position.",
     author: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     publisher: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     mainEntityOfPage: pageUrl,

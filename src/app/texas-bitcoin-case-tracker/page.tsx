@@ -61,8 +61,8 @@ export default function CaseTrackerPage() {
   const articleJsonLd = {
     "@context": "https://schema.org",
     "@type": "Article",
+    citation: ["https://www.justice.gov/news"],
     headline: "Texas Bitcoin Case Tracker",
-    description: `The living dataset of federal § 1960 and crypto prosecutions in Texas — ${trackerStats.case_count} releases from public DOJ press releases, updated nightly.`,
     author: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     publisher: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     mainEntityOfPage: pageUrl,
@@ -73,7 +73,7 @@ export default function CaseTrackerPage() {
   const datasetJsonLd = {
     "@context": "https://schema.org",
     "@type": "Dataset",
-    name: "Texas Federal Crypto & § 1960 Prosecutions",
+    name: "The Texas Bitcoin Case Tracker",
     description: `Structured dataset of ${trackerStats.case_count} announcements about federal money transmission and cryptocurrency in Texas's four federal districts, extracted from public U.S. Department of Justice press releases: case title, date, district, statutes cited, themes, and forfeiture amounts.`,
     url: pageUrl,
     license: "https://creativecommons.org/licenses/by-sa/4.0/",
@@ -274,6 +274,7 @@ export default function CaseTrackerPage() {
           </p>
 
           <h2 id="how-is-this-tracker-built">How is this tracker built?</h2>
+          <p>{datasetJsonLd.description}</p>
           <p>
             The pipeline starts with the Department of Justice&apos;s public
             press-release archive — government works in the public domain. An

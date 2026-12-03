@@ -162,8 +162,6 @@ export default function ErcotBitcoinPage() {
     "@type": "Article",
     citation: citations(ercotSources),
     headline: "ERCOT and Bitcoin: The Load It Counts as a Resource",
-    description:
-      "The institutional record of the Electric Reliability Council of Texas and Bitcoin mining, 2020–2026: the first controllable load, the 2022 queue and task force, the curtailment program, Elliott, Heather, and Fern in ERCOT's numbers, the planning documents that treat mines as non-firm, the reserve services and the market monitor's verdict, Riot's month corrected, the queue that outgrew the process, Batch Zero, and the audit.",
     author: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     publisher: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     mainEntityOfPage: pageUrl,

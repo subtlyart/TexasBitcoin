@@ -167,8 +167,6 @@ export default function LanciumBitcoinPage() {
     "@type": "Article",
     citation: citations(lanciumSources),
     headline: "Lancium: The Landlord Who Patented the Switch",
-    description:
-      "The Texas record of Lancium, from the Federal Circuit, ERCOT's board materials, the City of Abilene, the Legislature, and the company's own releases: the founding and the patents, the first Controllable Load Resource, the Layer1 and US Bitcoin suits, Fort Stockton and Abilene, the CleanSpark deal, Crusoe and Stargate, Blackstone and Nvidia, the ERCOT license, SB 6, the abatements, Childress and Hall County, and the Governor's audit.",
     author: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     publisher: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     mainEntityOfPage: pageUrl,

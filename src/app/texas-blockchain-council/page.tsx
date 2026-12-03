@@ -167,8 +167,6 @@ export default function TexasBlockchainCouncilPage() {
     "@type": "Article",
     citation: citations(tbcSources),
     headline: "The Texas Blockchain Council: The Lobby That Outgrew Its Name",
-    description:
-      "The record of the Texas Blockchain Council, now the Digital Infrastructure Network, from its releases, the IRS record, the Texas Ethics Commission, the Legislature, and the federal dockets: the founding, the 2021 statutes, the SB 1751 campaign and the 31–0 Senate vote, the Department of Energy suit, the reserve, the money, the sitting-legislator presidency, and the August 2026 rename.",
     author: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     publisher: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     mainEntityOfPage: pageUrl,

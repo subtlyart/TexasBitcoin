@@ -86,7 +86,7 @@ export default function GlossaryPage() {
             / Glossary
           </nav>
           {/* Direct Answer — self-contained, plain, entities named. */}
-          <h1 className="mt-5 max-w-3xl font-display text-4xl font-semibold leading-[1.08] tracking-tight sm:text-5xl">
+          <h1 id="glossary" className="mt-5 max-w-3xl font-display text-4xl font-semibold leading-[1.08] tracking-tight sm:text-5xl">
             Texas Bitcoin Glossary
           </h1>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted">
@@ -130,6 +130,11 @@ export default function GlossaryPage() {
                   <dd className="mt-2 text-sm leading-relaxed text-muted">
                     {t.definition}
                   </dd>
+                  {t.sameAs?.map(url => (
+                    <a key={url} href={url} className="mt-2 text-sm text-accent-soft underline">
+                      {t.term} · {new URL(url).hostname}
+                    </a>
+                  ))}
                   {t.related && (
                     <Link
                       href={t.related.href}

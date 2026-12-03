@@ -11,8 +11,10 @@ import { cardImages } from "@/lib/reference-cards";
 import { CiteLine } from "@/components/cite-line";
 import { GlossaryProse } from "@/components/glossary-prose";
 
+const articleUpdated = [watchUpdated, "2026-12-02"].sort().at(-1)!;
+const answer = "Holding bitcoin alone pays no interest. Its dollar value changes with the market. A holder who controls the signing keys can authorize a transfer. With an interest account, repayment depends on the provider and the agreement. Buying a fixed dollar amount over time changes how much bitcoin each purchase acquires.";
 const pageUrl = `${site.url}/buy-and-hold-bitcoin-texas`;
-const UPDATED = formatIsoDate(watchUpdated);
+const UPDATED = formatIsoDate(articleUpdated);
 
 export const metadata: Metadata = {
   title: "Buy and Hold Bitcoin in Texas",
@@ -114,8 +116,7 @@ export default function BuyAndHoldPage() {
     "@type": "Article",
     citation: citations(sources),
     headline: "Buy and Hold Bitcoin in Texas",
-    description:
-      "The products around Bitcoin want the coin. A fixed purchase and a hold, read against the Texas record. Not financial advice.",
+    description: answer,
     author: {
       "@type": "Organization",
       name: site.name,
@@ -130,7 +131,7 @@ export default function BuyAndHoldPage() {
     },
     mainEntityOfPage: pageUrl,
     datePublished: "2026-11-27",
-    dateModified: watchUpdated,
+    dateModified: articleUpdated,
   };
 
   const faqJsonLd = {
@@ -201,11 +202,7 @@ export default function BuyAndHoldPage() {
           <p className="text-xs font-semibold uppercase tracking-widest text-muted">
             The short answer
           </p>
-          <p className="mt-3 leading-7">
-            Holding bitcoin alone pays no interest. Its dollar value changes with
-            the market. When an account quotes a yield, the payment depends on
-            what the provider does with the assets and whether it can repay.
-          </p>
+          <p id="short-answer" className="mt-3 leading-relaxed">{answer}</p>
         </div>
 
         <GlossaryProse className="prose-tx mt-12">

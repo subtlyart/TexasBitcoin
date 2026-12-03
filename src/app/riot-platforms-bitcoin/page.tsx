@@ -163,8 +163,6 @@ export default function RiotPlatformsBitcoinPage() {
     "@type": "Article",
     citation: citations(riotSources),
     headline: "Riot Platforms: The Miner That Became a Landlord",
-    description:
-      "The Texas record of Riot Platforms, from its own filings: the 2017 rename and SEC subpoena, the Whinstone acquisition, Corsicana and its counties, the power credits and the August 2023 month, the Legislature and the DOE suit, the 2025 AI pivot, the AMD and frontier-lab leases, and the shareholder's ledger of dilution, losses, pay, and bitcoin sold.",
     author: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     publisher: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     mainEntityOfPage: pageUrl,

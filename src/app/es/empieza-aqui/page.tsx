@@ -154,7 +154,7 @@ export default function EmpiezaAquiPage() {
       "@type": "WebPage",
       "@id": `${pageUrl}#webpage`,
       url: pageUrl,
-      name: "Empieza aquí: ¿nuevo en Bitcoin en Texas?",
+      name: "Empieza aquí",
       isPartOf: { "@id": `${site.url}/#website` },
       inLanguage: "es-US",
       translationOfWork: { "@id": `${site.url}/start-here#webpage` },

@@ -166,8 +166,6 @@ export default function TexasStateSecuritiesBoardBitcoinPage() {
     "@type": "Article",
     citation: citations(tssbSources),
     headline: "The Texas State Securities Board and Bitcoin: The First State to Act",
-    description:
-      "The institutional record of the Texas State Securities Board and digital assets, 2014–2026: the first state order against a crypto scheme, the 2018 sweep and Operation Cryptosweep, the BlockFi, Celsius, and Voyager notices, the FTX declaration, the Bankman-Fried loss, the working-group settlements, the Apertum set-aside, TEXITcoin, the order count, and the Board's own stated limit.",
     author: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     publisher: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     mainEntityOfPage: pageUrl,

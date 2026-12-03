@@ -310,8 +310,6 @@ export default function TexasLawPage() {
     "@type": "Article",
     citation: citations(sources),
     headline: "What Texas Law Actually Says About Bitcoin",
-    description:
-      "The legal status of Bitcoin in Texas from the primary record: state licensing, custody, legal tender, taxes, mining, and the federal § 1960 seam.",
     author: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     publisher: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     mainEntityOfPage: pageUrl,

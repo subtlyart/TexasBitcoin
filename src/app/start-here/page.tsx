@@ -126,9 +126,7 @@ export default function StartHerePage() {
     "@type": "WebPage",
     "@id": `${pageUrl}#webpage`,
     url: pageUrl,
-    name: "Start Here — New to Bitcoin in Texas?",
-    description:
-      "Learn how Bitcoin took root in Texas, explore mining and state law, or find a local Bitcoin meetup.",
+    name: "Start Here",
     isPartOf: { "@id": `${site.url}/#website` },
     inLanguage: "en-US",
   };

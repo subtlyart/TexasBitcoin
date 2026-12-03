@@ -313,8 +313,6 @@ export default function SarahEckhardtBitcoinPage() {
     "@type": "Article",
     citation: citations(eckhardtSources),
     headline: PAGE_TITLE,
-    description:
-      "The sourced Bitcoin record of Sarah Eckhardt: a yea on Senate Bill 21, a voter-guide answer that treats crypto as a speculative asset for state funds, and the November 3, 2026 election she won for the office that holds the Texas Strategic Bitcoin Reserve.",
     author: {
       "@type": "Organization",
       name: site.name,

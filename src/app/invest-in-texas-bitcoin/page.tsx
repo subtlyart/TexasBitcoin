@@ -16,6 +16,8 @@ import { GlossaryProse } from "@/components/glossary-prose";
 
 const pageUrl = `${site.url}/invest-in-texas-bitcoin`;
 
+const articleUpdated = [watchUpdated, "2026-12-02"].sort().at(-1)!;
+
 export const metadata: Metadata = {
   title: "How to Invest in the Texas Bitcoin Economy - The Exposure Map",
   description:
@@ -81,14 +83,12 @@ export default function InvestInTexasBitcoinPage() {
     "@context": "https://schema.org",
     "@type": "Article",
     citation: citations(exposureSources),
-    headline: "The Exposure Map - Who Can Own a Piece of Bitcoin Country",
-    description:
-      "A reference map of every route into the Texas Bitcoin economy: public equities with Texas operations, Bitcoin itself, the closed state reserve, the bond that doesn't exist, gated venture funds, and the Texas Stock Exchange. Research, not financial advice.",
+    headline: "The Exposure Map",
     author: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     publisher: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     mainEntityOfPage: pageUrl,
     datePublished: "2026-08-30",
-    dateModified: watchUpdated,
+    dateModified: articleUpdated,
     about: [
       { "@type": "Thing", name: "Bitcoin" },
       { "@type": "Thing", name: "Texas Strategic Bitcoin Reserve" },
@@ -149,7 +149,7 @@ export default function InvestInTexasBitcoinPage() {
           </p>
           <p className="mt-4 text-sm text-muted-2">
             By {site.name} · Published August 30, 2026 · Facts verified{" "}
-            {formatIsoDate(watchUpdated)}
+            {formatIsoDate(articleUpdated)}
           </p>
         </header>
         <ReserveStatus />
@@ -164,7 +164,7 @@ export default function InvestInTexasBitcoinPage() {
             Bitcoin itself (self-custodied or via a spot ETF) and public
             equities with Texas operations - Riot, Core Scientific, Cipher,
             Galaxy, Bitdeer, MARA, Hut 8. Venture funds like Multicoin are
-            accredited-only, the state&apos;s $10M reserve is closed to
+            accredited-only, the state reserve, funded by a $10M appropriation, is closed to
             private money, and no Texas Bitcoin bond exists.
           </p>
         </div>

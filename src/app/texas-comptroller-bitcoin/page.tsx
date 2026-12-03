@@ -18,6 +18,8 @@ import {
 } from "@/lib/comptroller";
 import { GlossaryProse } from "@/components/glossary-prose";
 
+const articleUpdated = [watchUpdated, "2026-12-02"].sort().at(-1)!;
+const answer = "The Texas Comptroller administers the Strategic Bitcoin Reserve under Senate Bill 21. The office chairs the advisory committee and can contract with a qualified custodian. The first biennial report is due December 31, 2026. Its holdings snapshot covers August 31, 2025, before the two reported purchases of bitcoin trust shares.";
 const pageUrl = `${site.url}/texas-comptroller-bitcoin`;
 
 export const metadata: Metadata = {
@@ -121,13 +123,13 @@ function ComptrollerTwoReservesFigure() {
     ["Statute", "HB 483 (2015) · HB 1056 (2025)", "SB 21 (2025)"],
     ["Comptroller's role", "Administers; appoints the administrator", "Custody; appoints and sits on the committee; reports"],
     ["Where it sits", "Private vault at Leander, private operator", "Fund 1018, outside the treasury, Trust Company"],
-    ["What the state owns", "No gold of its own (Hegar, Feb. 2025)", "$10M in a spot Bitcoin ETF, two tranches"],
+    ["What the state owns", "No gold of its own (Hegar, Feb. 2025)", "ETF shares · reported cost about $10M"],
     ["The custodian", "Lone Star Tangible Assets, since 2018", "Unawarded - RFP closed July 10, 2026"],
     ["Next", "Gold-backed currency live May 1, 2027", "Report due Dec. 31, 2026; coin in the state's name"],
   ];
   return (
     <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
-      <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 300" role="img" aria-label="The two hard-asset reserves the Comptroller runs, compared: the Bullion Depository (HB 483 and HB 1056, a private vault at Leander, no state gold, currency due May 2027) and the Strategic Bitcoin Reserve (SB 21, Fund 1018 outside the treasury, $10 million in a spot ETF, custodian unawarded, report due December 31, 2026).">
+      <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 300" role="img" aria-label="The two hard-asset reserves the Comptroller runs, compared: the Bullion Depository (HB 483 and HB 1056, a private vault at Leander, no state gold, currency due May 2027) and the Strategic Bitcoin Reserve (SB 21, Fund 1018 outside the treasury, reported ETF purchase cost about $10 million, custodian unawarded, report due December 31, 2026).">
         <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">TWO RESERVES, ONE DESK · THE DEPOSITORY AND THE BITCOIN RESERVE</text>
         <text x="300" y="62" fontSize="10" fontWeight="600" letterSpacing="1.5" fill="var(--star)">THE BULLION DEPOSITORY</text>
         <text x="560" y="62" fontSize="10" fontWeight="600" letterSpacing="1.5" fill="var(--accent)">THE BITCOIN RESERVE</text>
@@ -159,13 +161,12 @@ export default function TexasComptrollerBitcoinPage() {
     "@type": "Article",
     citation: citations(comptrollerSources),
     headline: "The Texas Comptroller and Bitcoin: The Office That Holds It",
-    description:
-      "The institutional record of the Texas Comptroller of Public Accounts and Bitcoin, 2015–2026: the bullion depository, the Fiscal Notes studies, the SB 21 testimony and fiscal note, custody of the Strategic Bitcoin Reserve, Fund 1018, the two ETF purchases, the advisory committee, the unawarded custody RFP, the franchise-tax ruling, HB 1056's gold-backed currency, and the first biennial report due December 31, 2026.",
+    description: answer,
     author: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     publisher: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     mainEntityOfPage: pageUrl,
     datePublished: "2026-09-30",
-    dateModified: watchUpdated,
+    dateModified: articleUpdated,
     about: aboutGraph([
       { "@type": "Thing", name: "Bitcoin" },
       { "@type": "GovernmentOrganization", name: "Texas Comptroller of Public Accounts" },
@@ -246,7 +247,7 @@ export default function TexasComptrollerBitcoinPage() {
           </p>
           <p className="mt-4 text-sm text-muted-2">
             By {site.name} · Published September 30, 2026 · Updated{" "}
-            {formatIsoDate(watchUpdated)}
+            {formatIsoDate(articleUpdated)}
           </p>
         </header>
         <ReserveStatus />
@@ -256,21 +257,7 @@ export default function TexasComptrollerBitcoinPage() {
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">
             The short answer
           </p>
-          <p className="mt-3 leading-relaxed">
-            The Texas Comptroller of Public Accounts holds the Texas
-            Strategic Bitcoin Reserve. Senate Bill 21, signed June 20,
-            2025, places the reserve in the Comptroller&apos;s custody
-            outside the state treasury, makes the Comptroller chair of its
-            five-member advisory committee, authorizes a custody contract,
-            and requires a public report by December 31 of each
-            even-numbered year. The office bought $10 million of a spot
-            Bitcoin ETF in November and December 2025 as a placeholder,
-            named the committee on May 28, 2026, and has not yet awarded
-            the custody contract it solicited. The same office administers
-            the Texas Bullion Depository and, under HB 1056, will issue a
-            gold-backed transactional currency by May 1, 2027. Texas does
-            not accept Bitcoin for taxes.
-          </p>
+          <p id="short-answer" className="mt-3 leading-relaxed">{answer}</p>
         </div>
 
         {/* Key facts - one claim per sentence, each dated and sourced */}
@@ -607,7 +594,7 @@ export default function TexasComptrollerBitcoinPage() {
 
           <h2>Where does the office stand today?</h2>
           <p>
-            As of November 23, 2026: $10 million in an ETF, a committee of
+            As of November 23, 2026: about $10 million reportedly spent on ETF shares, a committee of
             five, a custody solicitation closed since July with no
             award, a legal-tender clause for gold in force, the{" "}
             <Link href="/texas-bitcoin-reserve-report">first biennial report</Link>{" "}

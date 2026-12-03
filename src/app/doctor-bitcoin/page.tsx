@@ -72,8 +72,6 @@ export default function DoctorBitcoinPage() {
     "@type": "Article",
     citation: citations(sources),
     headline: "Doctor Bitcoin: Mark Hopkins and the Federal Line Texas Never Drew",
-    description:
-      "The sourced profile of Mark Alexander Hopkins, the North Texas P2P trader federally prosecuted for unlicensed money transmission — and what his case taught Texas bitcoiners about the gap between state and federal law.",
     author: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     publisher: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     mainEntityOfPage: `${site.url}/doctor-bitcoin`,

@@ -147,8 +147,6 @@ export default function JimmySongBitcoinPage() {
     "@type": "Article",
     citation: citations(songSources),
     headline: "Jimmy Song: The Man Who Teaches Bitcoin From Scratch",
-    description:
-      "The Bitcoin record of the Austin-based developer, educator, and author of Programming Bitcoin: the UT Austin course, the 500-developer seminar, the 2017 Bitcoin Core test commits, the block-size-war essays, the Lubin wager, and the maximalism.",
     author: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     publisher: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     mainEntityOfPage: pageUrl,

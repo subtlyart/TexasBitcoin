@@ -1,3 +1,4 @@
+import { ConferenceRecord } from "@/components/conference-record";
 import { jsonLd } from "@/lib/json-ld";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -8,7 +9,7 @@ import { cardImages } from "@/lib/reference-cards";
 import { LoneStar } from "@/components/lone-star";
 import { MerchantQuickstart } from "@/components/merchant-quickstart";
 import { cities, cityBySlug, cityPath, meetupsForCity } from "@/lib/cities";
-import { LAST_VERIFIED, conferences, conferenceLabel } from "@/lib/events";
+import { LAST_VERIFIED, conferences } from "@/lib/events";
 import { formatIsoDate } from "@/lib/money-law";
 import { districtBySlug } from "@/lib/case-tracker";
 
@@ -49,13 +50,12 @@ export default async function CityHubPage({ params }: Params) {
     {
       "@context": "https://schema.org",
       "@type": "ItemList",
-      name: `Bitcoin meetups in ${city.name}, Texas`,
+      name: `Bitcoin in ${city.name}`,
       url,
       itemListElement: groups.map((g, i) => ({
         "@type": "ListItem",
         position: i + 1,
-        name: g.name,
-        url: g.url,
+        item: { "@type": "EventSeries", name: g.name, url: g.url },
       })),
     },
     {
@@ -160,7 +160,7 @@ export default async function CityHubPage({ params }: Params) {
       {localConferences.length > 0 && <section className="mx-auto max-w-6xl px-5 pb-12">
         <h2 className="font-display text-xl font-semibold">Conferences in the region</h2>
         <ul className="mt-3 space-y-2">{localConferences.map((c) => <li key={c.url}>
-          <a href={c.url} className={linkCls}>{c.name}</a> · {c.location} · {conferenceLabel(c)}
+          <a href={c.url} className={linkCls}>{c.name}</a> · <ConferenceRecord event={c} />
         </li>)}</ul>
       </section>}
       <div className="mx-auto max-w-6xl px-5 pb-12">

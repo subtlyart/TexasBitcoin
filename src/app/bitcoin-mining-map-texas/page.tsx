@@ -259,9 +259,7 @@ export default function MiningMapPage() {
     "@context": "https://schema.org",
     "@type": "Article",
     citation: citations(miningSources),
-    headline: "Texas Bitcoin Mining Map — Every Major Mine, Mapped",
-    description:
-      "The interactive, sourced map of industrial Bitcoin mining in Texas, from Rockdale's 700 MW flagship to the former mines becoming AI data centers.",
+    headline: "The Texas Bitcoin Mining Map",
     author: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     publisher: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     mainEntityOfPage: pageUrl,
@@ -573,6 +571,7 @@ export default function MiningMapPage() {
           </p>
 
           <h2>How to cite this map</h2>
+          <p>{datasetJsonLd.description}</p>
           <p>
             This dataset is free to cite with attribution (CC BY 4.0):{" "}
             <em>

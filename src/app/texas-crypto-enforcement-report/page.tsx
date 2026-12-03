@@ -338,11 +338,12 @@ function CoverageFigure() {
 // enforcement-figs:end
 
 export default function EnforcementReportPage() {
+  const headline = `The Enforcement Ledger: ${r.caseCount} Texas Money Transmission and Cryptocurrency Announcements`;
   const articleJsonLd = {
     "@context": "https://schema.org",
     "@type": "Article",
-    headline: "The Enforcement Ledger: Texas Money Transmission and Cryptocurrency Announcements",
-    description: `What ${r.caseCount} DOJ releases show about money transmission and cryptocurrency matters in Texas - annual releases, reviewed forfeitures, themes and district counts.`,
+    citation: [site.url + "/texas-bitcoin-case-tracker/dataset.json"],
+    headline,
     author: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     publisher: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     mainEntityOfPage: pageUrl,
@@ -415,7 +416,7 @@ export default function EnforcementReportPage() {
             Analysis · The money law
           </p>
           <h1 className="mt-3 font-display text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl">
-            The Enforcement Ledger: {r.caseCount} Texas Money Transmission and Cryptocurrency Announcements
+            {headline}
           </h1>
           <p className="mt-5 text-lg leading-relaxed text-muted">
             <Link href="/texas-bitcoin-case-tracker">The case tracker</Link>{" "}

@@ -63,9 +63,7 @@ export default function Lege90Page() {
     "@context": "https://schema.org",
     "@type": "Article",
     citation: citations(lege90Sources),
-    headline: "Texas Bitcoin Bills 2027: The 90th Legislature Tracker",
-    description:
-      "The living tracker of Bitcoin and digital-asset bills in the 90th Texas Legislature, verified against capitol.texas.gov.",
+    headline: "The 90th Legislature Bitcoin watch",
     author: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     publisher: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     mainEntityOfPage: pageUrl,

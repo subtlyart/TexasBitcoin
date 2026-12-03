@@ -99,8 +99,6 @@ export default function FortWorthPage() {
     "@type": "Article",
     citation: citations(sources),
     headline: "Fort Worth: The First City Government to Mine Bitcoin",
-    description:
-      "Three donated S9s in City Hall on April 26, 2022, one replacement machine, $3,925.89 of profit from June 2022 to June 2024, and no later public accounting located as of October 26, 2026.",
     author: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     publisher: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     mainEntityOfPage: pageUrl,

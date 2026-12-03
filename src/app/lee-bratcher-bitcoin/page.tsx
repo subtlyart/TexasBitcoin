@@ -148,8 +148,6 @@ export default function LeeBratcherBitcoinPage() {
     "@type": "Article",
     citation: citations(bratcherSources),
     headline: "Lee Bratcher: The Man Who Put the Industry in the Room",
-    description:
-      "The Bitcoin record of the Texas Blockchain Council's founder: the 2021 statutes, the Work Group seat, the SB 1751 campaign, the 2024 case against the Energy Department, the Strategic Bitcoin Reserve testimony, and the January 2026 move to the miner Cipher.",
     author: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     publisher: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     mainEntityOfPage: pageUrl,

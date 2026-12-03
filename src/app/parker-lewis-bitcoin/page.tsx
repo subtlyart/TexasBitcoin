@@ -152,8 +152,6 @@ export default function ParkerLewisBitcoinPage() {
     "@type": "Article",
     citation: citations(lewisSources),
     headline: "Parker Lewis: The Man Who Wrote Why Bitcoin Is Money",
-    description:
-      "The Bitcoin record of the Austin essayist and operator behind 'Gradually, Then Suddenly': the seventeen Unchained essays, the 2023 book, the open letter against SB 1751, the move to Zaprite, the Bitcoin Commons, and the Bitcoin Takeover.",
     author: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     publisher: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     mainEntityOfPage: pageUrl,

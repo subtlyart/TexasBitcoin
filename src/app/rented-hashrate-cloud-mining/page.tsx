@@ -84,9 +84,7 @@ export default function RentedHashratePage() {
     "@context": "https://schema.org",
     "@type": "Article",
     citation: citations(sources),
-    headline: "Rented Hashrate and Cloud Mining: How to Evaluate the Offer",
-    description:
-      "A vendor-neutral guide to rented hashrate and cloud mining: delivered work vs. an uncertain mining outcome, what a buyer can verify, the warning signs, and the Texas enforcement record.",
+    headline: "Rented hashrate and cloud mining, evaluated",
     author: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     publisher: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     mainEntityOfPage: pageUrl,

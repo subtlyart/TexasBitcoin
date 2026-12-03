@@ -157,8 +157,6 @@ export default function EarlyBitcoinMerchantsTexasPage() {
     "@type": "Article",
     citation: citations(grassrootsSources),
     headline: "Before the State: Texas's Grassroots Bitcoin Economy, 2013–2015",
-    description:
-      "The sourced record of Texas's street-level Bitcoin economy before the state had a position: Brave New Books, the Austin meetup, eleven mapped merchants, the first US Bitcoin ATM, the first Texas Bitcoin Conference, Houston's lag, and the SXSW 2015 pedicab – with the documented and the lore kept separate.",
     author: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     publisher: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     mainEntityOfPage: pageUrl,

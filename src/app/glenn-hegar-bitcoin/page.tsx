@@ -190,8 +190,6 @@ export default function GlennHegarBitcoinPage() {
     "@type": "Article",
     citation: citations(hegarSources),
     headline: "Glenn Hegar: The Comptroller Who Could Already Buy It",
-    description:
-      "The Bitcoin record of the three-term Texas Comptroller whose office SB 21 addresses: the Bullion Depository he opened, the Fiscal Notes studies of the mines, the ETF authority he held from January 2024 and never used, the February 18, 2025 testimony - 'on,' not 'for'; 'I can do that already' - the fiscal note, the A&M chancellorship named the day after the Senate vote, Fund 1018, the handoff to Hancock, and the silence since.",
     author: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     publisher: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     mainEntityOfPage: pageUrl,

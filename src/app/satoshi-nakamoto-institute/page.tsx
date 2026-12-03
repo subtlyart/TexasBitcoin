@@ -504,8 +504,6 @@ export default function SatoshiNakamotoInstitutePage() {
     "@type": "Article",
     citation: citations(sniSources),
     headline: "The Satoshi Nakamoto Institute: The Canon Was Written in Austin",
-    description:
-      "The sourced history of the Austin nonprofit that archives Satoshi's writings and published the essays that coined hyperbitcoinization and speculative attack: the UT reading group, the 2014 canon, the co-founder who left for BSV, and the 2024 relaunch.",
     author: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     publisher: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     mainEntityOfPage: pageUrl,

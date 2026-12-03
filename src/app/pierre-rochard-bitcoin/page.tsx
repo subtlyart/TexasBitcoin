@@ -91,8 +91,6 @@ export default function RochardPage() {
     "@type": "Article",
     citation: citations(sources),
     headline: "Pierre Rochard: The Institute, the Mine, and the Job That Left",
-    description:
-      "The Texas record of Pierre Rochard is the Satoshi Nakamoto Institute, Riot's Rockdale testimony, and the absence of a Texas fact for The Bitcoin Bond Company.",
     author: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     publisher: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     mainEntityOfPage: pageUrl,

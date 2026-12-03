@@ -48,7 +48,7 @@ export default function Home() {
     "@type": "WebPage",
     "@id": `${site.url}/#webpage`,
     url: site.url,
-    name: `${site.name} — ${site.tagline}`,
+    name: "Where Bitcoin meets the physical world — and the financial future.",
     description: site.description,
     isPartOf: { "@id": `${site.url}/#website` },
     about: { "@id": `${site.url}/#organization` },

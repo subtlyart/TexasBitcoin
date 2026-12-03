@@ -177,8 +177,6 @@ export default function BitdeerBitcoinPage() {
     "@type": "Article",
     citation: citations(bitdeerSources),
     headline: "Bitdeer: The Mine Next Door",
-    description:
-      "The Texas record of Bitdeer Technologies Group, from its filings, Bitmain's releases, the county record, and the press: Bitmain's Rockdale promise and abatement, the suspension and the quiet build, the spin-off and the SPAC, the CNBC dispatch, the grid payments and the ownership question, Tether, the first profit since 2021, Winter Storm Fern, the Governor's audit, the 200 acres, the water, and the AI plan not yet described.",
     author: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     publisher: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     mainEntityOfPage: pageUrl,

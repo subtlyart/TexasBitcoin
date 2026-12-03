@@ -91,9 +91,7 @@ export default function EstatePage() {
     "@context": "https://schema.org",
     "@type": "Article",
     citation: citations(sources),
-    headline: "Bitcoin Estate Planning in Texas: Buy, Hold, Die",
-    description:
-      "What the record says about owning Bitcoin across a Texas lifetime — taxes, community property, TRUFADAA, the stepped-up basis, and the self-custody inheritance problem.",
+    headline: "Buy, hold, die: Bitcoin across a Texas lifetime",
     author: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     publisher: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     mainEntityOfPage: pageUrl,

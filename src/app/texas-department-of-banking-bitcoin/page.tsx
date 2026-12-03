@@ -155,8 +155,6 @@ export default function TexasDepartmentOfBankingBitcoinPage() {
     "@type": "Article",
     citation: citations(bankingSources),
     headline: "The Department of Banking and Bitcoin: The Memo That Said It Wasn't Money",
-    description:
-      "The institutional record of the Texas Department of Banking and virtual currency, 2014–2026: Supervisory Memorandum 1037 in its three lives, Industry Notice 2021-03, the Money Services Modernization Act and Chapter 160, the thirteen crypto money-services orders, the bankruptcy objections, the kiosk gap and the bill that died, and the GENIUS Act framework Texas does not yet have.",
     author: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     publisher: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     mainEntityOfPage: pageUrl,

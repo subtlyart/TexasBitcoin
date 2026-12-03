@@ -132,8 +132,6 @@ export default function UriPage() {
     "@type": "Article",
     citation: citations(sources),
     headline: "Did Bitcoin Mining Cause the 2021 Blackout?",
-    description:
-      "No. Winter Storm Uri was February 2021. FERC and NERC attributed the outages to frozen plants and fuel. The industrial Texas mining fleet mostly came online afterward.",
     author: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     publisher: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     mainEntityOfPage: pageUrl,
