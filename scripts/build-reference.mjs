@@ -246,9 +246,11 @@ const directory = [...listed].sort().map(path => {
   if (!description) throw new Error("Missing discovery description: " + path);
   return `- [${pages.get(path) || "Primary Record & Docket Index"}](${origin}${path}): ${description}`;
 });
+const revision = process.env.VERCEL_GIT_COMMIT_SHA || process.env.GITHUB_SHA;
 await writeFile("public/llms.txt", [
   "# TexasBitcoin", "", "> Independent research and reference on Bitcoin, Texas law, public funds, mining and the electrical grid.",
   "Free to read. No logins, sales or referral fees. No financial, investment, legal or tax advice.",
+  ...(/^[a-f0-9]{40}$/.test(revision ?? "") ? [`<!-- Revision: ${revision} -->`] : []),
   "", "## Canonical pages", "", ...directory, "",
 ].join("\n"));
 // Vercel snapshots public assets before postbuild. Publish generated outputs
