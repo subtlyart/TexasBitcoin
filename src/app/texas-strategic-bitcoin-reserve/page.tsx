@@ -9,6 +9,7 @@ import { site } from "@/lib/site";
 import { citations } from "@/lib/citation";
 import { cardImages } from "@/lib/reference-cards";
 import { ReadingRail } from "@/components/reading-rail";
+import { MobileReadingBar } from "@/components/mobile-reading-bar";
 import { CiteLine } from "@/components/cite-line";
 import { SourcePacket } from "@/components/source-packet";
 import {
@@ -338,6 +339,7 @@ export default function ReservePage() {
 
       <div className="mx-auto max-w-6xl px-5 py-16 xl:grid xl:grid-cols-[minmax(0,1fr)_220px] xl:gap-12">
         <article className="mx-auto w-full max-w-4xl">
+        <MobileReadingBar />
         <nav className="text-xs text-muted-2">
           <Link href="/" className="hover:text-accent-soft">
             Home

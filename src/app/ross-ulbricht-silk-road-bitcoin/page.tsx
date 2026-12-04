@@ -166,6 +166,7 @@ function SeizureLedger() {
           order, and an auction block are not the same thing as coins seized.
         </p>
       </figcaption>
+      <div className="table-scroll">
       <table className="w-full min-w-[640px] text-left text-sm">
         <thead>
           <tr className="border-b border-border text-xs uppercase tracking-wider text-muted-2">
@@ -188,6 +189,7 @@ function SeizureLedger() {
           ))}
         </tbody>
       </table>
+      </div>
     </figure>
   );
 }

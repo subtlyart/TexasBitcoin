@@ -17,6 +17,7 @@ interface HeadingItem {
  */
 export function MobileReadingBar() {
   const [headings, setHeadings] = useState<HeadingItem[] | null>(null);
+  const [activeId, setActiveId] = useState("");
 
   useEffect(() => {
     const nodes = Array.from(document.querySelectorAll("main h2[id]"));
@@ -27,6 +28,20 @@ export function MobileReadingBar() {
       }))
       .filter((item) => item.id && item.text);
     queueMicrotask(() => setHeadings(items));
+    if (items.length === 0) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setActiveId(entry.target.id);
+            break;
+          }
+        }
+      },
+      { rootMargin: "-80px 0px -65% 0px", threshold: 0.1 },
+    );
+    nodes.forEach((n) => observer.observe(n));
+    return () => observer.disconnect();
   }, []);
 
   if (headings !== null && headings.length === 0) return null;
@@ -56,7 +71,10 @@ export function MobileReadingBar() {
             <li key={h.id}>
               <a
                 href={`#${h.id}`}
-                className="block text-muted transition-colors hover:text-accent"
+                aria-current={activeId === h.id ? "location" : undefined}
+                className={`block min-h-11 py-2 transition-colors ${
+                  activeId === h.id ? "text-accent" : "text-muted hover:text-accent"
+                }`}
               >
                 {h.text}
               </a>

@@ -133,10 +133,14 @@ html[data-theme="light"] .hero-mesh {
   margin: 2rem 0 0.4rem;
   color: var(--foreground);
 }
+.prose-tx p,
+.prose-tx li {
+  max-width: 68ch;
+}
 .prose-tx a {
   color: var(--accent-soft);
   text-decoration: underline;
-  text-underline-offset: 2px;
+  text-underline-offset: 3px;
   text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent);
 }
 .prose-tx a:hover {
@@ -177,7 +181,6 @@ html[data-theme="light"] .hero-mesh {
   line-height: 1.4;
   font-style: italic;
   color: color-mix(in srgb, var(--foreground) 92%, transparent);
-  color: #f3eee3;
 }
 /* A designed opening mark lifts the quote into a proper pull quote. */
 .prose-tx blockquote::before {
@@ -361,6 +364,9 @@ ol.flyer-list {
   width: 100%;
   height: auto;
   display: block;
+  background: #ffffff;
+  outline: 1px solid #111111;
+  outline-offset: 6px;
 }
 .flyer-qr-sm {
   width: 70%;
@@ -534,6 +540,28 @@ ol.flyer-list {
   .flyer-head { border-bottom: 2pt solid black; }
   .flyer-qr svg { outline: .5pt solid black; background: white; }
   .flyer-foot { border-top: .75pt solid black; font-variant-numeric: tabular-nums; }
+}
+
+/* Wide comparison tables scroll inside the column. Edge fades mark more columns. */
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  background:
+    linear-gradient(to right, var(--background), transparent) left center / 1.25rem 100% no-repeat local,
+    linear-gradient(to left, var(--background), transparent) right center / 1.25rem 100% no-repeat local;
+}
+.prose-tx table,
+.table-scroll table,
+.reserve-ledger {
+  font-variant-numeric: tabular-nums;
+}
+.prose-tx th,
+.prose-tx td,
+.table-scroll th,
+.table-scroll td {
+  padding-block: 0.55rem;
+  vertical-align: top;
 }
 
 @media (max-width: 639px) {

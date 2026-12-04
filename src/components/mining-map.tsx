@@ -108,7 +108,7 @@ export function MiningMap() {
           type="button"
           onClick={togglePlay}
           aria-label={playing ? "Pause the timeline" : "Play the timeline from 2019"}
-          className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent text-[#1a1206] transition-colors hover:bg-accent-soft"
+          className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-accent text-[#1a1206] transition-colors hover:bg-accent-soft"
         >
           {playing ? <Pause className="h-4 w-4" /> : <Play className="ml-0.5 h-4 w-4" />}
         </button>
