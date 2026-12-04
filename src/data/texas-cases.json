@@ -1,11 +1,22 @@
 {
   "stats": {
-    "case_count": 158,
+    "case_count": 159,
     "total_forfeitures_usd": 255275850.44,
     "districts_active": 4,
-    "generated_at": "2026-11-26T09:17:14Z"
+    "generated_at": "2026-12-04T09:16:30Z"
   },
   "cases": [
+    {
+      "id": "31d1e33f-0c9e-4079-9229-a3c3f76e2c94",
+      "title": "Federal grand jury indicts North Texas man for alleged $1 million cryptocurrency investment fraud and money laundering scheme",
+      "date": "2026-12-03",
+      "district": "Northern District of Texas",
+      "summary": "United States Attorney for the Northern District of Texas Ryan Raybould announced charges against Pavanvarenya Chagarlamudi for fraud and money laundering offenses arising from an alleged cryptocurrency investment scheme that defrauded at least eleven victims of approximately $1 million.",
+      "statutes": [],
+      "forfeiture_usd": 0,
+      "themes": [],
+      "doj_url": "https://www.justice.gov/usao-ndtx/pr/federal-grand-jury-indicts-north-texas-man-alleged-1-million-cryptocurrency-investment"
+    },
     {
       "id": "93a6010b-7c95-4b6c-9856-5e7b62cbeaad",
       "title": "U.S. Attorney for the Northern District of Texas announces contribution to protecting Americans from fraud in largest-ever crackdown on scammers",

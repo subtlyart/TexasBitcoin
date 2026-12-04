@@ -1,6 +1,14 @@
 {
-  "generated_at": "2026-11-26T09:17:14Z",
+  "generated_at": "2026-12-04T09:16:30Z",
   "cases": {
+    "31d1e33f-0c9e-4079-9229-a3c3f76e2c94": {
+      "metadata": null,
+      "participants": [],
+      "agencies": [],
+      "charges": [],
+      "financial_actions": [],
+      "quotes": []
+    },
     "93a6010b-7c95-4b6c-9856-5e7b62cbeaad": {
       "metadata": {
         "district_office": "Northern District of Texas",
