@@ -10,6 +10,8 @@ import { citations } from "@/lib/citation";
 import { cardImages } from "@/lib/reference-cards";
 import { CiteLine } from "@/components/cite-line";
 import { GlossaryProse } from "@/components/glossary-prose";
+import { ReadingRail } from "@/components/reading-rail";
+import { MobileReadingBar } from "@/components/mobile-reading-bar";
 
 const articleUpdated = [watchUpdated, "2026-12-02"].sort().at(-1)!;
 const answer = "Holding bitcoin alone pays no interest. Its dollar value changes with the market. A holder who controls the signing keys can authorize a transfer. With an interest account, repayment depends on the provider and the agreement. Buying a fixed dollar amount over time changes how much bitcoin each purchase acquires.";
@@ -166,7 +168,9 @@ export default function BuyAndHoldPage() {
         />
       ))}
 
-      <article className="mx-auto max-w-4xl px-5 py-16">
+      <div className="mx-auto max-w-6xl px-5 py-16 xl:grid xl:grid-cols-[minmax(0,1fr)_220px] xl:gap-12">
+      <article className="mx-auto w-full max-w-4xl">
+        <MobileReadingBar />
         <nav className="text-xs text-muted-2">
           <Link href="/" className="hover:text-accent-soft">
             Home
@@ -210,7 +214,8 @@ export default function BuyAndHoldPage() {
 
         <GlossaryProse className="prose-tx mt-12">
           <ClaimPlate />
-          <table className="w-full table-fixed text-left text-sm">
+          <div className="table-scroll">
+          <table className="w-full min-w-[36rem] text-left text-sm">
             <caption className="mb-3 text-left font-semibold">Who controls the asset and what can go wrong?</caption>
             <thead><tr><th scope="col" className="w-1/3">Arrangement</th><th scope="col">Control and exposure</th></tr></thead>
             <tbody>
@@ -219,6 +224,7 @@ export default function BuyAndHoldPage() {
               <tr><th scope="row">Cloud mining</th><td>The buyer pays for a claim on mining output. Payment depends on the operator having the promised computing power and honoring the contract.<C n={4} /><C n={5} /></td></tr>
             </tbody>
           </table>
+          </div>
           <h2>What are the products actually selling?</h2>
           <p>
             A platform balance is the company&apos;s promise to pay you bitcoin
@@ -340,6 +346,8 @@ export default function BuyAndHoldPage() {
           </ol>
         </section>
       </article>
+      <ReadingRail wing="Reference" />
+      </div>
     </>
   );
 }

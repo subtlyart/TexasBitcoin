@@ -23,7 +23,7 @@ export function ReserveLedger() {
     <section
       id="reserve-ledger"
       aria-labelledby="reserve-ledger-title"
-      className="mt-8 scroll-mt-24 rounded-2xl border border-accent/30 bg-surface p-5 sm:p-6"
+      className="reserve-ledger mt-8 scroll-mt-24 rounded-2xl border border-accent/30 bg-surface p-5 sm:p-6"
     >
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h2 id="reserve-ledger-title" className="font-display text-xl font-semibold tracking-tight">

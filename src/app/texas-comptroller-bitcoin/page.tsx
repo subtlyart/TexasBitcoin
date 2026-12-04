@@ -17,6 +17,8 @@ import {
   type ComptrollerTimelineKind,
 } from "@/lib/comptroller";
 import { GlossaryProse } from "@/components/glossary-prose";
+import { ReadingRail } from "@/components/reading-rail";
+import { MobileReadingBar } from "@/components/mobile-reading-bar";
 
 const articleUpdated = [watchUpdated, "2026-12-02"].sort().at(-1)!;
 const answer = "The Texas Comptroller administers the Strategic Bitcoin Reserve under Senate Bill 21. The office chairs the advisory committee and can contract with a qualified custodian. The first biennial report is due December 31, 2026. Its holdings snapshot covers August 31, 2025, before the two reported purchases of bitcoin trust shares.";
@@ -214,7 +216,9 @@ export default function TexasComptrollerBitcoinPage() {
         />
       ))}
 
-      <article className="mx-auto max-w-4xl px-5 py-16">
+      <div className="mx-auto max-w-6xl px-5 py-16 xl:grid xl:grid-cols-[minmax(0,1fr)_220px] xl:gap-12">
+      <article className="mx-auto w-full max-w-4xl">
+        <MobileReadingBar />
         <nav className="text-xs text-muted-2">
           <Link href="/" className="hover:text-accent-soft">
             Home
@@ -669,6 +673,8 @@ export default function TexasComptrollerBitcoinPage() {
           </ol>
         </section>
       </article>
+      <ReadingRail wing="Institutions" />
+      </div>
     </>
   );
 }

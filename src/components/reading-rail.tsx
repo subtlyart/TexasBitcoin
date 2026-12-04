@@ -98,10 +98,11 @@ export function ReadingRail({ wing }: { wing?: string }) {
                 <li key={h.id}>
                   <a
                     href={`#${h.id}`}
-                    className={`block leading-snug transition-colors ${
+                    aria-current={activeId === h.id ? "location" : undefined}
+                    className={`block border-l-2 pl-2 leading-snug transition-colors ${
                       activeId === h.id
-                        ? "text-accent"
-                        : "text-muted hover:text-foreground"
+                        ? "border-accent text-accent"
+                        : "border-transparent text-muted hover:text-foreground"
                     }`}
                   >
                     {h.text}

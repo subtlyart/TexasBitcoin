@@ -143,7 +143,7 @@ const tiers = [
 
 function TierTable() {
   return (
-    <figure className="mt-6 overflow-x-auto rounded-xl border border-border bg-surface">
+    <figure className="table-scroll mt-6 overflow-x-auto rounded-xl border border-border bg-surface">
       <figcaption className="border-b border-border px-5 py-4">
         <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">
           Three-tier privacy architecture

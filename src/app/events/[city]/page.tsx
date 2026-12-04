@@ -94,7 +94,7 @@ export default async function CityHubPage({ params }: Params) {
           </p>
           <div className="no-print mt-6 flex flex-wrap gap-3 text-sm">
             <Link href={`${cityPath(city)}/flyer`} className="inline-flex items-center gap-2 rounded-lg border border-border bg-surface px-4 py-2 font-medium transition-colors hover:border-accent/50 hover:text-accent-soft">
-              <Printer className="h-4 w-4" /> Printable meetup flyer
+              <Printer className="h-4 w-4" /> Print Local Meetup Flyer
             </Link>
             <Link href="/es/empieza-aqui" lang="es" className="inline-flex items-center gap-2 rounded-lg border border-border bg-surface px-4 py-2 font-medium transition-colors hover:border-accent/50 hover:text-accent-soft">
               Empieza aquí (español)

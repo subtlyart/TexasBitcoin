@@ -5,19 +5,29 @@ import { useRouter } from "next/navigation";
 import { Search, X } from "lucide-react";
 import type { SiteIndexEntry } from "@/lib/site-index";
 
-const WINGS = [
-  "All",
-  "History & places",
-  "Law & policy",
-  "Enforcement",
-  "The grid",
-  "Base layer & frontier",
-  "People — office",
-  "People — Legislature",
-  "Institutions",
-  "Builders & culture",
-  "Reference",
+const FILTERS: { label: string; test: (item: SiteIndexEntry) => boolean }[] = [
+  { label: "All", test: () => true },
+  { label: "Law & Reserve", test: (item) => item.wing === "Law & policy" || /reserve|law|bill/i.test(item.href) },
+  { label: "Grid & Mining", test: (item) => item.wing === "The grid" || /mining|ercot/i.test(item.href) },
+  { label: "Metro Hub", test: (item) => item.href.startsWith("/events") },
+  { label: "Reference", test: (item) => item.wing === "Reference" || item.wing === "History & places" },
+  { label: "Glossary", test: (item) => item.href.includes("glossary") },
+  { label: "Español", test: (item) => item.href.startsWith("/es") },
 ];
+
+function highlight(text: string, query: string) {
+  const q = query.trim();
+  if (!q) return text;
+  const i = text.toLowerCase().indexOf(q.toLowerCase());
+  if (i < 0) return text;
+  return (
+    <>
+      {text.slice(0, i)}
+      <mark className="rounded-sm bg-accent/25 text-foreground">{text.slice(i, i + q.length)}</mark>
+      {text.slice(i + q.length)}
+    </>
+  );
+}
 
 export function CommandPalette() {
   const [open, setOpen] = useState(false);
@@ -84,10 +94,8 @@ export function CommandPalette() {
 
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
-    const pool =
-      wingFilter === "All"
-        ? siteIndex
-        : siteIndex.filter((item) => item.wing === wingFilter);
+    const filter = FILTERS.find((f) => f.label === wingFilter) ?? FILTERS[0];
+    const pool = siteIndex.filter(filter.test);
     if (!q) return pool.slice(0, 14);
     return pool
       .filter((item) => {
@@ -141,6 +149,9 @@ export function CommandPalette() {
         >
           <div
             className="w-full max-w-xl overflow-hidden rounded-xl border border-border bg-surface shadow-2xl"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Index"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center gap-2.5 border-b border-border px-3.5 py-3">
@@ -168,21 +179,21 @@ export function CommandPalette() {
             </div>
 
             <div className="flex gap-1.5 overflow-x-auto border-b border-border px-3 py-2">
-              {WINGS.map((w) => (
+              {FILTERS.map((w) => (
                 <button
-                  key={w}
+                  key={w.label}
                   type="button"
                   onClick={() => {
-                    setWingFilter(w);
+                    setWingFilter(w.label);
                     setActive(0);
                   }}
-                  className={`shrink-0 rounded-full px-2.5 py-1 text-[11px] font-medium transition-colors ${
-                    wingFilter === w
+                  className={`inline-flex min-h-11 shrink-0 items-center rounded-full px-3 text-[11px] font-medium transition-colors ${
+                    wingFilter === w.label
                       ? "bg-accent text-[#1a1206]"
                       : "bg-surface-2 text-muted hover:text-foreground"
                   }`}
                 >
-                  {w}
+                  {w.label}
                 </button>
               ))}
             </div>
@@ -205,7 +216,7 @@ export function CommandPalette() {
                         : "text-muted hover:bg-surface-2/60 hover:text-foreground"
                     }`}
                   >
-                    <span className="font-medium">{item.title}</span>
+                    <span className="font-medium">{highlight(item.title, query)}</span>
                     <span className="ml-3 shrink-0 text-xs text-muted-2">
                       {item.wing}
                     </span>
