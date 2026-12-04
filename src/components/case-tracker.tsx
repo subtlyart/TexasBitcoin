@@ -56,7 +56,7 @@ export function CaseTracker({ cases }: { cases: TrackedCaseWithSlug[] }) {
   });
 
   const selectClass =
-    "max-w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm text-foreground focus:border-accent/60 focus:outline-none";
+    "min-h-11 max-w-full rounded-lg border border-border bg-surface px-3 text-sm text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
   return (
     <div>
@@ -115,14 +115,14 @@ export function CaseTracker({ cases }: { cases: TrackedCaseWithSlug[] }) {
               setYear("");
               setTheme("");
             }}
-            className="rounded-lg border border-border px-3 py-2 text-sm text-muted hover:text-foreground"
+            className="inline-flex min-h-11 items-center rounded-lg border border-border px-3 text-sm text-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
             Clear
           </button>
         )}
       </div>
 
-      <p className="mt-4 text-xs text-muted-2">
+      <p className="mt-4 text-xs tabular-nums text-muted-2">
         {filtered.length} of {cases.length} releases shown · newest first
       </p>
 
@@ -190,8 +190,8 @@ export function CaseTracker({ cases }: { cases: TrackedCaseWithSlug[] }) {
           </article>
         ))}
         {filtered.length === 0 && (
-          <p className="py-10 text-sm text-muted-2 italic">
-            No releases match the selected filters.
+          <p className="py-10 text-sm text-muted-2">
+            No releases match these filters. Clear them to see the full docket.
           </p>
         )}
       </div>

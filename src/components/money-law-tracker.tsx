@@ -133,7 +133,7 @@ export function MoneyLawTracker({
               type="button"
               aria-pressed={active}
               onClick={() => setFilter(c)}
-              className={`rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+              className={`inline-flex min-h-11 items-center rounded-full border px-3.5 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
                 active
                   ? "border-accent bg-accent text-[#1a1206]"
                   : "border-border bg-surface text-muted hover:text-foreground"
