@@ -115,7 +115,7 @@ export function LawTimeline() {
             <div key={m.id}>
               {year !== prevYear && (
                 <div className="relative z-10 flex py-6 sm:justify-center">
-                  <span className="rounded-full border border-border bg-surface-2 px-3.5 py-1 font-display text-sm font-semibold tracking-wide text-muted">
+                  <span className="inline-flex min-h-11 items-center rounded-full border border-border bg-surface-2 px-3.5 font-display text-sm font-semibold tabular-nums tracking-wide text-muted">
                     {year}
                   </span>
                 </div>
@@ -127,7 +127,8 @@ export function LawTimeline() {
                   if (el) nodeRefs.current.set(m.id, el);
                   else nodeRefs.current.delete(m.id);
                 }}
-                className="relative pb-8 pl-10 sm:grid sm:grid-cols-2 sm:gap-x-12 sm:pl-0"
+                tabIndex={0}
+                className="relative pb-8 pl-10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:grid sm:grid-cols-2 sm:gap-x-12 sm:pl-0"
                 style={{
                   opacity: isHidden ? 0 : 1,
                   transform: isHidden ? "translateY(20px)" : "none",
