@@ -1,4 +1,5 @@
 import { jsonLd } from "@/lib/json-ld";
+import article from "./article.json";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { site } from "@/lib/site";
@@ -8,7 +9,7 @@ import { GlossaryProse } from "@/components/glossary-prose";
 
 const pageUrl = `${site.url}/ai-quantum-bitcoin-security-texas`;
 
-const headline = "What an AI-assisted Zcash audit tells us about Bitcoin security";
+const { headline } = article;
 const description = "Read the Orchard disclosure, Bitcoin Core’s security advisories and Google’s quantum research to see what each establishes about digital money.";
 
 export const metadata: Metadata = {

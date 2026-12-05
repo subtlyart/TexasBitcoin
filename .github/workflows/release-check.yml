@@ -13,7 +13,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: main
+          ref: ${{ github.event.deployment.sha }}
           persist-credentials: false
       - name: Verify the public domain after alias propagation
         env:
