@@ -15,7 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/", priority: 1, changeFrequency: "weekly" as const, lastMod: "2026-08-09" },
     { path: "/start-here", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-12-02" },
     { path: "/buy-and-hold-bitcoin-texas", priority: 0.7, changeFrequency: "monthly" as const, lastMod: [watchUpdated, "2026-12-02"].sort().at(-1)! },
-    { path: "/texas-bitcoin-glossary", priority: 0.7, changeFrequency: "monthly" as const, lastMod: "2026-12-02" },
+    { path: "/texas-bitcoin-glossary", priority: 0.7, changeFrequency: "monthly" as const, lastMod: "2026-12-05" },
     { path: "/history-of-bitcoin-in-texas", priority: 0.9, changeFrequency: "monthly" as const, lastMod: "2026-11-30" },
     { path: "/bitcoin-mining-map-texas", priority: 0.9, changeFrequency: "monthly" as const, lastMod: "2026-12-02" },
     { path: "/texas-bitcoin-law-timeline", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-12-02" },

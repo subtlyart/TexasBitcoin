@@ -9,7 +9,7 @@
 // Grouped by the site's editorial spine so the list teaches the stack, not just
 // the vocabulary. Seed written October 2026.
 
-export const GLOSSARY_LAST_UPDATED = "December 2, 2026";
+export const GLOSSARY_LAST_UPDATED = "December 5, 2026";
 
 export type GlossaryCategory =
   | "basics"
@@ -349,6 +349,51 @@ export const terms: Term[] = [
       "A Bitcoin standard (BIP 352) that lets someone publish one reusable payment address. Senders derive a fresh on-chain destination for each payment, making it harder for observers to link payments to the same recipient.",
     related: { href: "/bitcoin-privacy-guide-texas", label: "Silent Payments in the Bitcoin privacy guide" },
   },
+  {
+    term: "Zero-knowledge proof",
+    sameAs: ["https://en.wikipedia.org/wiki/Zero-knowledge_proof"],
+    category: "frontier",
+    definition:
+      "A piece of math that proves a statement is true without revealing the details behind it. Zcash uses these proofs to show a hidden payment is valid without exposing who paid whom or how much.",
+    related: { href: "/zcash-privacy-coins-texas", label: "how Zcash uses zero-knowledge proofs" },
+  },
+  {
+    term: "Privacy coin",
+    category: "frontier",
+    definition:
+      "A cryptocurrency built to hide some or all payment details by default or by choice. Monero hides every payment; Zcash lets users choose between public and hidden payments.",
+    related: { href: "/zcash-privacy-coins-texas", label: "Zcash, Monero and Texas" },
+  },
+  {
+    term: "PayJoin",
+    category: "frontier",
+    definition:
+      "A Bitcoin payment where the receiver adds one of their own coins to the sender's transaction. It looks like an ordinary payment but breaks the common assumption that all inputs belong to the sender.",
+    related: { href: "/bitcoin-privacy-guide-texas", label: "PayJoin in the Bitcoin privacy guide" },
+  },
+  {
+    term: "Atomic swap",
+    sameAs: ["https://en.wikipedia.org/wiki/Atomic_swap"],
+    category: "frontier",
+    definition:
+      "A trade of coins on two different blockchains that either completes on both sides or not at all, with no company holding the funds in between. Bitcoin-to-Monero swaps work this way.",
+    related: { href: "/bitcoin-privacy-guide-texas", label: "BTC-to-XMR swaps in the privacy guide" },
+  },
+  {
+    term: "Post-quantum cryptography",
+    sameAs: ["https://en.wikipedia.org/wiki/Post-quantum_cryptography"],
+    category: "frontier",
+    definition:
+      "Encryption and signature methods designed to stay secure even against large quantum computers. Bitcoin's current signatures are not post-quantum, so developers are planning a migration.",
+    related: { href: "/ai-quantum-bitcoin-security-texas", label: "AI, quantum and Bitcoin security" },
+  },
+  {
+    term: "P2MR (BIP-360)",
+    category: "frontier",
+    definition:
+      "Pay-to-Merkle-Root, a proposed Bitcoin address type (bc1z) that works like Taproot without the spending path a quantum computer could attack. It is a first step toward quantum safety, not the whole fix, and is still a draft.",
+    related: { href: "/ai-quantum-bitcoin-security-texas", label: "BIP-360 and Bitcoin's quantum plan" },
+  },
 ];
 
 // ── Inline glossary popovers ───────────────────────────────────────────────
@@ -384,6 +429,12 @@ export const GLOSSARY_MATCH: Record<string, string[]> = {
   "Ring signature": ["ring signature", "ring signatures"],
   CoinJoin: ["CoinJoin", "CoinJoins"],
   "Silent Payments": ["Silent Payments"],
+  "Zero-knowledge proof": ["zero-knowledge proof", "zero-knowledge proofs"],
+  "Privacy coin": ["privacy coin", "privacy coins"],
+  PayJoin: ["PayJoin", "PayJoins"],
+  "Atomic swap": ["atomic swap", "atomic swaps"],
+  "Post-quantum cryptography": ["post-quantum cryptography", "post-quantum"],
+  "P2MR (BIP-360)": ["BIP-360", "P2MR"],
 };
 
 /** Stable anchor id for a term on /texas-bitcoin-glossary. */
