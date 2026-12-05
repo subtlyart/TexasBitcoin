@@ -83,9 +83,12 @@ class EmblemParser(HTMLParser):
         self.classes = set()
         self.in_header = False
         self.favicon = None
+        self.news_desk = False
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
+        if tag == "section" and attrs.get("id") == "latest-updates":
+            self.news_desk = True
         if tag == "header":
             self.in_header = True
         if tag == "svg":
@@ -104,7 +107,7 @@ class EmblemParser(HTMLParser):
 
 
 def check_emblems(read):
-    for path, variants in (("/", ("hero",)), ("/events/austin/flyer", ("print",))):
+    for path, variants in (("/", ()), ("/events/austin/flyer", ("print",))):
         page = EmblemParser()
         page.feed(read(path))
         page.close()
@@ -112,6 +115,8 @@ def check_emblems(read):
             if f"big-tex--{variant}" not in page.classes:
                 raise ValueError(f"{path}: missing {variant} emblem")
         if path == "/":
+            if not page.news_desk:
+                raise ValueError("Homepage is missing the latest updates section")
             if not page.favicon:
                 raise ValueError("Homepage is missing its SVG favicon link")
             source = Path(__file__).resolve().parents[1] / "src/app/icon.svg"
@@ -161,7 +166,7 @@ def check(base, revision):
     if not 45 <= len("".join(answer.text).split()) <= 60:
         raise ValueError(f"{ARTICLE} is missing its 45–60 word answer")
     check_emblems(read)
-    print(f"Verified {len(urls)} canonical entries, {len(entries)} dated search destinations, both articles, homepage seal, favicon and Austin flyer.")
+    print(f"Verified {len(urls)} canonical entries, {len(entries)} dated search destinations, both articles, homepage news desk, favicon and Austin flyer.")
 
 
 if __name__ == "__main__":
