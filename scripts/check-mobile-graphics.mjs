@@ -16,6 +16,9 @@ try {
     }).observe({ type: "layout-shift", buffered: true });
   });
   for (const [path, selector] of [
+    ["/", ".big-tex--hero"],
+    ["/about", ".big-tex--hero"],
+    ["/history", ".big-tex--hero"],
     ["/start-here", "#merchant-settlement"],
     ["/texas-strategic-bitcoin-reserve", "#reserve-custody-flow"],
     ["/buy-and-hold-bitcoin-texas", "#fixed-purchases"],

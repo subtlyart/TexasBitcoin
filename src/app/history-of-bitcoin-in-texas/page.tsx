@@ -1,3 +1,4 @@
+import { BigTexEmblem } from "@/components/big-tex-emblem";
 import { jsonLd } from "@/lib/json-ld";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -404,6 +405,7 @@ export default function HistoryPage() {
         </nav>
 
         <header className="mt-6">
+          <div className="editorial-seal"><BigTexEmblem variant="hero" size={148} /></div>
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">
             Cornerstone
           </p>

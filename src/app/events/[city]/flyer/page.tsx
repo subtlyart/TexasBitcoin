@@ -1,3 +1,4 @@
+import { BigTexEmblem } from "@/components/big-tex-emblem";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -58,6 +59,7 @@ export default async function FlyerPage({ params }: Params) {
 
       <article className="flyer" aria-label={`Printable flyer for ${city.name}`}>
         <div className="flyer-head">
+          <BigTexEmblem variant="print" decorative />
           <p className="flyer-kicker">texasbitcoin.com · free · no login · nothing for sale</p>
           <h1 className="flyer-title">Bitcoin in {city.name}</h1>
           <p className="flyer-sub">

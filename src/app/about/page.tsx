@@ -1,3 +1,4 @@
+import { BigTexEmblem } from "@/components/big-tex-emblem";
 import type { Metadata } from "next";
 import { site } from "@/lib/site";
 import { GlossaryProse } from "@/components/glossary-prose";
@@ -12,6 +13,9 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <article className="mx-auto max-w-3xl px-5 py-16">
+      <a href="/images/big_tex_subtlyart_texasbitcoin.png" className="editorial-seal block w-fit rounded-xl" aria-label="View the Big Tex portrait that inspired the editorial seal">
+        <BigTexEmblem variant="hero" size={148} decorative />
+      </a>
       <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">
         About
       </p>

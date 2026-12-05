@@ -2,7 +2,7 @@ import { jsonLd } from "@/lib/json-ld";
 import Link from "next/link";
 import { ArrowRight, Zap, Scale, Layers, Cpu } from "lucide-react";
 import { LoneStar } from "@/components/lone-star";
-import { Monogram } from "@/components/monogram";
+import { BigTexEmblem } from "@/components/big-tex-emblem";
 import { TexasStackIllustration } from "@/components/texas-stack-illustration";
 import { SeamMark } from "@/components/seam-mark";
 import { site } from "@/lib/site";
@@ -67,9 +67,6 @@ export default function Home() {
         <div className="relative mx-auto grid max-w-6xl items-center gap-8 px-5 py-10 sm:py-14 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:gap-10 lg:py-16">
           <div>
             <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-widest text-accent">
-              <span className="flex h-7 w-7 items-center justify-center rounded-md border border-foreground/10 bg-background/40 text-accent">
-                <Monogram className="h-4 w-4" />
-              </span>
               Howdy, folks — the authority on Bitcoin in Texas
             </p>
             <span className="mt-4 block h-px w-16 bg-accent" aria-hidden />
@@ -94,7 +91,7 @@ export default function Home() {
               </Link>
             </div>
           </div>
-          <TexasStackIllustration />
+          <div className="justify-self-center"><BigTexEmblem variant="hero" size={210} /></div>
         </div>
       </section>
 
@@ -118,6 +115,7 @@ export default function Home() {
             that still settle on Bitcoin.
           </p>
         </div>
+        <div className="mx-auto mt-8 max-w-lg"><TexasStackIllustration /></div>
         {/* One fence line runs through every number so 01–04 read as a sequence. */}
         <ol className="relative mt-12 space-y-4">
           <span
