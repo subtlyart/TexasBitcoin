@@ -85,7 +85,7 @@ const faqs = [
   },
   {
     q: "Was Zcash's 2026 Orchard bug exploited?",
-    a: "No one can prove it either way. A flaw found May 29, 2026 could have allowed undetectable counterfeit ZEC in the Orchard pool. It was fixed by June 3, and the July 28 Ironwood upgrade sealed Orchard behind a turnstile. Bitwise's S-1 states there is no definitive cryptographic way to determine whether counterfeits were created.",
+    a: "No one can prove it either way. A flaw found May 29, 2026 could have allowed undetectable counterfeit ZEC in the Orchard pool. Bitwise’s S-1 dates the NU6.2 fix to June 3, and the July 28 Ironwood upgrade sealed Orchard behind a turnstile. Bitwise's S-1 states there is no definitive cryptographic way to determine whether counterfeits were created.",
   },
   {
     q: "Why should a Texas Bitcoiner care about privacy coins?",
@@ -150,7 +150,7 @@ export default function ZcashPrivacyCoinsTexasPage() {
     publisher: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     mainEntityOfPage: pageUrl,
     datePublished: "2026-11-30",
-    dateModified: "2026-11-30",
+    dateModified: "2026-12-05",
     about: [
       { "@type": "Thing", name: "Zcash" },
       { "@type": "Thing", name: "Monero" },
@@ -213,7 +213,7 @@ export default function ZcashPrivacyCoinsTexasPage() {
             Texan holding Bitcoin should understand them.
           </p>
           <p className="mt-4 text-sm text-muted-2">
-            By {site.name} · Published {LAST_VERIFIED} · Updated {LAST_VERIFIED}
+            By {site.name} · Published {LAST_VERIFIED} · Updated December 5, 2026
           </p>
         </header>
 
@@ -338,8 +338,8 @@ export default function ZcashPrivacyCoinsTexasPage() {
             by Shielded Labs found a flaw in Orchard&apos;s circuit that &ldquo;could
             have been exploited to create an unlimited amount of counterfeit Zcash
             within the Orchard pool without detection&rdquo; — present since May
-            2022.<C n={1} /> Developers disabled Orchard on June 2, deployed a fix
-            via emergency upgrade NU6.2 on June 3, and disclosed on June 4; the
+            2022.<C n={1} /> Bitwise dates the Orchard shutdown to June 2, the
+            NU6.2 fix to June 3 and public disclosure to June 4.<C n={1} /> The
             filing says ZEC fell roughly 50% over two days (about 60% in another
             passage) before recovering. On July 28, NU6.3 sealed Orchard and opened
             the Ironwood pool, with a &ldquo;turnstile&rdquo; letting ZEC leave
@@ -347,9 +347,9 @@ export default function ZcashPrivacyCoinsTexasPage() {
             in the S-1&apos;s words: &ldquo;there is no definitive way to determine,
             using cryptographic methods alone, whether any counterfeit Zcash was
             created,&rdquo; and if it was, &ldquo;legitimate holders of Zcash in the
-            Orchard pool could be unable to withdraw.&rdquo;<C n={1} /> Privacy that
-            hides users also hides counterfeits — the trade-off Bitcoin&apos;s
-            public ledger avoids.
+            Orchard pool could be unable to withdraw.&rdquo;<C n={1} /> For Shielded Labs’ account of the emergency response and what
+            the local demonstration established, see the{" "}
+            <Link href="/ai-quantum-bitcoin-security-texas">Orchard audit explainer</Link>.
           </p>
 
           <h2>How does Zcash privacy actually work?</h2>

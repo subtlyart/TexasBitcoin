@@ -4,6 +4,7 @@ import json
 import re
 from datetime import datetime
 from html.parser import HTMLParser
+from pathlib import Path
 from urllib.request import urlopen
 from xml.etree import ElementTree
 
@@ -28,6 +29,52 @@ class AnswerParser(HTMLParser):
     def handle_data(self, data):
         if self.in_answer:
             self.text.append(data)
+
+
+AUDIT_PATH = "/ai-quantum-bitcoin-security-texas"
+
+
+class ArticleParser(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.in_h1 = False
+        self.headings = []
+        self.script = None
+        self.schema_headlines = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "h1":
+            self.in_h1 = True
+            self.headings.append("")
+        elif tag == "script" and dict(attrs).get("type") == "application/ld+json":
+            self.script = ""
+
+    def handle_data(self, data):
+        if self.in_h1:
+            self.headings[-1] += data
+        if self.script is not None:
+            self.script += data
+
+    def handle_endtag(self, tag):
+        if tag == "h1":
+            self.in_h1 = False
+        elif tag == "script" and self.script is not None:
+            record = json.loads(self.script)
+            if isinstance(record, dict) and record.get("@type") == "Article":
+                self.schema_headlines.append(record.get("headline"))
+            self.script = None
+
+
+def check_audit_headline(html):
+    metadata = Path(__file__).resolve().parents[1] / "src/app" / AUDIT_PATH.strip("/") / "article.json"
+    expected = json.loads(metadata.read_text(encoding="utf-8"))["headline"]
+    article = ArticleParser()
+    article.feed(html)
+    article.close()
+    if [" ".join(h.split()) for h in article.headings] != [expected]:
+        raise ValueError(f"{AUDIT_PATH}: visible headline differs from the checked-out release")
+    if article.schema_headlines != [expected]:
+        raise ValueError(f"{AUDIT_PATH}: Article JSON-LD headline differs from the checked-out release")
 
 
 def check(base, revision):
@@ -66,11 +113,12 @@ def check(base, revision):
     if not terms or terms != {url for url in paths if "#term-" in url}:
         raise ValueError("Glossary destinations differ between search and RSS")
 
+    check_audit_headline(read(AUDIT_PATH))
     answer = AnswerParser()
     answer.feed(read(ARTICLE))
     if not 45 <= len("".join(answer.text).split()) <= 60:
         raise ValueError(f"{ARTICLE} is missing its 45–60 word answer")
-    print(f"Verified {len(urls)} canonical entries, {len(entries)} dated search destinations and the Comptroller answer.")
+    print(f"Verified {len(urls)} canonical entries, {len(entries)} dated search destinations and both articles.")
 
 
 if __name__ == "__main__":
