@@ -16,7 +16,8 @@ try {
     }).observe({ type: "layout-shift", buffered: true });
   });
   for (const [path, selector] of [
-    ["/", ".big-tex--hero"],
+    ["/", "#latest-updates"],
+    ["/", "#coverage"],
     ["/about", ".big-tex--hero"],
     ["/history", ".big-tex--hero"],
     ["/start-here", "#merchant-settlement"],

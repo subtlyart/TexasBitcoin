@@ -2,8 +2,7 @@ import { jsonLd } from "@/lib/json-ld";
 import Link from "next/link";
 import { ArrowRight, Zap, Scale, Layers, Cpu } from "lucide-react";
 import { LoneStar } from "@/components/lone-star";
-import { BigTexEmblem } from "@/components/big-tex-emblem";
-import { TexasStackIllustration } from "@/components/texas-stack-illustration";
+import { NewsDesk } from "@/components/news-desk";
 import { SeamMark } from "@/components/seam-mark";
 import { site } from "@/lib/site";
 
@@ -48,7 +47,7 @@ export default function Home() {
     "@type": "WebPage",
     "@id": `${site.url}/#webpage`,
     url: site.url,
-    name: "Where Bitcoin meets the physical world — and the financial future.",
+    name: "Bitcoin in Texas",
     description: site.description,
     isPartOf: { "@id": `${site.url}/#website` },
     about: { "@id": `${site.url}/#organization` },
@@ -60,49 +59,8 @@ export default function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLd(webPageJsonLd) }}
       />
-      {/* Hero — warm mesh stays under the type. Headline copy is unchanged. */}
-      <section className="relative overflow-hidden border-b border-border bg-background">
-        <div aria-hidden className="hero-mesh pointer-events-none absolute inset-0" />
-        <LoneStar className="pointer-events-none absolute -right-20 -top-24 h-[26rem] w-[26rem] text-accent/[0.05]" />
-        <div className="relative mx-auto grid max-w-6xl items-center gap-8 px-5 py-10 sm:py-14 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:gap-10 lg:py-16">
-          <div>
-            <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-widest text-accent">
-              Howdy, folks — the authority on Bitcoin in Texas
-            </p>
-            <span className="mt-4 block h-px w-16 bg-accent" aria-hidden />
-            <h1 className="mt-5 max-w-3xl font-display text-4xl font-semibold leading-[1.08] tracking-tight sm:text-5xl xl:text-6xl">
-              Where Bitcoin meets the{" "}
-              <span className="text-accent">physical world</span> — and the{" "}
-              <span className="text-accent">financial future</span>.
-            </h1>
-            <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
-              Follow Bitcoin across Texas, from mines on the power grid to
-              the laws passed in Austin, the state reserve, and the payment
-              tools built on Bitcoin.
-              <SeamMark to="/texas-bitcoin-law-timeline" step={0} />
-            </p>
-            <div className="mt-6">
-              <Link
-                href="/start-here"
-                className={`inline-flex items-center gap-2 rounded-lg bg-accent px-5 py-3 font-semibold text-[#1a1206] transition-colors hover:bg-accent-soft ${focusRing}`}
-              >
-                Start here
-                <ArrowRight aria-hidden="true" className="h-4 w-4" />
-              </Link>
-            </div>
-          </div>
-          <div className="justify-self-center"><BigTexEmblem variant="hero" size={210} /></div>
-        </div>
-      </section>
-
-      {/* The layered thesis */}
-      <section aria-labelledby="latest-updates" className="mx-auto max-w-6xl space-y-3 px-5 py-10">
-        <h2 id="latest-updates" className="font-display text-2xl">Latest updates</h2>
-        <p><time dateTime="2026-11-30">November 30, 2026</time> · <Link className="underline" href="/zcash-privacy-coins-texas">A proposed Dallas Zcash listing</Link> brings privacy coins into the Texas exchange debate.</p>
-        <p><time dateTime="2026-11-29">November 29, 2026</time> · <Link className="underline" href="/texas-crypto-enforcement-report">The enforcement ledger</Link> now covers DOJ announcements through November 24, 2026.</p>
-      </section>
-
-      <section id="coverage" className="scroll-mt-20 border-b border-border bg-surface">
+      <NewsDesk />
+      <section className="border-b border-border bg-surface">
         <div className="mx-auto max-w-6xl px-5 py-20">
         <div className="max-w-2xl">
           <h2 className="font-display text-3xl font-semibold tracking-tight sm:text-4xl">
@@ -112,10 +70,9 @@ export default function Home() {
             We don&apos;t flatten this into &ldquo;crypto.&rdquo; We walk it like a
             fence line, post by post: from money you hold yourself, to the mines
             China lost and Texas took, to the statutes in Austin, to payments
-            that still settle on Bitcoin.
+            that still settle on Bitcoin. <SeamMark to="/texas-bitcoin-law-timeline" step={0} />
           </p>
         </div>
-        <div className="mx-auto mt-8 max-w-lg"><TexasStackIllustration /></div>
         {/* One fence line runs through every number so 01–04 read as a sequence. */}
         <ol className="relative mt-12 space-y-4">
           <span
