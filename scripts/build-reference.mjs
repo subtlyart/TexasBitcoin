@@ -355,6 +355,30 @@ for (const path of listed) {
 }
 const sourcesDoc = parse(await read("public/sources.html"));
 anchors.set("/sources", new Set(sourcesDoc.querySelectorAll("[id]").map(el => el.id)));
+// Validate the full editorial history, including entries below the homepage cutoff.
+const updates = JSON.parse(await read("src/data/editorial-updates.json"));
+for (const { date, href, title, summary, artwork } of updates) {
+  const timestamp = Date.parse(date);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !Number.isFinite(timestamp) ||
+      new Date(timestamp).toISOString().slice(0, 10) !== date || date > texasToday) {
+    throw new Error(`Invalid editorial update date: ${date} (${title})`);
+  }
+  if (!title?.trim() || !summary?.trim() || (artwork !== undefined && artwork !== "dallas")) {
+    throw new Error(`Invalid editorial update content: ${href}`);
+  }
+  const url = new URL(href, origin);
+  if (url.origin !== origin || href !== url.pathname + url.hash || !listed.has(url.pathname) ||
+      (url.hash && !anchors.get(url.pathname)?.has(decodeURIComponent(url.hash.slice(1))))) {
+    throw new Error(`Invalid editorial update destination: ${href}`);
+  }
+}
+const expectedUpdates = updates.toSorted((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
+const homepage = parse(await read(artifacts.get("index.html")));
+const visibleUpdates = homepage.querySelectorAll("#latest-updates h2 a");
+if (visibleUpdates.length !== 3 || visibleUpdates.some((link, i) =>
+  link.getAttribute("href") !== expectedUpdates[i]?.href || link.text !== expectedUpdates[i]?.title)) {
+  throw new Error("Homepage must lead with the three newest editorial updates in date order");
+}
 for (const a of sourcesDoc.querySelectorAll("a[href]")) {
   const u = new URL(a.getAttribute("href"), origin + "/sources");
   if (u.origin === origin && ((!pages.has(u.pathname) && u.pathname !== "/sources" && u.pathname !== "/feed.xml") ||

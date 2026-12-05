@@ -1,34 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
+import updates from "@/data/editorial-updates.json";
 import { projectTexasPoint, TEXAS_BORDER_PATH } from "@/lib/texas-map-geometry";
 import skyline from "./art/dallas.webp";
 import grid from "./art/grid.webp";
 import law from "./art/law.webp";
 import payments from "./art/payments.webp";
-
-type Update = {
-  title: string;
-  date: string;
-  href: string;
-  summary: string;
-  artwork?: "dallas";
-};
-
-const updates: Update[] = [
-  {
-    title: "Proposed Dallas Zcash listing",
-    date: "2026-11-30",
-    href: "/zcash-privacy-coins-texas",
-    summary: "A proposed listing brings privacy coins into the Texas exchange debate.",
-    artwork: "dallas",
-  },
-  {
-    title: "Enforcement ledger updated",
-    date: "2026-11-29",
-    href: "/texas-crypto-enforcement-report",
-    summary: "The ledger now covers DOJ announcements through November 24, 2026.",
-  },
-];
 
 const coverage = [
   { title: "Grid", href: "/bitcoin-mining-map-texas", image: grid },
@@ -53,14 +30,14 @@ function StateMap() {
       <path d={TEXAS_BORDER_PATH} fill="url(#state-hatch)" stroke="#f3eee3" strokeWidth="4" />
       {([["Dallas", 32.777, -96.797], ["Austin", 30.267, -97.743]] as const).map(([name, lat, lng]) => {
         const [x, y] = projectTexasPoint(lat, lng);
-        return <g key={name}><circle cx={x} cy={y} r="8" fill="#d8b06a" /><text x={x + 17} y={y + 9} fill="#f3eee3" fontFamily="Georgia, serif" fontSize="40">{name}</text></g>;
+        return <g key={name}><circle cx={x} cy={y} r="8" fill="#d8b06a" /><text x={x + 17} y={y + 9} fill="#f3eee3" fontFamily="Georgia, serif" fontSize="52">{name}</text></g>;
       })}
     </svg>
   );
 }
 
 export function NewsDesk() {
-  const [lead, ...secondary] = [...updates].sort((a, b) => b.date.localeCompare(a.date));
+  const [lead, ...secondary] = [...updates].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
   return (
     <div className="mx-auto max-w-6xl px-5">
       <section id="latest-updates" aria-labelledby="desk-heading" className="border-b border-border pt-6">
@@ -81,7 +58,7 @@ export function NewsDesk() {
           </div>
         </div>
         {secondary.map(update => (
-          <article key={update.href} className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-t border-border py-4">
+          <article key={update.date + update.href} className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-t border-border py-4">
             <h2 className="font-display text-2xl font-semibold"><Link href={update.href} className="hover:underline">{update.title}</Link></h2>
             <UpdateDate date={update.date} />
             <p className="w-full text-sm text-muted">{update.summary}</p>
