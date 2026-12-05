@@ -130,6 +130,8 @@ export function CommandPalette() {
     <>
       <button
         type="button"
+        aria-expanded={open}
+        aria-haspopup="dialog"
         onClick={openPalette}
         aria-label="Search pages (Cmd+K)"
         title="Search pages (Cmd+K)"

@@ -1,3 +1,4 @@
+import { BigTexEmblem } from "@/components/big-tex-emblem";
 import { graphicTheme as theme } from "@/lib/graphic-theme";
 
 export function EditorialSocialCard({ title, kicker, stat, snapshot, domain }: {
@@ -19,9 +20,7 @@ export function EditorialSocialCard({ title, kicker, stat, snapshot, domain }: {
         borderBottom: `2px solid ${theme.rule}`, paddingBottom: 22,
       }}>
         <div style={{ display: "flex", alignItems: "center", gap: 14, fontSize: 32, fontWeight: 700, color: theme.pine }}>
-          <svg aria-hidden="true" width="27" height="27" viewBox="0 0 24 24">
-            <path fill={theme.rust} d="m12 1.5 2.95 6.4 7.05.62-5.32 4.65 1.6 6.83L12 16.9l-6.28 3.6 1.6-6.83L2 8.52l7.05-.62z" />
-          </svg>
+          <BigTexEmblem variant="nav" decorative size={52} />
           TexasBitcoin.com
         </div>
         {snapshot ? (

@@ -1,3 +1,4 @@
+import { BigTexEmblem } from "@/components/big-tex-emblem";
 import { ImageResponse } from "next/og";
 import { site } from "@/lib/site";
 
@@ -37,9 +38,7 @@ export default function OgImage() {
         </svg>
 
         <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-          <svg viewBox="0 0 24 24" width={36} height={36}>
-            <path d={STAR_PATH} fill="#f7931a" />
-          </svg>
+          <BigTexEmblem variant="nav" decorative size={64} />
           <div
             style={{
               fontSize: 28,

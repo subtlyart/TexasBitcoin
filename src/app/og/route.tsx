@@ -1,3 +1,4 @@
+import { BigTexEmblem } from "@/components/big-tex-emblem";
 import { ImageResponse } from "next/og";
 import { EditorialSocialCard } from "@/components/editorial-social-card";
 import { socialCardSize } from "@/lib/graphic-theme";
@@ -10,9 +11,6 @@ import { site } from "@/lib/site";
 // `ogImages` in `src/lib/og.ts`. Without a title this falls back to the brand
 // card, matching the root `opengraph-image.tsx` so a bare /og is never blank.
 //
-// Same visual language as the root OG mark and /logo: the lone star in Bitcoin
-// orange on the site's warm near-black, Fraunces-less (this image route uses the
-// system serif/sans stack — next/font is not available here).
 export const runtime = "nodejs";
 export const contentType = "image/png";
 
@@ -82,9 +80,7 @@ export function GET(request: Request) {
         {/* Brand lockup */}
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
           <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-            <svg viewBox="0 0 24 24" width={36} height={36}>
-              <path d={STAR_PATH} fill={accent} />
-            </svg>
+            <BigTexEmblem variant="nav" decorative size={64} />
             <div
               style={{
                 fontSize: 28,

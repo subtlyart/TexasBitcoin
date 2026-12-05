@@ -50,9 +50,12 @@ const nextConfig: NextConfig = {
     dangerouslyAllowSVG: false,
   },
   async redirects() {
-    return ["", "/flyer"].map((suffix) => ({
-      source: `/events/dfw${suffix}`, destination: `/events/dallas-fort-worth${suffix}`, permanent: true,
-    }));
+    return [
+      { source: "/history", destination: "/history-of-bitcoin-in-texas", permanent: true },
+      ...["", "/flyer"].map((suffix) => ({
+        source: `/events/dfw${suffix}`, destination: `/events/dallas-fort-worth${suffix}`, permanent: true,
+      })),
+    ];
   },
   async rewrites() {
     return {

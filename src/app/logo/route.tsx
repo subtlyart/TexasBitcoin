@@ -1,13 +1,10 @@
+import { BigTexEmblem } from "@/components/big-tex-emblem";
 import { ImageResponse } from "next/og";
 
 // Stable brand logo (512×512) for schema.org Organization/publisher `logo`.
-// Mirrors the favicon and OG mark: the lone star in Bitcoin orange on the
-// site's warm near-black. Served at /logo.
+// Served at /logo with the shared Big Tex mark.
 export const runtime = "nodejs";
 export const contentType = "image/png";
-
-const STAR_PATH =
-  "M12 1.5l2.95 6.4 7.05.62-5.32 4.65 1.6 6.83L12 16.9 5.72 20.5l1.6-6.83L2 9.02l7.05-.62L12 1.5z";
 
 export function GET() {
   return new ImageResponse(
@@ -24,9 +21,7 @@ export function GET() {
           background: "#0c0b09",
         }}
       >
-        <svg viewBox="0 0 24 24" width={236} height={236}>
-          <path d={STAR_PATH} fill="#f7931a" />
-        </svg>
+        <BigTexEmblem variant="nav" decorative size={236} />
         <div
           style={{
             display: "flex",
