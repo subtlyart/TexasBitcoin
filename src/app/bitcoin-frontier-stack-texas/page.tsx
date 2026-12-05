@@ -227,10 +227,11 @@ export default function FrontierStackPage() {
             Bitcoin&apos;s settlement.<C n={1} /><C n={2} /> The design rule
             that separates this from the broader &ldquo;crypto&rdquo; world is
             simple: nothing here asks you to trust a different chain. Every
-            layer resolves, eventually, to a Bitcoin transaction. That is why
-            this site treats stablecoins and smart contracts specifically as
-            layers that <strong>settle to Bitcoin</strong>, not as a gateway to
-            generic multi-chain coverage.
+            layer resolves, eventually, to a Bitcoin transaction. This page
+            covers stablecoins and smart contracts as layers that{" "}
+            <strong>settle to Bitcoin</strong>; other networks are covered
+            elsewhere on the site on their own terms, as in{" "}
+            <Link href="/zcash-privacy-coins-texas">Zcash, Monero and Texas</Link>.
           </p>
 
           <h2>Why does &ldquo;settles to Bitcoin&rdquo; matter?</h2>
