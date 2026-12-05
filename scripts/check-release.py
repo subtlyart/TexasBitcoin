@@ -1,4 +1,4 @@
-"""Verify the public discovery files and a flagship answer after deployment."""
+"""Verify the public discovery files and editorial assets after deployment."""
 import argparse
 import json
 import re
@@ -77,6 +77,38 @@ def check_audit_headline(html):
         raise ValueError(f"{AUDIT_PATH}: Article JSON-LD headline differs from the checked-out release")
 
 
+class EmblemParser(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.classes = set()
+        self.favicon = None
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag == "svg":
+            self.classes.update(attrs.get("class", "").split())
+        elif tag == "link" and "icon" in attrs.get("rel", "").split():
+            href = attrs.get("href", "")
+            if href.partition("?")[0] == "/icon.svg":
+                self.favicon = href
+
+
+def check_emblems(read):
+    for path, variants in (("/", ("nav", "hero")), ("/events/austin/flyer", ("print",))):
+        page = EmblemParser()
+        page.feed(read(path))
+        page.close()
+        for variant in variants:
+            if f"big-tex--{variant}" not in page.classes:
+                raise ValueError(f"{path}: missing {variant} emblem")
+        if path == "/":
+            if not page.favicon:
+                raise ValueError("Homepage is missing its SVG favicon link")
+            source = Path(__file__).resolve().parents[1] / "src/app/icon.svg"
+            if read(page.favicon) != source.read_text(encoding="utf-8"):
+                raise ValueError("Linked favicon differs from the checked-out release")
+
+
 def check(base, revision):
     def read(path):
         with urlopen(base + path, timeout=15) as response:
@@ -118,7 +150,8 @@ def check(base, revision):
     answer.feed(read(ARTICLE))
     if not 45 <= len("".join(answer.text).split()) <= 60:
         raise ValueError(f"{ARTICLE} is missing its 45–60 word answer")
-    print(f"Verified {len(urls)} canonical entries, {len(entries)} dated search destinations and both articles.")
+    check_emblems(read)
+    print(f"Verified {len(urls)} canonical entries, {len(entries)} dated search destinations, both articles, homepage emblems, favicon and Austin flyer.")
 
 
 if __name__ == "__main__":
