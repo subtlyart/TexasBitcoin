@@ -38,7 +38,7 @@ export default function GlossaryPage() {
     "@context": "https://schema.org",
     "@type": "DefinedTermSet",
     datePublished: "2026-10-14",
-    dateModified: "2026-12-02",
+    dateModified: "2026-12-05",
     citation: ["https://www.ercot.com"],
     "@id": `${pageUrl}#glossary`,
     name: "Texas Bitcoin Glossary",
