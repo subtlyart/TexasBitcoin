@@ -26,7 +26,7 @@ export function GraphicStamp({ label, date }: { label: string; date: string }) {
 }
 
 export function EditorialGraphic({
-  id, title, label, date, children, caption,
+  id, title, label, date, children, caption, source,
 }: {
   id: string;
   title: string;
@@ -34,6 +34,7 @@ export function EditorialGraphic({
   date: string;
   children: ReactNode;
   caption: ReactNode;
+  source?: ReactNode;
 }) {
   return (
     <figure id={id} aria-labelledby={`${id}-title`} aria-describedby={`${id}-caption`}
@@ -48,6 +49,7 @@ export function EditorialGraphic({
       {children}
       <figcaption id={`${id}-caption`} className="mt-5 border-t border-[color:var(--graphic-rule)]! pt-3 text-sm leading-relaxed text-[var(--graphic-muted)]">
         {caption}
+        {source && <span className="mt-1 block">{source}</span>}
       </figcaption>
     </figure>
   );

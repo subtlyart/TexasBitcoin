@@ -32,6 +32,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 async function qrSvg(text: string): Promise<string> {
   return QRCode.toString(text, {
     type: "svg",
+    width: 192,
     errorCorrectionLevel: "M",
     margin: 4,
     color: { dark: "#111111", light: "#ffffff" },
@@ -101,7 +102,7 @@ export default async function FlyerPage({ params }: Params) {
               <figcaption>
                 <strong>{city.name} hub</strong>
                 <br />
-                <span className="flyer-url">{hubUrl.replace("https://", "")}</span>
+                <a className="flyer-url" href={hubUrl}>{hubUrl.replace("https://", "")}</a>
               </figcaption>
             </figure>
             <figure className="flyer-qr flyer-qr-sm" lang="es">
@@ -109,7 +110,7 @@ export default async function FlyerPage({ params }: Params) {
               <figcaption>
                 <strong>¿Nuevo? Empieza aquí</strong>
                 <br />
-                <span className="flyer-url">{esUrl.replace("https://", "")}</span>
+                <a className="flyer-url" href={esUrl}>{esUrl.replace("https://", "")}</a>
               </figcaption>
             </figure>
           </div>

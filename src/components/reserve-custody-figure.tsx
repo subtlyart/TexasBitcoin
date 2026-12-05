@@ -26,7 +26,8 @@ export function ReserveCustodyFigure() {
       title="From ETF shares to direct custody"
       label="Ledger checked"
       date={formatIsoDate(ledger.last_verified)}
-      caption={<a href="#reserve-ledger" className="text-[var(--graphic-pine)] underline underline-offset-2">Read the full reserve ledger</a>}
+      caption="The comptroller’s biennial report accounts for the reserve and its holdings."
+      source={<><a href={ledger.reporting.source_url} className="underline">SB 21, § 403.708</a> · <a href="#reserve-ledger" className="text-[var(--graphic-pine)] underline underline-offset-2">Read the full reserve ledger</a></>}
     >
       <MechanicsDiagram id="reserve-structure" title="What the reserve holds"
         description="Fund 1018 sits outside the state treasury. ETF shares give the fund price exposure. In direct custody, bitcoin itself is held for the reserve."
@@ -35,8 +36,6 @@ export function ReserveCustodyFigure() {
           [ "Direct custody", "Bitcoin is held for the reserve." ]]} />
       <p className="mb-5 text-sm leading-relaxed">
         The fund is the legal vehicle. Its holdings are a separate question.
-        The comptroller’s biennial report accounts for the reserve and its holdings.{" "}
-        <a href={ledger.reporting.source_url} className="underline">SB 21, § 403.708</a>
       </p>
       <ol className="grid gap-3 sm:grid-cols-3">
         {custodySteps.map((step) => (

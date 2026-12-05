@@ -360,15 +360,20 @@ ol.flyer-list {
   flex-direction: column;
   gap: 1.5rem;
 }
+.flyer-qr [role="img"] {
+  width: min(100%, 12rem);
+  aspect-ratio: 1;
+  border: 1px solid #111;
+}
 .flyer-qr svg {
+  aspect-ratio: 1;
   width: 100%;
   height: auto;
   display: block;
   background: #ffffff;
-  outline: 1px solid #111111;
-  outline-offset: 6px;
+
 }
-.flyer-qr-sm {
+.flyer-qr-sm [role="img"] {
   width: 70%;
 }
 .flyer-qr figcaption {
@@ -529,16 +534,18 @@ ol.flyer-list {
 }
 .reference-plate h3 { margin: 0 0 1rem; font: 600 1.4rem var(--font-display); }
 .reference-plate svg { display: block; width: min(100%, 24rem); height: auto; fill: currentColor; font-family: var(--font-sans); font-variant-numeric: tabular-nums; }
-.reference-plate rect { fill: var(--accent-soft); }
+.reference-plate svg:not(.mechanics-diagram) rect { fill: var(--accent-soft); }
 .reference-plate figcaption { margin-top: .6rem; max-width: 64ch; color: var(--muted); font-size: .875rem; }
 .reference-plate a { text-decoration: underline; text-underline-offset: .15em; }
-.law-timeline article:focus-within, .law-timeline article:hover { outline: 1px solid var(--muted); outline-offset: 2px; }
+.law-timeline article:focus-within h3, .law-timeline article:hover h3 { text-decoration: underline; text-underline-offset: .2em; }
 .law-timeline a:focus-visible { outline: 2px solid currentColor; }
 @media print {
   .reference-plate, .reference-plate figcaption { color: black; }
-  .reference-plate rect { fill: black; }
+  .reference-plate svg:not(.mechanics-diagram) rect { fill: black; }
   .flyer-head { border-bottom: 2pt solid black; }
-  .flyer-qr svg { outline: .5pt solid black; background: white; }
+  .flyer-qr { break-inside: avoid; }
+  .flyer-qr [role="img"] { border: .75pt solid black; }
+  .flyer-qr figcaption { margin-top: 5pt; }
   .flyer-foot { border-top: .75pt solid black; font-variant-numeric: tabular-nums; }
 }
 

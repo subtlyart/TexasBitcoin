@@ -11,15 +11,15 @@ export function EditorialSocialCard({ title, kicker, stat, snapshot, domain }: {
   return (
     <div style={{
       display: "flex", flexDirection: "column", justifyContent: "space-between",
-      width: "100%", height: "100%", padding: "52px 64px",
+      width: "100%", height: "100%", padding: "46px 60px", borderLeft: `12px solid ${theme.pine}`,
       background: theme.paper, color: theme.ink, fontFamily: "sans-serif",
     }}>
       <div style={{
         display: "flex", alignItems: "center", justifyContent: "space-between",
         borderBottom: `2px solid ${theme.rule}`, paddingBottom: 22,
       }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 14, fontSize: 28, fontWeight: 700, color: theme.pine }}>
-          <svg width="27" height="27" viewBox="0 0 24 24">
+        <div style={{ display: "flex", alignItems: "center", gap: 14, fontSize: 32, fontWeight: 700, color: theme.pine }}>
+          <svg aria-hidden="true" width="27" height="27" viewBox="0 0 24 24">
             <path fill={theme.rust} d="m12 1.5 2.95 6.4 7.05.62-5.32 4.65 1.6 6.83L12 16.9l-6.28 3.6 1.6-6.83L2 8.52l7.05-.62z" />
           </svg>
           TexasBitcoin.com
@@ -32,7 +32,7 @@ export function EditorialSocialCard({ title, kicker, stat, snapshot, domain }: {
         ) : null}
       </div>
       <div style={{ display: "flex", flexDirection: "column", gap: 15 }}>
-        {kicker ? <div style={{ color: theme.pine, fontSize: 22, fontWeight: 700, letterSpacing: 3, textTransform: "uppercase" }}>{kicker}</div> : null}
+        {kicker ? <div style={{ color: theme.pine, fontSize: 26, fontWeight: 700, letterSpacing: 2, textTransform: "uppercase" }}>{kicker}</div> : null}
         <div style={{ display: "flex", fontSize, fontWeight: 700, lineHeight: 1.12, letterSpacing: -1.1, overflowWrap: "break-word" }}>
           {title}
         </div>
