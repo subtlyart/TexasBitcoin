@@ -89,6 +89,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/bitcoin-frontier-stack-texas", priority: 0.7, changeFrequency: "monthly" as const, lastMod: "2026-11-30" },
     { path: "/run-a-bitcoin-node-texas", priority: 0.7, changeFrequency: "monthly" as const, lastMod: "2026-11-30" },
     { path: "/bitcoin-privacy-guide-texas", priority: 0.7, changeFrequency: "monthly" as const, lastMod: "2026-11-30" },
+    { path: "/bitcoin-taxes-texas", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-12-05" },
     { path: "/zcash-privacy-coins-texas", priority: 0.7, changeFrequency: "monthly" as const, lastMod: "2026-11-30" },
     { path: "/ai-quantum-bitcoin-security-texas", priority: 0.7, changeFrequency: "monthly" as const, lastMod: "2026-12-05" },
     { path: "/bitcoin-energy-engineering-texas", priority: 0.7, changeFrequency: "monthly" as const, lastMod: "2026-10-21" },
