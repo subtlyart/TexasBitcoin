@@ -8,67 +8,50 @@ import { GlossaryProse } from "@/components/glossary-prose";
 
 const pageUrl = `${site.url}/ai-quantum-bitcoin-security-texas`;
 
+const headline = "What an AI-assisted Zcash audit tells us about Bitcoin security";
+const description = "Read the Orchard disclosure, Bitcoin Core’s security advisories and Google’s quantum research to see what each establishes about digital money.";
+
 export const metadata: Metadata = {
-  title: "The AI That Found Zcash's Money Printer — and What AI and Quantum Mean for Your Bitcoin",
-  description:
-    "On May 29, 2026 a researcher working with Anthropic's Claude Opus 4.8 found a four-year-old Zcash flaw that could have minted unlimited counterfeit ZEC. It was fixed in five days. How AI is changing crypto security on both sides, the AI-found Bitcoin Core bugs, Google's 2026 quantum estimate, BIP-360, and what Texas holders should do.",
+  title: headline,
+  description,
   alternates: { canonical: pageUrl },
-  openGraph: {
-    images: cardImages("ai-quantum-bitcoin-security-texas"),
-    type: "article",
-    title: "The AI That Found Zcash's Money Printer — and What It Means for Your Bitcoin",
-    description:
-      "An AI-assisted audit found a Zcash counterfeiting flaw in 2026. AI is now hunting bugs in Bitcoin Core too, while quantum computing estimates keep falling. What it means for Texas holders.",
-    url: pageUrl,
-  },
+  openGraph: { type: "article", title: headline, description, url: pageUrl,
+    images: cardImages("ai-quantum-bitcoin-security-texas") },
 };
 
 const LAST_VERIFIED = "December 5, 2026";
 
 const sources = [
-  { id: 1, label: "The Block — Security researcher finds Zcash vulnerability allowing 'unlimited' counterfeit minting; ZEC drops 31% (June 4, 2026), quoting Shielded Labs on Opus 4.8", url: "https://www.theblock.co/news/ecosystems/2026-06-04-zcash-vulnerability-zec-drops-403698" },
-  { id: 2, label: "Zcash Community Forum — The Orchard Counterfeiting Vulnerability, and Next Steps", url: "https://forum.zcashcommunity.com/t/the-orchard-counterfeiting-vulnerability-and-next-steps/56015" },
-  { id: 3, label: "GitHub Security Advisory GHSA-ww9q-8r59-xv46 (halo2_gadgets / Orchard circuit), via OSV", url: "https://osv.dev/vulnerability/GHSA-ww9q-8r59-xv46" },
-  { id: 4, label: "CoinDesk — Zcash plummets as Shielded Labs reveals a major bug that went undetected for four years (June 5, 2026)", url: "https://www.coindesk.com/markets/2026/06/05/zcash-plummets-30-as-developer-reveals-a-major-bug-that-went-undetected-for-four-years" },
-  { id: 5, label: "The Defiant — Shielded Labs proposes new Zcash upgrade to prove ZEC supply after Orchard bug", url: "https://thedefiant.io/news/blockchains/shielded-labs-proposes-new-zcash-upgrade-to-prove-zec-supply-after-orchard-bug" },
-  { id: 6, label: "Blockstream — What the Zcash Orchard bug reveals about verifiable supply", url: "https://blog.blockstream.com/what-the-zcash-orchard-bug-reveals-about-verifiable-supply" },
-  { id: 7, label: "The Block — Zcash activates Ironwood upgrade after Orchard vulnerability (July 28, 2026)", url: "https://www.theblock.co/news/ecosystems/2026-07-28-zcash-ironwood-upgrade-launching-new-shielded-pool-after-orchard-vulnerability-409934" },
-  { id: 8, label: "Anthropic Frontier Red Team — AI agents and smart contract exploitation (SCONE-bench, December 2025)", url: "https://red.anthropic.com/2025/smart-contracts/" },
-  { id: 9, label: "Cointelegraph Magazine — Exploits uncovered by AI could kill DeFi unless projects act now (2026)", url: "https://cointelegraph.com/magazine/exploits-uncovered-by-ai-could-kill-defi-unless-projects-act-now" },
-  { id: 10, label: "CoinDesk — AI found a way to crash Bitcoin nodes on Windows and Macs; it's now public (October 29, 2026)", url: "https://www.coindesk.com/tech/2026/10/29/ai-found-a-way-to-crash-bitcoin-nodes-on-windows-and-macs-it-s-now-public" },
-  { id: 11, label: "CryptoSlate — Bitcoin developers rush to fix 3 security flaws after AI uncovers them", url: "https://cryptoslate.com/bitcoin-developers-rush-to-fix-3-security-flaws-after-ai-uncovers-them/" },
-  { id: 12, label: "Ledger — AI is making finding bugs cheap (September 11, 2026)", url: "https://www.ledger.com/blog-ai-finding-bugs-cheap" },
-  { id: 13, label: "Forbes — Google finds quantum computers could break Bitcoin sooner than expected (March 31, 2026)", url: "https://www.forbes.com/sites/digital-assets/2026/03/31/google-finds-quantum-computers-could-break-bitcoin-sooner-than-expected/" },
-  { id: 14, label: "Cointelegraph — Bitcoin's quantum upgrade path: what BIP-360 changes and what it does not", url: "https://cointelegraph.com/features/bitcoin-s-quantum-upgrade-path-what-bip-360-changes-and-what-it-does-not" },
-  { id: 15, label: "The Block — Bitcoin researchers propose phased sunset of legacy signatures to address quantum risks (April 15, 2026)", url: "https://www.theblock.co/news/ecosystems/2026-04-15-bitcoin-researchers-propose-phased-sunset-of-legacy-signatures-to-address-quantum-risks-397556" },
-  { id: 16, label: "Zcash Ironwood specification — Quantum recoverability", url: "https://zcash.github.io/ironwood/concepts/quantum-recoverability.html" },
-  { id: 17, label: "CoinDesk — Zcash to roll out quantum-recoverable wallets, go quantum-proof by 2027 (May 8, 2026)", url: "https://www.coindesk.com/tech/2026/05/08/zcash-to-roll-out-quantum-recoverable-wallets-within-a-month-go-quantum-proof-by-2027" },
+  { id: 1, label: "Shielded Labs — The Orchard Counterfeiting Vulnerability", url: "https://shieldedlabs.net/the-orchard-counterfeiting-vulnerability/" },
+  { id: 2, label: "Shielded Labs — Ironwood", url: "https://shieldedlabs.net/ironwood/" },
+  { id: 3, label: "Anthropic Frontier Red Team — AI agents and smart contract exploitation", url: "https://red.anthropic.com/2025/smart-contracts/" },
+  { id: 4, label: "Bitcoin Core — October 28 disclosure on non-Linux systems", url: "https://bitcoincore.org/en/2026/10/28/disclose-tcp-oom/" },
+  { id: 5, label: "Bitcoin Core — October 28 disclosure on paused peers", url: "https://bitcoincore.org/en/2026/10/28/disclose-fpausesend-oom/" },
+  { id: 6, label: "Bitcoin Core — October 28 undo-file disclosure and platform exceptions", url: "https://bitcoincore.org/en/2026/10/28/disclose-undo-overflow/" },
+  { id: 7, label: "Bitcoin Core — November 20 node-stall disclosure", url: "https://bitcoincore.org/en/2026/11/20/disclose-orphan-inv-stall/" },
+  { id: 8, label: "Bitcoin Core — Releases", url: "https://bitcoincore.org/en/releases/" },
+  { id: 9, label: "Google Quantum AI — Safeguarding cryptocurrency by disclosing quantum vulnerabilities responsibly", url: "https://research.google/blog/safeguarding-cryptocurrency-by-disclosing-quantum-vulnerabilities-responsibly/" },
+  { id: 10, label: "BIP-360 — Pay-to-Merkle-Root", url: "https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki" },
+  { id: 11, label: "BIP-361 — Post Quantum Migration and Legacy Signature Sunset", url: "https://github.com/bitcoin/bips/blob/master/bip-0361.mediawiki" },
+  { id: 12, label: "Ironwood specification — Quantum recoverability", url: "https://zcash.github.io/ironwood/concepts/quantum-recoverability.html" },
 ];
 
 const faqs = [
   {
-    q: "Did AI turn Zcash into an infinite money printer?",
-    a: "No. An AI-assisted audit found a flaw that could have. On May 29, 2026, researcher Taylor Hornby, working with Anthropic's Claude Opus 4.8, wrote an exploit that minted unlimited counterfeit ZEC on a local test network. The flaw was reported the same day and fixed on mainnet by June 3, 2026. No exploitation has been found, though none can be ruled out.",
+    q: "Was counterfeit ZEC found on mainnet?",
+    a: "Shielded Labs demonstrated counterfeiting on a private test network. It judged earlier exploitation unlikely. Orchard hides transaction amounts, so its historical record cannot rule out prior counterfeiting.",
   },
   {
-    q: "Can anyone prove no counterfeit Zcash was created?",
-    a: "Not cryptographically. Orchard's privacy hides amounts, so a counterfeit made between May 2022 and June 2026 would look like any other shielded coin. Shielded Labs judged exploitation unlikely. The July 28, 2026 Ironwood upgrade sealed Orchard behind a turnstile that lets out no more ZEC than was verifiably deposited.",
+    q: "Where can node operators check which Bitcoin Core versions are affected?",
+    a: "Each Bitcoin Core advisory identifies the affected versions and platforms for that issue. The project’s release notes document subsequent fixes.",
   },
   {
-    q: "Has AI found bugs in Bitcoin?",
-    a: "Yes. In October 2026 Bitcoin Core disclosed three vulnerabilities found by an AI scan and confirmed by human developers, including one that could remotely crash nodes on Windows, macOS or BSD. Fixes shipped in Bitcoin Core 29.5, 30.4, 31.2 and 32.1. Run a current release.",
+    q: "Does the quantum research give Bitcoin a migration deadline?",
+    a: "Google estimated the resources a hypothetical fault-tolerant computer would need under specified hardware assumptions. Its calculation gives no date for the availability of such a machine.",
   },
   {
-    q: "How close are quantum computers to breaking Bitcoin?",
-    a: "Closer on paper, not in hardware. A Google Quantum AI paper published March 31, 2026 estimated fewer than 500,000 physical qubits could break Bitcoin's elliptic-curve signatures, about 20 times fewer than a 2019 estimate. Today's machines run on the order of 150 qubits. The coins at risk first are those with public keys already exposed on-chain.",
-  },
-  {
-    q: "What is BIP-360?",
-    a: "BIP-360 proposes Pay-to-Merkle-Root (P2MR), a new SegWit version 2 output type with bc1z addresses that removes Taproot's quantum-exposed key-path spend. It was merged into the BIPs repository as a draft in February 2026. It does not add post-quantum signatures; that needs further proposals, and one co-author estimates a full migration could take about seven years.",
-  },
-  {
-    q: "What should a Texas Bitcoin holder do now?",
-    a: "Stop reusing addresses, so public keys stay hidden until you spend. Keep node and wallet software current, since AI is now finding bugs in it. Avoid leaving large balances on old pay-to-public-key outputs. Follow BIP-360 and BIP-361, and plan to move coins when a post-quantum output type activates.",
+    q: "Would BIP-360 change existing Taproot outputs?",
+    a: "Existing Taproot outputs would keep their current spending rules. BIP-360 proposes a new output type that omits the key-path spend. Post-quantum signatures would require a separate proposal.",
   },
 ];
 
@@ -86,9 +69,8 @@ const timeline = [
   ["May 2022", "Orchard shielded pool activates with the flaw already in its circuit."],
   ["May 28, 2026", "Anthropic releases Claude Opus 4.8."],
   ["May 29, 2026", "Taylor Hornby, auditing for Shielded Labs with Opus 4.8, finds the flaw, builds a local counterfeit exploit, and reports it to Zcash engineers the same day."],
-  ["June 1–2, 2026", "Orchard transactions are disabled by software update."],
-  ["June 3, 2026", "Emergency upgrade NU6.2 activates at block 3,364,600 with a corrected circuit."],
-  ["June 4, 2026", "Public disclosure; ZEC falls roughly 30–50% over the next days."],
+  ["June 1–2, 2026", "Shielded Labs dates deployment of the emergency fix to June 1 and completion of the coordinated response to June 2."],
+  ["June 4, 2026", "Shielded Labs publishes its account of the vulnerability."],
   ["July 28, 2026", "Ironwood (NU6.3) seals Orchard behind a supply turnstile and opens a new, quantum-recoverable pool."],
 ];
 
@@ -97,7 +79,7 @@ export default function AiQuantumSecurityPage() {
     "@context": "https://schema.org",
     "@type": "Article",
     citation: citations(sources),
-    headline: "The AI that found Zcash's money printer, and what AI and quantum mean for your Bitcoin",
+    headline,
     author: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     publisher: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     mainEntityOfPage: pageUrl,
@@ -156,14 +138,9 @@ export default function AiQuantumSecurityPage() {
             Explainer · The base layer
           </p>
           <h1 className="mt-3 font-display text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl">
-            The AI that found Zcash&apos;s money printer, and what AI and quantum mean for your Bitcoin
+            {headline}
           </h1>
-          <p className="mt-5 text-lg leading-relaxed text-muted">
-            A four-year-old flaw that could have printed unlimited Zcash was found
-            in a day with an AI model and fixed in five. The same tools are now
-            hunting bugs in Bitcoin Core, while quantum estimates keep falling.
-            What changed in 2026, and what Texas holders should do about it.
-          </p>
+          <p className="mt-5 text-lg leading-relaxed text-muted">{description}</p>
           <p className="mt-4 text-sm text-muted-2">
             By {site.name} · Published {LAST_VERIFIED} · Updated {LAST_VERIFIED}
           </p>
@@ -174,81 +151,31 @@ export default function AiQuantumSecurityPage() {
             The short answer
           </p>
           <p className="mt-3 leading-relaxed">
-            On May 29, 2026, security researcher Taylor Hornby, working with
-            Anthropic&apos;s Claude Opus 4.8, found a flaw in Zcash&apos;s Orchard
-            pool that could have minted unlimited, undetectable counterfeit ZEC.
-            It was fixed on mainnet by June 3. AI now speeds bug-finding for
-            attackers and defenders alike. Quantum computing is the slower threat:
-            Bitcoin&apos;s first fix, BIP-360, is still a draft.
+            A researcher used AI to uncover a Zcash flaw and demonstrated counterfeiting
+            on a private test network. Bitcoin Core has also patched bugs found with AI
+            assistance. Quantum computing raises a separate question about the signatures
+            that authorize spending. BIP-360 proposes a new output type and remains a draft.
           </p>
-        </div>
-
-        <div className="mt-6 rounded-xl border border-border bg-surface p-6">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">
-            Key facts
-          </p>
-          <ul className="mt-3 space-y-2.5 text-sm leading-relaxed text-muted">
-            <li>
-              Shielded Labs said Taylor Hornby, &ldquo;with the help of Opus
-              4.8, wrote a complete exploit&rdquo; that generated unlimited
-              counterfeit ZEC in a local test environment on May 29, 2026.<C n={1} />
-            </li>
-            <li>
-              The Orchard flaw existed from May 2022 until the NU6.2 emergency
-              upgrade on June 3, 2026.<C n={2} /><C n={4} />
-            </li>
-            <li>
-              Bitcoin Core disclosed three AI-found vulnerabilities in October
-              2026, fixed in versions 29.5, 30.4, 31.2 and 32.1.<C n={10} /><C n={11} />
-            </li>
-            <li>
-              Anthropic&apos;s red team reported in December 2025 that AI agents
-              produced working exploits for about half of 405 benchmark smart
-              contracts, in simulation only.<C n={8} />
-            </li>
-            <li>
-              Google Quantum AI estimated on March 31, 2026 that fewer than
-              500,000 physical qubits could break Bitcoin&apos;s elliptic-curve
-              signatures.<C n={13} />
-            </li>
-            <li>
-              BIP-360, merged as a draft in February 2026, removes Taproot&apos;s
-              quantum-exposed key path but adds no post-quantum signatures.<C n={14} />
-            </li>
-          </ul>
         </div>
 
         <GlossaryProse className="prose-tx mt-12">
-          <h2>What did the AI actually find in Zcash?</h2>
+          <h2>What did the Orchard audit establish?</h2>
           <p>
-            An under-constrained check in the zero-knowledge circuit behind
-            Zcash&apos;s Orchard pool — a missing rule that let false inputs pass
-            an elliptic-curve test that should have rejected them.<C n={2} /><C n={3} />{" "}
-            Taylor Hornby, an independent researcher auditing Orchard for Shielded
-            Labs, found it on May 29, 2026, one day after Anthropic released Claude
-            Opus 4.8. Shielded Labs&apos; own account: &ldquo;Taylor, with the help
-            of Opus 4.8, wrote a complete exploit which, when he tested it in a
-            local regtest environment, generated unlimited, undetectable
-            counterfeit ZEC.&rdquo;<C n={1} /> In other words, the money printer
-            ran on a private test network. Hornby reported it to Zcash engineers
-            the same day.
-          </p>
-          <p>
-            The AI did not &ldquo;crack&rdquo; Zcash on its own, and it did not
-            print real money. A human expert pointed a model at a specific circuit
-            with custom tooling, and the model helped him see and prove a flaw
-            that four years of reviews had missed. That distinction matters: it
-            is the defender&apos;s version of the story.
+            On May 29, 2026, Taylor Hornby was auditing the rules that verify private
+            payments in Zcash’s Orchard pool. With assistance from Claude Opus 4.8, he
+            demonstrated on a private test network that Orchard could accept counterfeit
+            ZEC. He reported the flaw that day. Zcash Open Development Lab coordinated
+            the emergency response.<C n={1} />
           </p>
         </GlossaryProse>
 
         <figure className="mt-6 overflow-x-auto rounded-xl border border-border bg-surface">
           <figcaption className="border-b border-border px-5 py-4">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">
-              Four years open, five days to close
+              Orchard disclosure and response
             </p>
             <p className="mt-2 text-sm leading-relaxed text-muted">
-              The Orchard flaw from activation to the Ironwood seal.
+              The Orchard flaw from activation to the Ironwood upgrade.<C n={1} /><C n={2} />
             </p>
           </figcaption>
           <table className="w-full min-w-[520px] text-left text-sm">
@@ -270,133 +197,77 @@ export default function AiQuantumSecurityPage() {
         </figure>
 
         <GlossaryProse className="prose-tx mt-12">
-          <h2>Was anyone actually robbed?</h2>
+          <h2>Was counterfeit ZEC ever found on mainnet?</h2>
           <p>
-            No one knows, and that is the unsettling part. Shielded Labs judged
-            prior exploitation unlikely, but because Orchard hides amounts, there
-            is no cryptographic way to prove no counterfeit ZEC was minted between
-            May 2022 and June 2026.<C n={1} /><C n={5} /> ZEC fell roughly 30% to
-            50% after the June 4 disclosure, depending on the measure.<C n={4} />{" "}
-            Zcash&apos;s answer was the Ironwood upgrade on July 28, 2026, which
-            sealed Orchard behind a &ldquo;turnstile&rdquo; that lets out no more
-            ZEC than was verifiably deposited, so any counterfeits stay
-            trapped.<C n={7} /> Blockstream used the episode to make Bitcoin&apos;s
-            case: a fully public ledger lets anyone audit the 21 million cap
-            directly, with no trust in circuit design.<C n={6} /> Our{" "}
-            <Link href="/zcash-privacy-coins-texas">Zcash, Monero and Texas</Link>{" "}
-            explainer covers the pool mechanics and the Texas Stock Exchange ETF
-            filing.
+            Shielded Labs judged prior exploitation unlikely. Orchard hides amounts, so
+            the historical ledger cannot establish whether someone had already used the
+            flaw.<C n={1} /> After Ironwood activated, total withdrawals from Orchard
+            remained limited to the value legitimately deposited. That limit applies to
+            the whole pool. It cannot identify a particular note as counterfeit.<C n={2} />
+            {" "}The <Link href="/zcash-privacy-coins-texas">Zcash and Texas explainer</Link> describes
+            how shielded pools work.
           </p>
 
-          <h2>How is AI changing crypto security?</h2>
+          <h2>What did the AI benchmark measure?</h2>
           <p>
-            It is making bug-finding cheap, for everyone. Anthropic&apos;s Frontier
-            Red Team tested AI agents against 405 real smart contracts in December
-            2025; working together, the models produced exploits for about half of
-            them, worth $4.6 million in simulation, at an average scanning cost
-            of about $1.22 per contract.<C n={8} /><C n={9} /> The team said
-            exploit revenue on recent problems was doubling roughly every 1.3
-            months. All of that was simulated, and as of April 2026 no real-world
-            attack had been conclusively tied to an AI-found exploit.<C n={9} />{" "}
-            Ledger&apos;s security team summed up the shift in September 2026: AI
-            is making finding bugs cheap.<C n={12} />
-          </p>
-          <p>
-            Bitcoin is not exempt. In October 2026, Bitcoin Core disclosed three
-            vulnerabilities found by an AI scan and validated by human
-            contributors, including one that let a remote attacker crash nodes on
-            Windows, macOS or BSD.<C n={10} /> Fixes shipped in versions 29.5,
-            30.4, 31.2 and 32.1, and the project moved to disclosing
-            easily-discoverable bugs quickly instead of holding them for up to a
-            year — because if one AI can find them, another can too.<C n={10} /><C n={11} />{" "}
-            If you{" "}
-            <Link href="/run-a-bitcoin-node-texas">run a node</Link>, running a
-            current release is now a security requirement, not a nicety.
+            Anthropic’s researchers selected 405 smart contracts that had already been
+            exploited. Across the models tested, agents reproduced exploits in simulation
+            for 207 of those contracts. The $4.6 million figure came from a separate
+            analysis of contracts exploited after the models’ knowledge cutoffs. It
+            measures simulated proceeds. The selection method cannot tell us how common
+            vulnerabilities are in contracts generally.<C n={3} />
           </p>
 
-          <h2>Is quantum computing a real threat to Bitcoin?</h2>
+          <h2>What changed for Bitcoin Core node operators?</h2>
           <p>
-            It is a real future threat with a shrinking estimate. A Google Quantum
-            AI paper published March 31, 2026 estimated that breaking the 256-bit
-            elliptic curve behind Bitcoin&apos;s signatures would take fewer than
-            500,000 physical qubits — about a 20-fold drop from a roughly
-            20-million-qubit estimate in 2019.<C n={13} /> Today&apos;s largest
-            machines run on the order of 150 qubits, so the gap is still wide. The
-            risk is specific: a quantum attacker derives a private key from a
-            <em> public</em> key. Coins whose public keys already sit on-chain —
-            early pay-to-public-key outputs, reused addresses, and Taproot outputs —
-            are exposed first; coins behind an unspent hashed address are not,
-            until they move.
+            Bitcoin Core’s October disclosures document reports from Project Loupe that
+            contributors checked. One issue affected node availability on non-Linux
+            systems. Another involved paused peers.<C n={4} /><C n={5} /> The October
+            releases included 29.5, 30.4, 31.2 and 32.1. For the undo-file issue, the fix
+            covered 64-bit systems, with an exception for nodes storing blocks on FAT32.
+            The advisory also lists 32-bit systems as affected.<C n={6} />
+          </p>
+          <p>
+            The November node-stall advisory lists later fixes for the 30.x and 31.x
+            branches.<C n={7} /> If you <Link href="/run-a-bitcoin-node-texas">run a node</Link>,
+            check the advisory for your platform and the Bitcoin Core release notes for
+            your branch.<C n={8} />
           </p>
 
-          <h2>What is being done to make Bitcoin quantum-safe?</h2>
+          <h2>What does Google’s quantum estimate measure?</h2>
           <p>
-            The first steps are drafts, and the full migration is measured in
-            years. <strong>BIP-360</strong>, merged into the BIPs repository as a
-            draft in February 2026, proposes Pay-to-Merkle-Root (P2MR): a SegWit
-            v2 output with bc1z addresses that keeps Taproot&apos;s script tree but
-            removes the quantum-exposed key-path spend.<C n={14} /> It does not add
-            post-quantum signatures — that needs further proposals.{" "}
-            <strong>BIP-361</strong>, proposed in April 2026, would phase out legacy
-            signature types and push users toward post-quantum
-            wallets.<C n={15} /> A BIP-360 co-author has estimated the full upgrade
-            could take about seven years.<C n={14} /> Zcash took a different path:
-            Ironwood notes are &ldquo;quantum-recoverable,&rdquo; so funds can be
-            rescued after a future post-quantum switch, though the spec says this
-            does not make the protocol post-quantum today; Zcash has targeted full
-            post-quantum status around 2027.<C n={16} /><C n={17} />
+            Bitcoin signatures depend on the difficulty of recovering a private key
+            from its public key. Google estimated that a fault-tolerant superconducting
+            quantum computer could perform the calculation for Bitcoin’s curve using
+            fewer than 500,000 physical qubits under its assumptions about hardware
+            performance and error correction. The study leaves open when such a machine
+            could be built.<C n={9} />
+          </p>
+          <p>
+            Exposure depends on the output. A Taproot output publishes an output key
+            when it is created. A payment to a public-key hash can conceal the key until
+            spending reveals it, provided the same key has not already been
+            exposed elsewhere.<C n={10} />
           </p>
 
-          <h2>What should Texas Bitcoin holders do now?</h2>
-          <ul>
-            <li>
-              <strong>Never reuse addresses.</strong> A hashed address hides your
-              public key until you spend; reuse leaves it exposed for a future
-              quantum attacker.
-            </li>
-            <li>
-              <strong>Keep node and wallet software current.</strong> AI-found
-              bugs are now being disclosed faster, which also means attackers learn
-              of them faster.
-            </li>
-            <li>
-              <strong>Audit old coins.</strong> Large balances on early
-              pay-to-public-key outputs or long-reused addresses are first in line;
-              consider consolidating them to fresh addresses.
-            </li>
-            <li>
-              <strong>Watch BIP-360 and BIP-361</strong> and plan to move coins
-              once a post-quantum output type activates.
-            </li>
-            <li>
-              <strong>Value verifiable supply.</strong> The Zcash episode is the
-              case for an auditable ledger; privacy tools covered in our{" "}
-              <Link href="/bitcoin-privacy-guide-texas">Bitcoin privacy field manual</Link>{" "}
-              work without hiding the supply.
-            </li>
-          </ul>
+          <h2>What would BIP-360 change?</h2>
           <p>
-            For a state holding Bitcoin in the{" "}
-            <Link href="/texas-strategic-bitcoin-reserve">Texas Strategic Bitcoin Reserve</Link>,
-            the same questions apply at scale: which custodian keeps software
-            current, and how the reserve&apos;s coins will migrate when Bitcoin
-            adopts post-quantum outputs.
+            The draft proposes Pay-to-Merkle-Root, a new output type that retains
+            Taproot’s script-tree design and omits the key-path spend. Existing
+            Taproot outputs would keep their spending rules. The proposal introduces
+            no post-quantum signature scheme.<C n={10} /> BIP-361 separately discusses
+            how legacy signatures might be phased out if a post-quantum signature
+            proposal is adopted.<C n={11} /> In Zcash, Ironwood’s quantum recoverability
+            describes a way to recover notes after a future upgrade.<C n={12} />
           </p>
 
-          <h2>The honest counterweight</h2>
+          <h2>Who controls the keys in Texas?</h2>
           <p>
-            Both threats are easy to overstate. The Zcash flaw is a defense
-            success: a responsible researcher found it with AI, reported it the
-            same day, and it was fixed in five days with no confirmed theft. No
-            real-world crypto theft has yet been conclusively traced to an
-            AI-found bug, and the most dramatic AI exploit numbers come from
-            simulations. On quantum, a 500,000-qubit estimate is a paper result
-            that assumes error rates no machine has shown at that scale, and
-            today&apos;s hardware is more than three orders of magnitude short.
-            The accurate claim is narrower: AI has made bug-finding cheaper, so
-            unaudited and un-updated code is riskier than before; and quantum
-            gives Bitcoin years, not decades, to finish a migration it has only
-            started.
+            The <Link href="/texas-strategic-bitcoin-reserve#reserve-ledger">Texas reserve ledger</Link>{" "}
+            distinguishes ETF shares from direct bitcoin holdings. A shareholder owns
+            shares in the trust. The shareholder cannot choose addresses or move the
+            underlying bitcoin. For direct state holdings, the custody agreement and
+            holdings report are the records to check for who can authorize transfers.
           </p>
         </GlossaryProse>
 
@@ -417,8 +288,7 @@ export default function AiQuantumSecurityPage() {
         <section className="mt-14 border-t border-border pt-8">
           <h2 className="font-display text-xl font-semibold">Sources</h2>
           <p className="mt-2 text-sm text-muted">
-            Project disclosures and advisories first, then research and trade
-            reporting. This article was researched and drafted with the help of
+            Project disclosures, research and protocol specifications. This article was researched and drafted with the help of
             Anthropic&apos;s Claude, the same family of AI models discussed above,
             and edited by {site.name}. It is a research and reference article, not
             investment or security advice.

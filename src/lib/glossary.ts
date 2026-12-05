@@ -391,7 +391,7 @@ export const terms: Term[] = [
     term: "P2MR (BIP-360)",
     category: "frontier",
     definition:
-      "Pay-to-Merkle-Root, a proposed Bitcoin address type (bc1z) that works like Taproot without the spending path a quantum computer could attack. It is a first step toward quantum safety, not the whole fix, and is still a draft.",
+      "Pay-to-Merkle-Root, a proposed Bitcoin output type that retains Taproot’s script-tree design and omits the key-path spend. The draft leaves existing Taproot outputs unchanged and introduces no post-quantum signature scheme.",
     related: { href: "/ai-quantum-bitcoin-security-texas", label: "BIP-360 and Bitcoin's quantum plan" },
   },
 ];
