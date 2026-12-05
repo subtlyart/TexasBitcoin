@@ -47,6 +47,7 @@ export const siteIndex: SiteIndexEntry[] = [
   // Base layer & frontier
   { title: "Run a Bitcoin Node in Texas", href: "/run-a-bitcoin-node-texas", wing: "Base layer & frontier" },
   { title: "Bitcoin Privacy Guide for Node Runners", href: "/bitcoin-privacy-guide-texas", wing: "Base layer & frontier", keywords: "privacy coinjoin payjoin silent payments monero zcash tor" },
+  { title: "Do You Need a License for Bitcoin in Texas?", href: "/bitcoin-money-transmission-texas", wing: "Law & policy", keywords: "money transmission license fincen msb 1960 kiosk atm memo 1037 peer to peer" },
   { title: "Bitcoin Taxes in Texas", href: "/bitcoin-taxes-texas", wing: "Law & policy", keywords: "tax irs income capital gains property sales franchise 1099-da comptroller" },
   { title: "Zcash, Monero and Texas", href: "/zcash-privacy-coins-texas", wing: "Law & policy", keywords: "privacy coins zec xmr etf texas stock exchange txse bitwise" },
   { title: "AI, Quantum and Bitcoin Security", href: "/ai-quantum-bitcoin-security-texas", wing: "Base layer & frontier", keywords: "ai claude opus zcash orchard bug quantum bip-360 security" },

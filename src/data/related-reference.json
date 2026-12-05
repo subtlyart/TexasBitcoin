@@ -76,6 +76,10 @@
         {
           "href": "/bitcoin-taxes-texas",
           "label": "Bitcoin taxes in Texas"
+        },
+        {
+          "href": "/bitcoin-money-transmission-texas",
+          "label": "Do you need a license?"
         }
       ],
       "last_verified": "2026-11-30"
@@ -287,6 +291,45 @@
         {
           "href": "/bitcoin-mining-ercot",
           "label": "Mining and ERCOT"
+        },
+        {
+          "href": "/bitcoin-money-transmission-texas",
+          "label": "Do you need a license?"
+        }
+      ],
+      "last_verified": "2026-12-05"
+    },
+    {
+      "path": "/bitcoin-money-transmission-texas",
+      "sources": [
+        {
+          "label": "Supervisory Memorandum 1037, January 28, 2025 revision (PDF)",
+          "source_url": "https://dob.texas.gov/sites/default/files/files/consumer-information/sm1037.pdf",
+          "last_verified": "2026-12-05"
+        },
+        {
+          "label": "FinCEN Guidance FIN-2019-G001 (PDF)",
+          "source_url": "https://www.fincen.gov/system/files/2019-05/FinCEN%20Guidance%20CVC%20FINAL%20508.pdf",
+          "last_verified": "2026-12-05"
+        },
+        {
+          "label": "18 U.S.C. § 1960",
+          "source_url": "https://www.law.cornell.edu/uscode/text/18/1960",
+          "last_verified": "2026-12-05"
+        }
+      ],
+      "related": [
+        {
+          "href": "/texas-department-of-banking-bitcoin",
+          "label": "Texas Department of Banking"
+        },
+        {
+          "href": "/texas-bitcoin-case-tracker",
+          "label": "§ 1960 case tracker"
+        },
+        {
+          "href": "/texas-crypto-kiosk-scams",
+          "label": "Kiosk scams"
         }
       ],
       "last_verified": "2026-12-05"
