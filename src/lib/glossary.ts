@@ -302,7 +302,7 @@ export const terms: Term[] = [
     sameAs: ["https://en.wikipedia.org/wiki/Stablecoin"],
     category: "frontier",
     definition:
-      "A digital token designed to hold steady at a fixed value, usually one U.S. dollar. We cover stablecoins only where they settle onto Bitcoin's base layer — not as a doorway to the wider “crypto” world.",
+      "A digital token designed to hold steady at a fixed value, usually one U.S. dollar, backed by reserves its issuer holds. Unlike Bitcoin, its value depends on trusting that issuer. Stablecoins run on many networks, including on top of Bitcoin.",
   },
   {
     term: "Custody",
