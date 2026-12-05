@@ -90,6 +90,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/run-a-bitcoin-node-texas", priority: 0.7, changeFrequency: "monthly" as const, lastMod: "2026-11-30" },
     { path: "/bitcoin-privacy-guide-texas", priority: 0.7, changeFrequency: "monthly" as const, lastMod: "2026-11-30" },
     { path: "/zcash-privacy-coins-texas", priority: 0.7, changeFrequency: "monthly" as const, lastMod: "2026-11-30" },
+    { path: "/ai-quantum-bitcoin-security-texas", priority: 0.7, changeFrequency: "monthly" as const, lastMod: "2026-12-05" },
     { path: "/bitcoin-energy-engineering-texas", priority: 0.7, changeFrequency: "monthly" as const, lastMod: "2026-10-21" },
     { path: "/texas-bitcoin-bills-2027", priority: 0.7, changeFrequency: "weekly" as const, lastMod: "2026-11-15" },
     { path: "/texas-crypto-archive", priority: 0.5, changeFrequency: "monthly" as const, lastMod: "2026-09-01" },
