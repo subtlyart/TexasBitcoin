@@ -7,7 +7,21 @@ const browser = await chromium.launch({
 });
 try {
   const page = await browser.newPage({ viewport: { width: 375, height: 812 } });
+  await page.addInitScript(() => {
+    window.loadShift = 0;
+    new PerformanceObserver(list => {
+      for (const entry of list.getEntries()) {
+        if (!entry.hadRecentInput) window.loadShift += entry.value;
+      }
+    }).observe({ type: "layout-shift", buffered: true });
+  });
   for (const [path, selector] of [
+    ["/start-here", "#merchant-settlement"],
+    ["/texas-strategic-bitcoin-reserve", "#reserve-custody-flow"],
+    ["/buy-and-hold-bitcoin-texas", "#fixed-purchases"],
+    ["/buy-and-hold-bitcoin-texas", "#claim-path"],
+    ["/events/austin/flyer", ".flyer"],
+    ["/texas-bitcoin-law-timeline", ".law-timeline"],
     ["/texas-bitcoin-reserve-report", "#filing-checklist"],
     ["/events/austin", 'section[aria-labelledby="quickstart"]'],
     ["/bitcoin-mining-map-texas", ".site-map"],
@@ -18,16 +32,22 @@ try {
     const response = await page.goto(new URL(path, process.argv[2] || "http://localhost:3000").href);
     assert.equal(response.status(), 200, path);
     await page.evaluate(() => document.fonts.ready);
+    await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+    assert.equal(await page.evaluate(() => window.loadShift), 0, path + " load CLS");
     const issues = await page.locator(selector).evaluate(root => {
       const issues = [];
       if (root.scrollWidth > root.clientWidth + 1) issues.push("horizontal overflow");
+      for (const svg of [root, ...root.querySelectorAll("svg")].filter(node => node.tagName.toLowerCase() === "svg")) {
+        const box = svg.viewBox.baseVal;
+        if (!box.width || !box.height) issues.push("missing viewBox");
+      }
       for (const t of root.querySelectorAll("text")) {
         if (!t.getBoundingClientRect().width) continue;
         const pixels = parseFloat(getComputedStyle(t).fontSize) * t.getScreenCTM().a;
         if (pixels < 14) issues.push(t.textContent + " renders at " + pixels + "px");
         const box = t.getBoundingClientRect();
         const frame = t.ownerSVGElement.getBoundingClientRect();
-        if (box.right > frame.right + 1 || box.left < frame.left - 1) issues.push(t.textContent + " clips");
+        if (box.right > frame.right + 1 || box.left < frame.left - 1 || box.top < frame.top - 1 || box.bottom > frame.bottom + 1) issues.push(t.textContent + " clips");
       }
       return issues;
     });

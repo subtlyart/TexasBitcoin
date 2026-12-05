@@ -145,7 +145,7 @@ export function MiningMap() {
       {/* Capacity-over-time sparkline — the growth curve under the timeline */}
       <div className="mt-4">
         <div className="mb-1 flex items-baseline justify-between text-[10px] uppercase tracking-[0.14em] text-muted-2">
-          <span>Total capacity online</span>
+          <span>Capacity of mapped sites</span>
           <span className="tabular-nums">
             {(maxMw / 1000).toLocaleString(undefined, {
               maximumFractionDigits: 1,
@@ -156,9 +156,11 @@ export function MiningMap() {
         <svg
           viewBox="0 0 700 48"
           preserveAspectRatio="none"
-          aria-hidden="true"
+          role="img"
+          aria-labelledby="capacity-curve-title"
           className="h-12 w-full"
         >
+          <title id="capacity-curve-title">{`Mapped site capacity through ${year}: ${shownMw.toLocaleString("en-US")} MW`}</title>
           {(() => {
             const W = 700;
             const H = 48;
@@ -216,7 +218,8 @@ export function MiningMap() {
         viewBox="0 0 700 675"
         role="group"
         aria-label={`Map of Texas showing industrial Bitcoin mining and AI sites online or announced by ${year}`}
-        className="site-map mt-4 w-full"
+        width="700" height="675"
+        className="site-map mt-4 h-auto w-full"
       >
         <path
           d={TEXAS_BORDER_PATH}
@@ -288,7 +291,9 @@ export function MiningMap() {
                 strokeDasharray={isAnnounced ? "4 2.5" : undefined}
                 tabIndex={on ? 0 : -1}
                 role="button"
-                aria-label={`${site.name}, ${site.mwLabel}, online ${site.yearOnline}`}
+                aria-pressed={isSelected}
+                aria-hidden={!on}
+                aria-label={`${site.name}, ${site.mwLabel}, ${STATUS_LABELS[st]}, ${site.yearOnline}`}
                 className="cursor-pointer outline-none transition-[stroke-width] hover:stroke-[3] focus-visible:stroke-[4]"
                 onClick={() => setSelectedId(site.id)}
                 onMouseEnter={() => setHoveredId(site.id)}
@@ -364,7 +369,7 @@ export function MiningMap() {
           <span key={s} className="inline-flex items-center gap-1.5">
             <span
               className="inline-block h-2.5 w-2.5 rounded-full"
-              style={{ background: STATUS_COLORS[s] }}
+              style={{ border: `2px ${s === "announced" ? "dashed" : "solid"} ${STATUS_COLORS[s]}`, background: s === "announced" ? "transparent" : STATUS_COLORS[s] }}
             />
             {STATUS_LABELS[s]}
           </span>
@@ -381,7 +386,7 @@ export function MiningMap() {
               {selected.location} · {selected.yearOnline}
             </p>
           </div>
-          <p className="mt-1 text-sm font-medium" style={{ color: STATUS_COLORS[statusAt(selected, year)] }}>
+          <p className="mt-1 text-sm font-medium text-foreground">
             {selected.mwLabel} · {STATUS_LABELS[statusAt(selected, year)]}
           </p>
           <p className="mt-2 text-sm leading-relaxed text-muted">{selected.story}</p>

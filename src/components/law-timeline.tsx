@@ -1,6 +1,3 @@
-"use client";
-
-import { useEffect, useRef, useState } from "react";
 import {
   lawMilestones,
   OUTCOME_LABELS,
@@ -24,62 +21,7 @@ const LEGEND_ORDER: MilestoneOutcome[] = [
   "adopted",
 ];
 
-/**
- * Vertical scroll timeline of Texas Bitcoin law milestones.
- *
- * Progressive enhancement, strictly additive: the server-rendered HTML shows
- * every milestone in full (no opacity-0 in the initial markup), so the page
- * reads completely without JavaScript. After mount — and only when
- * IntersectionObserver exists and the reader hasn't asked for reduced
- * motion — nodes below the fold are faded down and revealed as they scroll
- * into view. Content is never removed from the DOM.
- */
 export function LawTimeline() {
-  // Ids currently held faded-out, awaiting their scroll-in moment.
-  // Starts empty: everything visible on the server and for no-JS readers.
-  const [hidden, setHidden] = useState<ReadonlySet<string>>(() => new Set());
-  const nodeRefs = useRef(new Map<string, HTMLElement>());
-
-  useEffect(() => {
-    if (typeof IntersectionObserver === "undefined") return; // stay visible
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    // The observer does all the state work — including the initial pass, which
-    // fires synchronously after observe(). Nodes below the viewport fade in
-    // (added to `hidden`); nodes already in or above view never blink out. This
-    // keeps all setState inside the async observer callback rather than the
-    // effect body, and content stays rendered on the server and for no-JS
-    // readers (hidden starts empty).
-    const observer = new IntersectionObserver(
-      (entries) => {
-        setHidden((prev) => {
-          const next = new Set(prev);
-          let changed = false;
-          for (const entry of entries) {
-            const id = entry.target.getAttribute("data-milestone-id");
-            if (!id) continue;
-            if (entry.isIntersecting) {
-              if (next.delete(id)) changed = true;
-              observer.unobserve(entry.target);
-            } else if (entry.boundingClientRect.top > 0) {
-              // Below the fold — fade until it scrolls into view. (top < 0 is
-              // above the viewport; those stay visible.)
-              if (!next.has(id)) {
-                next.add(id);
-                changed = true;
-              }
-            }
-          }
-          return changed ? next : prev;
-        });
-      },
-      { rootMargin: "0px 0px -10% 0px", threshold: 0.1 }
-    );
-
-    nodeRefs.current.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
-  }, []);
-
   const outcomesUsed = new Set(lawMilestones.map((m) => m.outcome));
 
   return (
@@ -109,7 +51,6 @@ export function LawTimeline() {
           const prevYear = i > 0 ? lawMilestones[i - 1].date.slice(0, 4) : null;
           const onLeft = i % 2 === 0;
           const color = OUTCOME_COLORS[m.outcome];
-          const isHidden = hidden.has(m.id);
 
           return (
             <div key={m.id}>
@@ -123,17 +64,7 @@ export function LawTimeline() {
 
               <article
                 data-milestone-id={m.id}
-                ref={(el) => {
-                  if (el) nodeRefs.current.set(m.id, el);
-                  else nodeRefs.current.delete(m.id);
-                }}
-                tabIndex={0}
                 className="relative pb-8 pl-10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:grid sm:grid-cols-2 sm:gap-x-12 sm:pl-0"
-                style={{
-                  opacity: isHidden ? 0 : 1,
-                  transform: isHidden ? "translateY(20px)" : "none",
-                  transition: "opacity 0.6s ease, transform 0.6s ease",
-                }}
               >
                 {/* Node dot on the spine */}
                 <span
@@ -162,9 +93,9 @@ export function LawTimeline() {
                         {m.dateLabel}
                       </time>
                       <span
-                        className="rounded-full border px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider"
+                        className="rounded-full border px-2 py-0.5 text-xs font-semibold uppercase tracking-wider"
                         style={{
-                          color,
+                          color: "var(--foreground)",
                           borderColor: `color-mix(in srgb, ${color} 45%, transparent)`,
                         }}
                       >
