@@ -81,20 +81,30 @@ class EmblemParser(HTMLParser):
     def __init__(self):
         super().__init__()
         self.classes = set()
+        self.in_header = False
         self.favicon = None
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
+        if tag == "header":
+            self.in_header = True
         if tag == "svg":
-            self.classes.update(attrs.get("class", "").split())
+            classes = attrs.get("class", "").split()
+            if self.in_header and "big-tex" in classes:
+                raise ValueError("Site header contains the Big Tex portrait")
+            self.classes.update(classes)
         elif tag == "link" and "icon" in attrs.get("rel", "").split():
             href = attrs.get("href", "")
             if href.partition("?")[0] == "/icon.svg":
                 self.favicon = href
 
+    def handle_endtag(self, tag):
+        if tag == "header":
+            self.in_header = False
+
 
 def check_emblems(read):
-    for path, variants in (("/", ("nav", "hero")), ("/events/austin/flyer", ("print",))):
+    for path, variants in (("/", ("hero",)), ("/events/austin/flyer", ("print",))):
         page = EmblemParser()
         page.feed(read(path))
         page.close()
@@ -151,7 +161,7 @@ def check(base, revision):
     if not 45 <= len("".join(answer.text).split()) <= 60:
         raise ValueError(f"{ARTICLE} is missing its 45–60 word answer")
     check_emblems(read)
-    print(f"Verified {len(urls)} canonical entries, {len(entries)} dated search destinations, both articles, homepage emblems, favicon and Austin flyer.")
+    print(f"Verified {len(urls)} canonical entries, {len(entries)} dated search destinations, both articles, homepage seal, favicon and Austin flyer.")
 
 
 if __name__ == "__main__":

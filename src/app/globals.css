@@ -589,7 +589,7 @@ ol.flyer-list {
     transform-origin: 50% 42%;
     animation: tex-poise 8s ease-in-out infinite alternate;
   }
-  .big-tex--hero .tex-tails, .big-tex--nav .tex-tails {
+  .big-tex--hero .tex-tails {
     transform-origin: 57% 80%;
     animation: tex-breeze 6s ease-in-out infinite alternate;
   }
@@ -599,14 +599,12 @@ ol.flyer-list {
   }
   .big-tex .tex-accent { transition: opacity .22s ease-out; }
   :is(a:hover, a:focus-visible) .big-tex [data-layer="hat"],
-  .big-tex:is(:hover, [data-active]) [data-layer="hat"],
-  header:has([aria-haspopup="dialog"][aria-expanded="true"]) .big-tex [data-layer="hat"] {
+  .big-tex:is(:hover, [data-active]) [data-layer="hat"] {
     transform: rotate(-2deg);
   }
   :is(a:hover, a:focus-visible) .big-tex .tex-accent,
   .big-tex:is(:hover, [data-active]) .tex-accent { opacity: .4; }
-  .big-tex[data-active] [data-layer="eyes-brows"],
-  header:has([aria-haspopup="dialog"][aria-expanded="true"]) .big-tex [data-layer="eyes-brows"] {
+  .big-tex[data-active] [data-layer="eyes-brows"] {
     transform: translateY(-1px);
   }
   @keyframes tex-poise { to { transform: rotate(.65deg); } }
