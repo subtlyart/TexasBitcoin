@@ -42,6 +42,6 @@
   },
   "overrides": {
     "postcss": "^8.5.31",
-    "minimatch": "^11.0.9"
+    "minimatch": "^11.0.10"
   }
 }
