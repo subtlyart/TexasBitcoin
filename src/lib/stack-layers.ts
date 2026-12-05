@@ -69,6 +69,7 @@ const HREF_LAYER: Record<string, StackLayer> = {
   "/run-a-bitcoin-node-texas": "base",
   "/bitcoin-privacy-guide-texas": "base",
   "/zcash-privacy-coins-texas": "law",
+  "/ai-quantum-bitcoin-security-texas": "base",
   "/rockdale-texas-bitcoin": "grid",
   "/fort-worth-bitcoin": "grid",
   "/ross-ulbricht-silk-road-bitcoin": "law",
