@@ -31,7 +31,13 @@ const layers = [
     icon: Scale,
     kicker: "The statutes",
     title: "Where Texas drew the line",
-    body: "In 2014 a state banking memo said Bitcoin is not \"money.\" In 2025 the Legislature put real dollars behind a Strategic Bitcoin Reserve. A separate bill built a gold-backed digital currency. Kin, not the same animal.",
+    body: (
+      <>
+        In 2014 a state banking memo said Bitcoin is not &ldquo;money.&rdquo; In 2025 the Legislature put real dollars behind a Strategic Bitcoin Reserve.{" "}
+        A separate law recognizes gold and silver specie as legal tender and provides for a{" "}
+        <Link href="/texas-gold-vs-bitcoin" className="underline underline-offset-2">depository-backed payment system</Link>.
+      </>
+    ),
   },
   {
     icon: Layers,

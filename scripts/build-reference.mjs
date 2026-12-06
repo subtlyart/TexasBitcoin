@@ -373,6 +373,10 @@ for (const { date, href, title, summary, artwork } of updates) {
   }
 }
 const expectedUpdates = updates.toSorted((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
+const homepageModified = Date.parse(lastModified("/"));
+if (!Number.isFinite(homepageModified) || homepageModified < Date.parse(expectedUpdates[0]?.date)) {
+  throw new Error("Homepage sitemap lastmod must cover the newest editorial update");
+}
 const homepage = parse(await read(artifacts.get("index.html")));
 const visibleUpdates = homepage.querySelectorAll("#latest-updates h2 a");
 if (visibleUpdates.length !== 3 || visibleUpdates.some((link, i) =>
