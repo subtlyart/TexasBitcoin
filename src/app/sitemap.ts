@@ -1,3 +1,4 @@
+import editorialUpdates from "@/data/editorial-updates.json";
 import { watchUpdated } from "@/lib/reserve-ledger";
 import type { MetadataRoute } from "next";
 import { site } from "@/lib/site";
@@ -11,8 +12,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // stamping every route with the current build time (which teaches crawlers
   // to ignore the field). Bump a page's date here when its content materially
   // changes; the case tracker inherits its dataset's generation date.
+  // Bump this Texas calendar date for substantive homepage edits outside Latest updates.
+  const homepageRevision = "2026-12-05";
+  const homepageLastMod = editorialUpdates.reduce(
+    (latest, update) => update.date > latest ? update.date : latest,
+    homepageRevision,
+  );
   const routes = [
-    { path: "/", priority: 1, changeFrequency: "weekly" as const, lastMod: "2026-08-09" },
+    { path: "/", priority: 1, changeFrequency: "weekly" as const, lastMod: homepageLastMod },
     { path: "/start-here", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-12-02" },
     { path: "/buy-and-hold-bitcoin-texas", priority: 0.7, changeFrequency: "monthly" as const, lastMod: [watchUpdated, "2026-12-02"].sort().at(-1)! },
     { path: "/texas-bitcoin-glossary", priority: 0.7, changeFrequency: "monthly" as const, lastMod: "2026-12-05" },
