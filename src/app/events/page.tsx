@@ -85,7 +85,6 @@ export default function EventsPage() {
                 <div className="no-print flex flex-wrap gap-x-4 text-sm">
                   <Link href={cityPath(hub)} className="directory-link" aria-label={name + " regional hub"}>Regional hub</Link>
                   <Link href={cityPath(hub) + "/flyer"} className="directory-link" aria-label={name + " printable meetup flyer"}><EventSymbol kind="flyer" />Printable flyer</Link>
-                  <Link href="/es/empieza-aqui" lang="es" className="directory-link"><EventSymbol kind="spanish" />Empieza aquí</Link>
                 </div>
               </div>
               <div>
