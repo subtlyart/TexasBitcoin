@@ -11,11 +11,12 @@ const labels: Record<string, [number, number, "start" | "end"]> = {
 };
 
 export function EventAtlas() {
-  const cadences = [...new Set(["Weekly", "Biweekly", "Monthly", ...meetups.map(m => m.cadence)])];
+  const reported = new Set(meetups.map(group => group.cadence));
+  const cadences = [...new Set(["Weekly", "Biweekly", "Monthly", ...reported])].filter(cadence => reported.has(cadence));
   const maxGroups = Math.max(1, ...meetupRegions.map(m => m.groups.length));
   return <div className="event-atlas">
     <div>
-      <h2 className="plate-title">Texas meetup geography</h2>
+      <h2 id="meetup-atlas" tabIndex={-1} className="plate-title scroll-mt-24">Texas meetup geography</h2>
       <figure className="metro-chart" aria-label="Linked Texas metro map">
         <svg width="360" height="252" viewBox="0 0 360 252" role="group" aria-labelledby="map-title map-desc">
           <title id="map-title">Texas metro hubs</title>

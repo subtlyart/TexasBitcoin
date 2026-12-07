@@ -60,41 +60,43 @@ export default function EventsPage() {
           <p className="mt-2 max-w-prose text-muted">Find a recurring meetup or annual conference. Confirm the next date, venue and RSVP details with the organizer.</p>
           <div className="mt-4 flex flex-wrap items-center gap-x-5 border-t border-border py-1 text-sm tabular-nums">
             <span><strong>{meetups.length}</strong> groups</span>
-            <span><strong>{cities.length}</strong> metro hubs</span>
+            <span><strong>{cities.length}</strong> regional hubs</span>
             <span>Verified <time dateTime={LAST_VERIFIED_ISO}>{LAST_VERIFIED}</time></span>
             <Link className="directory-link font-semibold sm:ml-auto" href="/events/submit">Submit or update a listing →</Link>
           </div>
         </div>
 
-        <nav id="all-metros" tabIndex={-1} aria-label="Choose a meetup region or annual conferences" className="directory-jumps no-print scroll-mt-20 py-3">
-          <a href="#all-metros">All metros</a>
+        <nav id="all-metros" tabIndex={-1} aria-label="Meetup regions and directory sections" className="directory-jumps no-print scroll-mt-20 py-3">
+          <a href="#recurring-heading">All meetups</a>
           {meetupRegions.map(({ id, name }) => <a key={id} href={`#${id}`}>{name}</a>)}
-          <a href="#conferences-heading">Annual conferences ↓</a>
+          <a href="#conferences-heading">Annual conferences</a>
+          <a href="#meetup-atlas">Map &amp; cadence</a>
+          <a href="#local-flyers">Printable flyers</a>
         </nav>
 
-        <EventAtlas />
-
         <section aria-labelledby="recurring-heading" className="py-4">
-          <h2 id="recurring-heading" className="mb-3 font-display text-3xl font-semibold">Recurring meetups</h2>
+          <h2 id="recurring-heading" tabIndex={-1} className="scroll-mt-24 mb-3 font-display text-3xl font-semibold">Recurring meetups</h2>
           {meetupRegions.map(({ id, name, hub, groups }) => (
             <section key={id} id={id} tabIndex={-1} aria-labelledby={id + "-name"} className="directory-metro">
               <div>
                 <h3 id={id + "-name"} className="flex items-center gap-2 font-display text-2xl font-semibold"><MetroBadge city={hub} />{name}</h3>
                 <span className="directory-status">{groups.length} {groups.length === 1 ? "group" : "groups"}</span>
-                <p className="mt-2 text-xs tabular-nums text-muted">City verified <time dateTime={hub.last_verified}>{formatVerified(hub.last_verified)}</time></p>
+                <p className="mt-2 text-xs tabular-nums text-muted">Region verified <time dateTime={hub.last_verified}>{formatVerified(hub.last_verified)}</time></p>
                 <div className="no-print flex flex-wrap gap-x-4 text-sm">
-                  <Link href={cityPath(hub)} className="directory-link" aria-label={name + " city hub"}>City hub</Link>
+                  <Link href={cityPath(hub)} className="directory-link" aria-label={name + " regional hub"}>Regional hub</Link>
                   <Link href={cityPath(hub) + "/flyer"} className="directory-link" aria-label={name + " printable meetup flyer"}><EventSymbol kind="flyer" />Printable flyer</Link>
                   <Link href="/es/empieza-aqui" lang="es" className="directory-link"><EventSymbol kind="spanish" />Empieza aquí</Link>
                 </div>
               </div>
               <div>
                 {groups.length ? <MeetupRows groups={groups} /> : <p className="text-sm text-muted">No recurring group verified here yet. <Link className="directory-link" href={`/events/submit#city=${id}`}>Submit a meetup</Link></p>}
-                <a className="directory-reset directory-link text-sm" href="#all-metros">Show all metros ↑</a>
+                <a className="directory-reset directory-link text-sm" href="#all-metros">Show all regions ↑</a>
               </div>
             </section>
           ))}
         </section>
+
+        <EventAtlas />
 
         <section aria-labelledby="conferences-heading" className="border-y border-border bg-surface px-4 py-5 sm:px-7">
           <h2 id="conferences-heading" tabIndex={-1} className="scroll-mt-24 font-display text-3xl font-semibold">Annual conferences</h2>
@@ -108,7 +110,7 @@ export default function EventsPage() {
             <Link href="/events/submit" className="directory-link">Submit a listing or correction</Link>
             <Link href="/start-here" className="directory-link">Attending for the first time?</Link>
           </div>
-          <nav aria-label="Print or share a local meetup flyer" className="no-print flex flex-wrap items-center gap-x-4 border-y border-border text-sm">
+          <nav id="local-flyers" tabIndex={-1} aria-label="Print or share a local meetup flyer" className="scroll-mt-24 no-print flex flex-wrap items-center gap-x-4 border-y border-border text-sm">
             <strong>Local flyers</strong>
             {cities.map(city => <Link key={city.slug} className="directory-link" href={cityPath(city) + "/flyer"} aria-label={city.name + " meetup flyer"}>{city.name}</Link>)}
           </nav>
