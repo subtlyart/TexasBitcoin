@@ -24,6 +24,7 @@ try {
     ["/texas-strategic-bitcoin-reserve", "#reserve-custody-flow"],
     ["/buy-and-hold-bitcoin-texas", "#fixed-purchases"],
     ["/buy-and-hold-bitcoin-texas", "#claim-path"],
+    ["/events", ".event-directory"],
     ["/events/austin/flyer", ".flyer"],
     ["/texas-bitcoin-law-timeline", ".law-timeline"],
     ["/texas-bitcoin-reserve-report", "#filing-checklist"],
@@ -56,6 +57,20 @@ try {
       return issues;
     });
     assert.deepEqual(issues, [], path);
+    if (path === "/events") {
+      const regions = page.locator(".directory-metro:visible");
+      const total = await regions.count();
+      const houston = page.locator('.directory-jumps a[href="#houston"]');
+      await houston.focus();
+      await page.keyboard.press("Enter");
+      assert.equal(await regions.count(), 1);
+      assert.equal(await regions.first().getAttribute("id"), "houston");
+      await page.emulateMedia({ media: "print" });
+      assert.equal(await regions.count(), total);
+      await page.emulateMedia({ media: "screen" });
+      await page.locator("#houston .directory-reset").click();
+      assert.equal(await regions.count(), total);
+    }
     if (selector === ".site-map") {
       const pin = page.locator('.site-map [tabindex="0"]').last();
       await pin.focus();

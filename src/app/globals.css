@@ -613,3 +613,45 @@ ol.flyer-list {
 @media print {
   .flyer-head .big-tex { width: .62in; print-color-adjust: exact; }
 }
+
+.directory-link, .directory-jumps a {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  min-height: 44px;
+  color: var(--accent-soft);
+  text-underline-offset: .2em;
+}
+.directory-link:hover, .directory-link:focus-visible { text-decoration: underline; }
+.directory-link:focus-visible, .directory-jumps a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.directory-jumps { display: flex; flex-wrap: wrap; gap: .25rem .5rem; }
+.directory-jumps a { padding-inline: .65rem; border-bottom: 1px solid var(--border); color: var(--foreground); font-size: .875rem; }
+.directory-jumps a:hover, .directory-jumps a:focus-visible { border-color: var(--star); background: var(--surface); }
+.directory-metro { scroll-margin-top: 5rem; border-top: 1px solid var(--border); padding-block: 1rem; }
+.directory-status { display: inline-block; border: 1px solid var(--border); padding: .1rem .45rem; font-size: .75rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.directory-reset { display: none; }
+@media (min-width: 48rem) {
+  .directory-metro { display: grid; grid-template-columns: minmax(14rem,1fr) minmax(0,2.25fr); gap: 2rem; }
+}
+@media screen {
+  .event-directory:has(.directory-metro:target) .directory-metro:not(:target) { display: none; }
+  .directory-metro:target .directory-reset { display: inline-flex; }
+  .directory-metro:target { border-top-color: var(--star); }
+}
+@media print {
+  .event-directory {
+    --muted: #333;
+    --star: #222;
+    --surface: white;
+    --border: #aaa;
+    color: black;
+  }
+  .event-directory .no-print { display: none; }
+  .directory-metro { display: block; }
+  .directory-metro h3 { break-after: avoid; }
+  .directory-metro li, .event-directory li { break-inside: avoid; }
+  .directory-link { min-height: 0; color: inherit; }
+}

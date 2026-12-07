@@ -2,17 +2,16 @@ import { ConferenceRecord } from "@/components/conference-record";
 import { jsonLd } from "@/lib/json-ld";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowUpRight, MapPin } from "lucide-react";
+import { MeetupRows } from "@/components/meetup-rows";
 import { site } from "@/lib/site";
 import { ogImages } from "@/lib/og";
-import { LoneStar } from "@/components/lone-star";
 import {
   meetups,
   conferences,
   METROS,
   LAST_VERIFIED,
   formatVerified,
-  type Meetup,
+  LAST_VERIFIED_ISO,
 } from "@/lib/events";
 import { cities, cityPath, meetupsForCity } from "@/lib/cities";
 
@@ -30,20 +29,6 @@ export const metadata: Metadata = {
     url: `${site.url}/events`,
   },
 };
-
-// Neutral, low-contrast badges: category and cadence, never ratings.
-const badge = "inline-flex items-center rounded-full border border-border px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider";
-const categoryTone: Record<Meetup["category"], string> = {
-  Community: "text-accent-soft",
-  Builders: "text-star",
-};
-
-const organizerLinkLabel: Record<Meetup["platform"], string> = {
-  Meetup: "Organizer on Meetup",
-  X: "Organizer on X",
-  Web: "Organizer website",
-};
-
 
 const regionAnchor = (region: string) => region.toLowerCase().replaceAll(" ", "-");
 
@@ -77,194 +62,70 @@ export default function EventsPage() {
         dangerouslySetInnerHTML={{ __html: jsonLd(itemListJsonLd) }}
       />
 
-      {/* Hero */}
-      <section className="relative overflow-hidden border-b border-border">
-        <LoneStar className="pointer-events-none absolute -right-16 -top-20 h-80 w-80 text-accent/[0.05]" />
-        <div className="mx-auto max-w-6xl px-5 pb-9 pt-12 sm:pt-16">
-          <nav className="text-xs text-muted-2">
-            <Link href="/" className="hover:text-accent-soft">
-              Home
-            </Link>{" "}
-            / Events
-          </nav>
-          <h1 className="mt-5 max-w-3xl font-display text-4xl font-semibold leading-[1.08] tracking-tight sm:text-5xl">
-            Texas Bitcoin Events
-          </h1>
-          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted">
-            Find active, Bitcoin-focused meetups across Texas. Browse free
-            without an account, then confirm the exact date, venue, and RSVP
-            requirements on the organizer’s page. Dates change. The
-            organizer’s page is the one that counts.
-          </p>
-          <p className="mt-3 text-sm text-muted-2">Last verified {LAST_VERIFIED}</p>
-          <nav aria-label="Browse by region" className="mt-6">
-            <ul className="flex flex-wrap gap-2 text-sm">
-              {regions.map(({ id, name, groups }) => (
-                <li key={id}>
-                  <Link
-                    href={`#${id}`}
-                    className="inline-flex rounded-full border border-border bg-surface px-3.5 py-2 font-medium text-foreground transition-colors hover:border-accent/50 hover:text-accent-soft"
-                  >
-                    {name} · {groups.length} verified {groups.length === 1 ? "group" : "groups"}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        </div>
-      </section>
-
-      {/* Meetups by region */}
-      <section className="mx-auto max-w-6xl px-5 py-10 sm:py-12">
-        <div className="flex items-center gap-2 text-accent">
-          <MapPin className="h-5 w-5" strokeWidth={1.5} />
-          <h2 className="font-display text-2xl font-semibold tracking-tight text-foreground">
-            Meetups by region
-          </h2>
-        </div>
-        <p className="mt-2 max-w-2xl text-sm text-muted">
-          Explore coffee meetups, casual socials, and technical discussions.
-        </p>
-
-        <div className="mt-8 space-y-10">
-          {regions.map(({ hub, name, id, groups }) => {
-            return (
-              <div
-                key={id}
-                id={id}
-                className="scroll-mt-24"
-              >
-                <h3 className="flex flex-wrap items-center gap-2 font-display text-xl font-semibold">
-                  <LoneStar className="h-4 w-4 text-accent" />
-                  {hub ? (
-                    <Link href={cityPath(hub)} className="hover:text-accent-soft">
-                      {name}
-                    </Link>
-                  ) : (
-                    name
-                  )}
-                  {hub && (
-                    <Link
-                      href={`${cityPath(hub)}/flyer`}
-                      className="no-print ml-auto rounded-lg border border-border px-2.5 py-1 font-sans text-xs font-medium text-muted transition-colors hover:border-accent/50 hover:text-foreground"
-                    >
-                      Print local meetup flyer
-                    </Link>
-                  )}
-                </h3>
-                {hub && <p className="mt-1 text-xs text-muted-2">City context verified <time dateTime={hub.last_verified}>{formatVerified(hub.last_verified)}</time></p>}
-                {hub && groups.length === 0 && <p className="mt-3 text-sm">
-                  No recurring group verified here yet. <Link className="underline" href={`/events/submit#city=${hub.slug}`}>Submit a meetup</Link>
-                </p>}
-                <div className="mt-4 grid gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-2">
-                  {groups.map((m) => (
-                    <a
-                      key={m.name}
-                      href={m.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="group flex flex-col bg-surface p-5 transition-colors hover:bg-surface-2"
-                    >
-                      <div className="flex items-start justify-between gap-3">
-                        <span className="font-medium text-foreground">
-                          {m.name}
-                        </span>
-                        <ArrowUpRight className="mt-0.5 h-4 w-4 shrink-0 text-muted-2 transition-colors group-hover:text-accent" />
-                      </div>
-                      <p className="mt-1.5 text-sm leading-relaxed text-muted">
-                        {m.focus}
-                      </p>
-                      <div className="mt-3 flex flex-wrap items-center gap-1.5 text-xs text-muted-2">
-                        <span className={`${badge} ${categoryTone[m.category]}`}>{m.category}</span>
-                        <span className={`${badge} text-muted`}>{m.cadence}</span>
-                        <span className={`${badge} text-muted`}>{m.bitcoin_only ? "Bitcoin-only" : "Bitcoin-focused"}</span>
-                      </div>
-                      <p className="mt-2 text-[11px] text-muted-2">
-                        <span className="font-medium text-accent-soft">{organizerLinkLabel[m.platform]}</span>
-                        {" · "}Verified {formatVerified(m.last_verified)}
-                      </p>
-                    </a>
-                  ))}
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      </section>
-
-      <section aria-labelledby="conferences-heading" className="mx-auto max-w-6xl px-5 pb-10">
-        <div className="border-t border-border pt-7">
-          <h2 id="conferences-heading" className="font-display text-xl font-semibold tracking-tight">
-            Conferences &amp; Summits
-          </h2>
-          <ul className="mt-3 divide-y divide-border">
-            {conferences.map((conference) => (
-              <li key={conference.name}>
-                <a
-                  href={conference.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group flex items-start justify-between gap-3 py-3"
-                >
-                  <div>
-                    <h3 className="font-medium text-foreground group-hover:text-accent-soft">
-                      {conference.name}
-                    </h3>
-                    <p className="mt-1 text-sm text-muted">
-                      <ConferenceRecord event={conference} />
-                    </p>
-                    <p className="mt-1 text-sm text-muted-2">{conference.blurb}</p>
-                  </div>
-                  <ArrowUpRight aria-hidden="true" className="mt-1 h-4 w-4 shrink-0 text-muted-2 group-hover:text-accent" />
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-6xl px-5 pb-8">
-        <p className="max-w-2xl text-sm leading-relaxed text-muted">
-          Explore the{" "}
-          <Link href="/texas-bitcoin-law-timeline" className="underline hover:text-accent-soft">
-            Texas Bitcoin Law Timeline
-          </Link>{" "}
-          or find merchant maps, node data, and energy tools in{" "}
-          <Link href="/texas-bitcoin-resources" className="underline hover:text-accent-soft">
-            Texas Bitcoin Resources
-          </Link>.
-        </p>
-      </section>
-
-      {/* Submit CTA */}
-      <section className="mx-auto max-w-6xl px-5 pb-8">
-        <div className="relative overflow-hidden rounded-2xl border border-border bg-surface px-6 py-10 sm:px-10">
-          <LoneStar className="pointer-events-none absolute -right-6 -top-6 h-36 w-36 text-accent/[0.06]" />
-          <div className="relative max-w-xl">
-            <h2 className="font-display text-2xl font-semibold tracking-tight">
-              Submit a meetup or report a change
-            </h2>
-            <p className="mt-3 text-muted">
-              Send the name, region, usual format and cadence, Bitcoin focus,
-              and a public organizer link. For corrections, include the
-              existing listing and what changed.
-            </p>
-            <Link
-              href="/events/submit"
-              className="mt-5 inline-flex items-center gap-2 rounded-lg bg-accent px-5 py-2.5 font-semibold text-[#1a1206] transition-colors hover:bg-accent-soft"
-            >
-              Send a listing or correction
-            </Link>
-            <p className="mt-3 text-xs text-muted-2">
-              Inclusion is editorial and free; see our{" "}
-              <Link href="/disclaimer" className="underline hover:text-accent-soft">
-                disclosures
-              </Link>
-              .
-            </p>
+      <div className="event-directory mx-auto max-w-6xl px-5">
+        <div className="border-b border-border pt-7">
+          <h1 className="font-display text-4xl font-semibold tracking-tight sm:text-5xl">Texas Bitcoin Events</h1>
+          <p className="mt-2 max-w-prose text-muted">Find a recurring meetup or annual conference. Confirm the next date, venue and RSVP details with the organizer.</p>
+          <div className="mt-4 flex flex-wrap items-center gap-x-5 border-t border-border py-1 text-sm tabular-nums">
+            <span><strong>{meetups.length}</strong> groups</span>
+            <span><strong>{cities.length}</strong> metro hubs</span>
+            <span>Verified <time dateTime={LAST_VERIFIED_ISO}>{LAST_VERIFIED}</time></span>
+            <Link className="directory-link font-semibold sm:ml-auto" href="/events/submit">Submit or update a listing →</Link>
           </div>
         </div>
-      </section>
+
+        <nav id="all-metros" tabIndex={-1} aria-label="Choose a meetup region or annual conferences" className="directory-jumps no-print scroll-mt-20 py-3">
+          <a href="#all-metros">All metros</a>
+          {regions.map(({ id, name }) => <a key={id} href={`#${id}`}>{name}</a>)}
+          <a href="#conferences-heading">Annual conferences ↓</a>
+        </nav>
+
+        <section aria-labelledby="recurring-heading" className="py-4">
+          <h2 id="recurring-heading" className="mb-3 font-display text-3xl font-semibold">Recurring meetups</h2>
+          {regions.map(({ id, name, hub, groups }) => (
+            <section key={id} id={id} tabIndex={-1} aria-labelledby={id + "-name"} className="directory-metro">
+              <div>
+                <h3 id={id + "-name"} className="font-display text-2xl font-semibold">{name}</h3>
+                <span className="directory-status">{groups.length} {groups.length === 1 ? "group" : "groups"}</span>
+                {hub && <>
+                  <p className="mt-2 text-xs tabular-nums text-muted">City verified <time dateTime={hub.last_verified}>{formatVerified(hub.last_verified)}</time></p>
+                  <div className="no-print flex flex-wrap gap-x-4 text-sm">
+                    <Link href={cityPath(hub)} className="directory-link" aria-label={name + " city hub"}>City hub</Link>
+                    <Link href={cityPath(hub) + "/flyer"} className="directory-link" aria-label={name + " printable meetup flyer"}>Printable flyer</Link>
+                    <Link href="/es/empieza-aqui" lang="es" className="directory-link">Empieza aquí</Link>
+                  </div>
+                </>}
+              </div>
+              <div>
+                {groups.length ? <MeetupRows groups={groups} /> : <p className="text-sm text-muted">No recurring group verified here yet. <Link className="directory-link" href={`/events/submit#city=${id}`}>Submit a meetup</Link></p>}
+                <a className="directory-reset directory-link text-sm" href="#all-metros">Show all metros ↑</a>
+              </div>
+            </section>
+          ))}
+        </section>
+
+        <section aria-labelledby="conferences-heading" className="border-y border-border bg-surface px-4 py-5 sm:px-7">
+          <h2 id="conferences-heading" tabIndex={-1} className="scroll-mt-24 font-display text-3xl font-semibold">Annual conferences</h2>
+          <ul className="mt-3 divide-y divide-border">{conferences.map(event => <ConferenceRecord key={event.url} event={event} />)}</ul>
+        </section>
+
+        <section className="py-7" aria-labelledby="organizer-tools">
+          <h2 id="organizer-tools" className="font-display text-2xl font-semibold">Organizer &amp; newcomer links</h2>
+          <div className="flex flex-wrap gap-x-6 text-sm">
+            <Link href="/events/submit" className="directory-link">Submit a listing or correction</Link>
+            <Link href="/start-here" className="directory-link">Attending for the first time?</Link>
+          </div>
+          <nav aria-label="Print or share a local meetup flyer" className="no-print flex flex-wrap items-center gap-x-4 border-y border-border text-sm">
+            <strong>Local flyers</strong>
+            {cities.map(city => <Link key={city.slug} className="directory-link" href={cityPath(city) + "/flyer"} aria-label={city.name + " meetup flyer"}>{city.name}</Link>)}
+          </nav>
+          <p className="text-sm text-muted">Listings are free. <Link className="directory-link" href="/disclaimer">Disclosures</Link></p>
+          <div className="flex flex-wrap gap-x-5 text-sm">
+            <Link href="/texas-bitcoin-law-timeline" className="directory-link">Texas Bitcoin Law Timeline</Link>
+            <Link href="/texas-bitcoin-resources" className="directory-link">Texas Bitcoin Resources</Link>
+          </div>
+        </section>
+      </div>
     </>
   );
 }

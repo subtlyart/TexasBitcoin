@@ -1,9 +1,9 @@
-import { type Conference, conferenceLabel } from "@/lib/events";
+import { type Conference, conferenceLabel, isHeld, formatVerified } from "@/lib/events";
 import { jsonLd } from "@/lib/json-ld";
 
-export function ConferenceRecord({ event }: { event: Conference }) {
+function ConferenceSchema({ event }: { event: Conference }) {
   const { start_date: start, end_date: end } = event;
-  if (!start || !end) return <>{conferenceLabel(event)} · {event.location}</>;
+  if (!start || !end) return null;
   const published = event.edition_record_published;
   const [, locality, region] = event.location.match(/^([^,]+),\s*([A-Z]{2})$/) ?? [];
   const address = locality && { "@type": "PostalAddress", addressLocality: locality, addressRegion: region, addressCountry: "US" };
@@ -19,9 +19,29 @@ export function ConferenceRecord({ event }: { event: Conference }) {
     location: { "@type": "Place", name: event.location, ...(address && { address }) },
     organizer: { "@type": "Organization", name: event.name, url: event.url },
   };
-  return <>
-    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(record) }} />
-    {conferenceLabel(event)} · {event.location}
-    <span className="block text-sm">Edition dates: <time dateTime={start}>{start}</time> – <time dateTime={end}>{end}</time>. Listing published {published}; organizer record checked {event.last_verified}.</span>
-  </>;
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(record) }} />;
+}
+
+export function ConferenceRecord({ event }: { event: Conference }) {
+  const held = isHeld(event);
+  const dated = Boolean(event.start_date && event.end_date);
+  const status = held ? "Edition held" : dated ? "Confirmed dates" : "Dates TBA";
+  return (
+    <li className="grid gap-x-6 py-4 sm:grid-cols-[minmax(0,1fr)_minmax(12rem,0.65fr)]">
+      <ConferenceSchema event={event} />
+      <div>
+        <span className="directory-status">{status}</span>
+        <h3 className="font-display text-xl font-semibold">
+          <a href={event.url} className="directory-link">{event.name} <span aria-hidden>↗</span></a>
+        </h3>
+        <p className="text-sm text-muted">{event.blurb}</p>
+      </div>
+      <div className="mt-2 text-sm tabular-nums">
+        <p className="font-medium">{conferenceLabel(event)}</p>
+        <p>{event.location}</p>
+        {dated && <p className="mt-1 text-xs text-muted">Edition dates: <time dateTime={event.start_date!}>{event.start_date}</time> – <time dateTime={event.end_date!}>{event.end_date}</time>. Listing published {event.edition_record_published}.</p>}
+        <p className="text-xs text-muted">Organizer record checked <time dateTime={event.last_verified}>{dated ? event.last_verified : formatVerified(event.last_verified)}</time>.</p>
+      </div>
+    </li>
+  );
 }

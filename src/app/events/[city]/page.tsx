@@ -1,9 +1,10 @@
+import { MeetupRows } from "@/components/meetup-rows";
 import { ConferenceRecord } from "@/components/conference-record";
 import { jsonLd } from "@/lib/json-ld";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowUpRight, MapPin, Printer } from "lucide-react";
+import { MapPin, Printer } from "lucide-react";
 import { site } from "@/lib/site";
 import { cardImages } from "@/lib/reference-cards";
 import { LoneStar } from "@/components/lone-star";
@@ -109,18 +110,7 @@ export default async function CityHubPage({ params }: Params) {
           <h2 className="font-display text-2xl font-semibold tracking-tight text-foreground">Recurring meetups</h2>
         </div>
         {groups.length > 0 ? (
-          <div className="mt-6 grid gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-2">
-            {groups.map((m) => (
-              <a key={m.name} href={m.url} target="_blank" rel="noopener noreferrer" className="group flex flex-col bg-surface p-5 transition-colors hover:bg-surface-2">
-                <div className="flex items-start justify-between gap-3">
-                  <span className="font-medium text-foreground">{m.name}</span>
-                  <ArrowUpRight className="mt-0.5 h-4 w-4 shrink-0 text-muted-2 transition-colors group-hover:text-accent" />
-                </div>
-                <p className="mt-1.5 text-sm leading-relaxed text-muted">{m.focus}</p>
-                <p className="mt-3 text-xs text-accent">{m.cadence}</p>
-              </a>
-            ))}
-          </div>
+          <MeetupRows groups={groups} heading="h3" />
         ) : (
           <p className="mt-4 max-w-2xl rounded-xl border border-dashed border-border p-5 text-sm leading-relaxed text-muted">
             No recurring meetup in {city.name} has been verified for this
@@ -159,9 +149,7 @@ export default async function CityHubPage({ params }: Params) {
 
       {localConferences.length > 0 && <section className="mx-auto max-w-6xl px-5 pb-12">
         <h2 className="font-display text-xl font-semibold">Conferences in the region</h2>
-        <ul className="mt-3 space-y-2">{localConferences.map((c) => <li key={c.url}>
-          <a href={c.url} className={linkCls}>{c.name}</a> · <ConferenceRecord event={c} />
-        </li>)}</ul>
+        <ul className="divide-y divide-border">{localConferences.map(event => <ConferenceRecord key={event.url} event={event} />)}</ul>
       </section>}
       <div className="mx-auto max-w-6xl px-5 pb-12">
         <MerchantQuickstart />
