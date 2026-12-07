@@ -1,7 +1,7 @@
 import { MechanicsDiagram } from "@/components/mechanics-diagram";
 import { EditorialGraphic, graphicCard, graphicLabel } from "@/components/editorial-graphic";
 import { formatIsoDate } from "@/lib/money-law";
-import { ledger, type LedgerStage } from "@/lib/reserve-ledger";
+import { ledger, usd, watchUpdated, type LedgerStage } from "@/lib/reserve-ledger";
 
 const custodySteps = [
   { id: "etf", label: "ETF shares" },
@@ -24,8 +24,8 @@ export function ReserveCustodyFigure() {
     <EditorialGraphic
       id="reserve-custody-flow"
       title="From ETF shares to direct custody"
-      label="Ledger checked"
-      date={formatIsoDate(ledger.last_verified)}
+      label="Ledger updated"
+      date={formatIsoDate(watchUpdated)}
       caption="The comptroller’s biennial report accounts for the reserve and its holdings."
       source={<><a href={ledger.reporting.source_url} className="underline">SB 21, § 403.708</a> · <a href="#reserve-ledger" className="text-[var(--graphic-pine)] underline underline-offset-2">Read the full reserve ledger</a></>}
     >
@@ -35,7 +35,7 @@ export function ReserveCustodyFigure() {
         branches={[[ "ETF shares", "The reserve owns shares in a trust." ],
           [ "Direct custody", "Bitcoin is held for the reserve." ]]} />
       <p className="mb-5 text-sm leading-relaxed">
-        The fund is the legal vehicle. Its holdings are a separate question.
+        The Legislature appropriated <a href={ledger.funds.source_url} className="underline">{usd(ledger.funds.appropriated_usd)}</a> to the reserve. The stages below trace how the comptroller holds the assets.
       </p>
       <ol className="grid gap-3 sm:grid-cols-3">
         {custodySteps.map((step) => (

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { BigTexEmblem } from "@/components/big-tex-emblem";
 import type { Metadata } from "next";
 import { site } from "@/lib/site";
@@ -29,20 +30,14 @@ export default function AboutPage() {
       </p>
 
       <GlossaryProse className="prose-tx mt-10">
-        <h2>What we are</h2>
-        <p>
-          A focused authority on a single subject: how Bitcoin and Texas
-          intersect in the real world. We stay Bitcoin-centric. We cover
-          stablecoins and smart contracts specifically as layers that{" "}
-          <strong>settle to Bitcoin</strong> — not as an excuse to drift into
-          generic multi-chain or token coverage. The point is depth on a narrow
-          subject, not breadth on a shallow one. One exception, kept
-          deliberately off the main halls:{" "}
-          <a href="/texas-crypto-archive">the Archive</a> records the wider
-          Texas digital-asset story — the developers, tokens, and venture
-          capital — because a reference publication owes the record more than
-          its thesis.
-        </p>
+        <h2>What we cover</h2>
+        <ul>
+          <li><a href="/start-here">Base layer and payments</a> — how readers hold bitcoin and how payments settle.</li>
+          <li><a href="/bitcoin-mining-map-texas">ERCOT grid and mining</a> — where mining loads operate and how they respond to grid conditions.</li>
+          <li><a href="/texas-bitcoin-law-timeline">Money law</a> and the <a href="/texas-strategic-bitcoin-reserve">strategic reserve</a> — what the Legislature authorized and what the public record shows.</li>
+          <li><Link href="/events">Texas community</Link> — recurring meetups and conferences, linked directly to organizers.</li>
+        </ul>
+        <p>The <a href="/texas-crypto-archive">Archive</a> documents the wider Texas digital-asset record.</p>
 
         <h2>What we are not</h2>
         <p>
@@ -76,11 +71,9 @@ export default function AboutPage() {
 
         <h2>Independence &amp; disclosure</h2>
         <p>
-          When we link to a vendor, product, or service through an affiliate
-          arrangement, we disclose it clearly and in line with FTC guidance. An
-          affiliate relationship never determines our editorial conclusions, and
-          we label sponsored content as sponsored. Our reference and research
-          content is editorially independent of any commercial relationship.
+          Editors choose the questions, sources and conclusions. Listings are free.
+          We take no referral fees. Read the <a href="/disclaimer">underwriting and disclosure policy</a>
+          {" "}or browse the <a href="/sources">primary record and docket index</a> to inspect the evidence.
         </p>
 
         <h2>Contact &amp; corrections</h2>

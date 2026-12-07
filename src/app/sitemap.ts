@@ -4,7 +4,7 @@ import type { MetadataRoute } from "next";
 import { site } from "@/lib/site";
 import { DISTRICTS, trackerDerived } from "@/lib/case-tracker";
 import { indexedCasePages } from "@/lib/case-detail";
-import { LAST_VERIFIED_ISO } from "@/lib/events";
+import { conferences, LAST_VERIFIED_ISO, meetups } from "@/lib/events";
 import { cities, cityPath } from "@/lib/cities";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -18,6 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     (latest, update) => update.date > latest ? update.date : latest,
     homepageRevision,
   );
+  const directoryDates = [...meetups, ...conferences, ...cities].map(record => record.last_verified);
   const routes = [
     { path: "/", priority: 1, changeFrequency: "weekly" as const, lastMod: homepageLastMod },
     { path: "/start-here", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-12-02" },
@@ -26,7 +27,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/history-of-bitcoin-in-texas", priority: 0.9, changeFrequency: "monthly" as const, lastMod: "2026-11-30" },
     { path: "/bitcoin-mining-map-texas", priority: 0.9, changeFrequency: "monthly" as const, lastMod: "2026-12-02" },
     { path: "/texas-bitcoin-law-timeline", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-12-02" },
-    { path: "/texas-strategic-bitcoin-reserve", priority: 0.8, changeFrequency: "monthly" as const, lastMod: [watchUpdated, "2026-12-02"].sort().at(-1)! },
+    { path: "/texas-strategic-bitcoin-reserve", priority: 0.8, changeFrequency: "monthly" as const, lastMod: [watchUpdated, "2026-12-06"].sort().at(-1)! },
     { path: "/texas-bitcoin-reserve-game-theory", priority: 0.7, changeFrequency: "monthly" as const, lastMod: "2026-10-22" },
     { path: "/who-holds-the-texas-bitcoin-reserve", priority: 0.8, changeFrequency: "weekly" as const, lastMod: "2026-11-30" },
     { path: "/texas-bitcoin-reserve-report", priority: 0.7, changeFrequency: "weekly" as const, lastMod: watchUpdated },
@@ -82,7 +83,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/texas-crypto-kiosk-scams", priority: 0.7, changeFrequency: "monthly" as const, lastMod: "2026-11-15" },
     { path: "/doctor-bitcoin", priority: 0.6, changeFrequency: "yearly" as const, lastMod: "2026-07-22" },
     { path: "/doctor-bitcoin-interviews", priority: 0.6, changeFrequency: "monthly" as const, lastMod: "2026-07-22" },
-    { path: "/events", priority: 0.8, changeFrequency: "weekly" as const, lastMod: [LAST_VERIFIED_ISO, "2026-12-06"].sort().at(-1)! },
+    { path: "/events", priority: 0.8, changeFrequency: "weekly" as const, lastMod: [...directoryDates, LAST_VERIFIED_ISO, "2026-12-06"].sort().at(-1)! },
     { path: "/events/submit", priority: 0.4, changeFrequency: "yearly" as const, lastMod: "2026-11-30" },
     { path: "/es/empieza-aqui", priority: 0.6, changeFrequency: "monthly" as const, lastMod: "2026-12-02" },
     { path: "/texas-bitcoin-resources", priority: 0.7, changeFrequency: "monthly" as const, lastMod: "2026-07-27" },
@@ -103,8 +104,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/bitcoin-energy-engineering-texas", priority: 0.7, changeFrequency: "monthly" as const, lastMod: "2026-10-21" },
     { path: "/texas-bitcoin-bills-2027", priority: 0.7, changeFrequency: "weekly" as const, lastMod: "2026-11-15" },
     { path: "/texas-crypto-archive", priority: 0.5, changeFrequency: "monthly" as const, lastMod: "2026-09-01" },
-    { path: "/about", priority: 0.5, changeFrequency: "yearly" as const, lastMod: "2026-07-22" },
-    { path: "/disclaimer", priority: 0.3, changeFrequency: "yearly" as const, lastMod: "2026-07-22" },
+    { path: "/about", priority: 0.5, changeFrequency: "yearly" as const, lastMod: "2026-12-06" },
+    { path: "/disclaimer", priority: 0.3, changeFrequency: "yearly" as const, lastMod: "2026-12-06" },
   ];
 
   const staticEntries = routes.map((r) => ({
@@ -134,7 +135,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const cityEntries = cities.map((c) => ({
     url: `${site.url}${cityPath(c)}`,
-    lastModified: new Date(Math.max(...[c.published, c.last_verified, LAST_VERIFIED_ISO].map(Date.parse))),
+    lastModified: new Date(Math.max(...[c.published, c.last_verified, LAST_VERIFIED_ISO, "2026-12-06",
+      ...[...meetups, ...conferences].filter(record => c.metro && record.metro === c.metro).map(record => record.last_verified)].map(Date.parse))),
     changeFrequency: "monthly" as const,
     priority: 0.6,
   }));

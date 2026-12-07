@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 import QRCode from "qrcode";
 import { site } from "@/lib/site";
 import { cities, cityBySlug, cityPath, meetupsForCity } from "@/lib/cities";
+import { formatVerified } from "@/lib/events";
 import { PrintButton } from "@/components/print-button";
 
 // Printable organizer flyer. The QR code is rendered to inline SVG at build
@@ -44,7 +45,7 @@ async function qrSvg(text: string): Promise<string> {
 export default async function FlyerPage({ params }: Params) {
   const city = cityBySlug((await params).city);
   if (!city) notFound();
-  const groups = meetupsForCity(city).slice(0, 4);
+  const groups = meetupsForCity(city);
   const hubUrl = `${site.url}${cityPath(city)}`;
   const esUrl = `${site.url}/es/empieza-aqui`;
   const [hubQr, esQr] = await Promise.all([qrSvg(hubUrl), qrSvg(esUrl)]);
@@ -78,7 +79,8 @@ export default async function FlyerPage({ params }: Params) {
                   <li key={g.name}>
                     <strong>{g.name}</strong> · {g.cadence}
                     <br />
-                    <span className="flyer-url">{g.url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")}</span>
+                    <a href={g.url} className="flyer-url">{g.url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")}</a>
+                    <small className="block tabular-nums">Verified <time dateTime={g.last_verified}>{formatVerified(g.last_verified)}</time></small>
                   </li>
                 ))}
               </ul>

@@ -17,7 +17,8 @@ export function EventAtlas() {
   return <div className="event-atlas">
     <div>
       <h2 id="meetup-atlas" tabIndex={-1} className="plate-title scroll-mt-24">Texas meetup geography</h2>
-      <figure className="metro-chart" aria-label="Linked Texas metro map">
+      <figure aria-label="Linked Texas metro map">
+        <div className="metro-chart">
         <svg width="360" height="252" viewBox="0 0 360 252" role="group" aria-labelledby="map-title map-desc">
           <title id="map-title">Texas metro hubs</title>
           <desc id="map-desc">Choose a city to narrow the directory. Filled marker area represents verified groups. Hollow markers indicate none verified.</desc>
@@ -38,8 +39,9 @@ export function EventAtlas() {
             </a>;
           })}
         </svg>
+        </div>
+        <figcaption className="plate-note"><strong>Reading the map.</strong> Larger circles mark more verified groups. A hollow circle means none are listed. Dallas represents DFW, Longview represents East Texas, and McAllen represents the Valley. <a href={coordinateSource}>Census place points</a></figcaption>
       </figure>
-      <p className="plate-note">Marker area shows group count. Hollow marks indicate no verified group. Dallas represents DFW, Longview represents East Texas, and McAllen represents the Valley. <a href={coordinateSource}>Census place points</a></p>
     </div>
     <div>
       <h2 className="plate-title">Recurring meetup cadence</h2>

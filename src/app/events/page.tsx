@@ -6,7 +6,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { MeetupRows } from "@/components/meetup-rows";
 import { site } from "@/lib/site";
-import { ogImages } from "@/lib/og";
+import { cardImages } from "@/lib/reference-cards";
 import {
   meetups,
   conferences,
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     "Active Bitcoin meetups and conferences across Texas, each one linked to the organizer. Free, and open for the ones we missed.",
   alternates: { canonical: `${site.url}/events` },
   openGraph: {
-    images: ogImages("Texas Bitcoin Events — Meetups & Conferences"),
+    images: cardImages("events"),
     type: "website",
     title: "Texas Bitcoin Events — Meetups & Conferences",
     description:

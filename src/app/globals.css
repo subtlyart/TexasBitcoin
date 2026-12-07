@@ -660,6 +660,12 @@ ol.flyer-list {
 @media (min-width: 48rem) { .event-atlas { grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 2.5rem; } }
 .plate-title { font: 600 1.5rem var(--font-display); margin-bottom: .65rem; }
 .plate-note { margin-block: .55rem; color: var(--muted); font-size: .875rem; }
+.event-atlas figcaption, .reference-plate figcaption, .law-timeline figcaption {
+  border-top: 1px solid var(--border);
+  padding-block-start: .55rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+}
 .plate-note a { text-decoration: underline; text-underline-offset: .2em; }
 .metro-chart { aspect-ratio: 360/252; margin: 0; background: var(--surface); }
 .metro-chart svg { width: 100%; height: auto; aspect-ratio: 360/252; display: block; }
