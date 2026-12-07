@@ -2,6 +2,7 @@ import { Check, Circle, CircleDot } from "lucide-react";
 import { ledger, deployedUsd, undeployedUsd, usd } from "@/lib/reserve-ledger";
 import { formatIsoDate } from "@/lib/money-law";
 import { EligibilityChecker } from "@/components/eligibility-checker";
+import { reserveMilestones } from "@/lib/reserve-milestones";
 
 const src = "text-accent-soft underline decoration-accent/30 underline-offset-2 hover:text-accent";
 
@@ -137,6 +138,28 @@ export function ReserveLedger() {
           </dd>
         </div>
       </dl>
+
+      {/* Milestones: one dated list, Confirmed on Record vs. Pending / Upcoming */}
+      <h3 id="reserve-milestones" className="mt-7 scroll-mt-24 text-xs font-semibold uppercase tracking-[0.15em] text-accent">
+        Statutory &amp; reserve milestones
+      </h3>
+      <ol className="mt-3 divide-y divide-border rounded-xl border border-border text-xs">
+        {reserveMilestones().map((m) => (
+          <li key={m.id} id={`milestone-${m.id}`} data-status={m.status} className="grid gap-1 p-3 sm:grid-cols-[7.5rem_9.5rem_1fr] sm:gap-3">
+            <span className="tabular-nums text-muted-2">
+              {m.date ? <time dateTime={m.date}>{formatIsoDate(m.date)}</time> : "No date set"}
+            </span>
+            <span className={`self-start justify-self-start rounded-full border px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider ${m.status === "confirmed" ? "border-accent/50 text-accent-soft" : "border-dashed border-border text-muted-2"}`}>
+              {m.status === "confirmed" ? "Confirmed on record" : "Pending / upcoming"}
+            </span>
+            <span className="leading-relaxed text-muted">
+              <span className="font-semibold text-foreground">{m.title}.</span> {m.summary}{" "}
+              <Src url={m.source_url} label={m.source_label} />{" "}
+              <span className="text-muted-2">(checked {formatIsoDate(m.last_verified)})</span>
+            </span>
+          </li>
+        ))}
+      </ol>
 
       {/* People */}
       <div className="mt-7 grid gap-6 sm:grid-cols-2">

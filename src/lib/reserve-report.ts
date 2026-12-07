@@ -1,4 +1,6 @@
 import { ledger } from "@/lib/reserve-ledger";
+import { rfpCheckedIso } from "@/lib/reserve-milestones";
+import { formatIsoDate } from "@/lib/money-law";
 
 export interface ReportSource {
   id: number;
@@ -65,7 +67,7 @@ export const reportClauses: ReportClause[] = [
     requirement:
       "A description of the actions the comptroller took to administer and manage the reserve.",
     willShow:
-      "The operational record: the ETF placeholder, the five-member advisory committee named May 28, 2026, and custody RFP 908-26-1778WS — whose award was still unposted on November 19, 2026.",
+      `The operational record: the ETF placeholder, the five-member advisory committee named May 28, 2026, and custody RFP 908-26-1778WS — whose award was still unposted on ${formatIsoDate(rfpCheckedIso)}.`,
     sourceIds: [1, 7, 8],
   },
 ];

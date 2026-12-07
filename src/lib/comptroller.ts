@@ -1,3 +1,6 @@
+import { ledger } from "@/lib/reserve-ledger";
+import { rfpCheckedIso } from "@/lib/reserve-milestones";
+import { formatIsoDate } from "@/lib/money-law";
 // The Texas Comptroller of Public Accounts and Bitcoin - the sourced dataset.
 //
 // PHILOSOPHY: the sixth institutional page, and the one the money-law
@@ -45,7 +48,7 @@ export const comptrollerSources: ComptrollerSource[] = [
   { id: 8, label: "The Bond Buyer - Texas makes first purchase for state's Bitcoin reserve: ~$5M in the iShares Bitcoin Trust, November 20, 2025, at $51.8694 a share, held as a placeholder", url: "https://www.bondbuyer.com/news/texas-makes-first-purchase-for-states-bitcoin-reserve" },
   { id: 9, label: "Dallas Morning News - Texas' $10M bitcoin investment slips into the red amid crypto price dive (March 2, 2026): ~$5M on November 20, 2025; ~$5M on December 15, 2025; valued ~$7.8M", url: "https://www.dallasnews.com/business/2026/03/02/texas-10m-bitcoin-investment-slips-into-the-red-amid-crypto-price-dive/" },
   { id: 10, label: "Texas Comptroller - Acting Comptroller Kelly Hancock Names Strategic Bitcoin Reserve Advisory Committee Members and opens the custody RFP (May 28, 2026)", url: "https://comptroller.texas.gov/about/media-center/news/20260528-acting-texas-comptroller-kelly-hancock-names-strategic-bitcoin-reserve-advisory-committee-members-1778774749224" },
-  { id: 11, label: "Texas SmartBuy ESBD - RFP 908-26-1778WS, custody and liquidity services for the Texas Strategic Bitcoin Reserve: posted May 7, 2026; closed July 10, 2026; no award posted as of September 30, 2026", url: "https://www.txsmartbuy.gov/esbd/908-26-1778WS" },
+  { id: 11, label: `Texas SmartBuy ESBD - RFP 908-26-1778WS, custody and liquidity services for the Texas Strategic Bitcoin Reserve: posted May 7, 2026; closed July 10, 2026; no award posted as of ${formatIsoDate(rfpCheckedIso)}`, url: "https://www.txsmartbuy.gov/esbd/908-26-1778WS" },
   { id: 12, label: "HigherGov - RFP 908-26-1778WS listing: issued by the Comptroller on behalf of the Texas Treasury Safekeeping Trust Company; performance August 31, 2026 to August 31, 2029 with options; estimated value $100,000", url: "https://www.highergov.com/sl/contract-opportunity/tx-texas-strategic-bitcoin-reserve-67282979/" },
   { id: 13, label: "Crypto Briefing - Texas plans to shift $10M Bitcoin holdings from IBIT to direct custody; bids due June 15, 2026, contract execution targeted for late August", url: "https://cryptobriefing.com/texas-expands-bitcoin-strategic-reserve/" },
   { id: 14, label: "Texas Comptroller - Don Huffines Sworn in as Texas Comptroller, Refuses Salary, Calls for Property Tax Relief (August 1, 2026)", url: "https://comptroller.texas.gov/about/media-center/news/20260801-don-huffines-sworn-in-as-texas-comptroller-refuses-salary-calls-for-property-tax-relief-1785512488796" },
@@ -83,8 +86,8 @@ export const comptrollerStatus: ComptrollerStatusRow[] = [
   { label: "Custody of the reserve", value: "By statute: SB 21 § 403.703 places the Strategic Bitcoin Reserve in the comptroller's custody, outside the treasury, as Fund 1018 held by the Trust Company", sourceIds: [1, 3] },
   { label: "What it holds", value: "$10 million in the iShares Bitcoin Trust, bought in two ~$5 million tranches on November 20 and December 15, 2025, as an explicit placeholder for directly held Bitcoin", sourceIds: [8, 9] },
   { label: "The committee", value: "The comptroller sits on the five-member advisory committee by office and appointed its four outside members on May 28, 2026", sourceIds: [1, 10] },
-  { label: "The custodian", value: "Not yet contracted. RFP 908-26-1778WS closed July 10, 2026; the late-August execution target passed with no award as of September 30, 2026", sourceIds: [11, 13] },
-  { label: "The report", value: "First biennial report due by December 31, 2026 under § 403.708, published on the comptroller's website and submitted to the Legislature", sourceIds: [1] },
+  { label: "The custodian", value: `Not yet contracted. RFP 908-26-1778WS closed July 10, 2026; the late-August execution target passed with no award as of ${formatIsoDate(rfpCheckedIso)}`, sourceIds: [11, 13] },
+  { label: "The report", value: `First biennial report due by ${formatIsoDate(ledger.reporting.due)} under ${ledger.reporting.statute}, published on the comptroller's website and submitted to the Legislature`, sourceIds: [1] },
   { label: "The other reserve", value: "The Texas Bullion Depository, administered by the comptroller since HB 483 (2015), open at Leander since June 6, 2018; the state itself holds no gold there", sourceIds: [18, 19, 21] },
   { label: "Gold as tender", value: "HB 1056 directs the comptroller to stand up a transactional currency backed by depository metal; legal-tender section effective September 1, 2026, the currency by May 1, 2027", sourceIds: [22] },
   { label: "Tax treatment", value: "Texas does not accept Bitcoin for taxes; a June 3, 2025 letter ruling calls it intangible property, not a security or currency, for franchise tax", sourceIds: [23, 26] },

@@ -123,6 +123,19 @@ for (const [file, location] of artifacts) {
         !panel.text.includes(ledger.stages.find(s => s.id === "rfp").summary) ||
         !panel.text.includes("Report " + ledger.reporting.status)) errors.push(path + " divergent reserve status");
   }
+  if (path === "/texas-strategic-bitcoin-reserve") {
+    // Milestones panel: every ledger date rendered once, with its source and a status that matches the build date.
+    const rows = doc.querySelectorAll("#reserve-ledger li[data-status]");
+    const expected = [ledger.reporting.due, ledger.office.date, ...ledger.legislative.map(l => l.date), ...ledger.funds.tranches.map(t => t.date)];
+    for (const date of expected) if (!rows.some(li => li.querySelector(`time[datetime="${date}"]`))) errors.push(path + " milestone missing date " + date);
+    for (const li of rows) {
+      const date = li.querySelector("time")?.getAttribute("datetime");
+      if (!li.querySelector('a[href^="https://"]')) errors.push(path + " milestone without source: " + li.id);
+      const pendingByDate = date && date > texasToday;
+      if (li.getAttribute("data-status") === "confirmed" && pendingByDate) errors.push(path + " future milestone marked confirmed: " + li.id);
+    }
+    if (ledger.reporting.status !== "published" && rows.find(li => li.id === "milestone-biennial-report")?.getAttribute("data-status") !== "pending") errors.push(path + " unpublished report not shown as pending");
+  }
   if (flagshipPages.has(path)) {
     const bar = doc.querySelector('nav[aria-label="Stack layer"]');
     const destinations = new Set(bar?.querySelectorAll("a").map((link) => link.getAttribute("href")));

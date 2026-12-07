@@ -1,3 +1,4 @@
+import { rfpCheckedIso } from "@/lib/reserve-milestones";
 import { watchUpdated } from "@/lib/reserve-ledger";
 import { formatIsoDate } from "@/lib/money-law";
 import { ReserveStatus } from "@/components/reserve-status";
@@ -295,7 +296,7 @@ export default function TexasComptrollerBitcoinPage() {
             <li>
               RFP 908-26-1778WS for custody and liquidity services closed
               July 10, 2026 with contract execution targeted for late
-              August; no award is posted as of September 30, 2026.
+              August; no award is posted as of {formatIsoDate(rfpCheckedIso)}.
               <C n={11} /><C n={13} />
             </li>
             <li>
@@ -480,8 +481,8 @@ export default function TexasComptrollerBitcoinPage() {
             Don Huffines was sworn in to Hancock&apos;s unexpired term, and
             custody, the chair, and the pending award passed to him with
             the office.<C n={14} /><C n={15} /><C n={1} /> The window
-            closed. As of September 30, 2026 the ESBD shows no award, and
-            the office&apos;s releases since August – sales tax, property
+            closed. As of {formatIsoDate(rfpCheckedIso)} the ESBD shows no award, and
+            through September 30, 2026 the office&apos;s releases since August – sales tax, property
             tax, school-district audits – do not mention the
             reserve.<C n={11} /><C n={17} /> The two holders are on{" "}
             <Link href="/kelly-hancock-bitcoin">Kelly Hancock and Bitcoin</Link>{" "}

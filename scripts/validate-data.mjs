@@ -68,6 +68,8 @@ const SCHEMAS = [
     check: (rows) => {
       const current = rows.filter((r) => r.state === "current").length;
       const awarded = rows.some((r) => r.id === "rfp" && r.state === "done");
+      const missing = ["enacted", "etf", "committee", "rfp", "direct"].filter((id) => !rows.some((r) => r.id === id));
+      if (missing.length) return [`missing stage(s) ${missing.join(", ")} (the milestones module reads them)`];
       return current === 1 || (current === 0 && awarded) ? [] :
         ["expected one current stage, or none after a documented custody award"];
     },
@@ -132,7 +134,20 @@ const SCHEMAS = [
     check: (rows) =>
       rows[1]?.status === "published" && !isHttpsUrl(rows[1]?.filing_url) ? ["published report requires official filing_url"] :
       (!isIsoDate(rows[1]?.due) || !isIsoDate(rows[1]?.snapshot_date)) ? ["report requires due and snapshot_date"] :
-      ["pending", "published", "late"].includes(rows[1]?.status) ? [] : ['reporting.status must be "pending", "published" or "late"'],
+      !["pending", "published", "late"].includes(rows[1]?.status) ? ['reporting.status must be "pending", "published" or "late"'] :
+      // Year-end guard: once the statutory due date passes in Texas, an editor
+      // must record what happened (published with filing_url, or late).
+      rows[1].status === "pending" && rows[1].due < texasToday ? [`reporting.due ${rows[1].due} has passed; set status to "published" (with filing_url) or "late" after checking the comptroller's site`] : [],
+  },
+  {
+    file: "src/data/reserve-ledger.json",
+    list: "legislative",
+    key: "id",
+    required: ["id", "title", "date", "summary", "source_url", "source_label", "last_verified"],
+    dates: ["date", "last_verified"],
+    allowFuture: ["date"],
+    urls: ["source_url"],
+    slugs: ["id"],
   },
   {
     file: "src/data/events.json",
