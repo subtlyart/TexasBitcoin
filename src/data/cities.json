@@ -1,9 +1,11 @@
 {
   "_doc": "City hubs for /events/<slug> and the printable organizer flyer at /events/<slug>/flyer. Schema documented in src/data/README.md and enforced by scripts/validate-data.mjs. Meetups are NOT listed here: they come from src/lib/events.ts, joined on `metro`. A city with no verified group says so rather than guessing. `summary` is local context, kept to things a primary source supports.",
   "last_verified": "2026-11-30",
+  "coordinate_source": "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2024_Gazetteer/2024_gaz_place_48.txt",
   "cities": [
     {
       "slug": "austin",
+      "point": {"place": "Austin", "lat": 30.298622, "lng": -97.754134},
       "name": "Austin",
       "metro": "Austin",
       "region": "Central Texas",
@@ -20,6 +22,7 @@
     },
     {
       "slug": "dallas-fort-worth",
+      "point": {"place": "Dallas", "lat": 32.793333, "lng": -96.766513},
       "name": "Dallas–Fort Worth",
       "metro": "Dallas–Fort Worth",
       "region": "North Texas",
@@ -36,6 +39,7 @@
     },
     {
       "slug": "houston",
+      "point": {"place": "Houston", "lat": 29.785743, "lng": -95.388806},
       "name": "Houston",
       "metro": "Houston",
       "region": "Gulf Coast",
@@ -51,6 +55,7 @@
     },
     {
       "slug": "san-antonio",
+      "point": {"place": "San Antonio", "lat": 29.462809, "lng": -98.524635},
       "name": "San Antonio",
       "metro": "San Antonio",
       "region": "South Central Texas",
@@ -66,6 +71,7 @@
     },
     {
       "slug": "el-paso",
+      "point": {"place": "El Paso", "lat": 31.84778, "lng": -106.431106},
       "name": "El Paso",
       "metro": null,
       "region": "Far West Texas",
@@ -81,6 +87,7 @@
     },
     {
       "slug": "rio-grande-valley",
+      "point": {"place": "McAllen", "lat": 26.224966, "lng": -98.246083},
       "name": "Rio Grande Valley",
       "metro": null,
       "region": "South Texas (McAllen, Brownsville, Harlingen, Edinburg)",

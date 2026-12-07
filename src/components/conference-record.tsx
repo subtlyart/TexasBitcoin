@@ -1,4 +1,5 @@
-import { type Conference, conferenceLabel, isHeld, formatVerified } from "@/lib/events";
+import { EventSymbol } from "./event-symbols";
+import { type Conference, conferenceLabel, conferenceStatus, formatVerified } from "@/lib/events";
 import { jsonLd } from "@/lib/json-ld";
 
 function ConferenceSchema({ event }: { event: Conference }) {
@@ -23,14 +24,13 @@ function ConferenceSchema({ event }: { event: Conference }) {
 }
 
 export function ConferenceRecord({ event }: { event: Conference }) {
-  const held = isHeld(event);
   const dated = Boolean(event.start_date && event.end_date);
-  const status = held ? "Edition held" : dated ? "Confirmed dates" : "Dates TBA";
+  const status = conferenceStatus(event);
   return (
     <li className="grid gap-x-6 py-4 sm:grid-cols-[minmax(0,1fr)_minmax(12rem,0.65fr)]">
       <ConferenceSchema event={event} />
       <div>
-        <span className="directory-status">{status}</span>
+        <span className="directory-status"><EventSymbol kind="conference" /> {status}</span>
         <h3 className="font-display text-xl font-semibold">
           <a href={event.url} className="directory-link">{event.name} <span aria-hidden>↗</span></a>
         </h3>
