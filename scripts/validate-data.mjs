@@ -50,7 +50,6 @@ const SCHEMAS = [
     key: "slug",
     required: ["slug", "name", "region", "summary", "district_slug", "source_url", "source_label", "last_verified"],
     enums: {
-      metro: ["Austin", "Dallas–Fort Worth", "Houston", "San Antonio", null],
       district_slug: ["northern", "southern", "eastern", "western"],
     },
     dates: ["last_verified"],
@@ -58,6 +57,13 @@ const SCHEMAS = [
     slugs: ["slug"],
     check: (rows, data) => {
       const problems = isHttpsUrl(data.coordinate_source) ? [] : ["missing coordinate source"];
+      const { metros } = JSON.parse(readFileSync(join(root, "src/data/events.json"), "utf8"));
+      for (const metro of metros) {
+        if (rows.filter(city => city.metro === metro).length !== 1) problems.push(metro + ": expected exactly one city hub");
+      }
+      for (const city of rows) {
+        if (city.metro !== null && !metros.includes(city.metro)) problems.push(city.slug + ": unknown events metro");
+      }
       for (const {slug, point} of rows) {
         if (!point || !nonEmpty(point.place) || !Number.isFinite(point.lat) || !Number.isFinite(point.lng) ||
             Math.abs(point.lat) > 90 || Math.abs(point.lng) > 180) problems.push(slug + ": invalid reference point");

@@ -70,6 +70,22 @@
       "last_verified": "2026-11-30"
     },
     {
+      "slug": "east-texas",
+      "point": {"place": "Longview", "lat": 32.520234, "lng": -94.761114},
+      "name": "East Texas",
+      "metro": "East Texas",
+      "region": "Longview",
+      "summary": "The East Texas Bitcoin Community lists Longview meetups and casual coffee gatherings. Check the organizer’s page for the next gathering.",
+      "district_slug": "eastern",
+      "related": [
+        { "href": "/start-here", "label": "Start here" }
+      ],
+      "source_url": "https://www.easttexasbitcoincommunity.com/",
+      "source_label": "East Texas Bitcoin Community",
+      "published": "2026-12-06",
+      "last_verified": "2026-11-30"
+    },
+    {
       "slug": "el-paso",
       "point": {"place": "El Paso", "lat": 31.84778, "lng": -106.431106},
       "name": "El Paso",
