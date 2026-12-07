@@ -3,6 +3,8 @@ export interface SiteIndexEntry {
   href: string;
   wing: string;
   keywords?: string;
+  /** Added at build time from the page's meta description. */
+  description?: string;
 }
 
 // Curated navigation index for the Cmd+K command palette.

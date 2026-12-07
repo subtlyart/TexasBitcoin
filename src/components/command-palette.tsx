@@ -15,6 +15,19 @@ const FILTERS: { label: string; test: (item: SiteIndexEntry) => boolean }[] = [
   { label: "Español", test: (item) => item.href.startsWith("/es") },
 ];
 
+// Short tag per result; Reference-type entries get the cooler tone.
+function tagFor(item: SiteIndexEntry): { label: string; cool: boolean } {
+  if (item.href.includes("glossary")) return { label: "Glossary", cool: true };
+  if (item.href.startsWith("/events")) return { label: "Events", cool: false };
+  const labels: Record<string, string> = {
+    "Law & policy": "Law", "The grid": "Grid", Enforcement: "Cases", "History & places": "History",
+    Institutions: "Office", "People — Legislature": "People", "People — office": "People",
+    Reference: "Reference", "Builders & culture": "Culture", "Base layer & frontier": "Tech",
+  };
+  const label = labels[item.wing] ?? item.wing;
+  return { label, cool: label === "Reference" || label === "History" };
+}
+
 function highlight(text: string, query: string) {
   const q = query.trim();
   if (!q) return text;
@@ -206,24 +219,38 @@ export function CommandPalette() {
                   {siteIndex.length ? "No matching pages." : indexError ? "Search unavailable. Reopen the index to retry." : "Loading index…"}
                 </p>
               ) : (
-                results.map((item, idx) => (
-                  <button
-                    key={item.href}
-                    type="button"
-                    onClick={() => navigate(item)}
-                    onMouseEnter={() => setActive(idx)}
-                    className={`flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-sm transition-colors ${
-                      idx === active
-                        ? "bg-surface-2 text-foreground"
-                        : "text-muted hover:bg-surface-2/60 hover:text-foreground"
-                    }`}
-                  >
-                    <span className="font-medium">{highlight(item.title, query)}</span>
-                    <span className="ml-3 shrink-0 text-xs text-muted-2">
-                      {item.wing}
-                    </span>
-                  </button>
-                ))
+                results.map((item, idx) => {
+                  const tag = tagFor(item);
+                  const isActive = idx === active;
+                  return (
+                    <button
+                      key={item.href}
+                      type="button"
+                      onClick={() => navigate(item)}
+                      onMouseEnter={() => setActive(idx)}
+                      aria-current={isActive ? "true" : undefined}
+                      className={`relative grid w-full grid-cols-[4.75rem_1fr_auto] items-start gap-x-2.5 rounded-lg px-3 py-2.5 text-left transition-colors ${
+                        isActive ? "bg-surface-2 text-foreground" : "text-muted hover:bg-surface-2/60 hover:text-foreground"
+                      }`}
+                    >
+                      <span aria-hidden="true" className={`absolute inset-y-2 left-0 w-0.5 rounded-full bg-accent ${isActive ? "opacity-100" : "opacity-0"}`} />
+                      <span
+                        className={`mt-0.5 truncate rounded-[5px] border px-1.5 py-0.5 text-center text-[10px] font-semibold uppercase tracking-wider ${
+                          tag.cool ? "border-border bg-surface-2 text-muted" : "border-accent/30 bg-accent/10 text-accent-soft"
+                        }`}
+                      >
+                        {tag.label}
+                      </span>
+                      <span className="min-w-0">
+                        <span className="block text-sm font-medium text-foreground">{highlight(item.title, query)}</span>
+                        {item.description && (
+                          <span className="mt-0.5 block truncate text-xs text-muted-2">{item.description}</span>
+                        )}
+                      </span>
+                      <span aria-hidden="true" className={`self-center text-xs text-muted-2 ${isActive ? "opacity-100" : "opacity-0"}`}>↵</span>
+                    </button>
+                  );
+                })
               )}
             </div>
           </div>

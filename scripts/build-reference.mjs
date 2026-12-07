@@ -405,9 +405,14 @@ for (const [from, to, hash] of links) {
   if (to === "/sources" && hash && !anchors.get(to).has(hash)) throw new Error(from + " missing source index anchor: " + hash);
 }
 // Palette entries, including fragment links, inherit their canonical page's revision.
-await writeFile("public/generated-search-index.json", JSON.stringify(index.map(item => ({
-  ...item, lastmod: lastModified(new URL(item.href, origin).pathname),
-}))));
+// Whole-page entries also carry their meta description (trimmed) for the result's second line.
+const decode = (text) => text.replace(/&(#x27|#39|quot|amp|lt|gt);/g, (_, e) => ({ "#x27": "'", "#39": "'", quot: '"', amp: "&", lt: "<", gt: ">" })[e]);
+const snippet = (raw) => { const text = decode(raw); return text.length > 110 ? text.slice(0, 107).replace(/\s+\S*$/, "") + "…" : text; };
+await writeFile("public/generated-search-index.json", JSON.stringify(index.map(item => {
+  const { pathname, hash } = new URL(item.href, origin);
+  const description = !hash && descriptions.get(pathname);
+  return { ...item, ...(description && { description: snippet(description) }), lastmod: lastModified(pathname) };
+})));
 // Vercel snapshots public assets before postbuild. Publish generated outputs
 // alongside the other static files in its Build Output API directory.
 if (await access(".next/output/config.json").then(() => true, () => false)) {
