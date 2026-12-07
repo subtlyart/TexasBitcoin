@@ -16,6 +16,7 @@ export interface Meetup {
   url: string;
   platform: "Meetup" | "X" | "Web";
   focus: string;
+  format?: "In person";
   bitcoin_only: boolean;
   source_url: string;
   last_verified: string; // YYYY-MM-DD
@@ -57,6 +58,12 @@ const texasToday = () => new Intl.DateTimeFormat("en-CA", { timeZone: "America/C
 /** True once an edition has ended (by date in Texas) or is marked held. */
 export const isHeld = (event: Conference, today = texasToday()) =>
   event.next_edition_status === "completed_awaiting_next" || Boolean(event.end_date && event.end_date < today);
+
+export function conferenceStatus(event: Conference, today = texasToday()) {
+  if (isHeld(event, today)) return "Edition held";
+  if (!event.start_date || !event.end_date) return "Dates TBA";
+  return today < event.start_date ? "Upcoming" : "In progress";
+}
 
 /** Upcoming editions first (soonest first), then undated, then held editions. */
 export function sortConferences(list: Conference[], today = texasToday()): Conference[] {

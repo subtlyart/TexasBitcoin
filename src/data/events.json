@@ -52,6 +52,7 @@
       "cadence": "Recurring",
       "platform": "Web",
       "bitcoin_only": true,
+      "format": "In person",
       "focus": "Bitcoin education and discussion over dinner. Venues rotate.",
       "url": "https://www.satlantis.io/communities/1000068/round-rock-bitcoiners",
       "source_url": "https://www.meetup.com/round-rock-bitcoin-node-runners/events/316848935/",

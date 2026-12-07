@@ -655,3 +655,41 @@ ol.flyer-list {
   .directory-metro li, .event-directory li { break-inside: avoid; }
   .directory-link { min-height: 0; color: inherit; }
 }
+
+.event-atlas { display: grid; gap: 1.5rem; padding-block: 1.25rem; border-block: 1px solid var(--border); }
+@media (min-width: 48rem) { .event-atlas { grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 2.5rem; } }
+.plate-title { font: 600 1.5rem var(--font-display); margin-bottom: .65rem; }
+.plate-note { margin-block: .55rem; color: var(--muted); font-size: .875rem; }
+.plate-note a { text-decoration: underline; text-underline-offset: .2em; }
+.metro-chart { aspect-ratio: 360/252; margin: 0; background: var(--surface); }
+.metro-chart svg { width: 100%; height: auto; aspect-ratio: 360/252; display: block; }
+.metro-chart text { font: 16px var(--font-display); fill: var(--foreground); paint-order: stroke; stroke: var(--surface); stroke-width: 2.5; }
+.metro-chart a:focus-visible text, .metro-chart a:hover text { fill: var(--accent-soft); }
+.metro-chart a:focus-visible circle:first-of-type, .metro-chart a:hover circle:first-of-type { stroke-width: 3; }
+.metro-detail { display: none; font-variant-numeric: tabular-nums; }
+.metro-chart a:focus .metro-detail, .metro-chart a:hover .metro-detail { display: block; }
+.metro-chart:has(a:hover) a:focus:not(:hover) .metro-detail { display: none; }
+.cadence-grid { width: 100%; border-collapse: collapse; font-size: clamp(.75rem,2vw,.875rem); font-variant-numeric: tabular-nums; }
+.cadence-grid th, .cadence-grid td { border-bottom: 1px solid var(--border); padding: .4rem .1rem; text-align: center; }
+.cadence-grid th:first-child { text-align: left; font-weight: 500; }
+.cadence-grid td { color: var(--muted); }
+.cadence-count { display: inline-block; min-width: 1.6em; color: var(--foreground); }
+.cadence-bar { display: block; height: 2px; margin: 0 auto; background: var(--star); }
+.conference-calendar { margin-block: 1rem; font-variant-numeric: tabular-nums; }
+.conference-calendar section { padding-block: .75rem; border-top: 1px solid var(--border); }
+.month-ruler, .month-track { display: grid; grid-template-columns: repeat(12,minmax(0,1fr)); gap: 2px; }
+.month-ruler { color: var(--muted); font-size: .75rem; text-align: center; }
+.calendar-row { margin-top: .5rem; font-size: .875rem; }
+.calendar-row p span { color: var(--muted); }
+.month-track span { height: .6rem; border: 1px solid var(--border); }
+.month-track [data-state="confirmed"] { background: var(--star); border-color: var(--star); }
+.month-track [data-state="held"] { background: repeating-linear-gradient(135deg,transparent 0 3px,var(--muted) 3px 4px); border-color: var(--muted); }
+.event-symbol, .metro-badge { display: inline-block; vertical-align: middle; flex: none; }
+.metro-badge { width: 2.2rem; height: auto; color: var(--star); }
+.flyer .metro-badge { width: 1em; color: currentColor; }
+@media print {
+  .event-atlas { display: grid; grid-template-columns: 1fr 1fr; }
+  .metro-chart, .calendar-row, .cadence-grid { break-inside: avoid; }
+  .event-directory { --foreground: black; --background: white; --surface-2: #eee; --accent-soft: black; }
+  .month-track { print-color-adjust: exact; }
+}

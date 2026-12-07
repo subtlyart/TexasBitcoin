@@ -1,10 +1,11 @@
+import { EventSymbol, MetroBadge } from "@/components/event-symbols";
 import { MeetupRows } from "@/components/meetup-rows";
 import { ConferenceRecord } from "@/components/conference-record";
 import { jsonLd } from "@/lib/json-ld";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { MapPin, Printer } from "lucide-react";
+import { MapPin } from "lucide-react";
 import { site } from "@/lib/site";
 import { cardImages } from "@/lib/reference-cards";
 import { LoneStar } from "@/components/lone-star";
@@ -83,7 +84,7 @@ export default async function CityHubPage({ params }: Params) {
             <Link href="/" className="hover:text-accent-soft">Home</Link> /{" "}
             <Link href="/events" className="hover:text-accent-soft">Events</Link> / {city.name}
           </nav>
-          <p className="mt-5 text-xs font-semibold uppercase tracking-[0.2em] text-accent">{city.region}</p>
+          <p className="mt-5 text-xs font-semibold uppercase tracking-[0.2em] text-accent"><MetroBadge city={city} /> {city.region}</p>
           <h1 className="mt-3 max-w-3xl font-display text-4xl font-semibold leading-[1.08] tracking-tight sm:text-5xl">
             Bitcoin in {city.name}
           </h1>
@@ -95,10 +96,10 @@ export default async function CityHubPage({ params }: Params) {
           </p>
           <div className="no-print mt-6 flex flex-wrap gap-3 text-sm">
             <Link href={`${cityPath(city)}/flyer`} className="inline-flex items-center gap-2 rounded-lg border border-border bg-surface px-4 py-2 font-medium transition-colors hover:border-accent/50 hover:text-accent-soft">
-              <Printer className="h-4 w-4" /> Print Local Meetup Flyer
+              <EventSymbol kind="flyer" /> Print Local Meetup Flyer
             </Link>
             <Link href="/es/empieza-aqui" lang="es" className="inline-flex items-center gap-2 rounded-lg border border-border bg-surface px-4 py-2 font-medium transition-colors hover:border-accent/50 hover:text-accent-soft">
-              Empieza aquí (español)
+              <EventSymbol kind="spanish" /> Empieza aquí (español)
             </Link>
           </div>
         </div>

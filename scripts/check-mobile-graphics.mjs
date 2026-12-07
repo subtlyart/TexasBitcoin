@@ -60,7 +60,7 @@ try {
     if (path === "/events") {
       const regions = page.locator(".directory-metro:visible");
       const total = await regions.count();
-      const houston = page.locator('.directory-jumps a[href="#houston"]');
+      const houston = page.locator('.metro-chart a[href="#houston"]');
       await houston.focus();
       await page.keyboard.press("Enter");
       assert.equal(await regions.count(), 1);

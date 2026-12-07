@@ -1,3 +1,4 @@
+import { MetroBadge } from "@/components/event-symbols";
 import { BigTexEmblem } from "@/components/big-tex-emblem";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -61,7 +62,7 @@ export default async function FlyerPage({ params }: Params) {
         <div className="flyer-head">
           <BigTexEmblem variant="print" decorative />
           <p className="flyer-kicker">texasbitcoin.com · free · no login · nothing for sale</p>
-          <h1 className="flyer-title">Bitcoin in {city.name}</h1>
+          <h1 className="flyer-title"><MetroBadge city={city} /> Bitcoin in {city.name}</h1>
           <p className="flyer-sub">
             Curious about Bitcoin? Come ask questions. Bring nothing but
             curiosity; you never need to buy anything at a meetup.

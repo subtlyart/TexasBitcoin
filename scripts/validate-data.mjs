@@ -56,6 +56,14 @@ const SCHEMAS = [
     dates: ["last_verified"],
     urls: ["source_url"],
     slugs: ["slug"],
+    check: (rows, data) => {
+      const problems = isHttpsUrl(data.coordinate_source) ? [] : ["missing coordinate source"];
+      for (const {slug, point} of rows) {
+        if (!point || !nonEmpty(point.place) || !Number.isFinite(point.lat) || !Number.isFinite(point.lng) ||
+            Math.abs(point.lat) > 90 || Math.abs(point.lng) > 180) problems.push(slug + ": invalid reference point");
+      }
+      return problems;
+    },
   },
   {
     file: "src/data/reserve-ledger.json",

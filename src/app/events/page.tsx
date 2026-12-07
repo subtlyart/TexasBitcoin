@@ -1,3 +1,5 @@
+import { EventAtlas, ConferenceCalendar } from "@/components/event-atlas";
+import { EventSymbol, MetroBadge } from "@/components/event-symbols";
 import { ConferenceRecord } from "@/components/conference-record";
 import { jsonLd } from "@/lib/json-ld";
 import type { Metadata } from "next";
@@ -80,19 +82,21 @@ export default function EventsPage() {
           <a href="#conferences-heading">Annual conferences ↓</a>
         </nav>
 
+        <EventAtlas />
+
         <section aria-labelledby="recurring-heading" className="py-4">
           <h2 id="recurring-heading" className="mb-3 font-display text-3xl font-semibold">Recurring meetups</h2>
           {regions.map(({ id, name, hub, groups }) => (
             <section key={id} id={id} tabIndex={-1} aria-labelledby={id + "-name"} className="directory-metro">
               <div>
-                <h3 id={id + "-name"} className="font-display text-2xl font-semibold">{name}</h3>
+                <h3 id={id + "-name"} className="flex items-center gap-2 font-display text-2xl font-semibold">{hub && <MetroBadge city={hub} />}{name}</h3>
                 <span className="directory-status">{groups.length} {groups.length === 1 ? "group" : "groups"}</span>
                 {hub && <>
                   <p className="mt-2 text-xs tabular-nums text-muted">City verified <time dateTime={hub.last_verified}>{formatVerified(hub.last_verified)}</time></p>
                   <div className="no-print flex flex-wrap gap-x-4 text-sm">
                     <Link href={cityPath(hub)} className="directory-link" aria-label={name + " city hub"}>City hub</Link>
-                    <Link href={cityPath(hub) + "/flyer"} className="directory-link" aria-label={name + " printable meetup flyer"}>Printable flyer</Link>
-                    <Link href="/es/empieza-aqui" lang="es" className="directory-link">Empieza aquí</Link>
+                    <Link href={cityPath(hub) + "/flyer"} className="directory-link" aria-label={name + " printable meetup flyer"}><EventSymbol kind="flyer" />Printable flyer</Link>
+                    <Link href="/es/empieza-aqui" lang="es" className="directory-link"><EventSymbol kind="spanish" />Empieza aquí</Link>
                   </div>
                 </>}
               </div>
@@ -106,6 +110,7 @@ export default function EventsPage() {
 
         <section aria-labelledby="conferences-heading" className="border-y border-border bg-surface px-4 py-5 sm:px-7">
           <h2 id="conferences-heading" tabIndex={-1} className="scroll-mt-24 font-display text-3xl font-semibold">Annual conferences</h2>
+          <ConferenceCalendar />
           <ul className="mt-3 divide-y divide-border">{conferences.map(event => <ConferenceRecord key={event.url} event={event} />)}</ul>
         </section>
 
