@@ -7,7 +7,6 @@ entry and the field.
 | File | Drives | Key |
 |---|---|---|
 | `money-law.json` | Money Law & Reserve tracker on `/texas-bitcoin-law-timeline#money-law-tracker` | `id` |
-| `cities.json` | City hubs `/events/<slug>` and flyers `/events/<slug>/flyer` | `slug` |
 | `reserve-ledger.json` | Reserve ledger on `/texas-strategic-bitcoin-reserve#reserve-ledger` | `stages[].id` |
 | `grid-scenarios.json` | Curtailment explorer on `/bitcoin-mining-ercot#curtailment-explorer` | `constants[].id`, `scenarios[].id` |
 | `events.json` | `/events`, city hubs, flyers, `/start-here` counts | `meetups[].name`, `conferences[].name` |
@@ -36,14 +35,13 @@ Each file also has a top-level `last_verified` (YYYY-MM-DD).
 Reserve **custody status** rows are *not* here. They come from
 `src/lib/custody.ts`, so the custody watch page and the tracker share one record.
 
-## `cities.json` → `cities[]`
+## `events.json` → `cities[]`
 
 | Field | Required | Notes |
 |---|---|---|
 | `slug` | yes | URL segment, kebab-case |
 | `published` | yes | First publication timestamp of the city hub and its companion flyer (repository history); preserved across verification updates. |
 | `name`, `region` | yes | Display |
-| `metro` | yes (may be `null`) | Must equal a `Metro` in `src/lib/events.ts`. Meetups are joined from there; `null` = no verified group yet |
 | `summary` | yes | Local context; claims must be supported by `source_url` |
 | `district_slug` | yes | `northern` · `southern` · `eastern` · `western` (federal district for the case-tracker link) |
 | `related` | no | `[{ "href", "label" }]` on-site links |
@@ -84,8 +82,8 @@ The `structure` record identifies Fund 1018 in the Comptroller’s Manual of Acc
 
 ## `events.json`
 
-- `metros[]`: display order of metro sections.
-- `meetups[]`: `name`, `metro` (must be in `metros`), `category` (`Community` · `Builders`), `cadence` (qualitative; never a specific date), `platform` (`Meetup` · `X` · `Web`), `bitcoin_only`, `focus`, `url` (organizer page), `source_url`, `last_verified`.
+- `cities[]`: regional hub records in directory order. A region can have zero verified meetups.
+- `meetups[]`: `name`, `metro` (must match a unique city name), `category` (`Community` · `Builders`), `cadence` (qualitative; never a specific date), `platform` (`Meetup` · `X` · `Web`), `bitcoin_only`, `focus`, `url` (organizer page), `source_url`, `last_verified`.
 - `conferences[]` records the organizer URL, verification date, edition year, the directory publication date for that edition (`edition_record_published`), ISO start/end dates (null when unknown), and next edition status. An announced window can be stored without guessing exact dates. Dates remain current through the end date in Texas. A completed edition links back to its organizer.
 
 ## `related-reference.json`

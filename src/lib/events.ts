@@ -10,7 +10,7 @@ export type EventCategory = "Community" | "Builders" | "Conference";
 
 export interface Meetup {
   name: string;
-  metro: Metro;
+  metro: string;
   category: Exclude<EventCategory, "Conference">;
   cadence: string; // qualitative, e.g. "Monthly"
   url: string;
@@ -34,7 +34,7 @@ export interface Conference {
   edition_record_published: string;
   next_edition_status: "confirmed" | "completed_awaiting_next" | "tba";
   announced_window?: string;
-  metro: Metro | null;
+  metro: string | null;
   url: string;
   blurb: string;
   source_url: string;
@@ -47,7 +47,6 @@ const label = (iso: string) => {
   return `${MONTHS[m - 1]} ${d}, ${y}`;
 };
 
-export const METROS = data.metros as Metro[];
 export const LAST_VERIFIED_ISO: string = data.last_verified;
 export const LAST_VERIFIED = label(data.last_verified);
 export const formatVerified = label;

@@ -11,8 +11,7 @@ import { cardImages } from "@/lib/reference-cards";
 import { LoneStar } from "@/components/lone-star";
 import { MerchantQuickstart } from "@/components/merchant-quickstart";
 import { cities, cityBySlug, cityPath, meetupsForCity } from "@/lib/cities";
-import { LAST_VERIFIED, conferences } from "@/lib/events";
-import { formatIsoDate } from "@/lib/money-law";
+import { LAST_VERIFIED, LAST_VERIFIED_ISO, formatVerified, conferences } from "@/lib/events";
 import { districtBySlug } from "@/lib/case-tracker";
 
 type Params = { params: Promise<{ city: string }> };
@@ -44,7 +43,7 @@ export default async function CityHubPage({ params }: Params) {
   const city = cityBySlug((await params).city);
   if (!city) notFound();
   const groups = meetupsForCity(city);
-  const localConferences = conferences.filter((c) => city.metro && c.metro === city.metro);
+  const localConferences = conferences.filter((c) => c.metro === city.name);
   const district = districtBySlug(city.district_slug);
   const url = `${site.url}${cityPath(city)}`;
 
@@ -108,7 +107,7 @@ export default async function CityHubPage({ params }: Params) {
       <section className="mx-auto max-w-6xl px-5 py-12">
         <div className="flex items-center gap-2 text-accent">
           <MapPin className="h-5 w-5" strokeWidth={1.5} />
-          <h2 className="font-display text-2xl font-semibold tracking-tight text-foreground">Recurring meetups</h2>
+          <h2 className="font-display text-2xl font-semibold tracking-tight text-foreground">Recurring meetups <span className="text-base tabular-nums text-muted">({groups.length})</span></h2>
         </div>
         {groups.length > 0 ? (
           <MeetupRows groups={groups} heading="h3" />
@@ -122,7 +121,7 @@ export default async function CityHubPage({ params }: Params) {
           </p>
         )}
         <p className="mt-3 text-xs text-muted-2">
-          Directory verified {LAST_VERIFIED}; city context verified {formatIsoDate(city.last_verified)}. Always confirm the next date at the organizer&apos;s link.
+          Directory verified <time dateTime={LAST_VERIFIED_ISO}>{LAST_VERIFIED}</time>. Region verified <time dateTime={city.last_verified}>{formatVerified(city.last_verified)}</time>. Always confirm the next date at the organizer&apos;s link.
         </p>
       </section>
 

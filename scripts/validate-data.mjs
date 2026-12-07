@@ -45,7 +45,7 @@ const SCHEMAS = [
     sitePaths: ["related_href"],
   },
   {
-    file: "src/data/cities.json",
+    file: "src/data/events.json",
     list: "cities",
     key: "slug",
     required: ["slug", "name", "region", "summary", "district_slug", "source_url", "source_label", "last_verified"],
@@ -57,13 +57,7 @@ const SCHEMAS = [
     slugs: ["slug"],
     check: (rows, data) => {
       const problems = isHttpsUrl(data.coordinate_source) ? [] : ["missing coordinate source"];
-      const { metros } = JSON.parse(readFileSync(join(root, "src/data/events.json"), "utf8"));
-      for (const metro of metros) {
-        if (rows.filter(city => city.metro === metro).length !== 1) problems.push(metro + ": expected exactly one city hub");
-      }
-      for (const city of rows) {
-        if (city.metro !== null && !metros.includes(city.metro)) problems.push(city.slug + ": unknown events metro");
-      }
+      if (new Set(rows.map(city => city.name)).size !== rows.length) problems.push("city names must be unique for meetup and conference joins");
       for (const {slug, point} of rows) {
         if (!point || !nonEmpty(point.place) || !Number.isFinite(point.lat) || !Number.isFinite(point.lng) ||
             Math.abs(point.lat) > 90 || Math.abs(point.lng) > 180) problems.push(slug + ": invalid reference point");
@@ -176,14 +170,15 @@ const SCHEMAS = [
     dates: ["last_verified"],
     urls: ["url", "source_url"],
     check: (rows, data) =>
-      rows.filter((r) => !data.metros.includes(r.metro)).map((r) => `"${r.name}": metro "${r.metro}" is not in metros[]`),
+      rows.filter((r) => !data.cities.some(city => city.name === r.metro)).map((r) => `"${r.name}": metro "${r.metro}" has no city hub`),
   },
   {
     file: "src/data/events.json",
     list: "conferences",
     key: "name",
-    check: (rows) => rows.flatMap((c) => {
+    check: (rows, data) => rows.flatMap((c) => {
       const issues = [];
+      if (c.metro !== null && !data.cities.some(city => city.name === c.metro)) issues.push("unknown conference region");
       if (!Number.isInteger(c.edition_year)) issues.push("invalid edition_year");
       if (!isIsoDate(c.edition_record_published) || c.edition_record_published > today) issues.push("invalid edition_record_published");
       if (c.start_date !== null || c.end_date !== null || c.next_edition_status === "confirmed") {
@@ -221,7 +216,7 @@ const glossarySrc = readFileSync(join(root, "src/lib/glossary.ts"), "utf8");
 const termSlug = (t) =>
   "term-" + t.toLowerCase().replace(/§/g, "section").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const glossaryAnchors = new Set([...glossarySrc.matchAll(/^\s*term: "([^"]+)"/gm)].map((m) => termSlug(m[1])));
-const citySlugs = new Set(JSON.parse(readFileSync(join(root, "src/data/cities.json"), "utf8")).cities.map((c) => c.slug));
+const citySlugs = new Set(JSON.parse(readFileSync(join(root, "src/data/events.json"), "utf8")).cities.map((c) => c.slug));
 
 function checkHref(href) {
   if (typeof href !== "string" || !href.startsWith("/")) return [`"${href}" must be an on-site path`];
@@ -267,7 +262,11 @@ for (const schema of SCHEMAS) {
   if (!topChecked.has(file)) {
     topChecked.add(file);
     if (file.endsWith("/reserve-ledger.json") || file.endsWith("/events.json")) {
-      for (const [key, value] of Object.entries(data)) checkProvenance(value, file + "." + key);
+      for (const [key, value] of Object.entries(data)) {
+        // City records have their own schema; point and related are display metadata.
+        if (file.endsWith("/events.json") && key === "cities") continue;
+        checkProvenance(value, file + "." + key);
+      }
     }
     if (!isIsoDate(data.last_verified)) errors.push(`${file}: top-level last_verified must be YYYY-MM-DD`);
   }

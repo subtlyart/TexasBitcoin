@@ -61,7 +61,7 @@ export default function EventsPage() {
           <div className="mt-4 flex flex-wrap items-center gap-x-5 border-t border-border py-1 text-sm tabular-nums">
             <span><strong>{meetups.length}</strong> groups</span>
             <span><strong>{cities.length}</strong> regional hubs</span>
-            <span>Verified <time dateTime={LAST_VERIFIED_ISO}>{LAST_VERIFIED}</time></span>
+            <span>Directory verified <time dateTime={LAST_VERIFIED_ISO}>{LAST_VERIFIED}</time></span>
             <Link className="directory-link font-semibold sm:ml-auto" href="/events/submit">Submit or update a listing →</Link>
           </div>
         </div>

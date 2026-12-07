@@ -16,8 +16,7 @@ import {
 import { site } from "@/lib/site";
 import { ogImages } from "@/lib/og";
 import { LoneStar } from "@/components/lone-star";
-import { meetups, METROS } from "@/lib/events";
-import { cities, cityPath } from "@/lib/cities";
+import { cityPath, meetupRegions } from "@/lib/cities";
 
 // Spanish translation of /start-here. Same structure and the same doors; the
 // deep pages it links to are in English (marked lang="en" and "(en inglés)").
@@ -164,7 +163,7 @@ export default function EmpiezaAquiPage() {
       "@context": "https://schema.org",
       "@type": "FAQPage",
       datePublished: "2026-11-29",
-      dateModified: "2026-12-02",
+      dateModified: "2026-12-06",
       citation: [ledger.reporting.source_url],
       inLanguage: "es-US",
       mainEntity: faqs.map((f) => ({
@@ -175,11 +174,7 @@ export default function EmpiezaAquiPage() {
     },
   ];
 
-  const metroCounts = METROS.map((metro) => ({
-    metro,
-    hub: cities.find((c) => c.metro === metro),
-    count: meetups.filter((m) => m.metro === metro).length,
-  })).filter((m) => m.count > 0);
+  const activeRegions = meetupRegions.filter(({ groups }) => groups.length > 0);
 
   return (
     <div lang="es">
@@ -249,22 +244,20 @@ export default function EmpiezaAquiPage() {
               <h2 className="font-display text-2xl font-semibold tracking-tight text-foreground">Encuentra a tu gente</h2>
             </div>
             <p className="mt-3 max-w-2xl text-muted">
-              Aprendes más en una tarde en una reunión que en una semana de
-              lectura. Texas tiene grupos activos de Bitcoin en las cuatro
-              grandes zonas metropolitanas; la mayoría se reúne cada mes, y los
-              nuevos son justamente el punto.
+              Busca un grupo de Bitcoin en tu región. Consulta el calendario del
+              organizador para confirmar la fecha y el lugar de la próxima reunión.
             </p>
             <div className="mt-6 flex flex-wrap gap-2">
-              {metroCounts.map(({ metro, hub, count }) => (
+              {activeRegions.map(({ hub, groups }) => (
                 <Link
-                  key={metro}
-                  href={hub ? cityPath(hub) : "/events"}
+                  key={hub.slug}
+                  href={cityPath(hub)}
                   className="group inline-flex items-center gap-2 rounded-full border border-border bg-surface-2 px-4 py-2 text-sm transition-colors hover:border-accent/40 hover:text-accent-soft"
                 >
                   <LoneStar className="h-3.5 w-3.5 text-accent" />
-                  {metro}
+                  {hub.name}
                   <span className="text-muted-2">
-                    {count} grupo{count === 1 ? "" : "s"}
+                    {groups.length} grupo{groups.length === 1 ? "" : "s"}
                   </span>
                 </Link>
               ))}
@@ -354,7 +347,7 @@ export default function EmpiezaAquiPage() {
           directo a la fuente y ninguno te va a pedir nada.
         </p>
         <p className="mt-8 text-xs text-muted-2">
-          <a href={ledger.reporting.source_url} className={link}>Ley del Senado 21 (texto aprobado, en inglés)</a> · Publicado el 29 de noviembre de 2026 · Actualizado el 2 de diciembre de 2026 · Traducción de{" "}
+          <a href={ledger.reporting.source_url} className={link}>Ley del Senado 21 (texto aprobado, en inglés)</a> · Publicado el 29 de noviembre de 2026 · Actualizado el 6 de diciembre de 2026 · Traducción de{" "}
           <Link href="/start-here" lang="en" className={link}>Start Here</Link>
         </p>
       </section>

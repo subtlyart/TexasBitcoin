@@ -1,12 +1,116 @@
 {
   "_doc": "The /events directory (and city hubs, flyers, /start-here counts). Schema in src/data/README.md; checked by `npm run validate`, links by `npm run check-links`. `url` is the organizer page where the next date lives; it is also the entry's source. Meetup cadence is qualitative. Conference listings can include organizer-confirmed dates.",
   "last_verified": "2026-11-30",
-  "metros": [
-    "Austin",
-    "Dallas–Fort Worth",
-    "Houston",
-    "San Antonio",
-    "East Texas"
+  "coordinate_source": "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2024_Gazetteer/2024_gaz_place_48.txt",
+  "cities": [
+    {
+      "slug": "austin",
+      "point": {"place": "Austin", "lat": 30.298622, "lng": -97.754134},
+      "name": "Austin",
+      "region": "Central Texas",
+      "summary": "The state capital, where the Legislature passed SB 21 and where the Strategic Bitcoin Reserve is run from the Comptroller's office. Federal cases here are handled by the Western District of Texas.",
+      "district_slug": "western",
+      "related": [
+        { "href": "/texas-strategic-bitcoin-reserve", "label": "The Texas Strategic Bitcoin Reserve" },
+        { "href": "/rockdale-texas-bitcoin", "label": "Rockdale, the mining town an hour northeast" }
+      ],
+      "source_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=SB21",
+      "source_label": "Texas Legislature Online, SB 21 (89R) bill history",
+      "published": "2026-11-29T19:17:25-06:00",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "slug": "dallas-fort-worth",
+      "point": {"place": "Dallas", "lat": 32.793333, "lng": -96.766513},
+      "name": "Dallas–Fort Worth",
+      "region": "North Texas",
+      "summary": "Home to BitBlockBoom, one of the state's longest-running Bitcoin-only conferences, and to the 2021 'Doctor Bitcoin' § 1960 plea in Richardson. Dallas and Fort Worth fall in the Northern District of Texas; Collin County suburbs such as Plano and Frisco fall in the Eastern District.",
+      "district_slug": "northern",
+      "related": [
+        { "href": "/fort-worth-bitcoin", "label": "Fort Worth and Bitcoin" },
+        { "href": "/doctor-bitcoin", "label": "The Doctor Bitcoin case" }
+      ],
+      "source_url": "https://www.justice.gov/usao-ndtx/pr/doctor-bitcoin-pleads-guilty-illegal-cash-crypto-scheme",
+      "source_label": "U.S. DOJ, N.D. Tex. press release (June 29, 2021)",
+      "published": "2026-11-29T19:17:25-06:00",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "slug": "houston",
+      "point": {"place": "Houston", "lat": 29.785743, "lng": -95.388806},
+      "name": "Houston",
+      "region": "Gulf Coast",
+      "summary": "The state's largest city. Federal cases here are handled by the Southern District of Texas, one of the four districts in the case tracker.",
+      "district_slug": "southern",
+      "related": [
+        { "href": "/bitcoin-mining-ercot", "label": "Bitcoin mining and ERCOT" }
+      ],
+      "source_url": "https://www.justice.gov/usao-sdtx",
+      "source_label": "U.S. Attorney's Office, Southern District of Texas",
+      "published": "2026-11-29T19:17:25-06:00",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "slug": "san-antonio",
+      "point": {"place": "San Antonio", "lat": 29.462809, "lng": -98.524635},
+      "name": "San Antonio",
+      "region": "South Central Texas",
+      "summary": "Its listed group is a developer-leaning, Socratic-style technical discussion. Federal cases here are handled by the Western District of Texas.",
+      "district_slug": "western",
+      "related": [
+        { "href": "/run-a-bitcoin-node-texas", "label": "Run a Bitcoin node in Texas" }
+      ],
+      "source_url": "https://www.justice.gov/usao-wdtx",
+      "source_label": "U.S. Attorney's Office, Western District of Texas",
+      "published": "2026-11-29T19:17:25-06:00",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "slug": "east-texas",
+      "point": {"place": "Longview", "lat": 32.520234, "lng": -94.761114},
+      "name": "East Texas",
+      "region": "Longview",
+      "summary": "The East Texas Bitcoin Community lists Longview meetups and casual coffee gatherings. Check the organizer’s page for the next gathering.",
+      "district_slug": "eastern",
+      "related": [
+        { "href": "/start-here", "label": "Start here" }
+      ],
+      "source_url": "https://www.easttexasbitcoincommunity.com/",
+      "source_label": "East Texas Bitcoin Community",
+      "published": "2026-12-06",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "slug": "el-paso",
+      "point": {"place": "El Paso", "lat": 31.84778, "lng": -106.431106},
+      "name": "El Paso",
+      "region": "Far West Texas",
+      "summary": "No recurring Bitcoin meetup here has been verified yet. El Paso is in the Western District of Texas. If you organize one, send it in and this page will list it.",
+      "district_slug": "western",
+      "related": [
+        { "href": "/start-here", "label": "Start here" }
+      ],
+      "source_url": "https://www.justice.gov/usao-wdtx",
+      "source_label": "U.S. Attorney's Office, Western District of Texas",
+      "published": "2026-11-29T19:17:25-06:00",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "slug": "rio-grande-valley",
+      "point": {"place": "McAllen", "lat": 26.224966, "lng": -98.246083},
+      "name": "Rio Grande Valley",
+      "region": "South Texas (McAllen, Brownsville, Harlingen, Edinburg)",
+      "summary": "No recurring Bitcoin meetup here has been verified yet. The Valley is in the Southern District of Texas, which runs courts in McAllen and Brownsville. Spanish-language starter material is at /es/empieza-aqui.",
+      "district_slug": "southern",
+      "related": [
+        { "href": "/es/empieza-aqui", "label": "Empieza aquí (en español)" },
+        { "href": "/texas-crypto-kiosk-scams", "label": "Crypto kiosk scams in Texas" }
+      ],
+      "source_url": "https://www.justice.gov/usao-sdtx",
+      "source_label": "U.S. Attorney's Office, Southern District of Texas",
+      "published": "2026-11-29T19:17:25-06:00",
+      "last_verified": "2026-11-30"
+    }
   ],
   "meetups": [
     {

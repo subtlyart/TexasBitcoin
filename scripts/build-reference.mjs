@@ -38,7 +38,6 @@ const flagshipPages = new Set([
   "/texas-bitcoin-law-timeline", "/texas-comptroller-bitcoin", "/buy-and-hold-bitcoin-texas",
 ]);
 const lastModified = (path) => sitemapRows.get(path)?.querySelector("lastmod")?.text;
-const cities = JSON.parse(await read("src/data/cities.json")).cities;
 // First appearance on main, from git log --first-parent --diff-filter=A for
 // these reference pages. Article publication dates come from their JSON-LD.
 const referencePublished = new Map(Object.entries({
@@ -52,6 +51,7 @@ const referencePublished = new Map(Object.entries({
 const texasToday = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Chicago", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
 const ledger = JSON.parse(await read("src/data/reserve-ledger.json"));
 const eventData = JSON.parse(await read("src/data/events.json"));
+const cities = eventData.cities;
 for (const city of cities) {
   for (const suffix of ["", "/flyer"]) referencePublished.set("/events/" + city.slug + suffix, city.published);
 }
@@ -144,7 +144,7 @@ for (const [file, location] of artifacts) {
     }
   }
   for (const event of eventData.conferences) {
-    const city = cities.find(c => c.metro === event.metro && event.metro);
+    const city = cities.find(c => c.name === event.metro);
     if (path !== "/events" && (!city || path !== "/events/" + city.slug)) continue;
     const row = doc.querySelectorAll("li").find(li => li.querySelectorAll("a").some(a => a.getAttribute("href") === event.url && a.text.includes(event.name)));
     if (!row) { errors.push(path + " missing conference: " + event.name); continue; }
@@ -184,7 +184,7 @@ for (const [file, location] of artifacts) {
   for (const city of cities) {
     const hub = "/events/" + city.slug;
     if (path === hub + "/flyer") {
-      const expected = eventData.meetups.filter(m => m.metro === city.metro);
+      const expected = eventData.meetups.filter(m => m.metro === city.name);
       const rows = doc.querySelectorAll("ul.flyer-list li");
       if (rows.length !== expected.length || expected.some(m => !rows.some(row =>
         row.querySelector("strong")?.text === m.name &&
@@ -193,9 +193,18 @@ for (const [file, location] of artifacts) {
         errors.push(path + " flyer differs from verified meetup records");
       }
     }
+    if (path === hub) {
+      const siblings = doc.querySelector('nav[aria-label="Other Texas cities"]')?.querySelectorAll("a").map(a => a.getAttribute("href")) ?? [];
+      if (siblings.length !== cities.length - 1 || cities.some(other => other !== city && !siblings.includes("/events/" + other.slug))) {
+        errors.push(path + " incomplete other-hubs navigation");
+      }
+      if (!doc.querySelector(`a[href="${hub}/flyer"]`) || !doc.querySelector('a[lang="es"][href="/es/empieza-aqui"]')) {
+        errors.push(path + " missing flyer or Spanish guide");
+      }
+    }
     if (path !== "/events" && path !== hub) continue;
     const region = path === hub ? doc : doc.querySelector("#" + city.slug);
-    const expected = eventData.meetups.filter(m => m.metro === city.metro);
+    const expected = eventData.meetups.filter(m => m.metro === city.name);
     const rows = region?.querySelectorAll("[data-meetup-rows] li") ?? [];
     if (rows.length !== expected.length || expected.some(m => !rows.some(row =>
       row.querySelector("h3,h4")?.text.trim() === m.name &&

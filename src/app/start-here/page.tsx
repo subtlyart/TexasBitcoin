@@ -15,7 +15,7 @@ import {
 import { site } from "@/lib/site";
 import { cardImages } from "@/lib/reference-cards";
 import { LoneStar } from "@/components/lone-star";
-import { meetups, METROS } from "@/lib/events";
+import { cityPath, meetupRegions } from "@/lib/cities";
 
 const pageUrl = `${site.url}/start-here`;
 
@@ -136,7 +136,7 @@ export default function StartHerePage() {
     "@context": "https://schema.org",
     "@type": "FAQPage",
     datePublished: "2026-10-13",
-    dateModified: "2026-12-02",
+    dateModified: "2026-12-06",
     citation: [ledger.reporting.source_url, "https://docs.btcpayserver.org/"],
     mainEntity: faqs.map((f) => ({
       "@type": "Question",
@@ -154,10 +154,7 @@ export default function StartHerePage() {
     ],
   };
 
-  const metroCounts = METROS.map((metro) => ({
-    metro,
-    count: meetups.filter((m) => m.metro === metro).length,
-  })).filter((m) => m.count > 0);
+  const activeRegions = meetupRegions.filter(({ groups }) => groups.length > 0);
 
   return (
     <>
@@ -277,16 +274,16 @@ export default function StartHerePage() {
               community. Check the organizer’s schedule for the next gathering.
             </p>
             <div className="mt-6 flex flex-wrap gap-2">
-              {metroCounts.map(({ metro, count }) => (
+              {activeRegions.map(({ hub, groups }) => (
                 <Link
-                  key={metro}
-                  href="/events"
+                  key={hub.slug}
+                  href={cityPath(hub)}
                   className="group inline-flex items-center gap-2 rounded-full border border-border bg-surface-2 px-4 py-2 text-sm transition-colors hover:border-accent/40 hover:text-accent-soft"
                 >
                   <LoneStar className="h-3.5 w-3.5 text-accent" />
-                  {metro}
+                  {hub.name}
                   <span className="text-muted-2">
-                    {count} group{count === 1 ? "" : "s"}
+                    {groups.length} group{groups.length === 1 ? "" : "s"}
                   </span>
                 </Link>
               ))}
@@ -333,7 +330,7 @@ export default function StartHerePage() {
           </Link>.
         </p>
         <p className="mt-8 text-xs text-muted-2">
-          <a href={ledger.reporting.source_url} className="underline">Enrolled Senate Bill 21</a> · By TexasBitcoin · Published October 13, 2026 · Updated December 2, 2026
+          <a href={ledger.reporting.source_url} className="underline">Enrolled Senate Bill 21</a> · By TexasBitcoin · Published October 13, 2026 · Updated December 6, 2026
         </p>
       </section>
     </>

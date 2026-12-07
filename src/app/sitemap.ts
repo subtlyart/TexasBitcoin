@@ -21,7 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const directoryDates = [...meetups, ...conferences, ...cities].map(record => record.last_verified);
   const routes = [
     { path: "/", priority: 1, changeFrequency: "weekly" as const, lastMod: homepageLastMod },
-    { path: "/start-here", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-12-02" },
+    { path: "/start-here", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-12-06" },
     { path: "/buy-and-hold-bitcoin-texas", priority: 0.7, changeFrequency: "monthly" as const, lastMod: [watchUpdated, "2026-12-02"].sort().at(-1)! },
     { path: "/texas-bitcoin-glossary", priority: 0.7, changeFrequency: "monthly" as const, lastMod: "2026-12-05" },
     { path: "/history-of-bitcoin-in-texas", priority: 0.9, changeFrequency: "monthly" as const, lastMod: "2026-11-30" },
@@ -85,7 +85,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/doctor-bitcoin-interviews", priority: 0.6, changeFrequency: "monthly" as const, lastMod: "2026-07-22" },
     { path: "/events", priority: 0.8, changeFrequency: "weekly" as const, lastMod: [...directoryDates, LAST_VERIFIED_ISO, "2026-12-06"].sort().at(-1)! },
     { path: "/events/submit", priority: 0.4, changeFrequency: "yearly" as const, lastMod: "2026-11-30" },
-    { path: "/es/empieza-aqui", priority: 0.6, changeFrequency: "monthly" as const, lastMod: "2026-12-02" },
+    { path: "/es/empieza-aqui", priority: 0.6, changeFrequency: "monthly" as const, lastMod: "2026-12-06" },
     { path: "/texas-bitcoin-resources", priority: 0.7, changeFrequency: "monthly" as const, lastMod: "2026-07-27" },
     // Direct-link only: indexed but never linked from the shell nav.
     { path: "/bitcoin-mining-ercot", priority: 0.7, changeFrequency: "monthly" as const, lastMod: "2026-12-01" },
@@ -136,7 +136,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const cityEntries = cities.map((c) => ({
     url: `${site.url}${cityPath(c)}`,
     lastModified: new Date(Math.max(...[c.published, c.last_verified, LAST_VERIFIED_ISO, "2026-12-06",
-      ...[...meetups, ...conferences].filter(record => c.metro && record.metro === c.metro).map(record => record.last_verified)].map(Date.parse))),
+      ...[...meetups, ...conferences].filter(record => record.metro === c.name).map(record => record.last_verified)].map(Date.parse))),
     changeFrequency: "monthly" as const,
     priority: 0.6,
   }));
