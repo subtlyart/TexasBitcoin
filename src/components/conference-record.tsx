@@ -47,11 +47,13 @@ export function ConferenceRecord({ event }: { event: Conference }) {
         <p className="text-sm text-muted">{event.blurb}</p>
       </div>
       <div className="mt-2 text-sm tabular-nums">
-        <p className="font-medium">{dated && status !== "Edition held" ? <ConferenceDates start={event.start_date!} end={event.end_date!} /> : conferenceLabel(event)}</p>
-        <p>{event.location}</p>
-        {dated && status === "Edition held" && <p className="text-xs text-muted">Edition dates: <ConferenceDates start={event.start_date!} end={event.end_date!} /></p>}
+        <p className="font-medium">{status === "Edition held" || !dated ? conferenceLabel(event) : event.location}</p>
+        {(status === "Edition held" || !dated) && <p>{event.location}</p>}
+        <p className="text-sm">
+          {dated && <><ConferenceDates start={event.start_date!} end={event.end_date!} /> · </>}
+          Verified <time dateTime={event.last_verified}>{formatVerified(event.last_verified)}</time>
+        </p>
         {dated && <p className="mt-1 text-xs text-muted">Listing published <time dateTime={event.edition_record_published}>{formatVerified(event.edition_record_published)}</time>.</p>}
-        <p className="text-xs text-muted">Verified <time dateTime={event.last_verified}>{formatVerified(event.last_verified)}</time>.</p>
       </div>
     </li>
   );
