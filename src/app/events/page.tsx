@@ -10,12 +10,11 @@ import { ogImages } from "@/lib/og";
 import {
   meetups,
   conferences,
-  METROS,
   LAST_VERIFIED,
   formatVerified,
   LAST_VERIFIED_ISO,
 } from "@/lib/events";
-import { cities, cityPath, meetupsForCity } from "@/lib/cities";
+import { cities, cityPath, meetupRegions } from "@/lib/cities";
 
 export const metadata: Metadata = {
   title: "Texas Bitcoin Events — Meetups & Conferences",
@@ -32,16 +31,7 @@ export const metadata: Metadata = {
   },
 };
 
-const regionAnchor = (region: string) => region.toLowerCase().replaceAll(" ", "-");
-
 export default function EventsPage() {
-  const regions = [
-    ...cities.map((hub) => ({ hub, name: hub.name, id: hub.slug, groups: meetupsForCity(hub) })),
-    ...METROS.filter((metro) => !cities.some((hub) => hub.metro === metro))
-      .map((metro) => ({ hub: null, name: metro, id: regionAnchor(metro), groups: meetups.filter((m) => m.metro === metro) }))
-      .filter((region) => region.groups.length > 0),
-  ];
-
   // ItemList JSON-LD (names + links only — no unverified dates, which would
   // violate Google's Event rich-result guidelines).
   const itemListJsonLd = {
@@ -78,7 +68,7 @@ export default function EventsPage() {
 
         <nav id="all-metros" tabIndex={-1} aria-label="Choose a meetup region or annual conferences" className="directory-jumps no-print scroll-mt-20 py-3">
           <a href="#all-metros">All metros</a>
-          {regions.map(({ id, name }) => <a key={id} href={`#${id}`}>{name}</a>)}
+          {meetupRegions.map(({ id, name }) => <a key={id} href={`#${id}`}>{name}</a>)}
           <a href="#conferences-heading">Annual conferences ↓</a>
         </nav>
 
@@ -86,19 +76,17 @@ export default function EventsPage() {
 
         <section aria-labelledby="recurring-heading" className="py-4">
           <h2 id="recurring-heading" className="mb-3 font-display text-3xl font-semibold">Recurring meetups</h2>
-          {regions.map(({ id, name, hub, groups }) => (
+          {meetupRegions.map(({ id, name, hub, groups }) => (
             <section key={id} id={id} tabIndex={-1} aria-labelledby={id + "-name"} className="directory-metro">
               <div>
-                <h3 id={id + "-name"} className="flex items-center gap-2 font-display text-2xl font-semibold">{hub && <MetroBadge city={hub} />}{name}</h3>
+                <h3 id={id + "-name"} className="flex items-center gap-2 font-display text-2xl font-semibold"><MetroBadge city={hub} />{name}</h3>
                 <span className="directory-status">{groups.length} {groups.length === 1 ? "group" : "groups"}</span>
-                {hub && <>
-                  <p className="mt-2 text-xs tabular-nums text-muted">City verified <time dateTime={hub.last_verified}>{formatVerified(hub.last_verified)}</time></p>
-                  <div className="no-print flex flex-wrap gap-x-4 text-sm">
-                    <Link href={cityPath(hub)} className="directory-link" aria-label={name + " city hub"}>City hub</Link>
-                    <Link href={cityPath(hub) + "/flyer"} className="directory-link" aria-label={name + " printable meetup flyer"}><EventSymbol kind="flyer" />Printable flyer</Link>
-                    <Link href="/es/empieza-aqui" lang="es" className="directory-link"><EventSymbol kind="spanish" />Empieza aquí</Link>
-                  </div>
-                </>}
+                <p className="mt-2 text-xs tabular-nums text-muted">City verified <time dateTime={hub.last_verified}>{formatVerified(hub.last_verified)}</time></p>
+                <div className="no-print flex flex-wrap gap-x-4 text-sm">
+                  <Link href={cityPath(hub)} className="directory-link" aria-label={name + " city hub"}>City hub</Link>
+                  <Link href={cityPath(hub) + "/flyer"} className="directory-link" aria-label={name + " printable meetup flyer"}><EventSymbol kind="flyer" />Printable flyer</Link>
+                  <Link href="/es/empieza-aqui" lang="es" className="directory-link"><EventSymbol kind="spanish" />Empieza aquí</Link>
+                </div>
               </div>
               <div>
                 {groups.length ? <MeetupRows groups={groups} /> : <p className="text-sm text-muted">No recurring group verified here yet. <Link className="directory-link" href={`/events/submit#city=${id}`}>Submit a meetup</Link></p>}

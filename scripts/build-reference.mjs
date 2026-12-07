@@ -155,6 +155,9 @@ for (const [file, location] of artifacts) {
       const data = JSON.parse(record.innerHTML);
       if (data["@type"] !== "Event" || data.name !== event.name || data.startDate !== event.start_date || data.endDate !== event.end_date || data.url !== event.url) errors.push(path + " conference schema drift: " + event.name);
     }
+    if (record && [event.start_date, event.end_date].some(date => !row.querySelector(`time[datetime="${date}"]`))) {
+      errors.push(path + " missing visible conference date range: " + event.name);
+    }
     if ((event.end_date && event.end_date < texasToday || event.next_edition_status === "completed_awaiting_next") && !row.text.includes(label)) errors.push(path + " missing completed edition label for " + event.name);
   }
   if (path === "/events") {
@@ -163,6 +166,19 @@ for (const [file, location] of artifacts) {
       const hub = "/events/" + city.slug;
       if (!region?.querySelector(`a[href="${hub}"]`) || !region.querySelector(`a[href="${hub}/flyer"]`) ||
           !region.querySelector(`time[datetime="${city.last_verified}"]`)) errors.push("Incomplete city listing: " + hub);
+    }
+  }
+  for (const city of cities) {
+    const hub = "/events/" + city.slug;
+    if (path !== "/events" && path !== hub) continue;
+    const region = path === hub ? doc : doc.querySelector("#" + city.slug);
+    const expected = eventData.meetups.filter(m => m.metro === city.metro);
+    const rows = region?.querySelectorAll("[data-meetup-rows] li") ?? [];
+    if (rows.length !== expected.length || expected.some(m => !rows.some(row =>
+      row.querySelector("h3,h4")?.text.trim() === m.name &&
+      row.querySelector("a")?.getAttribute("href") === m.url &&
+      row.querySelector("time")?.getAttribute("datetime") === m.last_verified))) {
+      errors.push(path + " meetup records differ from events.json for " + city.name);
     }
   }
   if (!searchable.has(path)) errors.push("Missing from command palette: " + path);
@@ -238,7 +254,7 @@ for (const [file, location] of artifacts) {
         if (!visibleLinks.has(entry.item.url)) errors.push(path + " missing meetup organizer link");
       }
       if (obj["@type"] === "Event") {
-        for (const value of [obj.name, obj.startDate, obj.endDate, obj.location.name]) checkText("event", value);
+        for (const value of [obj.name, obj.location.name]) checkText("event", value);
         if (!visibleLinks.has(obj.url)) errors.push(path + " invisible organizer URL");
         if (obj.endDate < texasToday && obj.eventStatus?.endsWith("EventScheduled")) errors.push(path + " expired scheduled event");
       }
@@ -360,6 +376,14 @@ for (const item of parse(await read("public/rss.xml")).querySelectorAll("item"))
   const updated = item.childNodes.find(node => node.rawTagName === "atom:updated")?.text;
   if (!url || rssDates.has(url) || !Number.isFinite(Date.parse(updated))) throw new Error("Invalid RSS entry: " + url);
   rssDates.set(url, updated);
+}
+for (const city of cities) {
+  for (const suffix of ["", "/flyer"]) {
+    const path = "/events/" + city.slug + suffix;
+    if (!pages.has(path) || !listed.has(path) || !searchable.has(path) || !rssDates.has(origin + path)) {
+      throw new Error("Missing regional page or discovery entry: " + path);
+    }
+  }
 }
 if (rssDates.size !== listed.size || directoryPaths.size !== listed.size) throw new Error("Discovery route counts differ");
 for (const path of listed) {

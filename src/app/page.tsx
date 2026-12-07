@@ -1,3 +1,5 @@
+import { cities } from "@/lib/cities";
+import { meetups } from "@/lib/events";
 import { jsonLd } from "@/lib/json-ld";
 import Link from "next/link";
 import { ArrowRight, Zap, Scale, Layers, Cpu } from "lucide-react";
@@ -275,8 +277,7 @@ export default function Home() {
               Bitcoin meetups and conferences across Texas
             </h2>
             <p className="mt-2 max-w-xl text-muted">
-              Verified meetups by region, the organizer&apos;s own link, and a way
-              to send in the one we missed. Pull up a chair.
+              Explore {cities.length} Texas regional hubs, find {meetups.length} verified recurring groups, and check conference dates with the organizers.
             </p>
           </div>
           <span className="inline-flex shrink-0 items-center gap-2 font-medium text-accent-soft">

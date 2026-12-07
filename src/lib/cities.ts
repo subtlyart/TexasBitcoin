@@ -11,6 +11,7 @@ export interface CityHub {
   name: string;
   metro: Metro | null;
   region: string;
+  published: string;
   summary: string;
   district_slug: string;
   related: { href: string; label: string }[];
@@ -30,6 +31,10 @@ export function cityBySlug(slug: string): CityHub | undefined {
 export function meetupsForCity(city: CityHub): Meetup[] {
   return city.metro ? meetups.filter((m) => m.metro === city.metro) : [];
 }
+
+export const meetupRegions = cities.map(hub => ({
+  hub, name: hub.name, id: hub.slug, groups: meetupsForCity(hub),
+}));
 
 /** Absolute on-site URL to the city hub, used for canonicals and flyer QR codes. */
 export function cityPath(city: CityHub): string {

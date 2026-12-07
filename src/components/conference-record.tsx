@@ -2,6 +2,16 @@ import { EventSymbol } from "./event-symbols";
 import { type Conference, conferenceLabel, conferenceStatus, formatVerified } from "@/lib/events";
 import { jsonLd } from "@/lib/json-ld";
 
+export function ConferenceDates({ start, end }: { start: string; end: string }) {
+  if (start === end) return <time dateTime={start}>{formatVerified(start)}</time>;
+  const [startYear, startMonth] = start.split("-");
+  const [endYear, endMonth, endDay] = end.split("-");
+  const first = formatVerified(start);
+  const last = startYear === endYear && startMonth === endMonth
+    ? `${Number(endDay)}, ${endYear}` : formatVerified(end);
+  return <><time dateTime={start}>{startYear === endYear ? first.split(",")[0] : first}</time>–<time dateTime={end}>{last}</time></>;
+}
+
 function ConferenceSchema({ event }: { event: Conference }) {
   const { start_date: start, end_date: end } = event;
   if (!start || !end) return null;
@@ -37,10 +47,11 @@ export function ConferenceRecord({ event }: { event: Conference }) {
         <p className="text-sm text-muted">{event.blurb}</p>
       </div>
       <div className="mt-2 text-sm tabular-nums">
-        <p className="font-medium">{conferenceLabel(event)}</p>
+        <p className="font-medium">{dated && status !== "Edition held" ? <ConferenceDates start={event.start_date!} end={event.end_date!} /> : conferenceLabel(event)}</p>
         <p>{event.location}</p>
-        {dated && <p className="mt-1 text-xs text-muted">Edition dates: <time dateTime={event.start_date!}>{event.start_date}</time> – <time dateTime={event.end_date!}>{event.end_date}</time>. Listing published {event.edition_record_published}.</p>}
-        <p className="text-xs text-muted">Organizer record checked <time dateTime={event.last_verified}>{dated ? event.last_verified : formatVerified(event.last_verified)}</time>.</p>
+        {dated && status === "Edition held" && <p className="text-xs text-muted">Edition dates: <ConferenceDates start={event.start_date!} end={event.end_date!} /></p>}
+        {dated && <p className="mt-1 text-xs text-muted">Listing published <time dateTime={event.edition_record_published}>{formatVerified(event.edition_record_published)}</time>.</p>}
+        <p className="text-xs text-muted">Verified <time dateTime={event.last_verified}>{formatVerified(event.last_verified)}</time>.</p>
       </div>
     </li>
   );

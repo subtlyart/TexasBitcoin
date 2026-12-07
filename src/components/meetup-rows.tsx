@@ -4,7 +4,7 @@ import { formatVerified, type Meetup } from "@/lib/events";
 
 export function MeetupRows({ groups, heading: Heading = "h4" }: { groups: Meetup[]; heading?: "h3" | "h4" }) {
   return (
-    <ul className="divide-y divide-border">
+    <ul data-meetup-rows="" className="divide-y divide-border">
       {groups.map(group => (
         <li key={group.url} className="grid gap-x-4 py-3 sm:grid-cols-[minmax(0,1fr)_auto]">
           <div>
