@@ -16,6 +16,7 @@ try {
     }).observe({ type: "layout-shift", buffered: true });
   });
   for (const [path, selector] of [
+    ["/sources", "main"],
     ["/", "#latest-updates"],
     ["/", "#coverage"],
     ["/about", ".big-tex--hero"],
@@ -57,6 +58,18 @@ try {
       return issues;
     });
     assert.deepEqual(issues, [], path);
+    if (path === "/sources") {
+      const rows = page.getByRole("region", { name: "Find a primary record" }).getByRole("listitem");
+      assert.equal(await rows.count(), 3);
+      for (const row of await rows.all()) {
+        const links = row.getByRole("link");
+        assert.equal(await links.count(), 2);
+        for (const link of await links.all()) {
+          const box = await link.boundingBox();
+          assert.ok(box && box.height >= 44 && box.x >= 0 && box.x + box.width <= 375);
+        }
+      }
+    }
     if (path === "/events") {
       const regions = page.locator(".directory-metro:visible");
       const total = await regions.count();

@@ -381,7 +381,44 @@ for (const [url, item] of records) {
   if (!groups.has(group)) groups.set(group, []);
   groups.get(group).push(`<li><a href="${escape(url)}">${escape(item.label)}</a><small> Cited in ${[...item.pages].sort().map((p) => `<a href="${escape(p)}">${escape(pages.get(p))}</a>`).join(", ")}</small></li>`);
 }
-await writeFile("public/sources.html", `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Primary Record &amp; Docket Index · TexasBitcoin</title><link rel="canonical" href="${origin}/sources"><link rel="alternate" type="application/atom+xml" href="/feed.xml"><style>html{color-scheme:light dark}body{font:1rem/1.55 system-ui;max-width:65rem;margin:2rem auto;padding:0 1rem}details{padding:.4rem 0}summary{cursor:pointer;font-weight:600}li{margin:.65rem 0;overflow-wrap:anywhere}small{display:block}</style></head><body><nav><a href="/">TexasBitcoin</a> · <a href="/feed.xml">Article feed</a></nav><main><h1>Primary Record &amp; Docket Index</h1><nav aria-label="Find an agency">${[["capitol.texas.gov","Texas Legislature"],["dob.texas.gov","Department of Banking"],["txsmartbuy.gov","ESBD"],["sec.gov","SEC"],["fincen.gov","FinCEN"],["justice.gov","DOJ"],["ercot.com","ERCOT"]].filter(([host]) => groups.has("Primary records · " + host)).map(([host,label]) => `<a href="#${host}">${label}</a>`).join(" · ")}</nav><p>Open a publisher to find a record and the TexasBitcoin pages that cite it. Government and grid records appear first.</p>${[...groups].sort(([a],[b]) => Number(b.startsWith("Primary")) - Number(a.startsWith("Primary")) || a.localeCompare(b)).map(([group, rows]) => `<details id="${escape(group.split(" · ")[1])}"><summary>${escape(group)} (${rows.length})</summary><ul>${rows.sort().join("")}</ul></details>`).join("")}</main></body></html>`);
+// Pin the intended records so a removed citation cannot silently select another source.
+const caseRows = JSON.parse(await read("src/data/texas-cases.json")).cases;
+const sentencing = caseRows.find(row => row.id === "1b5b3144-d6a1-4815-8290-fa46deb42e68");
+if (!sentencing) throw new Error("Source finder missing the selected DOJ sentencing record");
+
+const finderTopics = [
+  {
+    question: "How does ERCOT connect large electricity users?",
+    title: "PUCT Approves ERCOT's Batch Zero Process for Connecting Large Electricity Users While Protecting System Reliability for Texans",
+    url: "https://www.ercot.com/news/release/06182026-puct-approves-ercots",
+    guide: "/ercot-bitcoin", guideLabel: "ERCOT and Bitcoin",
+  },
+  {
+    question: "When does Texas require a money-transmission license?",
+    title: "Supervisory Memorandum 1037 · Regulatory Treatment of Virtual Currencies Under the Money Services Modernization Act (PDF)",
+    url: "https://dob.texas.gov/sites/default/files/files/consumer-information/sm1037.pdf",
+    guide: "/bitcoin-money-transmission-texas", guideLabel: "Texas licensing guide",
+  },
+  {
+    question: "What was the outcome of a federal crypto case in Texas?",
+    title: sentencing.title, url: sentencing.doj_url,
+    guide: "/texas-bitcoin-case-tracker", guideLabel: "Browse the federal case tracker",
+  },
+];
+const finderRows = finderTopics.map(({ question, title, url, guide, guideLabel }) => {
+  if (!official(new URL(url)) || !records.get(url)?.pages.has(guide) || !listed.has(guide)) {
+    throw new Error("Source finder missing primary citation on " + guide + ": " + url);
+  }
+  return `<li><h3>${escape(question)}</h3><a href="${escape(url)}">${escape(title)}</a><small><a href="${escape(guide)}">${escape(guideLabel)}</a></small></li>`;
+}).join("");
+const finder = `<section aria-labelledby="find-record"><h2 id="find-record">Find a primary record</h2><ul class="finder">${finderRows}</ul></section>`;
+await writeFile("public/sources.html", `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Primary Record &amp; Docket Index · TexasBitcoin</title><link rel="canonical" href="${origin}/sources"><link rel="alternate" type="application/atom+xml" href="/feed.xml"><style>html{color-scheme:light dark}body{font:1rem/1.55 system-ui;max-width:65rem;margin:2rem auto;padding:0 1rem}details{padding:.4rem 0}summary{cursor:pointer;font-weight:600}li{margin:.65rem 0;overflow-wrap:anywhere}small{display:block}
+.finder{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(17rem,100%),1fr));gap:0 1.5rem;list-style:none;margin:0;padding:0}
+.finder li{border-top:1px solid currentColor;padding-top:.6rem;margin:0 0 .75rem}
+.finder h3{font:600 1.12rem/1.35 Georgia,serif;margin:0 0 .25rem}
+.finder a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:.16em}
+.finder small{font-size:.875rem}
+@media print{.finder li{break-inside:avoid}}</style></head><body><nav><a href="/">TexasBitcoin</a> · <a href="/feed.xml">Article feed</a></nav><main><h1>Primary Record &amp; Docket Index</h1>${finder}<h2>Browse by publisher</h2><nav aria-label="Find an agency">${[["capitol.texas.gov","Texas Legislature"],["dob.texas.gov","Department of Banking"],["txsmartbuy.gov","ESBD"],["sec.gov","SEC"],["fincen.gov","FinCEN"],["justice.gov","DOJ"],["ercot.com","ERCOT"]].filter(([host]) => groups.has("Primary records · " + host)).map(([host,label]) => `<a href="#${host}">${label}</a>`).join(" · ")}</nav><p>Open a publisher to find a record and the TexasBitcoin pages that cite it. Government and grid records appear first.</p>${[...groups].sort(([a],[b]) => Number(b.startsWith("Primary")) - Number(a.startsWith("Primary")) || a.localeCompare(b)).map(([group, rows]) => `<details id="${escape(group.split(" · ")[1])}"><summary>${escape(group)} (${rows.length})</summary><ul>${rows.sort().join("")}</ul></details>`).join("")}</main></body></html>`);
 descriptions.set("/sources", "Primary records and other cited sources, grouped by publisher.");
 const directory = [...listed].sort().map(path => {
   const description = descriptions.get(path);
