@@ -6,7 +6,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { site } from "@/lib/site";
 import { citations } from "@/lib/citation";
-import { ogImages } from "@/lib/og";
+import { cardImages } from "@/lib/reference-cards";
 import {
   reportSources,
   reportClauses,
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     "The first Texas Strategic Bitcoin Reserve report under SB 21 § 403.708: filing deadline, holdings date and the evidence for the later IBIT purchases.",
   alternates: { canonical: pageUrl },
   openGraph: {
-    images: ogImages("The First Texas Bitcoin Reserve Report"),
+    images: cardImages("texas-bitcoin-reserve-report"),
     type: "article",
     title: "The First Texas Bitcoin Reserve Report (Due December 31, 2026)",
     description:

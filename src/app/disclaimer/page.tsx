@@ -5,7 +5,7 @@ import { GlossaryProse } from "@/components/glossary-prose";
 export const metadata: Metadata = {
   title: "Disclosures",
   description:
-    "Editorial, financial, and affiliate disclosures for TexasBitcoin. Not financial, investment, legal, or tax advice.",
+    "Editorial independence, underwriting, reader privacy and corrections at TexasBitcoin. Not financial, investment, legal, or tax advice.",
   alternates: { canonical: `${site.url}/disclaimer` },
 };
 
@@ -20,6 +20,20 @@ export default function DisclaimerPage() {
       </h1>
 
       <GlossaryProse className="prose-tx mt-10">
+        <h2>Editorial independence and underwriting</h2>
+        <p>
+          Meetup listings are free. We accept no referral fees, paid placements or sponsored rankings.
+          Editors retain sole authority over coverage, sourcing, publication and corrections.
+          Any underwriting acknowledgment must identify the supporter separately from the research.
+          Supporters have no right to review, approve or withdraw editorial work.
+        </p>
+
+        <h2>Reader privacy</h2>
+        <p>
+          Reading requires no account. The site uses Vercel Analytics and Speed Insights
+          to measure usage and performance. We use no advertising pixels or ad networks.
+        </p>
+
         <h2>Not financial, investment, legal, or tax advice</h2>
         <p>
           {site.name} publishes research, reference, and journalism for
@@ -38,16 +52,6 @@ export default function DisclaimerPage() {
           exchange, wallet provider, money transmitter, or money-services
           business. We do not solicit investments and we do not offer
           securities.
-        </p>
-
-        <h2>Affiliate &amp; advertising disclosure</h2>
-        <p>
-          Some links on this site may be affiliate links: if you click through
-          and take an action, we may earn a commission at no additional cost to
-          you. Consistent with U.S. Federal Trade Commission guidance, we
-          disclose these relationships clearly. Affiliate arrangements never
-          determine our editorial conclusions. Sponsored content, where it
-          appears, is labeled as sponsored.
         </p>
 
         <h2>Accuracy &amp; corrections</h2>

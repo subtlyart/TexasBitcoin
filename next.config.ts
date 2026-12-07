@@ -51,6 +51,7 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      { source: "/disclosures", destination: "/disclaimer", permanent: true },
       { source: "/history", destination: "/history-of-bitcoin-in-texas", permanent: true },
       ...["", "/flyer"].map((suffix) => ({
         source: `/events/dfw${suffix}`, destination: `/events/dallas-fort-worth${suffix}`, permanent: true,

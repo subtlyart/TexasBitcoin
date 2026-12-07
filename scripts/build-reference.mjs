@@ -158,7 +158,20 @@ for (const [file, location] of artifacts) {
     if (record && [event.start_date, event.end_date].some(date => !row.querySelector(`time[datetime="${date}"]`))) {
       errors.push(path + " missing visible conference date range: " + event.name);
     }
-    if ((event.end_date && event.end_date < texasToday || event.next_edition_status === "completed_awaiting_next") && !row.text.includes(label)) errors.push(path + " missing completed edition label for " + event.name);
+    const held = event.end_date && event.end_date < texasToday || event.next_edition_status === "completed_awaiting_next";
+    const badge = row.querySelector(".directory-status");
+    if (held && (!row.text.includes(label) || !badge?.text.trim().endsWith("Edition held"))) {
+      errors.push(path + " incorrect completed edition status for " + event.name);
+    }
+    if (held && event.start_date && event.end_date && path === "/events") {
+      const rows = doc.querySelectorAll(".calendar-row").filter(r => r.text.startsWith(event.name + " "));
+      if (!rows.length || rows.some(r => !r.text.includes("Edition held") || r.querySelector('[data-state="confirmed"]'))) {
+        errors.push(path + " calendar marks a completed edition incorrectly: " + event.name);
+      }
+    }
+    const visibleRow = parse(row.toString());
+    for (const script of visibleRow.querySelectorAll("script")) script.remove();
+    if (/\b\d{4}-\d{2}-\d{2}\b/.test(visibleRow.text)) errors.push(path + " visible ISO date for " + event.name);
   }
   if (path === "/events") {
     for (const city of cities) {
@@ -170,6 +183,16 @@ for (const [file, location] of artifacts) {
   }
   for (const city of cities) {
     const hub = "/events/" + city.slug;
+    if (path === hub + "/flyer") {
+      const expected = eventData.meetups.filter(m => m.metro === city.metro);
+      const rows = doc.querySelectorAll("ul.flyer-list li");
+      if (rows.length !== expected.length || expected.some(m => !rows.some(row =>
+        row.querySelector("strong")?.text === m.name &&
+        row.querySelector("a")?.getAttribute("href") === m.url &&
+        row.querySelector("time")?.getAttribute("datetime") === m.last_verified))) {
+        errors.push(path + " flyer differs from verified meetup records");
+      }
+    }
     if (path !== "/events" && path !== hub) continue;
     const region = path === hub ? doc : doc.querySelector("#" + city.slug);
     const expected = eventData.meetups.filter(m => m.metro === city.metro);

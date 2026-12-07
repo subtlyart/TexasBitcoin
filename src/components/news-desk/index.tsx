@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import updates from "@/data/editorial-updates.json";
+import { cities } from "@/lib/cities";
 import { projectTexasPoint, TEXAS_BORDER_PATH } from "@/lib/texas-map-geometry";
 import skyline from "./art/dallas.webp";
 import grid from "./art/grid.webp";
@@ -24,11 +25,13 @@ function StateMap() {
   return (
     <svg role="img" aria-label="Map of Texas showing Austin and Dallas" viewBox="-150 -28 1010 728" width="1010" height="728" className="h-full w-full bg-[#151410]">
       <title>Texas field map</title>
+      <desc>Austin and Dallas are marked within the state boundary.</desc>
       <defs><pattern id="state-hatch" width="10" height="10" patternUnits="userSpaceOnUse">
         <path d="M0 10 10 0" stroke="#d8b06a" strokeOpacity=".32" />
       </pattern></defs>
       <path d={TEXAS_BORDER_PATH} fill="url(#state-hatch)" stroke="#f3eee3" strokeWidth="4" />
-      {([["Dallas", 32.777, -96.797], ["Austin", 30.267, -97.743]] as const).map(([name, lat, lng]) => {
+      {cities.filter(city => city.slug === "austin" || city.slug === "dallas-fort-worth").map(({ point }) => {
+        const { lat, lng, place: name } = point;
         const [x, y] = projectTexasPoint(lat, lng);
         return <g key={name}><circle cx={x} cy={y} r="8" fill="#d8b06a" /><text x={x + 17} y={y + 9} fill="#f3eee3" fontFamily="Georgia, serif" fontSize="52">{name}</text></g>;
       })}
@@ -45,7 +48,7 @@ export function NewsDesk() {
         <div className="grid items-center gap-6 py-7 sm:py-9 md:grid-cols-[4fr_5fr] md:gap-10">
           <div>
             <h1 id="desk-heading" className="mb-4 text-xs font-semibold uppercase tracking-[.2em] text-star">Latest updates</h1>
-            <h2 className="mb-3 max-w-lg font-display text-5xl font-semibold leading-[1.02] tracking-tight lg:text-7xl">
+            <h2 className="mb-3 max-w-lg font-display text-balance text-5xl font-semibold leading-[1.02] tracking-tight lg:text-7xl">
               <Link className="hover:underline" href={lead.href}>{lead.title}</Link>
             </h2>
             <UpdateDate date={lead.date} />

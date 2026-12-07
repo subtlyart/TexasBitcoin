@@ -87,7 +87,7 @@ function C({ n }: { n: number }) {
 
 // reserve-figs:start
 // Supporting figures for the reserve chapters.
-const articleUpdated = [watchUpdated, "2026-12-02"].sort().at(-1)!;
+const articleUpdated = [watchUpdated, "2026-12-06"].sort().at(-1)!;
 
 function ReserveGrowthFigure() {
   return (
