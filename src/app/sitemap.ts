@@ -142,5 +142,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }));
 
   const flyers = cityEntries.map((entry) => ({ ...entry, url: entry.url + "/flyer" }));
-  return [...staticEntries, ...districtEntries, ...caseEntries, ...cityEntries, ...flyers, { url: site.url + "/sources", lastModified: new Date("2026-12-01") }];
+  return [...staticEntries, ...districtEntries, ...caseEntries, ...cityEntries, ...flyers, { url: site.url + "/sources", lastModified: new Date("2026-12-06") }];
 }
