@@ -178,5 +178,34 @@
     "source_url": "https://fmcpa.cpa.state.tx.us/fiscalmoa/fund.jsp?num=1018",
     "source_label": "Comptroller Manual of Accounts",
     "last_verified": "2026-12-02"
-  }
+  },
+  "legislative": [
+    {
+      "id": "convene-90r",
+      "title": "90th Legislature convenes",
+      "date": "2027-01-12",
+      "summary": "The first regular session since SB 21; any change to the reserve or its appropriation runs through it.",
+      "source_url": "https://www.texasbar.com/AM/Template.cfm?Section=Meeting_Agendas_and_Minutes&Template=%2FCM%2FContentDisplay.cfm&ContentID=70245",
+      "source_label": "State Bar of Texas, Legislative Timetable 2026–2027",
+      "last_verified": "2026-11-19"
+    },
+    {
+      "id": "filing-deadline-90r",
+      "title": "90th session bill-filing deadline",
+      "date": "2027-03-12",
+      "summary": "Last day to file bills without a suspension of the rules.",
+      "source_url": "https://www.texasbar.com/AM/Template.cfm?Section=Meeting_Agendas_and_Minutes&Template=%2FCM%2FContentDisplay.cfm&ContentID=70245",
+      "source_label": "State Bar of Texas, Legislative Timetable 2026–2027",
+      "last_verified": "2026-11-19"
+    },
+    {
+      "id": "sine-die-90r",
+      "title": "90th session ends (sine die)",
+      "date": "2027-05-31",
+      "summary": "Last day of the 140-day regular session.",
+      "source_url": "https://www.texasbar.com/AM/Template.cfm?Section=Meeting_Agendas_and_Minutes&Template=%2FCM%2FContentDisplay.cfm&ContentID=70245",
+      "source_label": "State Bar of Texas, Legislative Timetable 2026–2027",
+      "last_verified": "2026-11-19"
+    }
+  ]
 }

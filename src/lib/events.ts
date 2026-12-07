@@ -52,10 +52,22 @@ export const LAST_VERIFIED = label(data.last_verified);
 export const formatVerified = label;
 
 export const meetups: Meetup[] = (data.meetups as Meetup[]).map((m) => ({ ...m, bitcoinOnly: m.bitcoin_only }));
-export const conferences = data.conferences as Conference[];
+const texasToday = () => new Intl.DateTimeFormat("en-CA", { timeZone: "America/Chicago", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
 
-export function conferenceLabel(event: Conference, today = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Chicago", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date())) {
-  if (event.next_edition_status === "completed_awaiting_next" || (event.end_date && event.end_date < today)) {
+/** True once an edition has ended (by date in Texas) or is marked held. */
+export const isHeld = (event: Conference, today = texasToday()) =>
+  event.next_edition_status === "completed_awaiting_next" || Boolean(event.end_date && event.end_date < today);
+
+/** Upcoming editions first (soonest first), then undated, then held editions. */
+export function sortConferences(list: Conference[], today = texasToday()): Conference[] {
+  const rank = (e: Conference) => (isHeld(e, today) ? 2 : e.start_date ? 0 : 1);
+  return [...list].sort((a, b) => rank(a) - rank(b) || (a.start_date ?? "").localeCompare(b.start_date ?? "") || a.name.localeCompare(b.name));
+}
+
+export const conferences = sortConferences(data.conferences as Conference[]);
+
+export function conferenceLabel(event: Conference, today = texasToday()) {
+  if (isHeld(event, today)) {
     return `${event.edition_year} Edition Held — Check Organizer for ${event.edition_year + 1} Dates`;
   }
   if (event.next_edition_status === "confirmed" && event.start_date && event.end_date) {

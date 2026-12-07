@@ -57,6 +57,14 @@ Reserve **custody status** rows are *not* here. They come from
 - `eligibility`: `floor_usd`, `window_months`, the statutory `rule` with its source, and `assets[]` (`name`, `market_cap_usd`, `as_of`, `summary`, source fields).
 
 - `office`: the latest comptroller transition (`title`, `date`, `summary`, source fields).
+- `legislative[]`: upcoming legislative dates (`id`, `title`, `date`, `summary`, source fields). `date` may be in the future.
+- **Milestones panel** (`#reserve-milestones` on the reserve page) is derived from all of the above by
+  `src/lib/reserve-milestones.ts`. A dated row shows *Confirmed on record* once its date has arrived in Texas;
+  the custody RFP and direct custody stay *Pending* until their stage `state` is `done`; the report stays
+  *Pending* until `reporting.status` is `published`. Pages that say "no award as of …" read the RFP stage's
+  `last_verified`, so re-checking the ESBD means bumping that one field.
+- After `reporting.due` passes, `npm run validate` fails while `status` is still `pending`: check the
+  comptroller's site, then set `published` (with `filing_url`) or `late`.
 - `reporting`: the § 403.708 report (`statute`, `due`, `status`: `pending` · `published` · `late`, `summary`, source fields). `due` may be in the future.
 
 The `structure` record identifies Fund 1018 in the Comptroller’s Manual of Accounts.

@@ -50,6 +50,7 @@ export const ledger = data as unknown as {
     appropriation_source_label: string;
   };
   stages: LedgerStage[];
+  legislative: (LedgerDated & { id: string; date: string })[];
   eligibility: {
     last_verified: string;
     floor_usd: number;
@@ -66,7 +67,7 @@ export const watchUpdated = [
   ledger.last_verified, ledger.funds.last_verified, ledger.office.last_verified,
   ledger.eligibility.last_verified, ledger.committee.last_verified, ledger.comptroller.last_verified,
   ...ledger.funds.tranches.map(t => t.last_verified), ...ledger.eligibility.assets.map(a => a.last_verified),
-  ledger.structure.last_verified, ledger.reporting.last_verified, ...ledger.stages.map((stage) => stage.last_verified),
+  ledger.structure.last_verified, ledger.reporting.last_verified, ...ledger.stages.map((stage) => stage.last_verified), ...ledger.legislative.map((l) => l.last_verified),
 ].sort().at(-1)!;
 
 export const deployedUsd = ledger.funds.tranches.reduce((s, t) => s + t.amount_usd, 0);

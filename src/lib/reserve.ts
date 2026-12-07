@@ -1,4 +1,6 @@
 import { ledger } from "@/lib/reserve-ledger";
+import { rfpCheckedIso } from "@/lib/reserve-milestones";
+import { formatIsoDate } from "@/lib/money-law";
 // The Texas Strategic Bitcoin Reserve — the dataset behind the tracker page.
 //
 // PHILOSOPHY: same as the law timeline and mining map — verified entries only,
@@ -95,7 +97,7 @@ export const reserveTimeline: ReserveEvent[] = [
     dateLabel: "Late August 2026",
     title: "Custody contract execution — the move to the keys",
     detail:
-      "The RFP targeted contract execution for late August 2026; the window passed with no award, still unposted as of November 19, 2026, and the procurement passed to Comptroller Don Huffines, sworn in August 1. Once the custodian is under contract, the $10 million ETF placeholder converts to directly held Bitcoin — the moment the reserve stops holding a claim and starts holding the asset.",
+      `The RFP targeted contract execution for late August 2026; the window passed with no award, still unposted as of ${formatIsoDate(rfpCheckedIso)}, and the procurement passed to Comptroller Don Huffines, sworn in August 1. Once the custodian is under contract, the $10 million ETF placeholder converts to directly held Bitcoin — the moment the reserve stops holding a claim and starts holding the asset.`,
     done: ledger.stages.some(s => s.id === "rfp" && s.state === "done"),
     sourceIds: [8, 9],
   },
