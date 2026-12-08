@@ -1,11 +1,30 @@
 {
   "stats": {
-    "case_count": 159,
-    "total_forfeitures_usd": 255275850.44,
+    "case_count": 160,
+    "total_forfeitures_usd": 256195711.93,
     "districts_active": 4,
-    "generated_at": "2026-12-04T09:16:30Z"
+    "generated_at": "2026-12-08T09:17:18Z"
   },
   "cases": [
+    {
+      "id": "d191db56-57d5-47a8-af18-6fa6ab9821a9",
+      "title": "Fort Worth woman sentenced to additional 200 months for running dark web methamphetamine operation while on release in prior federal drug case",
+      "date": "2026-12-07",
+      "district": "Northern District of Texas",
+      "summary": "United States Attorney for the Northern District of Texas Ryan Raybould announced that a 50-year-old Fort Worth woman who continued trafficking methamphetamine on dark web marketplaces while on pre-sentence release in a separate federal drug-trafficking case was sentenced to more than 16 years in federal prison.",
+      "statutes": [],
+      "forfeiture_usd": 0,
+      "themes": [
+        "cryptocurrency",
+        "dark_web_drug_trafficking",
+        "family_involvement_in_criminal_conspiracy",
+        "interagency_law_enforcement_cooperation",
+        "methamphetamine_distribution",
+        "misuse_of_u.s._mail_system",
+        "recidivism_/_offense_while_on_release"
+      ],
+      "doj_url": "https://www.justice.gov/usao-ndtx/pr/fort-worth-woman-sentenced-additional-200-months-running-dark-web-methamphetamine"
+    },
     {
       "id": "31d1e33f-0c9e-4079-9229-a3c3f76e2c94",
       "title": "Federal grand jury indicts North Texas man for alleged $1 million cryptocurrency investment fraud and money laundering scheme",
@@ -13,8 +32,16 @@
       "district": "Northern District of Texas",
       "summary": "United States Attorney for the Northern District of Texas Ryan Raybould announced charges against Pavanvarenya Chagarlamudi for fraud and money laundering offenses arising from an alleged cryptocurrency investment scheme that defrauded at least eleven victims of approximately $1 million.",
       "statutes": [],
-      "forfeiture_usd": 0,
-      "themes": [],
+      "forfeiture_usd": 919861.49,
+      "themes": [
+        "affinity_fraud",
+        "asset_forfeiture",
+        "cryptocurrency_investment_fraud",
+        "law_enforcement_collaboration",
+        "money_laundering",
+        "use_of_shell_entity",
+        "wire_fraud"
+      ],
       "doj_url": "https://www.justice.gov/usao-ndtx/pr/federal-grand-jury-indicts-north-texas-man-alleged-1-million-cryptocurrency-investment"
     },
     {

@@ -1,13 +1,300 @@
 {
-  "generated_at": "2026-12-04T09:16:30Z",
+  "generated_at": "2026-12-08T09:17:18Z",
   "cases": {
-    "31d1e33f-0c9e-4079-9229-a3c3f76e2c94": {
-      "metadata": null,
-      "participants": [],
-      "agencies": [],
-      "charges": [],
+    "d191db56-57d5-47a8-af18-6fa6ab9821a9": {
+      "metadata": {
+        "district_office": "Northern District of Texas",
+        "usa_name": "Ryan Raybould",
+        "event_type": "sentencing",
+        "judge_name": "Mark T. Pittman",
+        "judge_title": "U.S. District Judge",
+        "case_number": null,
+        "max_penalty_text": null,
+        "sentence_summary": "Sentenced to 200 months in federal prison for conspiracy to possess with intent to distribute methamphetamine, to run consecutive to a 121-month sentence in a separate case.",
+        "crypto_assets": null
+      },
+      "participants": [
+        {
+          "name": "Ryan Raybould",
+          "role": "prosecutor",
+          "title": "U.S. Attorney",
+          "organization": "U.S. Attorney's Office, Northern District of Texas",
+          "location": "Northern District of Texas",
+          "age": null,
+          "nationality": null,
+          "status": null
+        },
+        {
+          "name": "Mark T. Pittman",
+          "role": "judge",
+          "title": "U.S. District Judge",
+          "organization": "U.S. District Court",
+          "location": "Northern District of Texas",
+          "age": null,
+          "nationality": null,
+          "status": null
+        },
+        {
+          "name": "Breccia Marie McDermed",
+          "role": "defendant",
+          "title": null,
+          "organization": null,
+          "location": "Fort Worth, Texas",
+          "age": 50,
+          "nationality": null,
+          "status": "sentenced"
+        },
+        {
+          "name": "Christopher R. Wolfe",
+          "role": "judge",
+          "title": "U.S. District Judge",
+          "organization": "U.S. District Court",
+          "location": "Western District of Texas",
+          "age": null,
+          "nationality": null,
+          "status": null
+        },
+        {
+          "name": "Trent Dean Gordon",
+          "role": "defendant",
+          "title": null,
+          "organization": null,
+          "location": null,
+          "age": null,
+          "nationality": null,
+          "status": "charged"
+        },
+        {
+          "name": "Joseph B. Tucker",
+          "role": "law enforcement",
+          "title": "Special Agent in Charge",
+          "organization": "Drug Enforcement Administration",
+          "location": null,
+          "age": null,
+          "nationality": null,
+          "status": null
+        },
+        {
+          "name": "Eric B. Chen",
+          "role": "prosecutor",
+          "title": "Assistant U.S. Attorney",
+          "organization": "U.S. Attorney's Office, Fraud and Public Corruption Section",
+          "location": "Northern District of Texas",
+          "age": null,
+          "nationality": null,
+          "status": null
+        }
+      ],
+      "agencies": [
+        {
+          "agency_name": "Drug Enforcement Administration",
+          "abbreviation": "DEA",
+          "role": "investigation",
+          "office_location": "Dallas Division",
+          "agents_mentioned": "Joseph B. Tucker",
+          "contribution": "Investigated the dark web methamphetamine trafficking operation"
+        },
+        {
+          "agency_name": "U.S. Postal Inspection Service",
+          "abbreviation": "USPIS",
+          "role": "investigation",
+          "office_location": null,
+          "agents_mentioned": null,
+          "contribution": "Investigated the case and intercepted multiple parcels containing methamphetamine shipped through the U.S. mail"
+        },
+        {
+          "agency_name": "United States Attorney's Office for the Northern District of Texas",
+          "abbreviation": null,
+          "role": "prosecution",
+          "office_location": "Northern District of Texas",
+          "agents_mentioned": "Ryan Raybould, Eric B. Chen",
+          "contribution": "Prosecuted the case; Assistant U.S. Attorney Eric B. Chen from the Fraud and Public Corruption Section prosecuted"
+        }
+      ],
+      "charges": [
+        {
+          "charge_description": "Conspiracy to possess with intent to distribute methamphetamine",
+          "statute": null,
+          "severity": null,
+          "max_penalty": "200 months in federal prison",
+          "fine_amount": null,
+          "defendant": "Breccia Marie McDermed",
+          "status": "sentenced"
+        }
+      ],
       "financial_actions": [],
-      "quotes": []
+      "quotes": [
+        {
+          "quote_text": "Even while facing federal sentencing for similar conduct, McDermed chose to return to the dark web and continue flooding communities across the country with methamphetamine. Her decision to expand the conspiracy and involve her own son demonstrates a troubling and reckless disregard for the law. The significant sentence imposed today reflects the seriousness of that decision and the danger these sophisticated online drug trafficking networks pose to communities across the country.",
+          "speaker_name": "Ryan Raybould",
+          "speaker_title": "U.S. Attorney for the Northern District of Texas",
+          "speaker_organization": "U.S. Attorney's Office, Northern District of Texas",
+          "quote_type": "statement",
+          "context": "Announcing the sentencing of Breccia Marie McDermed for continuing to traffic methamphetamine while on pre-sentence release in a separate federal case",
+          "significance": "Emphasizes the defendant's repeated criminal conduct and the involvement of her son, underscoring the rationale for the lengthy consecutive sentence"
+        },
+        {
+          "quote_text": "When you buy pills on the dark web, you’re trusting a drug trafficker with your life. The pills sold in this case actually contained methamphetamine, which is why it is important that everyone only take medication prescribed to them by a doctor and dispensed by a licensed pharmacy.",
+          "speaker_name": "Joseph B. Tucker",
+          "speaker_title": "Special Agent in Charge",
+          "speaker_organization": "Drug Enforcement Administration",
+          "quote_type": "statement",
+          "context": "Commenting on the dangers of purchasing drugs through dark web marketplaces in this case",
+          "significance": "Highlights the public safety danger of methamphetamine disguised as Adderall sold on the dark web"
+        },
+        {
+          "quote_text": "The U.S. Mail is a trusted public service, not a distribution network for drug traffickers. This sentencing sends a clear message that neither the anonymity of the dark web nor the misuse of the nation’s mail system will shield criminals from federal accountability. I commend the dedicated men and women of the U.S. Postal Inspection Service, the Drug Enforcement Administration, and the U.S. Attorney’s Office for their relentless efforts to dismantle this criminal enterprise and protect our communities.",
+          "speaker_name": null,
+          "speaker_title": null,
+          "speaker_organization": "U.S. Postal Inspection Service",
+          "quote_type": "statement",
+          "context": "Commenting on the misuse of the U.S. mail system in the drug trafficking operation",
+          "significance": "Reinforces the message that using the mail system and dark web will not protect criminals from prosecution"
+        }
+      ]
+    },
+    "31d1e33f-0c9e-4079-9229-a3c3f76e2c94": {
+      "metadata": {
+        "district_office": "Northern District of Texas",
+        "usa_name": "Ryan Raybould",
+        "event_type": "indictment",
+        "judge_name": null,
+        "judge_title": null,
+        "case_number": null,
+        "max_penalty_text": "a maximum penalty of five years in prison for investment adviser fraud, 20 years in prison for each count of wire fraud, and 10 years in prison for each count of money laundering",
+        "sentence_summary": null,
+        "crypto_assets": null
+      },
+      "participants": [
+        {
+          "name": "Pavanvarenya Chagarlamudi",
+          "role": "defendant",
+          "title": null,
+          "organization": "ProsperEntrust & L.L.C.",
+          "location": "North Texas",
+          "age": null,
+          "nationality": "Indian",
+          "status": "indicted"
+        },
+        {
+          "name": "Ryan Raybould",
+          "role": "prosecutor",
+          "title": "U.S. Attorney",
+          "organization": "U.S. Attorney's Office for the Northern District of Texas",
+          "location": "Northern District of Texas",
+          "age": null,
+          "nationality": null,
+          "status": null
+        },
+        {
+          "name": "Christopher J. Altemus Jr.",
+          "role": "law enforcement",
+          "title": "Special Agent in Charge",
+          "organization": "IRS Criminal Investigation's Texas Field Office",
+          "location": "Texas",
+          "age": null,
+          "nationality": null,
+          "status": null
+        },
+        {
+          "name": "Douglas B. Brasher",
+          "role": "prosecutor",
+          "title": "Assistant U.S. Attorney",
+          "organization": "U.S. Attorney's Office for the Northern District of Texas",
+          "location": "Northern District of Texas",
+          "age": null,
+          "nationality": null,
+          "status": null
+        },
+        {
+          "name": "Madeleine S. Case",
+          "role": "prosecutor",
+          "title": "Assistant U.S. Attorney",
+          "organization": "U.S. Attorney's Office for the Northern District of Texas",
+          "location": "Northern District of Texas",
+          "age": null,
+          "nationality": null,
+          "status": null
+        }
+      ],
+      "agencies": [
+        {
+          "agency_name": "IRS Criminal Investigation",
+          "abbreviation": "IRS-CI",
+          "role": "investigation",
+          "office_location": "Texas Field Office",
+          "agents_mentioned": "Christopher J. Altemus Jr.",
+          "contribution": "Conducted the investigation into the cryptocurrency investment fraud and money laundering scheme"
+        },
+        {
+          "agency_name": "United States Attorney's Office for the Northern District of Texas",
+          "abbreviation": null,
+          "role": "prosecution",
+          "office_location": "Northern District of Texas",
+          "agents_mentioned": "Ryan Raybould, Douglas B. Brasher, Madeleine S. Case",
+          "contribution": "Prosecuting the case; Assistant U.S. Attorneys from the Fraud Section are prosecuting"
+        }
+      ],
+      "charges": [
+        {
+          "charge_description": "Investment adviser fraud",
+          "statute": null,
+          "severity": null,
+          "max_penalty": "5 years in prison",
+          "fine_amount": null,
+          "defendant": "Pavanvarenya Chagarlamudi",
+          "status": "indicted"
+        },
+        {
+          "charge_description": "Wire fraud (eleven counts)",
+          "statute": null,
+          "severity": null,
+          "max_penalty": "20 years in prison for each count",
+          "fine_amount": null,
+          "defendant": "Pavanvarenya Chagarlamudi",
+          "status": "indicted"
+        },
+        {
+          "charge_description": "Engaging in monetary transactions involving criminally derived property (four counts)",
+          "statute": null,
+          "severity": null,
+          "max_penalty": "10 years in prison for each count",
+          "fine_amount": null,
+          "defendant": "Pavanvarenya Chagarlamudi",
+          "status": "indicted"
+        }
+      ],
+      "financial_actions": [
+        {
+          "action_type": "forfeiture",
+          "amount": "$919,861.49",
+          "currency": "USD",
+          "description": "Money judgment and funds held in accounts associated with the cryptocurrency investment fraud scheme",
+          "asset_type": "cash",
+          "defendant": "Pavanvarenya Chagarlamudi",
+          "status": "pending"
+        }
+      ],
+      "quotes": [
+        {
+          "quote_text": "Fraud schemes that prey on trust and community relationships cause significant harm. As alleged, the defendant gained investors' confidence through personal and cultural connections before falsely promoting cryptocurrency investment opportunities and extracting nearly $1 million from victims. Our office and our law enforcement partners are committed to aggressively investigating and prosecuting those who profit through deception.",
+          "speaker_name": "Ryan Raybould",
+          "speaker_title": "U.S. Attorney for the Northern District of Texas",
+          "speaker_organization": "U.S. Attorney's Office for the Northern District of Texas",
+          "quote_type": "statement",
+          "context": "Announcing the charges against Chagarlamudi for the alleged cryptocurrency investment fraud scheme",
+          "significance": "Summarizes the nature of the alleged fraud, emphasizing exploitation of trust and community relationships, and underscores the government's commitment to prosecution"
+        },
+        {
+          "quote_text": "Some of the biggest frauds and scams stem from the people you know and trust, who leverage shared affiliations and cultures. Chagarlamudi tapped into both to find investors to sell them an alleged scheme that only had one beneficiary—himself. The women and men of IRS-CI are the best criminal financial investigators in the world, and they partner with equally prolific prosecutors at the U.S. Attorney's Office for the Northern District of Texas. Together, we ensure criminals lose their money and their freedom.",
+          "speaker_name": "Christopher J. Altemus Jr.",
+          "speaker_title": "Special Agent in Charge",
+          "speaker_organization": "IRS Criminal Investigation's Texas Field Office",
+          "quote_type": "statement",
+          "context": "Commenting on the investigation and how the defendant allegedly exploited community and cultural connections",
+          "significance": "Highlights the role of IRS-CI in the investigation and emphasizes the alleged exploitation of trust-based relationships to perpetrate the scheme"
+        }
+      ]
     },
     "93a6010b-7c95-4b6c-9856-5e7b62cbeaad": {
       "metadata": {
