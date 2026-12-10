@@ -137,7 +137,7 @@ export function MiningMap() {
           </span>
           <span className="text-xs text-muted-2 tabular-nums">
             {visible.length} site{visible.length === 1 ? "" : "s"} ·{" "}
-            {shownMw.toLocaleString()} MW shown
+            {shownMw.toLocaleString("en-US")} MW shown
           </span>
         </div>
       </div>
@@ -147,7 +147,7 @@ export function MiningMap() {
         <div className="mb-1 flex items-baseline justify-between text-[10px] uppercase tracking-[0.14em] text-muted-2">
           <span>Capacity of mapped sites</span>
           <span className="tabular-nums">
-            {(maxMw / 1000).toLocaleString(undefined, {
+            {(maxMw / 1000).toLocaleString("en-US", {
               maximumFractionDigits: 1,
             })}{" "}
             GW by {YEAR_MAX}
