@@ -35,6 +35,18 @@
     {
       "label": "Railroad Commission · disposition codes (2014)",
       "url": "https://www.rrc.texas.gov/media/wzsbfq4u/pr-disposition-codes.pdf"
+    },
+    {
+      "label": "Riot · 2025 Form 10-K, Human Capital",
+      "url": "https://www.sec.gov/Archives/edgar/data/1167419/000110465926022322/riot-20251231x10k.htm"
+    },
+    {
+      "label": "Riot · September 2026 Form 10-Q",
+      "url": "https://www.sec.gov/Archives/edgar/data/1167419/000110465926122417/riot-20260930x10q.htm"
+    },
+    {
+      "label": "Navarro County · 2025–26 minutes search for Riot",
+      "url": "https://navarro.easydocs.us/minutes/index.asp?search=Riot&cmdLogin=Submit&yearFm=2025&yearTo=2026"
     }
   ],
   "stories": [
@@ -73,14 +85,20 @@
     {
       "id": "taxpayer",
       "topic": "Taxpayer ledger",
-      "title": "Did Corsicana get the jobs in the agreement?",
+      "title": "Did Riot create 140 full-time equivalent jobs in Navarro County?",
       "paragraphs": [
-        "Navarro County’s October 2024 packet describes a roughly $640 million proposal. The sharper test sits in paragraph 2.2 of the Riot Corsicana agreement. It sets targets of 15 full-time equivalent jobs by January 1, 2025 and 140 total by January 1, 2026. That is an increase of 125 positions. Adding the targets would count the first 15 twice.",
-        "The agreement also requires maintaining the jobs and allows additional time under specified force majeure conditions. Table 3.1 lists a 50% abatement for qualifying improvements and equipment in each of ten years. Applying 50% to the investment headline would produce a meaningless estimate of tax relief.",
-        "For each tax year, obtain the eligible appraised value, exemption actually granted and applicable county rate per $100. Multiply exempt value by that rate and divide by 100. Match the result to the tax roll and check amendments and employment certifications. Actual relief, jobs delivered and compliance remain unverified here."
+        "As of December 13, 2026, the Corsicana job count remains unverified. Riot reported about 816 employees across its organization at the end of 2025. Neither that annual report nor the September 2026 quarterly filing provided a count we could match to the county’s test.",
+        "The test applies at the property. Paragraph 2.2 calls for Riot Corsicana LLC to create 15 full-time equivalent jobs by January 1, 2025 and 140 in total by January 1, 2026, then maintain them. It allows reasonable additional time for force majeure if the owner diligently pursues the obligation. Registering permanent jobs with the Texas Workforce Commission under paragraph 2.5 does not establish how many were filled.",
+        "The county judge signed the posted copy on October 15, 2024. The next signature block is blank. Paragraph 6.9 permits separate signed copies, so the first record to obtain is the complete executed agreement with any amendments.",
+        "The strongest lead is the 2026 compliance certificate. Paragraph 4.2 requires the owner to certify compliance to the city and each taxing unit before October 1 each year during the term. The 2026 cutoff was the first after the 140-job deadline. A general certification could omit the actual count. The supporting schedules and any county review could show hours, contractor treatment and whether staffing held after January.",
+        "What was at stake? Exhibit C estimates about $640 million in new taxable investment. Paragraph 2.2 sets separate minimums of $380 million in initial book value and $310,106,147 in taxable value by January 1, 2025. Paragraphs 3.1–3.2 schedule a 50% abatement on qualifying property for ten years starting in tax year 2025, subject to job, value and other conditions. Actual tax savings require the exempt value and county tax rate for each year.",
+        "Under paragraphs 5.1–5.2, failure to maintain jobs is grounds for default. Written notice starts a 60-day cure period. If the default remains uncured, the county may terminate. Termination for default triggers recovery of previously abated taxes. Our 2025–26 county minutes search for “Riot” returned only unrelated matches. That search cannot establish whether certificates were filed or whether Riot met or missed the target."
       ],
       "refs": [
-        3
+        3,
+        9,
+        10,
+        11
       ],
       "href": "/riot-platforms-bitcoin",
       "link": "Read the Riot company profile"
