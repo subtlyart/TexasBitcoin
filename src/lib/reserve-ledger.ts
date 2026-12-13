@@ -1,5 +1,6 @@
 // Typed access to src/data/reserve-ledger.json (the living ledger at the top
 // of /texas-strategic-bitcoin-reserve). The JSON is the editable record.
+import { estimatePosition } from "./reserve-estimate";
 import data from "@/data/reserve-ledger.json";
 
 export interface LedgerLink {
@@ -93,9 +94,9 @@ function sharesAt(end: "high" | "low") {
   }, 0);
 }
 
+export const modeledShares = { minimum: sharesAt("high"), maximum: sharesAt("low") };
 export const valuation = {
-  low_usd: Math.round(sharesAt("high") * quote.close_usd),
-  high_usd: Math.round(sharesAt("low") * quote.close_usd),
+  ...estimatePosition(modeledShares, quote.close_usd),
   method: "Assume each reported purchase filled between that day’s Nasdaq low and high. Divide dollars by price, sum shares and multiply by the IBIT close. Assumes unchanged holdings and excludes transaction costs.",
 };
 const millions = (n: number) => "$" + (n / 1e6).toFixed(1) + "M";

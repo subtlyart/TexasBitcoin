@@ -1,6 +1,7 @@
+import { ReserveCalculator } from "./reserve-calculator";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { changeRange, deployedUsd, ledger, quote, usd, valueRange } from "@/lib/reserve-ledger";
+import { changeRange, deployedUsd, ledger, modeledShares, quote, usd, valueRange } from "@/lib/reserve-ledger";
 import { formatIsoDate } from "@/lib/money-law";
 
 const link = "underline decoration-accent/50 underline-offset-[3px] hover:text-accent-soft";
@@ -82,6 +83,7 @@ export function ReserveValue() {
         })}
       </ul>
       <p>Divide each purchase by that day’s high for the fewest shares or its low for the most. Add the two share counts and multiply by the <a className={link} href={quote.source_url}>iShares closing price of ${quote.close_usd.toFixed(2)}</a>. Compared with reported cost, that gives {changeRange}. This illustration ignores trading costs and assumes no other transactions.</p>
+      <ReserveCalculator shares={modeledShares} close={quote.close_usd} date={formatIsoDate(quote.as_of)} cost={deployedUsd} />
       <p>A price move alone tells us nothing about a breach. Claims about an AI-assisted attack need evidence of the affected system and a link to these holdings. See the <Link className={link} href="/ai-quantum-bitcoin-security-texas">Bitcoin security review</Link>.</p>
       <p>The <a className={link} href={report.source_url}>{report.statute} reporting rule</a> puts the first holdings snapshot on {formatIsoDate(report.snapshot_date)}, before either purchase. Read the <Link className={link} href="/texas-bitcoin-reserve-report">report guide</Link> for what else to look for.</p>
     </section>

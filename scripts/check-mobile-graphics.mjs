@@ -75,6 +75,20 @@ try {
         }
       }
     }
+    if (path === "/texas-strategic-bitcoin-reserve") {
+      const price = page.getByLabel("IBIT price per share (USD)");
+      const output = page.locator("#estimate-output");
+      const initial = await output.innerText();
+      const published = await page.locator('aside[aria-label="Reserve status"]').innerText();
+      await price.fill("-1");
+      assert.equal(await price.getAttribute("aria-invalid"), "true");
+      await price.fill("42.125");
+      assert.equal(await price.getAttribute("aria-invalid"), "false");
+      assert.notEqual(await output.innerText(), initial);
+      assert.equal(await page.locator('aside[aria-label="Reserve status"]').innerText(), published);
+      await page.locator("#reserve-calculator button").click();
+      assert.equal(await output.innerText(), initial);
+    }
     if (path === "/events") {
       const regions = page.locator(".directory-metro:visible");
       const total = await regions.count();

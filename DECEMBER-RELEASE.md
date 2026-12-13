@@ -8,7 +8,7 @@
 
 | Change | Discovery and maintenance |
 | --- | --- |
-| Reserve status | One ledger supplies eight surfaces. The [estimate](https://texasbitcoin.com/texas-strategic-bitcoin-reserve#market-value) separates the appropriation, purchase cost and hypothetical market value. The reserve article and FAQ include primary citations. The Dataset points to the JSON distribution. |
+| Reserve status | One ledger supplies eight surfaces. The [estimate](https://texasbitcoin.com/texas-strategic-bitcoin-reserve#market-value) separates the appropriation, purchase cost and hypothetical market value. The reserve article and FAQ include primary citations. The Dataset points to the JSON distribution. The calculator uses the same share range and accepts a hypothetical IBIT price locally. |
 | Search and navigation | Keep the existing index, sitemap, robots, RSS and Atom. Link the major assets from the header, hero and footer, with search entries for the estimate and state comparison. Static cards cover the map, history and both new articles alongside existing cards. |
 | Practical and local coverage | Start Here links the merchant guide to self-custody, licensing and tax examples. The Austin, DFW and Houston hubs lead to organizer records and a local reading path. The state comparison lives within the existing reserve page. |
 | Grid and data | The ERCOT guide links to Kristi Hobbs’s filing, the mining map and the curtailment example. Both new articles carry Article and BreadcrumbList metadata, dated sources and related links. The map now filters by status and loads near the viewport. Its Dataset points to JSON with a verification date and source IDs per site. |

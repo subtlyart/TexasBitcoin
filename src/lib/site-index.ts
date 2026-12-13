@@ -23,6 +23,7 @@ export const siteIndex: SiteIndexEntry[] = [
   { title: "Kristi Hobbs on Bitcoin mines and the Texas grid", href: "/kristi-hobbs-ercot", wing: "The grid", keywords: "ERCOT voices AI" },
   { title: "Compare state Bitcoin reserves", href: "/texas-strategic-bitcoin-reserve#state-comparison", wing: "Law & policy", keywords: "Texas vs Arizona New Hampshire" },
   // Law & policy
+  { title: "Reserve value calculator", href: "/texas-strategic-bitcoin-reserve#reserve-calculator", wing: "Law & policy", keywords: "Texas IBIT shares price scenario" },
   { title: "Texas Bitcoin reserve value and paper loss", href: "/texas-strategic-bitcoin-reserve#market-value", wing: "Law & policy", keywords: "market price drop IBIT unrealized estimate" },
   { title: "What Texas Law Says About Bitcoin", href: "/what-texas-law-says-about-bitcoin", wing: "Law & policy", keywords: "ucc property" },
   { title: "Texas Bitcoin Law Timeline", href: "/texas-bitcoin-law-timeline", wing: "Law & policy", keywords: "memo 1037 sb 21 hb 1056" },
