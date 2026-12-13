@@ -7,6 +7,7 @@ import { useEffect } from "react";
 const actions = new Set([
   "reserve_csv_click", "reserve_json_click", "map_csv_click", "map_json_click",
   "newsletter_email_click", "newsletter_hosted_click",
+  "report_pdf_click",
 ]);
 
 export function ReaderActions() {

@@ -86,6 +86,7 @@ export default function BitcoinCountry() {
           <p>Now widen the frame. Galaxy assigned another 600 MW of gross capacity to the next two phases. That puts the first three phases at 800 MW together. The same filing lists another 830 MW approved and available for contracts. A reader looking at the whole campus can therefore find more than twice the capacity shown for the first three phases. <a href="#source-4">[4]</a></p>
           <p>That is why the <Link href="/bitcoin-mining-map-texas#site-capacity">Texas mining map</Link> puts a description beside each capacity figure. Ask what the number covers, who has agreed to use it and when delivery begins.</p>
           <p><Link href="/galaxy-digital-bitcoin">Read the Galaxy Digital profile</Link> · <Link href="/history-of-bitcoin-in-texas">Follow the statewide timeline</Link></p>
+          <p>Compare the lease figures in the <Link href="/texas-bitcoin-by-the-numbers-2026#capacity">2026 annual report</Link>.</p>
           <h2>City records and company filings</h2>
           <ol>{sources.map((source, i) => (
             <li key={source.url} id={"source-" + (i + 1)} className="scroll-mt-24"><a href={source.url}>{source.label}</a></li>

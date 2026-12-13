@@ -66,6 +66,10 @@ export function NewsDesk() {
         ))}
       </section>
       <Newsletter />
+      <Link href="/texas-bitcoin-by-the-numbers-2026" className="group block border-b border-border py-6">
+        <span className="block text-xs uppercase tracking-widest text-accent-soft">2026 annual report · PDF and data</span>
+        <span className="font-display text-3xl font-semibold group-hover:underline">Texas Bitcoin by the Numbers →</span>
+      </Link>
       <Link href="/bitcoin-country" className="group flex flex-wrap items-baseline justify-between gap-3 border-b border-border py-6">
         <span className="font-display text-3xl font-semibold group-hover:underline">Bitcoin Country →</span>
         <span className="text-sm text-muted">Three stories from Fort Worth, Rockdale and Dickens County</span>

@@ -40,3 +40,9 @@ After editing the records, run the release check against the built site. It comp
 The homepage links to /start-here#bitcoin-for-texans. Five task links use the existing buying, tax, merchant and estate guides plus /buy-house-bitcoin-texas. Keeping one destination per task concentrates links and reduces duplicate updates. The new homebuying article uses the short reference template with Article markup, a social card, sitemap and search entries.
 
 Before each refresh check Fannie Mae Selling Guide B3-4.1-04 for changes to earnest money and loan documentation and the TREC resale form for amendments. Revisit IRS Form 1099-DA instructions each filing season. Check §1014 and Texas Estates Code Chapter 2001 before revising inheritance copy. Test all five paths with scripts/check-mobile-graphics.mjs. Compare search clicks for the guides over the first two complete 28-day periods after release.
+
+## Texas Bitcoin by the Numbers · 2026
+
+The annual report links from the homepage and Bitcoin Country. It includes article metadata, a PDF and fixed copies of the source data under public/reports/2026. Preserve the December 12 cutoff for citations. Publish a new dated edition for later figures. The 13-site sample describes the map only.
+
+For corrections, check the two trade ranges against the archived reserve JSON and the category counts against sites.csv. With a local site running, use CHROME_PATH=/usr/bin/chromium node scripts/print-numbers.mjs http://localhost:3000 and review all three pages before committing the corrected PDF. Rebuild and verify the download. The report_pdf_click event counts clicks only.
