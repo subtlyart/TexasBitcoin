@@ -1,0 +1,11 @@
+entity,date_or_period,measure,low,high,unit,evidence,source
+Texas,2026-12-11,gold delivery,334,334,bars,announcement,https://comptroller.texas.gov/about/media-center/news/20261211-comptroller-don-huffines-takes-delivery-of-nearly-half-a-billion-dollars-in-gold-the-first-gold-owned-by-the-state-in-modern-history-1796934664310
+Texas,2025,IBIT purchases,10000000,10000000,USD,approximate cost,https://www.txsmartbuy.gov/core/media/media.nl?id=33060042&c=852252&h=MiyfME4M1h6ttpBAYe5t3WwnFDSKD57rLq0hB2PTEDdjun1C&_xt=.pdf#page=4
+Texas,2025-08-31,holdings,,,BTC,"statutory snapshot, balance unknown",https://capitol.texas.gov/tlodocs/89R/billtext/html/SB00021F.htm
+Riot Corsicana,2025-01-01,jobs,15,15,FTE,target,https://navarro.easydocs.us/minutes/LinkedDir/2024/Links%202024-10-15-Regular/Item%2016%20Approve%20Resolution%20for%20Tax%20Abatement%20Navarro%20County%20and%20Riot%20Corsicana%20LLC.pdf
+Riot Corsicana,2026-01-01,jobs,140,140,FTE,cumulative target,https://navarro.easydocs.us/minutes/LinkedDir/2024/Links%202024-10-15-Regular/Item%2016%20Approve%20Resolution%20for%20Tax%20Abatement%20Navarro%20County%20and%20Riot%20Corsicana%20LLC.pdf
+Riot Corsicana,years 1-10,eligible abatement,50,50,percent,schedule,https://navarro.easydocs.us/minutes/LinkedDir/2024/Links%202024-10-15-Regular/Item%2016%20Approve%20Resolution%20for%20Tax%20Abatement%20Navarro%20County%20and%20Riot%20Corsicana%20LLC.pdf
+Riot Corsicana,2026-01-01,verified employment,,,FTE,unverified,https://navarro.easydocs.us/minutes/LinkedDir/2024/Links%202024-10-15-Regular/Item%2016%20Approve%20Resolution%20for%20Tax%20Abatement%20Navarro%20County%20and%20Riot%20Corsicana%20LLC.pdf
+Riot Corsicana,2025,actual county relief,,,USD,unverified,https://navarro.easydocs.us/minutes/LinkedDir/2024/Links%202024-10-15-Regular/Item%2016%20Approve%20Resolution%20for%20Tax%20Abatement%20Navarro%20County%20and%20Riot%20Corsicana%20LLC.pdf
+Jessi Goostree,2026-01-12 to 2026-12-07,lobby compensation,22240,55609.99,USD,prospective range,https://www.ethics.texas.gov/data/search/lobby/2026/2026LobbyGroupByClient.pdf
+Spencer Ward,2026-03-25 to 2026-12-31,lobby compensation,22240,55609.99,USD,prospective range,https://www.ethics.texas.gov/data/search/lobby/2026/2026LobbyGroupByClient.pdf

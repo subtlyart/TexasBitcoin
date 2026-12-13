@@ -1,0 +1,140 @@
+{
+  "sources": [
+    {
+      "label": "Comptroller · December 11 gold announcement",
+      "url": "https://comptroller.texas.gov/about/media-center/news/20261211-comptroller-don-huffines-takes-delivery-of-nearly-half-a-billion-dollars-in-gold-the-first-gold-owned-by-the-state-in-modern-history-1796934664310"
+    },
+    {
+      "label": "Texas procurement record · page 4",
+      "url": "https://www.txsmartbuy.gov/core/media/media.nl?id=33060042&c=852252&h=MiyfME4M1h6ttpBAYe5t3WwnFDSKD57rLq0hB2PTEDdjun1C&_xt=.pdf#page=4"
+    },
+    {
+      "label": "SB 21 · §403.708",
+      "url": "https://capitol.texas.gov/tlodocs/89R/billtext/html/SB00021F.htm"
+    },
+    {
+      "label": "Navarro County · Resolution 2024.13 and agreement",
+      "url": "https://navarro.easydocs.us/minutes/LinkedDir/2024/Links%202024-10-15-Regular/Item%2016%20Approve%20Resolution%20for%20Tax%20Abatement%20Navarro%20County%20and%20Riot%20Corsicana%20LLC.pdf"
+    },
+    {
+      "label": "Texas House · April 23 witness list",
+      "url": "https://capitol.texas.gov/tlodocs/89R/witlistbill/html/SB00021H.htm"
+    },
+    {
+      "label": "Texas Ethics Commission · 2026 client register",
+      "url": "https://www.ethics.texas.gov/data/search/lobby/2026/2026LobbyGroupByClient.pdf"
+    },
+    {
+      "label": "Texas Ethics Commission · campaign finance",
+      "url": "https://www.ethics.texas.gov/data-reports/campaign-finance/search/"
+    },
+    {
+      "label": "Railroad Commission · production data",
+      "url": "https://www.rrc.texas.gov/oil-and-gas/research-and-statistics/production-data/"
+    },
+    {
+      "label": "Railroad Commission · disposition codes (2014)",
+      "url": "https://www.rrc.texas.gov/media/wzsbfq4u/pr-disposition-codes.pdf"
+    },
+    {
+      "label": "Riot · 2025 Form 10-K, Human Capital",
+      "url": "https://www.sec.gov/Archives/edgar/data/1167419/000110465926022322/riot-20251231x10k.htm"
+    },
+    {
+      "label": "Riot · September 2026 Form 10-Q",
+      "url": "https://www.sec.gov/Archives/edgar/data/1167419/000110465926122417/riot-20260930x10q.htm"
+    },
+    {
+      "label": "Navarro County · 2025–26 minutes search for Riot",
+      "url": "https://navarro.easydocs.us/minutes/index.asp?search=Riot&cmdLogin=Submit&yearFm=2025&yearTo=2026"
+    }
+  ],
+  "stories": [
+    {
+      "id": "gold",
+      "topic": "Gold and bitcoin",
+      "title": "What can Texans count in the vault?",
+      "paragraphs": [
+        "The Texas Comptroller announced delivery of 334 gold bars on December 11. The office put the shipment at roughly 133,000 troy ounces and nearly $500 million. It identified the Texas Bullion Depository as the storage location and the state as the account holder.",
+        "Texas’s reported bitcoin purchases took a different route. The state procurement record describes about $10 million invested through the iShares Bitcoin Trust. A broker statement could establish shares held on a given date. Proving that the state later received bitcoin directly would require a separate custody or transfer record.",
+        "Start with the units before comparing returns. For gold, reconcile the bar list, fine weight and account statement. For bitcoin, reconcile trade confirmations, share balances and any subsequent redemption. The headline gold figure and the fund purchase cost come from different dates. Dividing them would tell us little about portfolio performance."
+      ],
+      "refs": [
+        0,
+        1
+      ],
+      "href": "/texas-gold-vs-bitcoin",
+      "link": "Compare the two Texas laws"
+    },
+    {
+      "id": "filing",
+      "topic": "Reserve reporting",
+      "title": "How to reconcile the first state report",
+      "paragraphs": [
+        "August 31, 2025 is the opening question. The statutory holdings and valuation snapshot predates the November and December 2025 fund purchases. Even a zero on that line would leave the subsequent $10 million investment unexplained.",
+        "Read the changes and administration sections next. For each entry, record the effective date, asset, quantity, dollar value and page number. Reconcile opening units plus acquisitions less dispositions against any later balance for the same asset. Keep ETF shares and BTC in separate columns.",
+        "The public posting remained unconfirmed in our December 13 check. The deadline is December 31. If the document omits a later balance, leave that field unknown. A missing line cannot establish a sale or a transfer."
+      ],
+      "refs": [
+        1,
+        2
+      ],
+      "href": "/texas-bitcoin-reserve-report#filing-watch",
+      "link": "Check the latest filing status"
+    },
+    {
+      "id": "taxpayer",
+      "topic": "Taxpayer ledger",
+      "title": "Did Riot create 140 full-time equivalent jobs in Navarro County?",
+      "paragraphs": [
+        "As of December 13, 2026, the Corsicana job count remains unverified. Riot reported about 816 employees across its organization at the end of 2025. Neither that annual report nor the September 2026 quarterly filing provided a count we could match to the county’s test.",
+        "The test applies at the property. Paragraph 2.2 calls for Riot Corsicana LLC to create 15 full-time equivalent jobs by January 1, 2025 and 140 in total by January 1, 2026, then maintain them. It allows reasonable additional time for force majeure if the owner diligently pursues the obligation. Registering permanent jobs with the Texas Workforce Commission under paragraph 2.5 does not establish how many were filled.",
+        "The county judge signed the posted copy on October 15, 2024. The next signature block is blank. Paragraph 6.9 permits separate signed copies, so the first record to obtain is the complete executed agreement with any amendments.",
+        "The strongest lead is the 2026 compliance certificate. Paragraph 4.2 requires the owner to certify compliance to the city and each taxing unit before October 1 each year during the term. The 2026 cutoff was the first after the 140-job deadline. A general certification could omit the actual count. The supporting schedules and any county review could show hours, contractor treatment and whether staffing held after January.",
+        "What was at stake? Exhibit C estimates about $640 million in new taxable investment. Paragraph 2.2 sets separate minimums of $380 million in initial book value and $310,106,147 in taxable value by January 1, 2025. Paragraphs 3.1–3.2 schedule a 50% abatement on qualifying property for ten years starting in tax year 2025, subject to job, value and other conditions. Actual tax savings require the exempt value and county tax rate for each year.",
+        "Under paragraphs 5.1–5.2, failure to maintain jobs is grounds for default. Written notice starts a 60-day cure period. If the default remains uncured, the county may terminate. Termination for default triggers recovery of previously abated taxes. Our 2025–26 county minutes search for “Riot” returned only unrelated matches. That search cannot establish whether certificates were filed or whether Riot met or missed the target."
+      ],
+      "refs": [
+        3,
+        9,
+        10,
+        11
+      ],
+      "href": "/riot-platforms-bitcoin",
+      "link": "Read the Riot company profile"
+    },
+    {
+      "id": "politics",
+      "topic": "Political money",
+      "title": "One witness, two records and a year between them",
+      "paragraphs": [
+        "The House witness list for April 23, 2025 places Jessi Goostree and Lee Bratcher under supporters of SB 21 for the Texas Blockchain Council. That record establishes a position on the reserve bill.",
+        "The Texas Ethics Commission’s December 12, 2026 client register spells the organization “Texas Block Chain Council.” It lists Jessi Goostree and Spencer Ward under compensation code LOBBCOMP02. Each prospective range is $22,240 to $55,609.99. Goostree’s listed period ended December 7. Ward’s runs through December 31.",
+        "These registrations cover 2026. They cannot establish payment for a 2025 appearance. To trace campaign money, match a contributor to a recipient filing, verify the date and amount, and check corrections and refunds. This review attributes no campaign contribution or vote to either registration."
+      ],
+      "refs": [
+        4,
+        5,
+        6
+      ],
+      "href": "/texas-bitcoin-bills-2027",
+      "link": "Track the next legislative session"
+    },
+    {
+      "id": "permian",
+      "topic": "Permian Basin",
+      "title": "Can a gas-powered mine prove it reduced flaring?",
+      "paragraphs": [
+        "A drop in reported gas disposal can look like a win for a Bitcoin generator. The first problem is the reporting category. The Railroad Commission’s 2014 code sheet groups venting and flaring under gas code 4. Before comparing years, check the instructions for each reporting period and whether separate volumes are available.",
+        "Consider a hypothetical lease producing 100 units of gas a day. If reported venting and flaring fall from 30 to 10 while pipeline deliveries rise from 70 to 90, the pipeline accounts for the entire change. The same headline decline could occur with deliveries flat and 20 units going to a generator.",
+        "To distinguish those cases, match lease-level production and pipeline records to generator fuel meters and mining uptime. Then account for engine emissions, methane leakage and changes in production. Without those observations, this example supports no claim of emissions savings at a particular Texas mine."
+      ],
+      "refs": [
+        7,
+        8
+      ],
+      "href": "/bitcoin-mining-map-texas",
+      "link": "Explore Texas mining sites"
+    }
+  ]
+}

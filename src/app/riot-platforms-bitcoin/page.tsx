@@ -48,7 +48,7 @@ const faqs = [
   },
   {
     q: "What is Riot's record with Texas counties and the Legislature?",
-    a: "Navarro County's commissioners unanimously refused its Corsicana reinvestment zone in March 2024 - 'They created a lot of controversy' - then passed a ten-year abatement 3–2 that October on a pledge of $640 million and 140 jobs; Milam County approved a 75% ten-year abatement for the Rockdale data center in February 2026, 4–1. At the Legislature, Riot's Pierre Rochard testified against Kolkhorst's 2023 mining brake ('Bitcoin miners are the number 1 employer in Rockdale') and for the Strategic Bitcoin Reserve in 2025. With the Texas Blockchain Council it sued the Department of Energy over an emergency survey in February 2024 and won in a week. Its federal lobbying rose from $280,000 in 2022 to $1.16 million in 2024.",
+    a: "Navarro County's commissioners unanimously refused its Corsicana reinvestment zone in March 2024 - 'They created a lot of controversy' - then passed a ten-year abatement 3–2 that October with an estimated $640 million investment and a target of 140 full-time equivalent jobs. Milam County approved a 75% ten-year abatement for the Rockdale data center in February 2026, 4–1. At the Legislature, Riot's Pierre Rochard testified against Kolkhorst's 2023 mining brake ('Bitcoin miners are the number 1 employer in Rockdale') and for the Strategic Bitcoin Reserve in 2025. With the Texas Blockchain Council it sued the Department of Energy over an emergency survey in February 2024 and won in a week. Its federal lobbying rose from $280,000 in 2022 to $1.16 million in 2024.",
   },
   {
     q: "Is Riot profitable?",
@@ -470,8 +470,8 @@ export default function RiotPlatformsBitcoinPage() {
             &ldquo;the only thing that we do as far as water consumption is
             just topping off our retention pond.&rdquo;<C n={20} /><C n={9} />
             <C n={22} /> On October 15, 2024 the same court passed the
-            abatement 3–2: ten years on new value, against a pledge of $640
-            million and 140 jobs.<C n={26} /> Milam County followed in
+            abatement 3–2: ten years on new value, with an estimated $640
+            million investment and a target of 140 full-time equivalent jobs.<C n={26} /> Milam County followed in
             February 2026 with 75% for ten years from 2028, 4–1, the
             dissenter calling it &ldquo;too steep.&rdquo;<C n={35} /> At the
             Capitol, Riot&apos;s research chief{" "}
