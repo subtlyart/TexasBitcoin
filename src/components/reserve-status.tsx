@@ -36,8 +36,8 @@ export function ReserveStatus() {
         ))}
       </dl>
       <p className="text-sm leading-relaxed text-muted">
-        Estimate assumes Texas kept the <Link className={link} href="/texas-bitcoin-glossary#term-etf-placeholder">ETF placeholder</Link> shares.{" "}
-        <Link className={link} href={reserve + "#market-value"}>How we estimated the value</Link>
+        This estimate assumes Texas kept its <Link className={link} href="/texas-bitcoin-glossary#term-etf-placeholder">ETF placeholder</Link> shares.{" "}
+        <Link className={link} href={reserve + "#market-value"}>See the calculation</Link>
       </p>
       <p className="mt-2 text-sm leading-relaxed text-muted">
         <a href={procurement.source_url} className={link}>Custody RFP</a> · {procurement.summary}{" "}
@@ -74,7 +74,7 @@ export function ReserveValue() {
     <section id="market-value" className="my-10 scroll-mt-28 space-y-4 leading-relaxed">
       <h2 className="font-display text-3xl font-semibold">What does the drop mean for Texas?</h2>
       <p>If Texas kept both reported purchases, the shares were worth roughly {valueRange} at the {formatIsoDate(quote.as_of)} close. That would be an unrealized loss. A sale record would be needed to establish a realized loss.</p>
-      <p>The <a className={link} href={quote.deployment_url}>Comptroller’s solicitation (§1.2)</a> confirms the {usd(deployedUsd)} went into the iShares Bitcoin Trust (IBIT). We lack a verified current share count. Here’s how we estimated a range using <a className={link} href={quote.history_url}>Nasdaq’s daily highs and lows</a>.</p>
+      <p>The <a className={link} href={quote.deployment_url}>Comptroller’s solicitation (§1.2)</a> confirms the {usd(deployedUsd)} went into the iShares Bitcoin Trust (IBIT). We lack a verified current share count. The ledger reports a price for the first purchase, but the calculation uses the same method for both dates. We model each purchase using <a className={link} href={quote.history_url}>Nasdaq’s daily highs and lows</a>.</p>
       <ul className="list-disc space-y-2 pl-5">
         {quote.trading_ranges.map(r => {
           const t = ledger.funds.tranches.find(t => t.date === r.date)!;

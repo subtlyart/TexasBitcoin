@@ -243,7 +243,6 @@ export const terms: Term[] = [
     term: "Cost basis",
     category: "basics",
     definition: "The starting value used to work out a gain or loss. For bitcoin received as payment, the IRS uses its dollar market value at receipt.",
-    sameAs: ["https://www.irs.gov/pub/irs-drop/n-14-21.pdf"],
     related: { href: "/bitcoin-taxes-texas#receipt", label: "a Texas tax example" },
   },
   {

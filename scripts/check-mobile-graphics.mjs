@@ -7,6 +7,10 @@ const browser = await chromium.launch({
 });
 try {
   const page = await browser.newPage({ viewport: { width: 375, height: 812 } });
+  const eventErrors = [];
+  page.on("pageerror", error => {
+    if (new URL(page.url()).pathname === "/events") eventErrors.push(error.message);
+  });
   await page.addInitScript(() => {
     window.loadShift = 0;
     new PerformanceObserver(list => {
@@ -83,9 +87,15 @@ try {
       assert.equal(await regions.count(), total);
       await page.emulateMedia({ media: "screen" });
       await page.locator("#houston .directory-reset").click();
+      assert.deepEqual(eventErrors, [], "Event directory hydration");
       assert.equal(await regions.count(), total);
     }
     if (selector === ".site-map") {
+      const filter = page.getByLabel(/Site status in/);
+      await filter.selectOption("ai");
+      const filtered = await page.locator('.site-map [tabindex="0"]').count();
+      await filter.selectOption("all");
+      assert.ok(filtered > 0 && filtered < await page.locator('.site-map [tabindex="0"]').count());
       const pin = page.locator('.site-map [tabindex="0"]').last();
       await pin.focus();
       const name = await page.locator('figcaption[aria-label="Selected site"] p').first().innerText();

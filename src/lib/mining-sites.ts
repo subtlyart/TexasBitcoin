@@ -6,7 +6,7 @@
 // Sites that pivoted to AI/HPC stay on the map: the arc from ASIC to GPU is
 // part of the Texas story, not a departure from it.
 //
-// Dataset re-verified October 26, 2026. Re-verify quarterly with the cornerstone.
+// Keep the date of the last full review separate from targeted site checks.
 
 export const MAP_UPDATED = "2026-12-12";
 export const MAP_LAST_VERIFIED = "October 26, 2026";
@@ -260,8 +260,8 @@ export const miningSites: MiningSite[] = [
   },
   // --- The AI frontier: miner-built campuses that never mined Bitcoin -------
   // Kept distinct (aiNative / announced) so they read as the next step of the
-  // Texas arc, not as operating mines. Excluded from the developed-capacity
-  // headline below; capacity here is contracted/approved, not yet built out.
+  // Texas arc.
+  // Capacity here is contracted or approved, with delivery still to come.
   {
     id: "hut8-beacon-point",
     name: "Hut 8 Beacon Point",

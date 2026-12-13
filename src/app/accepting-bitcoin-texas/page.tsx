@@ -37,7 +37,7 @@ export default function Page() {
       <p>Picture an Austin print shop selling a poster. In a direct sale, the shop receives the payment for its own invoice. If a separate company takes the customer’s funds and sends value to the shop, follow both steps. Who controls the funds in between? Can that company redirect them? A service that handles funds for other merchants has its own federal analysis. <a href="#source-2">[2]</a></p>
       <p>Self-custody describes control of the keys. It answers one question about the arrangement. A separate question is whether the business also takes deposits, exchanges money or forwards payments for others. The Department’s memo calls for a review of the actual business model. <a href="#source-1">[1]</a></p>
       <h2>What belongs in the sales record?</h2>
-      <p>Suppose the shop receives bitcoin worth $40 for the poster. Under the IRS example rules, $40 is the sale income and the starting basis of the bitcoin. A later disposal is a separate event. For a record someone else can check, pair the invoice with the time, amount of bitcoin, dollar valuation and price source. Keep any fees and refunds separate. <a href="#source-3">[3]</a></p>
+      <p>Suppose the shop receives bitcoin worth $40 for the poster. Under IRS Notice 2014-21, $40 is the sale income and the starting basis of the bitcoin. A later disposal is a separate event. For a record someone else can check, pair the invoice with the time, amount of bitcoin, dollar valuation and price source. Keep any fees and refunds separate. <a href="#source-3">[3]</a></p>
     </ShortReference>
   );
 }
