@@ -9,7 +9,7 @@
 // Keep the date of the last full review separate from targeted site checks.
 
 export const MAP_UPDATED = "2026-12-12";
-export const MAP_LAST_VERIFIED = "October 26, 2026";
+export const MAP_LAST_VERIFIED = "December 12, 2026";
 
 export type SiteStatus = "mining" | "hybrid" | "ai" | "announced" | "historic";
 
@@ -90,6 +90,8 @@ export const miningSources: MiningSource[] = [
   { id: 32, label: "Bitdeer — Q3 2026, Form 6-K exhibit", url: "https://www.sec.gov/Archives/edgar/data/1899123/000121390026117797/ea031140301ex99-1.htm" },
   { id: 33, label: "Hut 8 — Q3 2026, Form 10-Q", url: "https://www.sec.gov/Archives/edgar/data/1964789/000119312526446146/hut-20260930.htm" },
   { id: 34, label: "MARA — Q3 2026, Form 10-Q", url: "https://www.sec.gov/Archives/edgar/data/1507605/000150760526000028/mara-20260930.htm" },
+  { id: 35, label: "MARA Holdings, 2025 Form 10-K, Central Texas operations and Granbury inference capabilities", url: "https://www.sec.gov/Archives/edgar/data/1507605/000150760526000007/mara-20251231.htm" },
+  { id: 36, label: "CoreWeave, October 30, 2025 stockholder vote and termination of the proposed acquisition", url: "https://investors.coreweave.com/news/news-details/2025/CoreWeave-Comments-on-Core-Scientific-Stockholder-Vote/default.aspx" },
 ];
 
 export const miningSites: MiningSite[] = [
@@ -151,30 +153,31 @@ export const miningSites: MiningSite[] = [
     lat: 32.442,
     lng: -97.794,
     mw: 300,
-    mwLabel: "~300 MW behind-the-meter",
+    mwLabel: "≈300 MW total site capacity",
     yearOnline: 2022,
-    status: "mining",
+    status: "hybrid",
+    pivotYear: 2025,
     story:
-      "Runs behind-the-meter at the 1,115 MW Wolf Hollow gas plant. MARA bought it in January 2024 in a $178.6 million two-site deal — and its cooling-fan noise made Granbury the center of the state's hardest local fight over mining.",
-    verified: "2026-10-26",
-    sourceIds: [6, 7, 8, 18],
+      "MARA’s 2025 annual report describes a mining site where the company had begun integrating AI inference, the work of running trained models. It gives no separate megawatt figure for that use. Residents have filed lawsuits alleging noise from the mine.",
+    verified: "2026-12-12",
+    sourceIds: [6, 7, 8, 18, 35],
   },
   {
     id: "corz-denton",
     name: "Core Scientific Denton",
-    operator: "Core Scientific / CoreWeave",
+    operator: "Core Scientific",
     location: "Denton · Denton County",
     lat: 33.215,
     lng: -97.13,
     mw: 260,
-    mwLabel: "~260 MW critical IT (AI conversion)",
+    mwLabel: "≈260 MW contracted critical IT load",
     yearOnline: 2022,
     status: "ai",
     pivotYear: 2024,
     story:
-      "A city-partnered Bitcoin campus that became the template for the AI pivot: a $6.1 billion conversion to high-performance computing for CoreWeave, which then agreed to acquire Core Scientific outright.",
-    verified: "2026-10-26",
-    sourceIds: [13, 14],
+      "Core Scientific’s February 2025 announcement put the expanded Denton agreement at about 260 MW of computing load. CoreWeave said on October 30, 2025 that the proposed acquisition was terminated after a stockholder vote and the commercial partnership would continue.",
+    verified: "2026-12-12",
+    sourceIds: [13, 14, 36],
   },
   {
     id: "cipher-odessa",
@@ -246,16 +249,16 @@ export const miningSites: MiningSite[] = [
     id: "layer1-ward",
     name: "Layer1 (historic)",
     operator: "Layer1 Technologies",
-    location: "Ward County",
+    location: "West Texas · approximate",
     lat: 31.53,
     lng: -103.1,
     mw: 100,
-    mwLabel: "100 MW substation (2020)",
+    mwLabel: "100 MW substation · historical",
     yearOnline: 2020,
     status: "historic",
     story:
-      "The Peter Thiel-backed pioneer. In February 2020 — before Riot, before the China ban — Layer1 was mining in liquid-cooled containers off its own 100 MW West Texas substation and selling power back to the grid when prices spiked. The playbook everyone else later ran.",
-    verified: "2026-10-26",
+      "In February 2020, Forbes reported that Layer1 had a 100 MW substation. The Block described reaching that scale as a plan. The marker shows approximate geography and the substation rating. Actual mining demand is unknown.",
+    verified: "2026-12-12",
     sourceIds: [15, 16],
   },
   // --- The AI frontier: miner-built campuses that never mined Bitcoin -------

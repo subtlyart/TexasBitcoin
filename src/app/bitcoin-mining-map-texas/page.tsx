@@ -132,7 +132,7 @@ function MiningAiTurnFigure() {
   return (
     <figure className="my-8 border-y border-border py-5">
       <figcaption className="font-display text-2xl">From mining to computing tenants</figcaption>
-      <p className="mt-2 text-sm text-muted">The year marks the start of the transition. Leased capacity can include projects under construction.</p>
+      <p className="mt-2 text-sm text-muted">The year marks the reported transition or first evidence of a change in use. Leased capacity can include projects under construction.</p>
       <ol className="mt-4 divide-y divide-border">
         {conversions.map(s => (
           <li key={s.id} className="grid grid-cols-[3rem_1fr] gap-3 py-3 text-sm">
@@ -297,7 +297,7 @@ export default function MiningMapPage() {
             By {site.name} · Published July 22, 2026 · Updated December 12, 2026
           </p>
           <p className="mt-3 text-sm text-muted">
-            Capacity and AI status checked {MAP_UPDATED} for {miningSites.filter(s => s.verified === MAP_UPDATED).length} sites. Other records date to {MAP_LAST_VERIFIED}.{" "}
+            Last full source review · {MAP_LAST_VERIFIED} · {miningSites.length} sites.{" "}
             <a className="text-accent-soft underline" href="/bitcoin-mining-map-texas/sites.json" download>Download all sites and sources (JSON)</a>
           </p>
           <CiteLine
