@@ -36,6 +36,24 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   };
 }
 
+const localNotes: Record<string, { organizer: string; note: string; href: string; label: string }> = {
+  austin: {
+    organizer: "Bitcoin Builders Club",
+    note: "For a technical discussion, start with PlebLab. Its calendar spans several cities, so check the Austin venue before heading out.",
+    href: "/run-a-bitcoin-node-texas", label: "What a node checks",
+  },
+  "dallas-fort-worth": {
+    organizer: "Dallas Bitcoiners",
+    note: "Dallas Bitcoiners welcomes first-timers to a monthly Bitcoin-only discussion. Check the city before booking a trip across the Metroplex for a conference.",
+    href: "/fort-worth-bitcoin", label: "Fort Worth’s municipal mining experiment",
+  },
+  houston: {
+    organizer: "North Houston Bitcoin Club",
+    note: "North Houston Bitcoin Club lists running a node, Lightning and merchant payments as possible topics. Check the individual listing for the meeting place.",
+    href: "/accepting-bitcoin-texas", label: "What a shop records on a sale",
+  },
+};
+
 const linkCls =
   "underline decoration-accent/30 underline-offset-2 transition-colors hover:text-accent-soft";
 
@@ -44,6 +62,8 @@ export default async function CityHubPage({ params }: Params) {
   if (!city) notFound();
   const groups = meetupsForCity(city);
   const localConferences = conferences.filter((c) => c.metro === city.name);
+  const note = localNotes[city.slug];
+  const organizer = groups.find(g => g.name === note?.organizer);
   const district = districtBySlug(city.district_slug);
   const url = `${site.url}${cityPath(city)}`;
 
@@ -126,6 +146,17 @@ export default async function CityHubPage({ params }: Params) {
       </section>
 
       <section className="mx-auto max-w-6xl px-5 pb-12">
+        {note && organizer && (
+          <div className="mb-8 max-w-2xl">
+            <h2 className="font-display text-2xl font-semibold">Planning a first visit</h2>
+            <p className="mt-3 leading-relaxed text-muted">{note.note}</p>
+            <ul className="mt-3 list-disc space-y-2 pl-5 text-sm">
+              <li><a className={linkCls} href={organizer.url}>{organizer.name} calendar</a> · Guide updated December 12, 2026</li>
+              <li><Link className={linkCls} href={note.href}>{note.label}</Link></li>
+              <li><Link className={linkCls} href="/events">Browse all Texas Bitcoin events</Link></li>
+            </ul>
+          </div>
+        )}
         <h2 className="font-display text-xl font-semibold tracking-tight">Local context</h2>
         <ul className="mt-3 space-y-2 text-sm text-muted">
           {district && (

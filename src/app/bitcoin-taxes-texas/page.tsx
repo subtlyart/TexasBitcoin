@@ -132,7 +132,7 @@ export default function BitcoinTaxesTexasPage() {
     publisher: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     mainEntityOfPage: pageUrl,
     datePublished: TAXES_PUBLISHED_ISO,
-    dateModified: TAXES_PUBLISHED_ISO,
+    dateModified: "2026-12-12",
     about: [
       { "@type": "Thing", name: "Taxation of Bitcoin" },
       { "@type": "Thing", name: "Texas Comptroller of Public Accounts" },
@@ -196,7 +196,7 @@ export default function BitcoinTaxesTexasPage() {
             taxes, and the IRS taxes every gain.
           </p>
           <p className="mt-4 text-sm text-muted-2">
-            By {site.name} · Published {LAST_VERIFIED} · Updated {LAST_VERIFIED}
+            By {site.name} · Published {LAST_VERIFIED} · Updated December 12, 2026
           </p>
         </header>
 
@@ -252,6 +252,9 @@ export default function BitcoinTaxesTexasPage() {
         <TaxTable />
 
         <GlossaryProse className="prose-tx mt-12">
+          <h2 id="receipt">What if I spend bitcoin that went up in value?</h2>
+          <p>Suppose a Texan spends bitcoin with a $25 adjusted cost basis on a $40 purchase. With no fees and equal values exchanged, the difference is a $15 federal gain. The $15 is the gain, not the tax bill. The IRS treats the payment as an exchange of property. The Texas ban on individual net income taxes leaves the federal calculation in place.<C n={11} /><C n={1} /></p>
+          <p>For this example, the records that let a reader reproduce the calculation are the original purchase date and cost, the amount spent and the receipt showing the dollar value at the time. The business has its own record to make. See the <Link href="/accepting-bitcoin-texas">merchant side of the same sale</Link> or find a <Link href="/events">local discussion group</Link>.</p>
           <h2>Does Texas tax Bitcoin gains?</h2>
           <p>
             No. The Texas Constitution forbids it: Article VIII § 24-a says

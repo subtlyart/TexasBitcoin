@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   },
 };
 
-const LAST_VERIFIED = "December 1, 2026";
+const LAST_VERIFIED = "December 12, 2026";
 
 const sources = [
   { id: 1, label: "Husch Blackwell — Integrating Bitcoin Miners into ERCOT: the Large Flexible Load Task Force, first meeting April 14, 2022", url: "https://www.huschblackwell.com/newsandinsights/integrating-bitcoin-miners-into-ercot-critical-issues-come-into-focus-for-large-flexible-load-task-force" },
@@ -53,6 +53,10 @@ const sources = [
   { id: 20, label: "Earthjustice — Granbury residents sue local Bitcoin mine over noise (October 2024)", url: "https://earthjustice.org/press/2024/granbury-residents-sue-local-bitcoin-mine-over-health-threatening-noise-pollution" },
   { id: 21, label: "MARA Granbury — Sound survey results (July–November 2024): all eleven points below 63 decibels, down from 78; containers deactivated; immersion 20% to 50%; the wall completed October 2024", url: "https://www.maragranbury.com/posts/sound-survey-results-for-maras-granbury-data-center" },
   { id: 22, label: "San Angelo LIVE — Data center and AI companies pay to upgrade Colorado City's water system (September 11, 2026)", url: "https://sanangelolive.com/news/business/2026-09-11/data-center-ai-companies-pay-upgrade-colorado-citys-water-system" },
+  { id: 23, label: "Texas Legislature, SB 6 as enrolled", url: "https://capitol.texas.gov/tlodocs/89R/billtext/html/SB00006F.htm" },
+  { id: 24, label: "Texas Legislature, HB 591 as enrolled, Tax Code §201.061", url: "https://capitol.texas.gov/tlodocs/88R/billtext/html/HB00591F.htm" },
+  { id: 25, label: "Riot, third quarter 2026 Form 10-Q, data center leases and power credits", url: "https://www.sec.gov/Archives/edgar/data/1167419/000110465926122417/riot-20260930x10q.htm" },
+  { id: 26, label: "Galaxy, third quarter 2026 Form 10-Q, Helios", url: "https://www.sec.gov/Archives/edgar/data/1859392/000185939226000112/glxy-20260930.htm" },
 ];
 
 const faqs = [
@@ -110,7 +114,7 @@ export default function ErcotMiningPage() {
     publisher: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     mainEntityOfPage: pageUrl,
     datePublished: "2026-08-30",
-    dateModified: "2026-12-01",
+    dateModified: "2026-12-12",
   };
 
   const faqJsonLd = {
@@ -261,6 +265,15 @@ export default function ErcotMiningPage() {
         </section>
 
         <GlossaryProse className="prose-tx mt-12">
+          <h2 id="power-handoff">What changes when an AI tenant takes over?</h2>
+          <p>Start with three figures. How much power can the site draw? How much has a tenant contracted to use for computing? How much load can the operator switch off? At Helios in West Texas, Galaxy reported using about 200 megawatts of gross capacity for 133 megawatts of computing capacity. Those two numbers describe the same project. Adding them would double count it.<C n={26} /></p>
+          <p>At Rockdale, Riot reported roughly 700 megawatts developed for mining and leasing. Two commitments for computing equipment covered 50 and 191 megawatts, with future deliveries in the larger contract. A lease alone tells us little about the load available for demand response at the next summer peak.<C n={25} /></p>
+          <h3>Which number matters to the grid?</h3>
+          <p>For new or expanded connections, SB 6 sets a single-site demand threshold of 75 megawatts for the interconnection standards unless the commission sets a lower one. The law applies those standards above the threshold. ERCOT’s Batch Zero groups requests for study. Read <Link href="/kristi-hobbs-ercot">Kristi Hobbs on the changing queue</Link> before treating applications as consumption.<C n={23} /><C n={18} /></p>
+          <p>For a mine weighing curtailment, a high price can make unused contracted power worth more than the mining revenue forgone. A separate grid service can pay for the ability to reduce demand. Riot reports power credits separately from demand response credits. Use the <a href="#curtailment-explorer">cost example</a> to compare the two incentives.<C n={25} /></p>
+          <h3>What about stranded gas in West Texas?</h3>
+          <p>A bottleneck can strand gas at a well before it ever reaches a generator. HB 591 gives qualifying gas consumed near the well a severance tax exemption if it would otherwise have been lawfully vented or flared and meets the other conditions. For an on-site generator running a mine, check the well record and the grid connection separately. On-site fuel use alone cannot establish how much demand ERCOT could call off.<C n={24} /></p>
+          <p>Follow the <Link href="/bitcoin-energy-engineering-texas">flare gas evidence</Link> and compare the <Link href="/bitcoin-mining-map-texas#site-capacity">site capacity records</Link>.</p>
           <h2>Why did Bitcoin mining move to the ERCOT grid?</h2>
           <p>
             Because ERCOT runs the only major <strong>energy-only

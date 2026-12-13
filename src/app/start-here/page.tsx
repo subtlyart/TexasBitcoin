@@ -136,7 +136,7 @@ export default function StartHerePage() {
     "@context": "https://schema.org",
     "@type": "FAQPage",
     datePublished: "2026-10-13",
-    dateModified: "2026-12-06",
+    dateModified: "2026-12-12",
     citation: [ledger.reporting.source_url, "https://docs.btcpayserver.org/"],
     mainEntity: faqs.map((f) => ({
       "@type": "Question",
@@ -213,7 +213,13 @@ export default function StartHerePage() {
       </section>
 
       {/* The 60-second version */}
-      <div className="mx-auto max-w-6xl px-5"><PaymentPlate /></div>
+      <div className="mx-auto max-w-6xl px-5"><PaymentPlate />
+        <nav aria-label="Practical guides" className="mt-6 flex flex-wrap gap-x-6 gap-y-3 text-sm text-accent-soft underline underline-offset-4">
+          <Link href="/accepting-bitcoin-texas">Accepting Bitcoin in Texas</Link>
+          <Link href="/bitcoin-money-transmission-texas#own-wallet">Self-custody and FinCEN</Link>
+          <Link href="/bitcoin-taxes-texas#receipt">Federal tax example</Link>
+          <Link href="/texas-bitcoin-glossary">Bitcoin glossary</Link>
+        </nav></div>
       <section id="grid-and-law" className="mx-auto max-w-6xl scroll-mt-24 px-5 pt-14">
         <div className="flex items-center gap-2 text-accent">
           <Layers className="h-5 w-5" strokeWidth={1.5} />
@@ -330,7 +336,7 @@ export default function StartHerePage() {
           </Link>.
         </p>
         <p className="mt-8 text-xs text-muted-2">
-          <a href={ledger.reporting.source_url} className="underline">Enrolled Senate Bill 21</a> · By TexasBitcoin · Published October 13, 2026 · Updated December 6, 2026
+          <a href={ledger.reporting.source_url} className="underline">Enrolled Senate Bill 21</a> · By TexasBitcoin · Published October 13, 2026 · Updated December 12, 2026
         </p>
       </section>
     </>

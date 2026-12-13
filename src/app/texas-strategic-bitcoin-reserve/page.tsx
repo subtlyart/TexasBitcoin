@@ -71,7 +71,7 @@ const faqs = [
   },
   {
     q: "How is Texas's reserve different from New Hampshire's and Arizona's?",
-    a: "By where the money comes from and where it sits. New Hampshire's HB 302 lets the state treasurer put up to 5% of certain funds into precious metals and digital assets over $500 billion. Arizona's HB 2749, signed May 7, 2025 after a veto of a taxpayer-funded version, builds a reserve only from abandoned digital assets, airdrops, and staking rewards. Texas appropriated $10 million of public money into a standalone fund outside the treasury, with its own advisory committee and biennial report.",
+    a: "By where the money comes from and where it sits. New Hampshire's HB 302 lets the state treasurer put up to 5% of certain funds into precious metals and digital assets over $500 billion. Arizona's HB 2749, signed May 7, 2025 after a veto of a taxpayer-funded version, directs airdrops, staking rewards and interest on reported abandoned digital property into a fund. Texas appropriated $10 million of public money into a standalone fund outside the treasury, with its own advisory committee and biennial report.",
   },
 ];
 
@@ -220,69 +220,15 @@ function ReserveNextFigure() {
 
 function ReserveStatesFigure() {
   return (
-    <figure className="mt-8 rounded-xl lg:overflow-x-auto border border-border bg-surface p-4 sm:p-6">
-<svg className="hidden h-auto w-full min-w-[640px] lg:block" viewBox="0 0 810 330" role="img">
-  <title>{"Three state reserve laws compared: Texas, New Hampshire, Arizona"}</title>
-<text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">FIRST IN STRUCTURE · THREE STATE RESERVE LAWS, 2025</text>
-<rect x="28" y="52" width="246" height="236" rx="10" fill="var(--surface-2)" stroke="var(--accent)" strokeWidth="1.5"/>
-<text x="44" y="80" fontSize="16" fontWeight="600" fill="var(--foreground)" fontFamily="var(--font-display)">Texas</text>
-<text x="44" y="98" fontSize="10.5" fontWeight="600" fill="var(--accent)">SB 21 · June 20, 2025</text>
-<circle cx="50" cy="122" r="3" fill="var(--accent)" stroke="var(--accent)" strokeWidth="1.25"/>
-<text x="62" y="126" fontSize="10.5" fill="var(--muted)">Standalone fund outside the treasury</text>
-<circle cx="50" cy="152" r="3" fill="var(--accent)" stroke="var(--accent)" strokeWidth="1.25"/>
-<text x="62" y="156" fontSize="10.5" fill="var(--muted)">$10M of taxpayer money appropriated</text>
-<circle cx="50" cy="182" r="3" fill="var(--accent)" stroke="var(--accent)" strokeWidth="1.25"/>
-<text x="62" y="186" fontSize="10.5" fill="var(--muted)">Bought Nov 20, 2025 – first state to buy</text>
-<circle cx="50" cy="212" r="3" fill="var(--accent)" stroke="var(--accent)" strokeWidth="1.25"/>
-<text x="62" y="216" fontSize="10.5" fill="var(--muted)">Advisory committee; biennial report</text>
-<circle cx="50" cy="242" r="3" fill="var(--accent)" stroke="var(--accent)" strokeWidth="1.25"/>
-<text x="62" y="246" fontSize="10.5" fill="var(--muted)">Custody in the state&apos;s own name (pending)</text>
-<rect x="286" y="52" width="246" height="236" rx="10" fill="var(--surface-2)" stroke="var(--star)" strokeWidth="1"/>
-<text x="302" y="80" fontSize="16" fontWeight="600" fill="var(--foreground)" fontFamily="var(--font-display)">New Hampshire</text>
-<text x="302" y="98" fontSize="10.5" fontWeight="600" fill="var(--star)">HB 302 · May 2025</text>
-<circle cx="308" cy="122" r="3" fill="var(--star)" stroke="var(--star)" strokeWidth="1.25"/>
-<text x="320" y="126" fontSize="10.5" fill="var(--muted)">Authority, not a fund: up to 5% of funds</text>
-<circle cx="308" cy="152" r="3" fill="var(--surface)" stroke="var(--star)" strokeWidth="1.25"/>
-<text x="320" y="156" fontSize="10.5" fill="var(--muted-2)">No appropriation; treasurer&apos;s discretion</text>
-<circle cx="308" cy="182" r="3" fill="var(--star)" stroke="var(--star)" strokeWidth="1.25"/>
-<text x="320" y="186" fontSize="10.5" fill="var(--muted)">Assets over $500B market cap – Bitcoin</text>
-<circle cx="308" cy="212" r="3" fill="var(--star)" stroke="var(--star)" strokeWidth="1.25"/>
-<text x="320" y="216" fontSize="10.5" fill="var(--muted)">Custody via multisig, custodian, or ETF</text>
-<circle cx="308" cy="242" r="3" fill="var(--surface)" stroke="var(--star)" strokeWidth="1.25"/>
-<text x="320" y="246" fontSize="10.5" fill="var(--muted-2)">First to sign; not the first to buy</text>
-<rect x="544" y="52" width="246" height="236" rx="10" fill="var(--surface-2)" stroke="var(--accent-soft)" strokeWidth="1"/>
-<text x="560" y="80" fontSize="16" fontWeight="600" fill="var(--foreground)" fontFamily="var(--font-display)">Arizona</text>
-<text x="560" y="98" fontSize="10.5" fontWeight="600" fill="var(--accent-soft)">HB 2749 · May 7, 2025</text>
-<circle cx="566" cy="122" r="3" fill="var(--accent-soft)" stroke="var(--accent-soft)" strokeWidth="1.25"/>
-<text x="578" y="126" fontSize="10.5" fill="var(--muted)">A fund of abandoned digital assets</text>
-<circle cx="566" cy="152" r="3" fill="var(--surface)" stroke="var(--accent-soft)" strokeWidth="1.25"/>
-<text x="578" y="156" fontSize="10.5" fill="var(--muted-2)">No taxpayer money – SB 1025 was vetoed</text>
-<circle cx="566" cy="182" r="3" fill="var(--accent-soft)" stroke="var(--accent-soft)" strokeWidth="1.25"/>
-<text x="578" y="186" fontSize="10.5" fill="var(--muted)">Grows by airdrops and staking rewards</text>
-<circle cx="566" cy="212" r="3" fill="var(--accent-soft)" stroke="var(--accent-soft)" strokeWidth="1.25"/>
-<text x="578" y="216" fontSize="10.5" fill="var(--muted)">10% to the general fund on approval</text>
-<circle cx="566" cy="242" r="3" fill="var(--surface)" stroke="var(--accent-soft)" strokeWidth="1.25"/>
-<text x="578" y="246" fontSize="10.5" fill="var(--muted-2)">Unclaimed property, not a reserve buy</text>
-<text x="405.0" y="320" fontSize="10.5" textAnchor="middle" fill="var(--muted-2)">Texas Legislature Online; The Hill and Bitcoin Magazine on HB 302; Arizona Senate fact sheet on HB 2749 · filled dots: what the law affirmatively does</text>
-</svg>
-      <dl className="mb-4 grid gap-3 border-b border-border pb-4 text-sm leading-relaxed text-muted lg:hidden">
-          <div>
-            <dt className="font-semibold text-foreground">Texas · SB 21</dt>
-            <dd className="mt-1">A standalone fund outside the treasury with a $10 million appropriation, advisory committee and biennial report.</dd>
-          </div>
-          <div>
-            <dt className="font-semibold text-foreground">New Hampshire · HB 302</dt>
-            <dd className="mt-1">Authority to invest up to 5% of certain funds. No separate appropriation.</dd>
-          </div>
-          <div>
-            <dt className="font-semibold text-foreground">Arizona · HB 2749</dt>
-            <dd className="mt-1">A fund built from abandoned digital assets, with airdrops and staking rewards. The taxpayer-funded proposal was vetoed.</dd>
-          </div>
-      </dl>
-      <figcaption className="text-sm leading-relaxed text-muted lg:mt-3">
-        First in structure. New Hampshire signed first, giving its treasurer authority to allocate up to 5% of certain funds; Arizona built a fund out of abandoned digital assets after its governor vetoed the taxpayer-funded version. Texas appropriated public money into a standalone reserve outside the treasury, with a committee and a reporting duty, and was the first state to actually buy.
-      </figcaption>
-    </figure>
+    <table className="w-full table-fixed text-left text-sm">
+      <caption className="py-3 text-left">Three approaches in the 2025 statutes</caption>
+      <thead><tr><th className="w-1/3">State and record</th><th>What the law provides</th></tr></thead>
+      <tbody className="[&_th]:pr-3 [&_tr]:border-t [&_td]:py-3">
+        <tr><th><a href={ledger.funds.source_url}>Texas · SB 1</a></th><td>A $10 million appropriation to a dedicated reserve. <a href={ledger.reporting.source_url}>SB 21</a> requires biennial reports.</td></tr>
+        <tr><th><a href="https://gc.nh.gov/rsa/html/I/6/6-8-d.htm">New Hampshire · RSA 6:8-d</a></th><td>The treasurer may invest up to 5% under this authority. Eligible digital assets must average over $500 billion in market value during the previous calendar year.</td></tr>
+        <tr><th><a href="https://www.azleg.gov/legtext/57leg/1R/summary/S.2749GOV.DOCX.htm">Arizona · HB 2749</a></th><td>The fund receives airdrops, staking rewards and interest earned on reported abandoned digital property.</td></tr>
+      </tbody>
+    </table>
   );
 }
 // reserve-figs:end
@@ -589,33 +535,14 @@ export default function ReservePage() {
             position, the custodian of a statute he had opposed.<C n={17} />
           </p>
 
-          <h2>How does Texas compare to other states?</h2>
-          <p>
-            Texas is not alone in law — <strong>Arizona</strong> and{" "}
-            <strong>New Hampshire</strong> also enacted cryptocurrency-reserve
-            statutes — but it is first in structure.<C n={14} /><C n={15} /> New Hampshire
-            let its treasurer put part of existing funds into qualifying
-            assets; Arizona built its fund from abandoned digital assets,
-            airdrops, and staking rewards after its governor vetoed a
-            taxpayer-funded version. Texas appropriated public money into a
-            standalone reserve held outside the treasury, with
-            its own committee, its own reporting cadence, and its own line in the
-            Comptroller&apos;s manual of accounts.<C n={6} /> The design is the
-            statement: a reserve is something a state builds on purpose and
-            reports on, not a position it happens to carry. Why that structure
-            reads as a deliberate strategic move — a credible commitment and a
-            focal threshold other states are copying — is the subject of{" "}
-            <Link href="/texas-bitcoin-reserve-game-theory">
-              the game theory of the Texas Bitcoin reserve
-            </Link>
-            .
-          </p>
-
-            <ReserveStatesFigure />
+          <h2 id="state-comparison">How does Texas compare to other states?</h2>
+          <p>Texas budgeted money for a reserve. New Hampshire gave its treasurer discretion to invest. Arizona specified where earnings on certain unclaimed assets go. Only the Texas appropriation in this comparison tells you how many public dollars lawmakers set aside for a purchase.<C n={14} /><C n={15} /></p>
+          <ReserveStatesFigure />
+          <p>To establish what a state actually bought, look for a trade record or a holdings statement. For Texas, start with the <a href="#reserve-ledger">purchase ledger</a> and the <Link href="/who-holds-the-texas-bitcoin-reserve">custody records</Link>.</p>
 
           <SourcePacket
-            claim="Custody procurement: the November 2026 record."
-            note="Re-read November 27, 2026. The ESBD page lists the solicitation as Closed, last modified July 10, 2026, and its Awards section says “No awards available.” The Comptroller’s news list, through the November 25, 2026 release, still has no custodian announcement. The last Bitcoin release is the May 28, 2026 advisory-committee notice. Re-check both before treating the question as closed."
+            claim="Custody procurement through December 12, 2026"
+            note="The solicitation was closed. The awards section said “No awards available.” Check for an award notice and a separate record of any transfer."
             items={[
               {
                 label: "ESBD — RFP 908-26-1778WS, custody and liquidity services (posted May 7, 2026; responses due July 10, 2026)",

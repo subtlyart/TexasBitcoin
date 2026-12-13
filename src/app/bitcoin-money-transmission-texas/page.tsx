@@ -18,7 +18,7 @@ const TITLE = "Do You Need a License for Bitcoin in Texas? Money Transmission, S
 export const metadata: Metadata = {
   title: TITLE,
   description:
-    "Texas says moving Bitcoin alone is not money transmission; federal law makes Bitcoin businesses register with FinCEN. Activity by activity, from selling your own coin to running a kiosk, with the Department of Banking's Memo 1037, FinCEN's guidance and 18 U.S.C. § 1960.",
+    "Compare Texas Bitcoin licensing and federal FinCEN registration for personal wallets, exchanges, merchants and kiosks under Memo 1037 and federal guidance.",
   alternates: { canonical: pageUrl },
   openGraph: {
     images: ogImages(TITLE),
@@ -121,7 +121,7 @@ export default function BitcoinMoneyTransmissionTexasPage() {
     publisher: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     mainEntityOfPage: pageUrl,
     datePublished: MT_PUBLISHED_ISO,
-    dateModified: MT_PUBLISHED_ISO,
+    dateModified: "2026-12-12",
     about: [
       { "@type": "Thing", name: "Money transmission" },
       { "@type": "Thing", name: "Texas Department of Banking" },
@@ -183,7 +183,7 @@ export default function BitcoinMoneyTransmissionTexasPage() {
             side, and a Texas business has to satisfy both.
           </p>
           <p className="mt-4 text-sm text-muted-2">
-            By {site.name} · Published {LAST_VERIFIED} · Updated {LAST_VERIFIED}
+            By {site.name} · Published {LAST_VERIFIED} · Updated December 12, 2026
           </p>
         </header>
 
@@ -240,6 +240,10 @@ export default function BitcoinMoneyTransmissionTexasPage() {
         <ActivityTable />
 
         <GlossaryProse className="prose-tx mt-12">
+          <h2 id="own-wallet">Where does self-custody cross the FinCEN line?</h2>
+          <p>Start with two questions. Whose bitcoin is it, and who decides where it goes? FinCEN’s unhosted wallet example describes a person who owns the value, controls it independently and pays for their own goods or services. That activity alone does not make the user a money transmitter.<C n={7} /></p>
+          <p>Now change one fact. A business takes a customer’s money to deliver value to someone else. FinCEN looks at acceptance and transmission, including what the business actually controls. Calling the product a wallet won’t settle the question. The Texas Department of Banking separately examines the assets and activities involved, including any dollar deposits.<C n={7} /><C n={1} /><C n={4} /></p>
+          <p>For a shop taking payment on its own invoice, see the <Link href="/accepting-bitcoin-texas">Texas merchant guide</Link>. For a concrete example involving cash, see the <Link href="/texas-bitcoin-case-tracker">case tracker</Link>.</p>
           <h2>What does Texas say about Bitcoin and money transmission?</h2>
           <p>
             Texas says Bitcoin is not money for licensing purposes. Commissioner

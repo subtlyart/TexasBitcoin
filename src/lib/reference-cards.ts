@@ -6,6 +6,8 @@ import { socialCardSize } from "@/lib/graphic-theme";
 export const cards: Record<string, { title: string; kicker: string; stat?: string }> = {
   "bitcoin-mining-map-texas": { title: "Texas Bitcoin Mining Map", kicker: "The grid", stat: "Capacity · AI conversions" },
   "history-of-bitcoin-in-texas": { title: "The History of Bitcoin in Texas", kicker: "History & places", stat: "2014 → 2025" },
+  "accepting-bitcoin-texas": { title: "Can a Texas business accept Bitcoin?", kicker: "Texas merchant guide" },
+  "kristi-hobbs-ercot": { title: "Kristi Hobbs on Bitcoin mines and the Texas grid", kicker: "Voices" },
   events: { title: "Texas Bitcoin Events — Meetups & Conferences", kicker: "Texas community" },
   "bitcoin-mining-ercot": { title: "Bitcoin Mining and ERCOT: How the Texas Grid Treats Miners", kicker: "The grid", stat: "54B kWh LFL · SB 6" },
   "buy-and-hold-bitcoin-texas": { title: "Buy and Hold Bitcoin in Texas", kicker: "Reference", stat: "The coin, not the pitch" },
