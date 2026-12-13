@@ -21,8 +21,9 @@ export const reportSources: ReportSource[] = [
   { id: 8, label: "Texas SmartBuy ESBD — RFP 908-26-1778WS: custody and liquidity services for the Texas Strategic Bitcoin Reserve (posted May 7, 2026; responses due July 10, 2026)", url: "https://www.txsmartbuy.gov/esbd/908-26-1778WS" },
   { id: 9, label: "Texas Comptroller — Don Huffines Sworn in as Texas Comptroller (August 1, 2026)", url: "https://comptroller.texas.gov/about/media-center/news/20260801-don-huffines-sworn-in-as-texas-comptroller-refuses-salary-calls-for-property-tax-relief-1785512488796" },
   { id: 10, label: "Texas Secretary of State — November 3, 2026 general election, unofficial returns at 100% of polling locations reporting (November 4, 2026, 4:59 p.m.): Sarah Eckhardt (D) led Don Huffines (R), 5,014,496 (51.30%) to 4,511,185 (46.15%). Not certified", url: "https://electionresults.sos.state.tx.us/results.html" },
-  { id: 11, label: "Texas Comptroller — News releases, reviewed November 19, 2026: no release posting the Strategic Bitcoin Reserve report and none naming a custodian; the last Bitcoin release remains the May 28, 2026 advisory-committee announcement", url: "https://comptroller.texas.gov/about/media-center/news/" },
+  { id: 11, label: "Texas Comptroller — News releases", url: "https://comptroller.texas.gov/about/media-center/news/" },
   { id: 12, label: "Texas Legislature Online — the 90th Legislature convenes in regular session January 12, 2027 (second Tuesday in January, per Tex. Const. art. III, § 5)", url: "https://capitol.texas.gov/" },
+  { id: 14, label: "Texas Comptroller — Analysis and Reports", url: "https://comptroller.texas.gov/transparency/reports/" },
   ...(ledger.reporting.status === "published" && ledger.reporting.filing_url
     ? [{ id: 13, label: "Texas Comptroller — first Strategic Bitcoin Reserve biennial report", url: ledger.reporting.filing_url }]
     : []),
