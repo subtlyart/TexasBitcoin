@@ -43,7 +43,10 @@ try {
   ]) {
     const response = await page.goto(new URL(path, process.argv[2] || "http://localhost:3000").href);
     assert.equal(response.status(), 200, path);
-    if (selector === ".site-map") await page.locator("#interactive-map").scrollIntoViewIfNeeded();
+    if (selector === ".site-map") {
+      await page.locator("#interactive-map").scrollIntoViewIfNeeded();
+      await page.locator(selector).waitFor({ state: "visible" });
+    }
     await page.evaluate(() => document.fonts.ready);
     await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
     assert.equal(await page.evaluate(() => window.loadShift), 0, path + " load CLS");

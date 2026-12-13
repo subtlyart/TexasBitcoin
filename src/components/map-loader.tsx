@@ -19,7 +19,7 @@ export function MapLoader() {
     return () => observer.disconnect();
   }, []);
   return (
-    <div ref={container} className="min-h-96" id="interactive-map">
+    <div ref={container} className="min-h-[calc(50rem+90vw)] sm:min-h-[calc(43rem+min(90vw,48rem))]" id="interactive-map">
       {ready ? <InteractiveMap /> : <a href="#site-capacity" className="underline">Read site capacities and sources</a>}
     </div>
   );
