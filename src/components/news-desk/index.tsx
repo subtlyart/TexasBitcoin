@@ -1,3 +1,4 @@
+import { BitcoinBrief } from "./brief";
 import Image from "next/image";
 import Link from "next/link";
 import updates from "@/data/editorial-updates.json";
@@ -53,6 +54,7 @@ export function NewsDesk() {
         </nav>
       </section>
       <ReserveStatus />
+      <BitcoinBrief />
       <section id="latest-updates" aria-labelledby="latest-heading" className="border-b border-border pt-4">
         <h2 id="latest-heading" className="border-b border-star/60 pb-3 font-display text-3xl font-semibold">Latest updates</h2>
         {latest.map(update => (
