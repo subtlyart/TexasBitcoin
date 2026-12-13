@@ -38,6 +38,7 @@ export function SiteFooter() {
                     Texas Bitcoin Events
                   </Link>
                 </li>
+                <li><Link href="/research" className="hover:text-accent-soft">Research library</Link></li>
                 <li><a href="/sources" className="hover:text-accent-soft">Primary sources</a></li>
                 <li><a href="/rss.xml" className="hover:text-accent-soft">RSS feed</a></li>
                 <li>

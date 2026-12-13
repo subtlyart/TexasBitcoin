@@ -1,3 +1,4 @@
+import { MAP_UPDATED } from "@/lib/mining-sites";
 import editorialUpdates from "@/data/editorial-updates.json";
 import { watchUpdated } from "@/lib/reserve-ledger";
 import type { MetadataRoute } from "next";
@@ -20,6 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   );
   const directoryDates = [...meetups, ...conferences, ...cities].map(record => record.last_verified);
   const routes = [
+    { path: "/research", priority: 0.9, changeFrequency: "weekly" as const, lastMod: [watchUpdated, MAP_UPDATED, "2026-12-12"].sort().at(-1)! },
     { path: "/texas-bitcoin-by-the-numbers-2026", priority: 0.8, changeFrequency: "yearly" as const, lastMod: "2026-12-12" },
     { path: "/bitcoin-country", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-12-12" },
     { path: "/buy-house-bitcoin-texas", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-12-12" },

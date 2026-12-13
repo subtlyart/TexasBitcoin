@@ -41,6 +41,7 @@ const lastModified = (path) => sitemapRows.get(path)?.querySelector("lastmod")?.
 // First appearance on main, from git log --first-parent --diff-filter=A for
 // these reference pages. Article publication dates come from their JSON-LD.
 const referencePublished = new Map(Object.entries({
+  "/research": "2026-12-12",
   "/start-here": "2026-10-13T23:34:04-05:00",
   "/texas-bitcoin-glossary": "2026-10-14T00:25:07-05:00",
   "/events": "2026-07-08T17:08:40-05:00",
