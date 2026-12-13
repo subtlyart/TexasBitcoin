@@ -531,6 +531,8 @@ export default function MiningMapPage() {
             close to homes the next generation of sites gets built.
           </p>
 
+          <p>For the legislative history, read <Link href="/what-texas-law-says-about-bitcoin#mining-law">what happened to SB 1751</Link>. To discuss mining in North Texas, find <Link href="/events/dallas-fort-worth">Dallas–Fort Worth Bitcoin meetups</Link>.</p>
+
           <h2>How to cite this map</h2>
           <p>{datasetJsonLd.description}</p>
           <p>

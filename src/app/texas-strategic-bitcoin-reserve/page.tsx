@@ -512,7 +512,7 @@ export default function ReservePage() {
             ether, at roughly $494 billion in October 2025, has crossed the
             line only briefly.<C n={11} /> It is
             the same hard-money instinct that runs through{" "}
-            <Link href="/what-texas-law-says-about-bitcoin">
+            <Link href="/what-texas-law-says-about-bitcoin#reserve-law">
               what Texas law says about Bitcoin
             </Link>
             .

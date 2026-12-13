@@ -11,7 +11,7 @@
       "summary": "The state capital, where the Legislature passed SB 21 and where the Strategic Bitcoin Reserve is run from the Comptroller's office. Federal cases here are handled by the Western District of Texas.",
       "district_slug": "western",
       "related": [
-        { "href": "/texas-strategic-bitcoin-reserve", "label": "The Texas Strategic Bitcoin Reserve" },
+        { "href": "/texas-strategic-bitcoin-reserve#reserve-ledger", "label": "Texas reserve purchases and custody milestones" },
         { "href": "/rockdale-texas-bitcoin", "label": "Rockdale, the mining town an hour northeast" }
       ],
       "source_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=SB21",
@@ -27,7 +27,7 @@
       "summary": "Home to BitBlockBoom, one of the state's longest-running Bitcoin-only conferences, and to the 2021 'Doctor Bitcoin' § 1960 plea in Richardson. Dallas and Fort Worth fall in the Northern District of Texas; Collin County suburbs such as Plano and Frisco fall in the Eastern District.",
       "district_slug": "northern",
       "related": [
-        { "href": "/fort-worth-bitcoin", "label": "Fort Worth and Bitcoin" },
+        { "href": "/bitcoin-mining-map-texas#site-capacity", "label": "Compare mining site capacity across Texas" },
         { "href": "/doctor-bitcoin", "label": "The Doctor Bitcoin case" }
       ],
       "source_url": "https://www.justice.gov/usao-ndtx/pr/doctor-bitcoin-pleads-guilty-illegal-cash-crypto-scheme",
