@@ -217,7 +217,10 @@ export default function MiningMapPage() {
       "status",
     ],
     dateModified: MAP_UPDATED,
-    distribution: { "@type": "DataDownload", contentUrl: pageUrl + "/sites.json", encodingFormat: "application/json" },
+    distribution: [
+      { "@type": "DataDownload", contentUrl: pageUrl + "/sites.json", encodingFormat: "application/json" },
+      { "@type": "DataDownload", name: "All sites", contentUrl: pageUrl + "/sites.csv", encodingFormat: "text/csv" },
+    ],
   };
 
   const articleJsonLd = {
@@ -298,6 +301,7 @@ export default function MiningMapPage() {
           </p>
           <p className="mt-3 text-sm text-muted">
             Last full source review · {MAP_LAST_VERIFIED} · {miningSites.length} sites.{" "}
+            <a className="text-accent-soft underline" href="/bitcoin-mining-map-texas/sites.csv" download>Download all sites (CSV)</a>{" · "}
             <a className="text-accent-soft underline" href="/bitcoin-mining-map-texas/sites.json" download>Download all sites and sources (JSON)</a>
           </p>
           <CiteLine

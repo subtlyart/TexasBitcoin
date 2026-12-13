@@ -254,7 +254,10 @@ export default function ReservePage() {
     url: pageUrl + "#reserve-ledger",
     creator: articleJsonLd.author,
     dateModified: watchUpdated,
-    distribution: { "@type": "DataDownload", contentUrl: pageUrl + "/ledger.json", encodingFormat: "application/json" },
+    distribution: [
+      { "@type": "DataDownload", contentUrl: pageUrl + "/ledger.json", encodingFormat: "application/json" },
+      { "@type": "DataDownload", name: "Reported purchases", contentUrl: pageUrl + "/purchases.csv", encodingFormat: "text/csv" },
+    ],
   };
 
   const faqJsonLd = {

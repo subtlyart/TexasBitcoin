@@ -28,3 +28,9 @@
 ## Release checks
 
 Use Node 26 and npm ci. Run npm run verify, then test the production server with scripts/check-release.py and scripts/check-mobile-graphics.mjs. Inspect the map and ledger JSON, confirmed calendar dates and feed entries. Keep the existing production deployment workflow on main.
+
+## Follow-up PR · Spreadsheet downloads
+
+The mining map and reserve ledger now offer CSV beside JSON. This lets reporters filter records and check sources in a spreadsheet. Map marker capacities measure different things and cannot be summed as grid demand. The purchases file excludes modeled valuations. Both pages advertise the CSV in Dataset structured data and retain their existing titles and canonical URLs. Link to the map or the reserve ledger section so readers see the methodology.
+
+After editing the records, run the release check against the built site. It compares CSV rows, dates, sources, capacity labels and reported costs with JSON. Recheck the map labels when operators announce capacity changes and the purchase rows when the Comptroller publishes transactions.
