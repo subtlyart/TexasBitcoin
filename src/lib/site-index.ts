@@ -19,6 +19,7 @@ export const siteIndex: SiteIndexEntry[] = [
   { title: "Fort Worth & Bitcoin", href: "/fort-worth-bitcoin", wing: "History & places", keywords: "city hall mining" },
   { title: "Ross Ulbricht & Silk Road", href: "/ross-ulbricht-silk-road-bitcoin", wing: "History & places" },
 
+  { title: "Texas Bitcoin in the public record", href: "/texas-bitcoin-public-records", wing: "Law & policy", keywords: "gold taxpayer ledger Navarro lobbying political money Permian gas flaring" },
   { title: "Texas Bitcoin Research Library", href: "/research", wing: "History & places", keywords: "reports research library datasets downloads CSV PDF sources" },
   { title: "Texas Bitcoin by the Numbers (2026)", href: "/texas-bitcoin-by-the-numbers-2026", wing: "History & places", keywords: "annual report data PDF IBIT reserve mining AI" },
   { title: "Bitcoin Country", href: "/bitcoin-country", wing: "History & places", keywords: "Fort Worth Rockdale Dickens County Helios Riot Galaxy electricity timeline" },

@@ -35,6 +35,7 @@ const shelves = [
     ["The first state report", "/texas-bitcoin-reserve-report#filing-checklist", "Compare the filing deadline with the date used to measure holdings."],
   ] },
   { id: "investigations", title: "Original investigations", items: [
+    ["Texas Bitcoin in the public record", "/texas-bitcoin-public-records", "Trace state assets, county job targets, lobbying and Permian gas claims."],
     ["Bitcoin Country", "/bitcoin-country", "Three Texas communities and the economics of switching machines on and off."],
     ["Fort Worth’s mining experiment", "/fort-worth-bitcoin", "Compare City Hall’s pilot figures with the longer public records trail."],
     ["The 2021 blackout", "/did-bitcoin-mining-cause-the-2021-blackout", "Examine the timing of the freeze and the arrival of industrial miners."],
