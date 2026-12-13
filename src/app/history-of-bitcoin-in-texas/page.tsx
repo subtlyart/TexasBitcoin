@@ -727,6 +727,7 @@ export default function HistoryPage() {
 
           <HistoryTwoDirectionsFigure />
 
+          <p>Follow the electricity from a city pilot to two commercial campuses in <Link href="/bitcoin-country">Bitcoin Country</Link>.</p>
           <h2>The people behind the record</h2>
           <p>
             Every chapter above has a name attached, and each has its own

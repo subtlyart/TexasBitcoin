@@ -66,6 +66,10 @@ export function NewsDesk() {
         ))}
       </section>
       <Newsletter />
+      <Link href="/bitcoin-country" className="group flex flex-wrap items-baseline justify-between gap-3 border-b border-border py-6">
+        <span className="font-display text-3xl font-semibold group-hover:underline">Bitcoin Country →</span>
+        <span className="text-sm text-muted">Three stories from Fort Worth, Rockdale and Dickens County</span>
+      </Link>
       <section id="coverage" aria-labelledby="coverage-heading" className="scroll-mt-20 py-8">
         <h2 id="coverage-heading" className="mb-4 font-display text-3xl font-semibold">Explore the coverage</h2>
         <div className="grid grid-cols-3 gap-2 sm:gap-4">
