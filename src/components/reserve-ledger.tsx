@@ -17,7 +17,7 @@ function Src({ url, label }: { url: string; label: string }) {
 /** The reserve's living ledger: funds, custody stage, who sits where, and the eligibility test. */
 export function ReserveLedger() {
   const { funds, stages, comptroller, committee, eligibility, office, reporting } = ledger;
-  const reportLabel = { pending: "Not yet published", published: "Published", late: "Past due" }[reporting.status];
+  const reportLabel = { pending: "Publication unconfirmed", published: "Published", late: "Deadline passed · publication unconfirmed" }[reporting.status];
   const deployedPct = Math.min(100, (deployedUsd / funds.appropriated_usd) * 100);
 
   return (
@@ -132,6 +132,7 @@ export function ReserveLedger() {
               {formatIsoDate(reporting.last_verified)}
             </p>
             <p className="mt-1.5 leading-relaxed text-muted">{reporting.summary}</p>
+            {reporting.status === "published" && reporting.filing_url && <Src url={reporting.filing_url} label="Read the Comptroller’s report" />}
             <p className="mt-1.5"><Src url={reporting.source_url} label={reporting.source_label} /></p>
           </dd>
         </div>

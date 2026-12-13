@@ -176,23 +176,29 @@ export default function ReserveReportPage() {
         </header>
         <ReserveStatus />
 
-        {/* Direct Answer — self-contained, extractable */}
-        <div className="mt-8 rounded-xl border border-accent/30 bg-surface p-6">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">
-            The short answer
+        <section id="filing-watch" aria-labelledby="watch-title" className="mt-8 scroll-mt-24 rounded-xl border border-accent/30 bg-surface p-6">
+          <p className="text-xs font-semibold uppercase tracking-wider text-accent-soft">
+            Filing watch · Checked {formatIsoDate(ledger.reporting.last_verified)}
+          </p>
+          <h2 id="watch-title" className="mt-3 font-display text-2xl font-semibold">
+            {ledger.reporting.status === "published" ? "The Comptroller’s report is available" :
+              ledger.reporting.status === "late" ? "The deadline has passed. Publication remains unconfirmed." :
+              "What will the December 31 report tell us?"}
+          </h2>
+          <p className="mt-3 leading-relaxed">
+            {ledger.reporting.status === "published" ?
+              <a className="text-accent-soft underline" href={ledger.reporting.filing_url}>Read the official report</a> :
+              <>We found no link to the first reserve report in the Comptroller’s news releases or reports index at our last check.<C n={11} /><C n={14} /></>}
+            {" "}Texas law requires the Comptroller to publish the report online and submit it to the Legislature by December 31, 2026. A public posting alone cannot confirm when lawmakers received it.<C n={1} />
           </p>
           <p className="mt-3 leading-relaxed">
-            The first report on the Texas Strategic Bitcoin Reserve is due by
-            December 31, 2026 under Senate Bill 21 § 403.708, which directs the
-            Texas Comptroller to publish on the office&apos;s website and submit
-            to the Legislature a biennial account of the reserve&apos;s holdings,
-            value, changes, and administration. Because the statute measures
-            holdings as of the last day of the preceding state fiscal biennium —
-            August 31, 2025, before the first purchase on November 20, 2025 — the
-            reported November and December purchases belong to the subsequent history. Read the filing for the
-            balance and estimated value on the snapshot date.<C n={1} /><C n={5} />
+            The holdings and value figures cover August 31, 2025. Both reported purchases of iShares Bitcoin Trust shares came later, on November 20 and December 15, 2025. A zero balance on the earlier date would tell us nothing about whether Texas later sold shares.<C n={1} /><C n={3} /><C n={5} />
           </p>
-        </div>
+          <p className="mt-3 leading-relaxed">
+            For evidence of later trades, check the sections on changes and administration. Look for a transaction date and distinguish ETF shares from bitcoin held directly.{" "}
+            <a href="#filing-checklist" className="text-accent-soft underline">Review all four requirements</a>.
+          </p>
+        </section>
 
         {/* Key facts — one claim per sentence, each dated and sourced */}
         <div className="mt-6 rounded-xl border border-border bg-surface p-6">
