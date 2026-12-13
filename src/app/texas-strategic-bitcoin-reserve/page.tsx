@@ -246,6 +246,17 @@ export default function ReservePage() {
     dateModified: articleUpdated,
   };
 
+  const dataset = {
+    "@context": "https://schema.org",
+    "@type": "Dataset",
+    name: "Reserve ledger",
+    description: "Appropriation, purchases, estimated market value, custody milestones and reporting dates for the Texas Strategic Bitcoin Reserve.",
+    url: pageUrl + "#reserve-ledger",
+    creator: articleJsonLd.author,
+    dateModified: watchUpdated,
+    distribution: { "@type": "DataDownload", contentUrl: pageUrl + "/ledger.json", encodingFormat: "application/json" },
+  };
+
   const faqJsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -275,7 +286,7 @@ export default function ReservePage() {
 
   return (
     <>
-      {[articleJsonLd, faqJsonLd, breadcrumbJsonLd].map((schema, i) => (
+      {[articleJsonLd, faqJsonLd, breadcrumbJsonLd, dataset].map((schema, i) => (
         <script
           key={i}
           type="application/ld+json"

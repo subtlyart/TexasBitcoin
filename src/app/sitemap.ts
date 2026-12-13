@@ -61,7 +61,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/texas-department-of-banking-bitcoin", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-10-26" },
     { path: "/texas-comptroller-bitcoin", priority: 0.8, changeFrequency: "monthly" as const, lastMod: [watchUpdated, "2026-12-02"].sort().at(-1)! },
     { path: "/ercot-bitcoin", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-09-30" },
-    { path: "/riot-platforms-bitcoin", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-09-30" },
+    { path: "/riot-platforms-bitcoin", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-12-12" },
     { path: "/mara-holdings-bitcoin", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-09-30" },
     { path: "/core-scientific-bitcoin", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-09-30" },
     { path: "/cipher-mining-bitcoin", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-09-30" },

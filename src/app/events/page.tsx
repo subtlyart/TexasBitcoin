@@ -100,6 +100,9 @@ export default function EventsPage() {
         <section aria-labelledby="conferences-heading" className="border-y border-border bg-surface px-4 py-5 sm:px-7">
           <h2 id="conferences-heading" tabIndex={-1} className="scroll-mt-24 font-display text-3xl font-semibold">Annual conferences</h2>
           <ConferenceCalendar />
+          <p className="mt-3 text-sm text-muted">
+            <a href="/events/conferences.ics" download className="directory-link">Download confirmed conferences (.ics)</a> · All-day dates. Check the organizer’s page for changes.
+          </p>
           <ul className="mt-3 divide-y divide-border">{conferences.map(event => <ConferenceRecord key={event.url} event={event} />)}</ul>
         </section>
 

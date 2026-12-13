@@ -44,7 +44,7 @@ const faqs = [
   },
   {
     q: "What is Riot's AI pivot?",
-    a: "A conversion of its power sites from mining to data-center leasing. In January 2025 it began evaluating about 600 megawatts at Corsicana for AI and high-performance computing and halted the second mining phase there, after pressure from Starboard Value and D. E. Shaw, which then helped seat three directors. In January 2026 it signed AMD for 25 megawatts at Rockdale, expanded to 50 in April, about $636 million over ten years. In April 2026 it signed a non-binding letter of intent for all 756 megawatts of Corsicana's planned capacity with one tenant. On August 10, 2026 it announced a twenty-year, 191-megawatt lease at Rockdale with 'one of the world's leading frontier AI labs,' about $9.1 billion in base rent; Bloomberg identified the tenant as Anthropic, which neither company has confirmed.",
+    a: "A conversion of its power sites from mining to data-center leasing. In January 2025 it began evaluating about 600 megawatts at Corsicana for AI and high-performance computing and halted the second mining phase there, after pressure from Starboard Value and D. E. Shaw, which then helped seat three directors. In January 2026 it signed AMD for 25 megawatts at Rockdale, expanded to 50 in April, about $636 million over ten years. In April 2026 it signed a non-binding letter of intent for all 756 megawatts of Corsicana's planned capacity with one tenant. On August 10, 2026 it announced a twenty-year, 191-megawatt lease at Rockdale with 'one of the world's leading frontier AI labs,' about $9.1 billion in base rent; Bloomberg identified the tenant as Anthropic, which Riot subsequently named in its November filing. The Corsicana lease for 910 MW became binding November 4.",
   },
   {
     q: "What is Riot's record with Texas counties and the Legislature?",
@@ -122,7 +122,7 @@ function RiotLedgerFigure() {
     },
     {
       t: "THE LANDLORD", c: "var(--accent)",
-      rows: ["AMD · 50 MW · ~$636M · 10 yrs", "Frontier AI lab · 191 MW · ~$9.1B · 20 yrs", "Corsicana · 756 MW · non-binding LOI", "Rockdale land bought · $96M · Jan 2026"],
+      rows: ["AMD · 50 MW · ~$636M · 10 yrs", "Frontier AI lab · 191 MW · ~$9.1B · 20 yrs", "Corsicana · 910 MW · signed lease", "Rockdale land bought · $96M · Jan 2026"],
     },
     {
       t: "THE SHAREHOLDER", c: "var(--star)",
@@ -132,7 +132,7 @@ function RiotLedgerFigure() {
   return (
     <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
       <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 250" role="img">
-        <title>{"The three ledgers: the miner with 700 megawatts at Rockdale and 44 exahash; the landlord with AMD's 50 megawatts, a 191-megawatt 9.1 billion dollar frontier-lab lease, and a 756-megawatt letter of intent; the shareholder with four and a half times the shares, a 663 million dollar loss, bitcoin holdings down from 18,005 to 11,380, and chief executive pay of 83.5 million in 2024"}</title>
+        <title>{"The three ledgers: the miner with 700 megawatts at Rockdale and 44 exahash; the landlord with AMD's 50 megawatts, a 191-megawatt 9.1 billion dollar frontier-lab lease, and a 910-megawatt Corsicana lease; the shareholder with four and a half times the shares, a 663 million dollar loss, bitcoin holdings down from 18,005 to 11,380, and chief executive pay of 83.5 million in 2024"}</title>
         <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">THE LEDGERS · THE MINER, THE LANDLORD, THE SHAREHOLDER · SEPTEMBER 2026</text>
         {cols.map((col, ci) => {
           const x = 28 + ci * 256;
@@ -169,7 +169,7 @@ export default function RiotPlatformsBitcoinPage() {
     publisher: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     mainEntityOfPage: pageUrl,
     datePublished: "2026-09-26",
-    dateModified: "2026-09-26",
+    dateModified: "2026-12-12",
     about: aboutGraph([
       { "@type": "Thing", name: "Bitcoin mining" },
       { "@type": "Corporation", name: "Riot Platforms, Inc.", tickerSymbol: "RIOT" },
@@ -271,8 +271,7 @@ export default function RiotPlatformsBitcoinPage() {
             Bitcoin reserve, and since January 2025 has been converting its
             Texas sites to data centers: AMD leases 50 megawatts at
             Rockdale, and on August 10, 2026 Riot announced a twenty-year,
-            191-megawatt, $9.1 billion lease with an unnamed frontier AI
-            lab.
+            191-megawatt, $9.1 billion lease. The November filing identifies Anthropic and a further 910 MW lease at Corsicana.<C n={46} />
           </p>
         </div>
 
@@ -591,14 +590,7 @@ export default function RiotPlatformsBitcoinPage() {
 
           <h2>Where does Riot stand today?</h2>
           <p>
-            As of September 2026: 700 megawatts developed at Rockdale and
-            400 at Corsicana, 44.4 exahash, 11,380 bitcoin, 50 megawatts
-            leased to AMD and 191 to a lab no one will name, a 756-megawatt
-            letter of intent it has said converting to a lease is &ldquo;a
-            priority for the balance of 2026,&rdquo; a market value near
-            nine billion dollars, and a place in the Governor&apos;s audit
-            it has volunteered for.<C n={32} /><C n={39} /><C n={37} />
-            <C n={41} /> The place it made is on{" "}
+            Riot’s November 4 filing identifies Anthropic as the 191 MW Rockdale tenant. The same filing records a binding agreement for 910 MW of critical IT load at Corsicana, with phased delivery expected to begin in June 2027.<C n={46} /> Follow the sites on the <Link href="/bitcoin-mining-map-texas">mining map</Link>. The place it made is on{" "}
             <Link href="/rockdale-texas-bitcoin">Rockdale, Texas and Bitcoin</Link>;
             the grid that pays it is on{" "}
             <Link href="/ercot-bitcoin">ERCOT and Bitcoin</Link>; the

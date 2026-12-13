@@ -22,7 +22,7 @@
 // Corsicana letter of intent becomes a lease, and after the Batch Zero
 // audit filing (December 10, 2026).
 
-export const RIOT_LAST_VERIFIED = "September 26, 2026";
+export const RIOT_LAST_VERIFIED = "December 12, 2026";
 
 export interface RiotSource {
   id: number;
@@ -78,6 +78,7 @@ export const riotSources: RiotSource[] = [
   { id: 43, label: "OpenSecrets - Riot Platforms federal lobbying: $280,000 (2022), $470,000 (2023), $1.16 million (2024); Holland & Knight; Brian Morgenstern registered in-house", url: "https://www.opensecrets.org/federal-lobbying/clients/summary?id=D000101665" },
   { id: 44, label: "CryptoSlate - Riot's Pierre Rochard tells Texas Senate a state Bitcoin reserve is needed to prepare for future downturns (February 2025): \"now is the perfect time to make a strategic investment\"", url: "https://cryptoslate.com/riots-pierre-rochard-tells-texas-congress-a-state-bitcoin-reserve-needed-to-prepare-for-future/" },
   { id: 45, label: "CNBC - Core Scientific shareholders reject $9 billion CoreWeave offer (October 30, 2025): the deal Riot was not part of", url: "https://www.cnbc.com/2025/10/30/core-scientific-shareholders-reject-9-billion-coreweave-offer-deal-terminated.html" },
+  { id: 46, label: "Riot Platforms — Q3 2026, Form 10-Q", url: "https://www.sec.gov/Archives/edgar/data/1167419/000110465926122417/riot-20260930x10q.htm" },
 ];
 
 // Power credits (ERCOT ancillary services plus resale under the TXU

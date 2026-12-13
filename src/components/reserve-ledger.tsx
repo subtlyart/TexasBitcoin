@@ -1,5 +1,5 @@
 import { Check, Circle, CircleDot } from "lucide-react";
-import { ledger, deployedUsd, undeployedUsd, usd } from "@/lib/reserve-ledger";
+import { watchUpdated, ledger, deployedUsd, undeployedUsd, usd } from "@/lib/reserve-ledger";
 import { formatIsoDate } from "@/lib/money-law";
 import { EligibilityChecker } from "@/components/eligibility-checker";
 import { reserveMilestones } from "@/lib/reserve-milestones";
@@ -30,8 +30,15 @@ export function ReserveLedger() {
         <h2 id="reserve-ledger-title" className="font-display text-xl font-semibold tracking-tight">
           Reserve ledger
         </h2>
-        <p className="text-xs text-muted-2">Verified {formatIsoDate(ledger.last_verified)}</p>
+        <p className="text-xs text-muted-2">Updated {formatIsoDate(watchUpdated)}</p>
       </div>
+
+      <p className="mt-3 text-sm text-muted">Appropriation, purchases, estimated market value, custody milestones and reporting dates for the Texas Strategic Bitcoin Reserve.</p>
+      <p className="mt-2 text-sm text-muted">
+        <a className={src} href="/texas-strategic-bitcoin-reserve/ledger.json" download>Download ledger and sources (JSON)</a>
+        {" · "}Cite TexasBitcoin, “Reserve ledger,” {formatIsoDate(watchUpdated)},{" "}
+        <a className={src} href="#reserve-ledger">permanent link</a>.
+      </p>
 
       {/* Funds */}
       <h3 className="mt-5 text-xs font-semibold uppercase tracking-[0.15em] text-accent">

@@ -9,12 +9,12 @@ import { MobileReadingBar } from "@/components/mobile-reading-bar";
 import {
   MAP_LAST_VERIFIED,
   STATUS_LABELS,
-  developedMw,
+  MAP_UPDATED,
   miningSites,
   miningSources,
 } from "@/lib/mining-sites";
 import { CiteLine } from "@/components/cite-line";
-import { MiningMap } from "@/components/mining-map";
+import { MapLoader } from "@/components/map-loader";
 import { SeamMark } from "@/components/seam-mark";
 import { GlossaryProse } from "@/components/glossary-prose";
 
@@ -78,7 +78,7 @@ function MiningRankFigure() {
   return (
     <figure id="site-capacity" className="my-8 border-y border-border py-5">
       <figcaption className="font-display text-2xl">Mapped sites by reported capacity</figcaption>
-      <p className="mt-2 text-sm text-muted">Bars share a megawatt scale. The labels distinguish developed, contracted and planned capacity. Site records checked {MAP_LAST_VERIFIED}.</p>
+      <p className="mt-2 text-sm text-muted">Bars share a megawatt scale. The labels distinguish developed, contracted and planned capacity. Each record carries its own check date below.</p>
       <ol className="mt-4 divide-y divide-border">
         {ranked.map(s => (
           <li key={s.id} className="grid gap-1 py-3 sm:grid-cols-2 sm:gap-x-6">
@@ -128,55 +128,19 @@ function MiningCurtailFigure() {
 }
 
 function MiningAiTurnFigure() {
+  const conversions = miningSites.filter(s => s.pivotYear).sort((a,b) => a.pivotYear! - b.pivotYear!);
   return (
-    <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
-<svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 262" role="img">
-  <title>{"The AI turn in megawatts: mapped capacity by 2026 status, and the pivot timeline"}</title>
-<text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">THE AI TURN, IN MEGAWATTS · 6,817 MW MAPPED, BY WHAT IT IS DOING IN 2026</text>
-<rect x="28.0" y="56" width="105.8" height="34" fill="var(--accent)"/>
-<text x="80.9" y="77" fontSize="11" fontWeight="600" textAnchor="middle" fill="var(--surface)">957 MW</text>
-<text x="80.9" y="106" fontSize="10" textAnchor="middle" fill="var(--muted-2)">Bitcoin mining</text>
-<rect x="133.8" y="56" width="154.8" height="34" fill="var(--accent-soft)"/>
-<text x="211.3" y="77" fontSize="11" fontWeight="600" textAnchor="middle" fill="var(--surface)">1,400 MW</text>
-<text x="211.3" y="106" fontSize="10" textAnchor="middle" fill="var(--muted-2)">mining + AI pivot underway</text>
-<rect x="288.7" y="56" width="261.0" height="34" fill="var(--muted)"/>
-<text x="419.2" y="77" fontSize="11" fontWeight="600" textAnchor="middle" fill="var(--foreground)">2,360 MW</text>
-<text x="419.2" y="106" fontSize="10" textAnchor="middle" fill="var(--muted-2)">AI/HPC data center</text>
-<rect x="549.7" y="56" width="11.1" height="34" fill="var(--muted-2)"/>
-<text x="555.3" y="106" fontSize="10" textAnchor="middle" fill="var(--muted-2)">historic</text>
-<rect x="560.8" y="56" width="221.2" height="34" fill="var(--border)" stroke="var(--muted-2)" strokeDasharray="3 3"/>
-<text x="671.4" y="77" fontSize="11" fontWeight="600" textAnchor="middle" fill="var(--foreground)">2,000 MW</text>
-<text x="671.4" y="106" fontSize="10" textAnchor="middle" fill="var(--muted-2)">announced</text>
-<text x="28" y="146" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">WHEN EACH MINE TURNED</text>
-<line x1="64" x2="760" y1="190" y2="190" stroke="var(--muted-2)"/>
-<line x1="64.0" x2="64.0" y1="186" y2="194" stroke="var(--muted-2)"/>
-<text x="64.0" y="208" fontSize="10" textAnchor="middle" fill="var(--muted-2)">2023</text>
-<line x1="296.0" x2="296.0" y1="186" y2="194" stroke="var(--muted-2)"/>
-<text x="296.0" y="208" fontSize="10" textAnchor="middle" fill="var(--muted-2)">2024</text>
-<line x1="528.0" x2="528.0" y1="186" y2="194" stroke="var(--muted-2)"/>
-<text x="528.0" y="208" fontSize="10" textAnchor="middle" fill="var(--muted-2)">2025</text>
-<line x1="760.0" x2="760.0" y1="186" y2="194" stroke="var(--muted-2)"/>
-<text x="760.0" y="208" fontSize="10" textAnchor="middle" fill="var(--muted-2)">2026</text>
-<line x1="64.0" x2="64.0" y1="184" y2="182" stroke="var(--muted-2)"/>
-<circle cx="64.0" cy="176" r="4" fill="var(--muted)" stroke="var(--surface)" strokeWidth="1.5"/>
-<text x="74.0" y="180" fontSize="10.5" textAnchor="start" fill="var(--foreground)">Galaxy Helios</text>
-<line x1="296.0" x2="296.0" y1="184" y2="182" stroke="var(--muted-2)"/>
-<circle cx="296.0" cy="176" r="4" fill="var(--muted)" stroke="var(--surface)" strokeWidth="1.5"/>
-<text x="306.0" y="180" fontSize="10.5" textAnchor="start" fill="var(--foreground)">Core Scientific Denton</text>
-<line x1="528.0" x2="528.0" y1="184" y2="182" stroke="var(--muted-2)"/>
-<circle cx="528.0" cy="176" r="4" fill="var(--accent-soft)" stroke="var(--surface)" strokeWidth="1.5"/>
-<text x="538.0" y="180" fontSize="10.5" textAnchor="start" fill="var(--foreground)">Riot Corsicana</text>
-<line x1="528.0" x2="528.0" y1="184" y2="160" stroke="var(--muted-2)"/>
-<circle cx="528.0" cy="154" r="4" fill="var(--accent-soft)" stroke="var(--surface)" strokeWidth="1.5"/>
-<text x="538.0" y="158" fontSize="10.5" textAnchor="start" fill="var(--foreground)">Cipher Black Pearl</text>
-<line x1="760.0" x2="760.0" y1="184" y2="182" stroke="var(--muted-2)"/>
-<circle cx="760.0" cy="176" r="4" fill="var(--accent-soft)" stroke="var(--surface)" strokeWidth="1.5"/>
-<text x="750.0" y="180" fontSize="10.5" textAnchor="end" fill="var(--foreground)">Riot Rockdale</text>
-<text x="405.0" y="252" fontSize="10.5" textAnchor="middle" fill="var(--muted-2)">from the map dataset · pivot year = first AI/HPC tenant or conversion announced · Bitcoin remains the anchor tenant at hybrid sites</text>
-</svg>
-      <figcaption className="mt-3 text-xs leading-relaxed text-muted-2">
-        The AI turn, in megawatts. Of the 6,817 MW on the map, the share still mining, the share pivoting with mining as anchor tenant, the share converted to AI, and the share announced, with the year each converting site turned. Not Bitcoin losing to AI: the power Bitcoin connected becoming the on-ramp.
-      </figcaption>
+    <figure className="my-8 border-y border-border py-5">
+      <figcaption className="font-display text-2xl">From mining to computing tenants</figcaption>
+      <p className="mt-2 text-sm text-muted">The year marks the start of the transition. Leased capacity can include projects under construction.</p>
+      <ol className="mt-4 divide-y divide-border">
+        {conversions.map(s => (
+          <li key={s.id} className="grid grid-cols-[3rem_1fr] gap-3 py-3 text-sm">
+            <span className="text-accent-soft">{s.pivotYear}</span>
+            <div><strong>{s.name}</strong> · {s.mwLabel} {s.sourceIds.map(n => <C key={n} n={n} />)}</div>
+          </li>
+        ))}
+      </ol>
     </figure>
   );
 }
@@ -252,7 +216,8 @@ export default function MiningMapPage() {
       "year online",
       "status",
     ],
-    dateModified: "2026-10-27",
+    dateModified: MAP_UPDATED,
+    distribution: { "@type": "DataDownload", contentUrl: pageUrl + "/sites.json", encodingFormat: "application/json" },
   };
 
   const articleJsonLd = {
@@ -264,7 +229,7 @@ export default function MiningMapPage() {
     publisher: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     mainEntityOfPage: pageUrl,
     datePublished: "2026-07-22",
-    dateModified: "2026-12-02",
+    dateModified: MAP_UPDATED,
   };
 
   const faqJsonLd = {
@@ -329,11 +294,15 @@ export default function MiningMapPage() {
             timeline and watch the buildout since 2019.
           </p>
           <p className="mt-4 text-sm text-muted-2">
-            By {site.name} · Published July 22, 2026 · Updated December 2, 2026
+            By {site.name} · Published July 22, 2026 · Updated December 12, 2026
+          </p>
+          <p className="mt-3 text-sm text-muted">
+            Capacity and AI status checked {MAP_UPDATED} for {miningSites.filter(s => s.verified === MAP_UPDATED).length} sites. Other records date to {MAP_LAST_VERIFIED}.{" "}
+            <a className="text-accent-soft underline" href="/bitcoin-mining-map-texas/sites.json" download>Download all sites and sources (JSON)</a>
           </p>
           <CiteLine
             title="The Texas Bitcoin Mining Map"
-            updated="December 2, 2026"
+            updated="December 12, 2026"
             url={`${site.url}/bitcoin-mining-map-texas`}
           />
         </header>
@@ -367,9 +336,7 @@ export default function MiningMapPage() {
               <C n={1} />
             </li>
             <li>
-              Riot&apos;s Corsicana campus has a full gigawatt approved by
-              ERCOT, with 400 MW mining Bitcoin and the remaining 600 MW under
-              AI/HPC evaluation since 2025.<C n={2} />
+              Riot reported 400 MW developed for mining at Corsicana. Its lease with Anthropic for 910 MW of future computing capacity took effect November 4, 2026.<C n={29} />
             </li>
             <li>
               On July 6, 2026, Galaxy delivered the first 133 MW of its former
@@ -399,7 +366,7 @@ export default function MiningMapPage() {
 
         {/* The map */}
         <div className="mt-10">
-          <MiningMap />
+          <MapLoader />
           <p className="mt-3 text-sm text-muted">
             Where these sites sit is half the story; when they switch off is the
             other.{" "}
@@ -418,10 +385,7 @@ export default function MiningMapPage() {
           <p>
             This map tracks {miningSites.length} of the most consequential
             industrial sites in Texas&apos;s Bitcoin-and-AI power story — the
-            operating mines, roughly{" "}
-            <strong>{Math.round(developedMw / 100) / 10} GW of developed
-            capacity</strong> and more than 4 GW counting ERCOT-approved
-            expansion, plus the miner-built AI campuses now rising beside them.
+            active mines, sites switching to computing tenants and proposed developments. Capacity figures use different measures. Adding them would overstate demand on the grid.
             Every capacity figure is the operator&apos;s own
             published number or reputable trade-press reporting, cited below.
             Smaller and off-grid operations — including the flare-gas miners of
@@ -432,7 +396,7 @@ export default function MiningMapPage() {
             <Link href="/rented-hashrate-cloud-mining">
               how to evaluate one
             </Link>
-            ). The dataset was last verified{" "}
+            ). The last full review was{" "}
             {MAP_LAST_VERIFIED}, and we re-verify it quarterly alongside{" "}
             <Link href="/history-of-bitcoin-in-texas">
               the history of Bitcoin in Texas
@@ -444,9 +408,8 @@ export default function MiningMapPage() {
           <p>
             The biggest Bitcoin mines in Texas are{" "}
             <Link href="/riot-platforms-bitcoin">Riot</Link>&apos;s Rockdale
-            facility (700 MW developed) and Corsicana campus (400 MW mining, 1
-            GW approved), MARA&apos;s Granbury site (~300 MW), Cipher&apos;s
-            Black Pearl (300 MW) and Odessa (207 MW), and Hut 8&apos;s King
+            facility (700 MW developed) and Corsicana campus (400 MW developed for mining)<C n={29} />, MARA&apos;s Granbury site (~300 MW), Cipher&apos;s
+            former mine at Black Pearl (300 MW gross lease) and Odessa (207 MW)<C n={31} />, and Hut 8&apos;s King
             Mountain (280 MW).<C n={1} /><C n={2} /><C n={9} /><C n={12} />{" "}
             Rockdale is where the industrial era began: Bitmain broke ground on
             the former Alcoa aluminum smelter land in 2019, Whinstone built the
@@ -494,8 +457,7 @@ export default function MiningMapPage() {
             <Link href="/core-scientific-bitcoin">Core Scientific</Link> is
             converting its Denton campus in a $6.1 billion
             buildout.<C n={13} /><C n={14} />{" "}
-            <Link href="/cipher-mining-bitcoin">Cipher</Link>&apos;s brand-new
-            Black Pearl site leased straight to Amazon.<C n={10} /> ERCOT&apos;s
+            <Link href="/cipher-mining-bitcoin">Cipher</Link> ended mining at Black Pearl in February 2026 and began phased delivery to a computing tenant in August.<C n={31} /> ERCOT&apos;s
             interconnection queue swelled from roughly 226 GW in early 2026 to
             about 474 GW by that August — most of it AI — enough to force the
             state&apos;s hand.<C n={19} /><C n={20} /> This is not Bitcoin losing
@@ -580,7 +542,7 @@ export default function MiningMapPage() {
             <em>
               TexasBitcoin, &ldquo;Texas Bitcoin Mining Map,&rdquo;
               texasbitcoin.com/bitcoin-mining-map-texas, updated{" "}
-              {MAP_LAST_VERIFIED}.
+              {MAP_UPDATED}.
             </em>{" "}
             Corrections and additions are welcome — reach us via{" "}
             <Link href="/about">the about page</Link>. Looking for the people
@@ -596,8 +558,7 @@ export default function MiningMapPage() {
             The dataset
           </h2>
           <p className="mt-2 text-sm text-muted-2">
-            All {miningSites.length} tracked sites, verified{" "}
-            {MAP_LAST_VERIFIED}.
+            All {miningSites.length} tracked sites, with dates for the last capacity review.
           </p>
           <div className="mt-5 space-y-3">
             {miningSites.map((s) => (
@@ -613,7 +574,7 @@ export default function MiningMapPage() {
                     </span>
                   </p>
                   <p className="text-xs text-muted-2">
-                    {s.location} · online {s.yearOnline}
+                    {s.location} · {s.status === "announced" ? "proposed" : "map year"} {s.yearOnline} · Checked {s.verified}
                   </p>
                 </div>
                 <p className="mt-1 text-sm font-medium text-accent-soft">
