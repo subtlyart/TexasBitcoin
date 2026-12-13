@@ -7,8 +7,14 @@ const browser = await chromium.launch({
 });
 try {
   const page = await browser.newPage({ viewport: { width: 375, height: 812 } });
+  const eventErrors = [];
+  page.on("pageerror", error => {
+    if (new URL(page.url()).pathname === "/events") eventErrors.push(error.message);
+  });
   await page.addInitScript(() => {
     window.loadShift = 0;
+    window.actions = [];
+    window.va = (type, payload) => { if (type === "event") window.actions.push(payload.name); };
     new PerformanceObserver(list => {
       for (const entry of list.getEntries()) {
         if (!entry.hadRecentInput) window.loadShift += entry.value;
@@ -37,6 +43,10 @@ try {
   ]) {
     const response = await page.goto(new URL(path, process.argv[2] || "http://localhost:3000").href);
     assert.equal(response.status(), 200, path);
+    if (selector === ".site-map") {
+      await page.locator("#interactive-map").scrollIntoViewIfNeeded();
+      await page.locator(selector).waitFor({ state: "visible" });
+    }
     await page.evaluate(() => document.fonts.ready);
     await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
     assert.equal(await page.evaluate(() => window.loadShift), 0, path + " load CLS");
@@ -70,6 +80,22 @@ try {
         }
       }
     }
+    if (path === "/texas-strategic-bitcoin-reserve") {
+      const price = page.getByLabel("IBIT price per share (USD)");
+      const output = page.locator("#estimate-output");
+      const initial = await output.innerText();
+      const published = await page.locator('aside[aria-label="Reserve status"]').innerText();
+      await price.fill("-1");
+      assert.equal(await price.getAttribute("aria-invalid"), "true");
+      await price.fill("42.125");
+      assert.equal(await price.getAttribute("aria-invalid"), "false");
+      assert.notEqual(await output.innerText(), initial);
+      assert.equal(await page.locator('aside[aria-label="Reserve status"]').innerText(), published);
+      await page.locator("#reserve-calculator button").click();
+      await page.locator("[data-action=reserve_csv_click]").click();
+      assert.deepEqual(await page.evaluate(() => window.actions), ["reserve_csv_click"]);
+      assert.equal(await output.innerText(), initial);
+    }
     if (path === "/events") {
       const regions = page.locator(".directory-metro:visible");
       const total = await regions.count();
@@ -82,14 +108,34 @@ try {
       assert.equal(await regions.count(), total);
       await page.emulateMedia({ media: "screen" });
       await page.locator("#houston .directory-reset").click();
+      assert.deepEqual(eventErrors, [], "Event directory hydration");
       assert.equal(await regions.count(), total);
     }
     if (selector === ".site-map") {
+      const filter = page.getByLabel(/Site status in/);
+      await filter.selectOption("ai");
+      const filtered = await page.locator('.site-map [tabindex="0"]').count();
+      await filter.selectOption("all");
+      assert.deepEqual(await page.evaluate(() => window.actions), ["map_filter_change", "map_filter_change"]);
+      assert.ok(filtered > 0 && filtered < await page.locator('.site-map [tabindex="0"]').count());
       const pin = page.locator('.site-map [tabindex="0"]').last();
       await pin.focus();
       const name = await page.locator('figcaption[aria-label="Selected site"] p').first().innerText();
       assert.ok((await pin.getAttribute("aria-label")).startsWith(name + ","));
     }
+  }
+  const origin = process.argv[2] || "http://localhost:3000";
+  await page.goto(new URL("/start-here#bitcoin-for-texans", origin).href);
+  const hub = page.locator("#bitcoin-for-texans");
+  assert.ok(await hub.evaluate(el => el.scrollWidth <= el.clientWidth));
+  const guides = await hub.locator("a").evaluateAll(links => links.map(link => link.href));
+  assert.equal(new Set(guides).size, 5);
+  for (const href of guides) {
+    const response = await page.goto(href);
+    assert.equal(response.status(), 200, href);
+    const { hash } = new URL(href);
+    await page.locator(hash || "h1").first().waitFor({ state: "visible" });
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), href);
   }
 } finally {
   await browser.close();

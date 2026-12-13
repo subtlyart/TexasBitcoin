@@ -19,7 +19,7 @@ const pageUrl = `${site.url}/bitcoin-estate-planning-texas`;
 export const metadata: Metadata = {
   title: "Bitcoin Estate Planning in Texas: Buy, Hold, Die",
   description:
-    "What the record says about owning Bitcoin across a Texas lifetime — buying without a state license, no state income or death taxes, the $15M federal exemption, community property, the stepped-up basis, and why Texas's digital-asset law cannot open a hardware wallet.",
+    "Plan a Bitcoin inheritance in Texas. Review community property, federal tax basis and access to wallets with a practical checklist for executors.",
   alternates: { canonical: pageUrl },
   openGraph: {
     images: ogImages("Bitcoin Estate Planning in Texas: Buy, Hold, Die"),
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   },
 };
 
-const LAST_VERIFIED = "August 30, 2026";
+const LAST_VERIFIED = "December 12, 2026";
 
 const sources = [
   { id: 1, label: "Texas Department of Banking — Supervisory Memorandum 1037 (PDF): exchanging cryptocurrency you own is not money transmission under the Texas Money Services Act", url: "https://www.dob.texas.gov/sites/default/files/files/Laws-Regulations/New-Actions/sm1037.pdf" },
@@ -56,11 +56,11 @@ const faqs = [
   },
   {
     q: "Is there an inheritance tax on Bitcoin in Texas?",
-    a: "No. Texas repealed its inheritance tax effective September 1, 2015, and in November 2025 voters went further, approving Proposition 8 — a constitutional amendment prohibiting any state estate, inheritance, or death tax. Only the federal estate tax can apply, and from January 1, 2026 its exemption is $15 million per person ($30 million per married couple), permanent and inflation-indexed.",
+    a: "No. Texas repealed its inheritance tax effective September 1, 2015, and in November 2025 voters went further, approving Proposition 8 — a constitutional amendment prohibiting any state estate, inheritance, or death tax. Federal estate tax rules still apply. The 2026 federal basic exclusion is $15 million per person.",
   },
   {
     q: "Does inherited Bitcoin get a stepped-up basis?",
-    a: "Yes. Bitcoin is property under IRS Notice 2014-21, so under 26 U.S.C. § 1014 an heir's cost basis resets to fair market value at the owner's death. Texas community property adds a further feature: under § 1014(b)(6), both halves of community-property Bitcoin — including the surviving spouse's own half — receive the date-of-death basis, not just the decedent's half.",
+    a: "Inherited bitcoin generally takes its market value at death as its new basis. That can be higher or lower than the prior basis. Section 1014(b)(6) can also adjust the surviving spouse’s half of community property if at least half of the entire community interest is included in the deceased spouse’s gross estate.",
   },
   {
     q: "Is Bitcoin community property in Texas?",
@@ -96,7 +96,7 @@ export default function EstatePage() {
     publisher: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     mainEntityOfPage: pageUrl,
     datePublished: "2026-08-30",
-    dateModified: "2026-08-30",
+    dateModified: "2026-12-12",
   };
 
   const faqJsonLd = {
@@ -169,15 +169,7 @@ export default function EstatePage() {
             The short answer
           </p>
           <p className="mt-3 leading-relaxed">
-            Texas is among the most favorable states in which to own and pass
-            on Bitcoin: no state income tax on gains, no state license to
-            sell your own coin, and – since Proposition 8 passed in November
-            2025 – a constitutional ban on any state death tax. Federal law
-            still applies: the IRS taxes Bitcoin as property, and estates
-            above the $15 million per-person federal exemption owe estate
-            tax. The hard part is not tax but access: Texas&apos;s
-            digital-asset law binds custodians, and self-custodied Bitcoin
-            has none.
+            A Texas executor needs to establish who owns the bitcoin and how to access it. Start by identifying which accounts a custodian manages and which wallets the owner controls. Keep a separate record of the value at death for federal tax purposes.
           </p>
         </div>
 
@@ -206,14 +198,10 @@ export default function EstatePage() {
             </li>
             <li>
               From January 1, 2026, the federal estate and gift tax exemption
-              is a permanent, inflation-indexed $15 million per person ($30
-              million per married couple), set by the One Big Beautiful Bill
-              Act signed July 4, 2025.<C n={6} />
+              is $15 million per person.<C n={6} />
             </li>
             <li>
-              Under 26 U.S.C. § 1014(b)(6), both halves of community-property
-              Bitcoin receive a stepped-up basis at death – a feature of
-              community property states like Texas.<C n={7} /><C n={8} />
+              Under 26 U.S.C. § 1014(b)(6), both halves of qualifying community property can receive a basis adjustment.<C n={7} /><C n={8} />
             </li>
             <li>
               The Texas Revised Uniform Fiduciary Access to Digital Assets
@@ -283,22 +271,8 @@ export default function EstatePage() {
             the absence permanent in the strongest form state law offers.
             <C n={5} /> That leaves only the federal estate tax, and its
             threshold is high: the <strong>One Big Beautiful Bill Act</strong>{" "}
-            (signed July 4, 2025) set the exemption at a permanent,
-            inflation-indexed <strong>$15 million per person – $30 million
-            per married couple – from January 1, 2026</strong>.<C n={6} />{" "}
-            Below that line, the dominant tax fact is the{" "}
-            <strong>stepped-up basis</strong>: because Bitcoin is property,
-            26 U.S.C. § 1014 resets an heir&apos;s cost basis to fair market
-            value at death – unrealized gains accrued over the
-            decedent&apos;s lifetime are never income-taxed.<C n={7} /><C n={2} />{" "}
-            And community property adds the quiet Texas advantage: under
-            § 1014(b)(6), <strong>both halves</strong> of community-property
-            Bitcoin – including the surviving spouse&apos;s own half – take
-            the date-of-death basis, a double step-up unavailable in
-            common-law states.<C n={7} /><C n={8} /> Executors carry the
-            paperwork: Texas probate requires the estate inventory to state
-            fair market value at death, which also fixes the heirs&apos; new
-            basis.<C n={13} />
+            (signed July 4, 2025) set the 2026 basic exclusion at <strong>$15 million per person</strong>.<C n={6} />{" "}
+            Inherited bitcoin generally takes a basis equal to its market value at death. That can raise or lower the basis. Under § 1014(b)(6), both halves of qualifying community property can receive the adjustment if at least half of the whole community interest is included in the deceased spouse’s gross estate. Ask a tax professional to check ownership, exceptions and the valuation date.<C n={7} /><C n={8} />
           </p>
 
           <h2>The access problem: why a statute cannot open a hardware wallet</h2>
@@ -309,12 +283,7 @@ export default function EstatePage() {
             Act</strong> (TRUFADAA, Estates Code Chapter 2001) effective
             September 1, 2017 – a genuinely useful statute that lets
             executors, trustees, agents under a power of attorney, and
-            guardians compel <strong>custodians</strong> to grant access to a
-            decedent&apos;s digital assets, with the strongest authority
-            flowing to fiduciaries whose documents grant it expressly.
-            <C n={10} /><C n={11} /> For Bitcoin on an exchange, that works:
-            the exchange is a custodian, and a properly drafted will or trust
-            reaches it. But <strong>self-custodied Bitcoin has no
+            guardians request access to digital assets under conditions that depend on their authority and the records sought.<C n={10} /><C n={11} /> Ask each exchange what documentation it requires. By contrast, <strong>self-custodied Bitcoin has no
             custodian</strong>. A seed phrase is knowledge, not an account;
             there is no company to serve, no password to reset, no statute to
             invoke. Coin whose keys die with the owner is not tied up in
@@ -334,6 +303,13 @@ export default function EstatePage() {
             deliberately, in advance, with named responsible parties.
           </p>
 
+          <h2 id="executor-checklist">What should I leave my executor?</h2>
+          <ol>
+            <li><strong>Inventory.</strong> List each custodian and wallet, who owns it and where to find statements. Keep recovery words and private keys out of this list.</li>
+            <li><strong>Access plan.</strong> Ask a Texas estate attorney to review fiduciary authority and any account instructions. For self-custody, rehearse the recovery process with an empty practice wallet. Never send a live seed phrase by email.<C n={10} /><C n={11} /></li>
+            <li><strong>Valuation record.</strong> Have the executor preserve balances, timestamps and the dollar price source at death for review with the estate’s tax adviser.<C n={7} /><C n={13} /></li>
+          </ol>
+          <p>Repeat the walk-through whenever you change wallets or executors. Return to <Link href="/start-here#bitcoin-for-texans">Bitcoin for Texans</Link> for purchase and tax records.</p>
           <h2>The honest counterweight</h2>
           <p>
             The friendly numbers above describe the state; they do not make
@@ -341,9 +317,7 @@ export default function EstatePage() {
             the presumption that favors a surviving spouse in a step-up also
             means Bitcoin a spouse believed was solely theirs is likely
             half-owned already, and tracing separate property through years
-            of transactions is real forensic work. The stepped-up basis
-            rewards holding until death, which sits oddly with an asset
-            whose owners are told to plan meticulously for access at death.
+            of transactions can take substantial work.
             And every mechanism that solves the access problem – sharing
             keys with family, multisig with a lawyer, a custodian – trades
             away some of the self-sovereignty that motivated self-custody in

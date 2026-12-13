@@ -1,107 +1,91 @@
-import { deployedUsd, ledger, usd } from "@/lib/reserve-ledger";
+import { ReserveCalculator } from "./reserve-calculator";
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
+import { changeRange, deployedUsd, ledger, modeledShares, quote, usd, valueRange } from "@/lib/reserve-ledger";
 import { formatIsoDate } from "@/lib/money-law";
 
-const link =
-  "underline decoration-accent/40 underline-offset-[3px] hover:text-accent-soft";
+const link = "underline decoration-accent/50 underline-offset-[3px] hover:text-accent-soft";
+const reserve = "/texas-strategic-bitcoin-reserve";
+const procurement = ledger.stages.find(s => s.id === "rfp")!;
+const direct = ledger.stages.find(s => s.id === "direct")!;
+const report = ledger.reporting;
+const compact = (n: number) => "$" + n / 1e6 + "M";
 
 export function ReserveStatus() {
-  const procurement = ledger.stages.find((stage) => stage.id === "rfp");
-  const report = ledger.reporting;
+  const figures = [
+    ["Appropriated", compact(ledger.funds.appropriated_usd), ledger.funds.source_url],
+    ["Reported cost", "≈" + compact(deployedUsd), quote.deployment_url],
+    ["Est. market value", valueRange, reserve + "#market-value"],
+    ["Change vs. cost", changeRange, reserve + "#market-value"],
+  ];
   return (
-    <aside
-      aria-label="Reserve status"
-      className="my-6 space-y-4 rounded-xl border border-border bg-surface p-5 tabular-nums"
-    >
-      <h2 className="font-display text-xl">Filing &amp; custody watch</h2>
-      <p className="text-sm leading-relaxed text-muted">
-        <a href={ledger.structure.source_url} className={link}>
-          {ledger.structure.title}
-        </a>
-        {" · "}
-        {ledger.structure.summary} Checked {ledger.structure.last_verified}.
-      </p>
-      <dl className="space-y-3 border-t border-border pt-4 text-sm leading-relaxed">
-        <div>
-          <dt className="font-semibold text-foreground">Legislative appropriation</dt>
-          <dd className="text-muted">
-            {usd(ledger.funds.appropriated_usd)} authorized.{" "}
-            <a className={link} href={ledger.funds.source_url}>
-              Enrolled SB 1 appropriation
-            </a>
-            .
-          </dd>
-        </div>
-        <div>
-          <dt className="font-semibold text-foreground">Reported IBIT purchases</dt>
-          <dd className="text-muted">
-            {ledger.funds.tranches.map((t) => (
-              <p key={t.date}>
-                {formatIsoDate(t.date)} · about {usd(t.amount_usd)}.{" "}
-                <a className={link} href={t.source_url}>
-                  {t.source_label}
-                </a>
-                .
-              </p>
-            ))}
-            <p>
-              Combined reported acquisition cost: about {usd(deployedUsd)}. The
-              shares’ market value changes with their price.
-            </p>
-          </dd>
-        </div>
+    <aside aria-label="Reserve status" className="my-6 rounded-xl border border-border bg-surface px-4 py-5 tabular-nums sm:px-6">
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <h2 className="font-display text-2xl font-semibold">
+          <Link href={reserve} className="hover:text-accent-soft">Reserve status</Link>
+        </h2>
+        <p className="text-xs text-muted">IBIT close · <a className={link} href={quote.source_url}>${quote.close_usd.toFixed(2)}</a> · {formatIsoDate(quote.as_of)}</p>
+      </div>
+      <dl className="my-4 grid grid-cols-2 gap-y-4 border-y border-border py-4 md:grid-cols-4">
+        {figures.map(([label, value, href], i) => (
+          <div key={label} className="even:border-l even:pl-3 md:not-first:border-l md:not-first:pl-5">
+            <dt className="text-xs text-muted">{label}</dt>
+            <dd className={"mt-1 font-display text-lg font-semibold sm:text-2xl lg:text-3xl " + (i === 2 ? "text-accent-soft" : "")}>
+              <a className="hover:underline" href={href}>{value}</a>
+            </dd>
+          </div>
+        ))}
       </dl>
-      <details className="border-t border-border pt-3 text-sm">
-        <summary className="inline-flex min-h-11 cursor-pointer items-center font-medium">
-          Reserve milestones and sources
-        </summary>
-        <ul className="mt-2 space-y-2 text-muted">
-          {ledger.stages
-            .filter((s) => ["enacted", "committee"].includes(s.id))
-            .map((s) => (
-              <li key={s.id}>
-                {s.date} ·{" "}
-                <a className={link} href={s.source_url}>
-                  {s.title}
-                </a>
-              </li>
-            ))}
-          <li>
-            {ledger.office.date} ·{" "}
-            <a className={link} href={ledger.office.source_url}>
-              {ledger.office.summary}
-            </a>
-          </li>
-        </ul>
-      </details>
-      {procurement && (
-        <p className="text-sm leading-relaxed text-muted">
-          <a className={link} href={procurement.source_url}>
-            Custody procurement
-          </a>
-          {" · "}
-          {procurement.last_verified}. {procurement.summary}
-        </p>
-      )}
       <p className="text-sm leading-relaxed text-muted">
-        <a className={link} href={report.source_url}>
-          {report.statute}
-        </a>{" "}
-        sets the filing deadline of {formatIsoDate(report.due)}. The holdings
-        snapshot is dated {formatIsoDate(report.snapshot_date)}, before both
-        reported 2025 purchases.
+        This estimate assumes Texas kept its <Link className={link} href="/texas-bitcoin-glossary#term-etf-placeholder">ETF placeholder</Link> shares.{" "}
+        <Link className={link} href={reserve + "#market-value"}>See the calculation</Link>
       </p>
-      <p className="text-sm leading-relaxed text-muted">
-        Report {report.status} · Checked {formatIsoDate(report.last_verified)}.
-        {report.status === "published" && (
-          <>
-            {" "}
-            <a href={report.filing_url} className={link}>
-              Read the Comptroller’s filing
-            </a>
-            . {report.summary}
-          </>
-        )}
+      <p className="mt-2 text-sm leading-relaxed text-muted">
+        <a href={procurement.source_url} className={link}>Custody RFP</a> · {procurement.summary}{" "}
+        <a className={link} href={direct.source_url}>{direct.title}</a> · {direct.state === "upcoming" ? "Target" : direct.state}.
       </p>
+      <p className="mt-2 text-sm leading-relaxed text-muted">
+        <Link className={link} href="/texas-bitcoin-reserve-report">Biennial report</Link> due{" "}
+        <a className={link} href={report.source_url}>{formatIsoDate(report.due)} ({report.statute})</a>.
+        {report.status === "published" && <> <a href={report.filing_url} className={link}>Read the filing</a></>}
+      </p>
+      <div className="mt-4 flex flex-wrap items-baseline justify-between gap-3 text-sm">
+        <Link className="inline-flex items-center gap-1 font-medium text-accent-soft hover:underline" href={reserve + "#reserve-ledger"}>
+          Reserve ledger <ArrowUpRight size={16} />
+        </Link>
+        <details className="text-muted">
+          <summary className="cursor-pointer text-xs hover:text-foreground">Sources · Price verified {formatIsoDate(quote.last_verified)}</summary>
+          <ul className="mt-3 space-y-2">
+            <li><a className={link} href={ledger.structure.source_url}>{ledger.structure.title}</a> · {ledger.structure.summary}</li>
+            <li><a className={link} href={quote.deployment_url}>Comptroller RFP §1.2</a> · <a className={link} href={quote.history_url}>Nasdaq trading ranges</a></li>
+            {ledger.funds.tranches.map(t => <li key={t.date}>{formatIsoDate(t.date)} · about {usd(t.amount_usd)} · <a className={link} href={t.source_url}>{t.source_label}</a></li>)}
+            <li>Report {report.status} as of {formatIsoDate(report.last_verified)}. Holdings snapshot dated {formatIsoDate(report.snapshot_date)}. {report.summary}</li>
+            {ledger.stages.filter(s => ["enacted", "committee"].includes(s.id)).map(s =>
+              <li key={s.id}>{s.date} · <a className={link} href={s.source_url}>{s.title}</a></li>)}
+            <li>{ledger.office.date} · <a className={link} href={ledger.office.source_url}>{ledger.office.summary}</a></li>
+          </ul>
+        </details>
+      </div>
     </aside>
+  );
+}
+
+export function ReserveValue() {
+  return (
+    <section id="market-value" className="my-10 scroll-mt-28 space-y-4 leading-relaxed">
+      <h2 className="font-display text-3xl font-semibold">What does the drop mean for Texas?</h2>
+      <p>If Texas kept both reported purchases, the shares were worth roughly {valueRange} at the {formatIsoDate(quote.as_of)} close. That would be an unrealized loss. A sale record would be needed to establish a realized loss.</p>
+      <p>The <a className={link} href={quote.deployment_url}>Comptroller’s solicitation (§1.2)</a> confirms the {usd(deployedUsd)} went into the iShares Bitcoin Trust (IBIT). We lack a verified current share count. The ledger reports a price for the first purchase, but the calculation uses the same method for both dates. We model each purchase using <a className={link} href={quote.history_url}>Nasdaq’s daily highs and lows</a>.</p>
+      <ul className="list-disc space-y-2 pl-5">
+        {quote.trading_ranges.map(r => {
+          const t = ledger.funds.tranches.find(t => t.date === r.date)!;
+          return <li key={r.date}><a className={link} href={t.source_url}>{formatIsoDate(t.date)} · about {usd(t.amount_usd)}</a>. IBIT traded between ${r.low.toFixed(2)} and ${r.high.toFixed(2)}.</li>;
+        })}
+      </ul>
+      <p>Divide each purchase by that day’s high for the fewest shares or its low for the most. Add the two share counts and multiply by the <a className={link} href={quote.source_url}>iShares closing price of ${quote.close_usd.toFixed(2)}</a>. Compared with reported cost, that gives {changeRange}. This illustration ignores trading costs and assumes no other transactions.</p>
+      <ReserveCalculator shares={modeledShares} close={quote.close_usd} date={formatIsoDate(quote.as_of)} cost={deployedUsd} />
+      <p>A price move alone tells us nothing about a breach. Claims about an AI-assisted attack need evidence of the affected system and a link to these holdings. See the <Link className={link} href="/ai-quantum-bitcoin-security-texas">Bitcoin security review</Link>.</p>
+      <p>The <a className={link} href={report.source_url}>{report.statute} reporting rule</a> puts the first holdings snapshot on {formatIsoDate(report.snapshot_date)}, before either purchase. Read the <Link className={link} href="/texas-bitcoin-reserve-report">report guide</Link> for what else to look for.</p>
+    </section>
   );
 }

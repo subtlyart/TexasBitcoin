@@ -528,13 +528,13 @@ export default function TexasLawPage() {
 
           <LegalPlumbingFigure />
 
-          <h2>Legal tender, the reserve, and what Bitcoin is instead</h2>
+          <h2 id="reserve-law">Legal tender, the reserve, and what Bitcoin is instead</h2>
           <p>
             Bitcoin is not legal tender in Texas — that title belongs to gold
             and silver specie under <strong>HB 1056</strong> (signed June 22,
             2025).<C n={9} /> Bitcoin holds the arguably stronger position:{" "}
             <strong>SB 21</strong> (signed June 20, 2025, effective
-            immediately) created the <Link href="/texas-strategic-bitcoin-reserve">Texas Strategic Bitcoin Reserve</Link>, managed
+            immediately) created the <Link href="/texas-strategic-bitcoin-reserve#reserve-ledger">Texas Strategic Bitcoin Reserve</Link>, managed
             by the Comptroller outside the state treasury and restricted by a
             $500 billion market-cap floor that only Bitcoin clears.<C n={8} />{" "}
             In the same June, Texas wrote both hard-money traditions into law
@@ -543,7 +543,7 @@ export default function TexasLawPage() {
 
           <LegalStatusBoardFigure />
 
-          <h2>Taxes and mining: the practical ground</h2>
+          <h2 id="mining-law">Taxes and mining: the practical ground</h2>
           <p>
             Texas levies no personal income tax, so there is no state tax on
             bitcoin gains — federal capital-gains treatment still applies.
@@ -554,7 +554,7 @@ export default function TexasLawPage() {
             demand response — <strong>SB 1751</strong> — passed the Senate
             31&ndash;0 and then died in a House committee in May 2023.
             <C n={10} /> The industrial result is mapped, site by site, on{" "}
-            <Link href="/bitcoin-mining-map-texas">
+            <Link href="/bitcoin-mining-map-texas#interactive-map">
               the Texas Bitcoin mining map
             </Link>
             . This page is research, not legal or tax advice — for decisions

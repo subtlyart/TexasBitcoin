@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   },
 };
 
-const LAST_VERIFIED = "August 30, 2026";
+const LAST_VERIFIED = "December 12, 2026";
 
 const sources = [
   { id: 1, label: "Riot Platforms — Q2 2026 results (August 10, 2026): 20-year, 191 MW data center lease at Rockdale with \"one of the world's leading frontier AI labs\" — $9.1B initial term through June 2048, up to ~$16.1B with extensions; AMD as second tenant (50 MW contracted); 1,587 BTC still mined in Q2", url: "https://www.riotplatforms.com/riot-platforms-reports-second-quarter-2026-financial-results-and-strategic-highlights/" },
@@ -45,6 +45,8 @@ const sources = [
   { id: 13, label: "Texas Standard — the Abilene megasite: Lancium's campus, originally planned around Bitcoin mining, became the Crusoe-built flagship of OpenAI's Stargate project", url: "https://texasstandard.org/stories/abilene-texas-ai-artificial-intelligence-data-center-lancium-crusoe-clean-compute-campus/" },
   { id: 14, label: "CryptoSlate — Bitcoin miners saved the Texas grid, but the pivot to AI is stripping away the emergency brake (the flexibility trade-off)", url: "https://cryptoslate.com/bitcoin-miners-saved-the-texas-power-grid-from-collapse-but-their-lucrative-pivot-to-ai-is-stripping-away-the-emergency-brake/" },
   { id: 15, label: "CNBC — Texas paid Riot $31.7 million to curtail during the August 2023 heat wave: the flexibility value the AI era puts at risk", url: "https://www.cnbc.com/2023/09/06/texas-paid-bitcoin-miner-riot-31point7-million-to-shut-down-in-august.html" },
+  { id: 16, label: "Riot Platforms — Q3 2026, Form 10-Q", url: "https://www.sec.gov/Archives/edgar/data/1167419/000110465926122417/riot-20260930x10q.htm" },
+  { id: 17, label: "Cipher Digital — Q3 2026, Form 10-Q", url: "https://www.sec.gov/Archives/edgar/data/1819989/000181998926000050/cifr-20260930.htm" },
 ];
 
 const faqs = [
@@ -90,7 +92,7 @@ export default function AiPivotPage() {
     publisher: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     mainEntityOfPage: pageUrl,
     datePublished: "2026-08-30",
-    dateModified: "2026-08-30",
+    dateModified: "2026-12-12",
   };
 
   const faqJsonLd = {
@@ -257,12 +259,7 @@ export default function AiPivotPage() {
             with an unnamed &ldquo;leading frontier AI lab,&rdquo; worth{" "}
             <strong>$9.1 billion</strong> over the initial term through June
             2048 – up to $16.1 billion if extensions are exercised – with
-            the first 96 MW due by December 2027.<C n={1} /> (Analyst notes
-            identify the tenant as Anthropic; Riot&apos;s filings do not name
-            it.<C n={2} />) The same week, reporting put Riot&apos;s entire
-            1 GW <strong>Corsicana</strong> campus – where mining expansion
-            was halted back in January 2025 to evaluate AI uses – under a
-            letter of intent to a single tenant.<C n={2} /><C n={3} /> The
+            the first 96 MW due by December 2027.<C n={1} /> Riot’s third-quarter filing identifies Anthropic at Rockdale and Corsicana. The Corsicana powered land lease became binding on November 4, 2026, covering 910 MW of planned computing capacity. The earlier letter of intent was a preliminary step.<C n={16} /><C n={2} /><C n={3} /> The
             same land has now anchored three successive American industries:
             aluminum, Bitcoin, and frontier AI, each drawn by the same thing –
             power that is already there.
@@ -285,7 +282,7 @@ export default function AiPivotPage() {
             first <strong>133 MW to CoreWeave in July 2026</strong> under a
             15-year, 526 MW lease.<C n={6} /> <strong>Cipher</strong> runs the
             pivot at both speeds: Black Pearl came online mining in 2025 and
-            was promptly leased to <strong>Amazon</strong>,<C n={7} /> while{" "}
+            stopped mining in February 2026. Delivery to the computing tenant began that August,<C n={17} /> while{" "}
             <strong>Barber Lake</strong> skipped mining entirely – 300 MW
             built straight for AI, leased to Fluidstack for roughly{" "}
             <strong>$3 billion with Google backstopping</strong> the deal.

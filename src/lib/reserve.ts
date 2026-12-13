@@ -34,12 +34,15 @@ export const reserveSources: ReserveSource[] = [
   { id: 10, label: "Texas Comptroller — Don Huffines Sworn in as Texas Comptroller, Refuses Salary, Calls for Property Tax Relief (August 1, 2026)", url: "https://comptroller.texas.gov/about/media-center/news/20260801-don-huffines-sworn-in-as-texas-comptroller-refuses-salary-calls-for-property-tax-relief-1785512488796" },  { id: 11, label: "Cointelegraph — Texas lawmaker behind state's crypto reserve bill: Ether may be next (October 10, 2025): Bitcoin ≈ $2T, ether ≈ $494B against the $500B floor", url: "https://cointelegraph.com/news/texas-senator-crypto-reserve-bill-ether-next" },
   { id: 12, label: "Texas Observer — Texas Set to Create State Bitcoin Reserve (May 21, 2025): the donation clause restored by the House, removed in conference", url: "https://www.texasobserver.org/texas-set-to-create-state-bitcoin-reserve/" },
   { id: 13, label: "Dallas Morning News — Texas' $10M bitcoin investment slips into the red amid crypto price dive (March 2, 2026): ~$5M on Nov 20, 2025; ~$5M on Dec 15, 2025; valued ~$7.8M", url: "https://www.dallasnews.com/business/2026/03/02/texas-10m-bitcoin-investment-slips-into-the-red-amid-crypto-price-dive/" },
-  { id: 14, label: "The Hill — New Hampshire becomes first state to adopt strategic crypto reserve: HB 302, up to 5% of certain funds in precious metals and digital assets over $500B (May 2025)", url: "https://thehill.com/policy/technology/5287441-new-hampshire-becomes-first-state-to-adopt-strategic-crypto-reserve/" },
-  { id: 15, label: "Arizona Senate — HB 2749 fact sheet: the Bitcoin and Digital Assets Reserve Fund of abandoned digital assets, airdrops and staking rewards; signed May 7, 2025 after the veto of SB 1025", url: "https://www.azleg.gov/legtext/57leg/1R/summary/S.2749GOV.DOCX.htm" },
+  { id: 14, label: "New Hampshire General Court, RSA 6:8-d, Strategic Reserve Established", url: "https://gc.nh.gov/rsa/html/I/6/6-8-d.htm" },
+  { id: 15, label: "Arizona Senate — HB 2749 fact sheet: the fund receives airdrops, staking rewards and interest on reported abandoned digital property; signed May 7, 2025 after the veto of SB 1025", url: "https://www.azleg.gov/legtext/57leg/1R/summary/S.2749GOV.DOCX.htm" },
   { id: 16, label: "Texas Legislature Online — SB 21 (89R), enrolled text: § 403.708 (biennial report: due December 31 of each even-numbered year, published on the comptroller's website and submitted to the legislature; holdings and estimated value as of the last day of the preceding state fiscal biennium; changes disaggregated by cryptocurrency type; actions taken to administer the reserve)", url: "https://capitol.texas.gov/tlodocs/89R/billtext/html/SB00021F.htm" },
   { id: 17, label: "Texas Senate Journal — 89th Legislature, Regular Session, 14th Day (March 6, 2025), p. 423: CSSB 21 passed on third reading, Yeas 25, Nays 5 — Kelly Hancock among the five nays, with Creighton, Gutierrez, Hall, and Nichols", url: "https://journals.senate.texas.gov/sjrnl/89r/pdf/89RSJ03-06-F.PDF" },
   { id: 18, label: "Texas Comptroller — News releases, reviewed November 19, 2026: no release naming a Strategic Bitcoin Reserve custodian and no biennial report. HigherGov mirror of RFP 908-26-1778WS the same day: July 10 response deadline past due, no award document posted", url: "https://comptroller.texas.gov/about/media-center/news/" },
   { id: 19, label: "Texas Secretary of State — November 3, 2026 general election, unofficial returns at 100% of polling locations reporting (November 4, 2026, 4:59 p.m.): Sarah Eckhardt (D) led Don Huffines (R), 5,014,496 (51.30%) to 4,511,185 (46.15%); V. Alonzo Echavarria-Garza (L) received 185,187 (1.89%) and Shehla Faizi (G) 63,817 (0.65%).", url: "https://electionresults.sos.state.tx.us/results.html" },
+  { id: 20, label: "Texas Comptroller, IBIT deployment and scope of work (§§1.2 and 2.2)", url: ledger.valuation.deployment_url },
+  { id: 21, label: "Nasdaq, historical IBIT trading ranges and closing prices", url: ledger.valuation.history_url },
+  { id: 22, label: "iShares Bitcoin Trust ETF, closing price", url: ledger.valuation.source_url },
 ];
 
 
@@ -97,9 +100,9 @@ export const reserveTimeline: ReserveEvent[] = [
     dateLabel: "Late August 2026",
     title: "Custody contract execution — the move to the keys",
     detail:
-      `The RFP targeted contract execution for late August 2026; the window passed with no award, still unposted as of ${formatIsoDate(rfpCheckedIso)}, and the procurement passed to Comptroller Don Huffines, sworn in August 1. Once the custodian is under contract, the $10 million ETF placeholder converts to directly held Bitcoin — the moment the reserve stops holding a claim and starts holding the asset.`,
+      `The RFP targeted contract execution for late August 2026; the window passed with no award, still unposted as of ${formatIsoDate(rfpCheckedIso)}, and the procurement passed to Comptroller Don Huffines, sworn in August 1. Section 2.2 calls for services to begin within 60 days of signing. The transfer from IBIT to bitcoin needs separate confirmation.`,
     done: ledger.stages.some(s => s.id === "rfp" && s.state === "done"),
-    sourceIds: [8, 9],
+    sourceIds: [8, 9, 20],
   },
   {
     date: "2026-12-31",

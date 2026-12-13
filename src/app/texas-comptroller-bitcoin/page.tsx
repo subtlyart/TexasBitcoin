@@ -471,8 +471,8 @@ export default function TexasComptrollerBitcoinPage() {
             state&apos;s name.<C n={8} /><C n={9} /><C n={31} /> On May 7,
             2026 the office posted RFP 908-26-1778WS, on behalf of the
             Trust Company, for a firm to acquire, hold, and report the
-            state&apos;s Bitcoin – cold storage, key management, a 60-day
-            conversion of the ETF position, a public holdings website –
+            state&apos;s Bitcoin – cold storage, key management, a transition
+            from the ETF to direct custody, a public holdings website –
             and on May 28 Hancock named the four outside members of the
             committee he sat on by office: Laurie Dotter, Jamie McAvity,
             Carla Reyes, Gary Vecchiarelli.<C n={11} /><C n={12} />

@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { site } from "@/lib/site";
 import { citations } from "@/lib/citation";
-import { ogImages } from "@/lib/og";
+import { cardImages } from "@/lib/reference-cards";
 import { ReadingProgress } from "@/components/reading-progress";
 import { ReadingRail } from "@/components/reading-rail";
 import { MobileReadingBar } from "@/components/mobile-reading-bar";
@@ -18,10 +18,7 @@ export const metadata: Metadata = {
     "How a 2014 banking memo, China's mining ban, an idled aluminum smelter, and a 2025 state reserve made Texas the capital of Bitcoin — sourced.",
   alternates: { canonical: `${site.url}/history-of-bitcoin-in-texas` },
   openGraph: {
-    images: ogImages("The History of Bitcoin in Texas", {
-      kicker: "History & places",
-      stat: "2014 → 2025",
-    }),
+    images: cardImages("history-of-bitcoin-in-texas"),
     type: "article",
     title: "The History of Bitcoin in Texas",
     description:
@@ -730,6 +727,7 @@ export default function HistoryPage() {
 
           <HistoryTwoDirectionsFigure />
 
+          <p>Follow the electricity from a city pilot to two commercial campuses in <Link href="/bitcoin-country">Bitcoin Country</Link>.</p>
           <h2>The people behind the record</h2>
           <p>
             Every chapter above has a name attached, and each has its own

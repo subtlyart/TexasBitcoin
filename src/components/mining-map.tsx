@@ -1,4 +1,5 @@
 "use client";
+import { track } from "@vercel/analytics";
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
@@ -49,6 +50,7 @@ function pinRadius(mw: number) {
 
 export function MiningMap() {
   // Default to the present; the final scrubber year reveals announced sites.
+  const [filter, setFilter] = useState<SiteStatus | "all">("all");
   const [year, setYear] = useState(2026);
   const [playing, setPlaying] = useState(false);
   const [selectedId, setSelectedId] = useState<string | null>("riot-rockdale");
@@ -72,8 +74,8 @@ export function MiningMap() {
   }, [playing]);
 
   const visible = useMemo(
-    () => miningSites.filter((s) => s.yearOnline <= year),
-    [year]
+    () => miningSites.filter((s) => s.yearOnline <= year && (filter === "all" || statusAt(s, year) === filter)),
+    [year, filter]
   );
   const shownMw = visible.reduce((sum, s) => sum + s.mw, 0);
 
@@ -84,16 +86,16 @@ export function MiningMap() {
       out.push({
         year: y,
         mw: miningSites
-          .filter((s) => s.yearOnline <= y)
+          .filter((s) => s.yearOnline <= y && (filter === "all" || statusAt(s, y) === filter))
           .reduce((sum, s) => sum + s.mw, 0),
       });
     }
     return out;
-  }, []);
-  const maxMw = mwByYear[mwByYear.length - 1].mw || 1;
+  }, [filter]);
+  const maxMw = Math.max(1, ...mwByYear.map(p => p.mw));
 
   const selected = miningSites.find((s) => s.id === selectedId) ?? null;
-  const selectedVisible = selected && selected.yearOnline <= year;
+  const selectedVisible = selected && visible.includes(selected);
 
   function togglePlay() {
     if (!playing && year >= YEAR_MAX) setYear(YEAR_MIN);
@@ -102,7 +104,15 @@ export function MiningMap() {
 
   return (
     <figure className="rounded-2xl border border-border bg-surface p-4 sm:p-6">
-      {/* Controls */}
+      <label className="mb-4 flex flex-wrap items-center gap-2 text-sm">
+        Site status in {year}
+        <select className="w-full rounded-lg border border-border bg-background px-3 py-2 sm:w-auto" value={filter}
+          onChange={e => { setPlaying(false); setFilter(e.target.value as SiteStatus | "all"); track("map_filter_change"); }}>
+          <option value="all">All sites</option>
+          {Object.entries(STATUS_LABELS).map(([value, label]) => <option value={value} key={value}>{label}</option>)}
+        </select>
+      </label>
+      <p className="mb-4 text-xs text-muted">The timeline groups sites by year. Marker sizes use the latest capacity labels, including plans and leases. Totals do not measure grid demand.</p>
       <div className="flex flex-wrap items-center gap-4">
         <button
           type="button"
@@ -150,7 +160,7 @@ export function MiningMap() {
             {(maxMw / 1000).toLocaleString("en-US", {
               maximumFractionDigits: 1,
             })}{" "}
-            GW by {YEAR_MAX}
+            GW peak shown
           </span>
         </div>
         <svg
@@ -251,7 +261,7 @@ export function MiningMap() {
 
         {miningSites.map((site) => {
           const [x, y] = projectTexasPoint(site.lat, site.lng);
-          const on = site.yearOnline <= year;
+          const on = visible.includes(site);
           const st = statusAt(site, year);
           const color = STATUS_COLORS[st];
           const isAnnounced = st === "announced";
@@ -328,7 +338,7 @@ export function MiningMap() {
         {/* Hover / focus preview — floats above the pointed-at pin */}
         {(() => {
           const site = miningSites.find((s) => s.id === hoveredId);
-          if (!site || site.yearOnline > year) return null;
+          if (!site || !visible.includes(site)) return null;
           const [x, y] = projectTexasPoint(site.lat, site.lng);
           const r = pinRadius(site.mw);
           const st = statusAt(site, year);
@@ -383,7 +393,7 @@ export function MiningMap() {
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <p className="font-display text-lg font-semibold">{selected.name}</p>
             <p className="text-xs text-muted-2">
-              {selected.location} · {selected.yearOnline}
+              {selected.location} · Checked {selected.verified}
             </p>
           </div>
           <p className="mt-1 text-sm font-medium text-foreground">

@@ -9,7 +9,7 @@
 // Grouped by the site's editorial spine so the list teaches the stack, not just
 // the vocabulary. Seed written October 2026.
 
-export const GLOSSARY_LAST_UPDATED = "December 5, 2026";
+export const GLOSSARY_LAST_UPDATED = "December 12, 2026";
 
 export type GlossaryCategory =
   | "basics"
@@ -233,6 +233,19 @@ export const terms: Term[] = [
     },
   },
   {
+    term: "FinCEN",
+    category: "law",
+    definition: "The Financial Crimes Enforcement Network, the U.S. Treasury bureau that issues federal guidance on money services businesses, including virtual currency exchangers.",
+    sameAs: ["https://www.fincen.gov/"],
+    related: { href: "/bitcoin-money-transmission-texas", label: "the federal registration rules" },
+  },
+  {
+    term: "Cost basis",
+    category: "basics",
+    definition: "The starting value used to work out a gain or loss. For bitcoin received as payment, the IRS uses its dollar market value at receipt.",
+    related: { href: "/bitcoin-taxes-texas#receipt", label: "a Texas tax example" },
+  },
+  {
     term: "ETF placeholder",
     category: "law",
     definition:
@@ -404,6 +417,8 @@ export const terms: Term[] = [
 // before "Taproot"). Add a term here to make it pop over in articles; a term
 // with no entry is left as plain text.
 export const GLOSSARY_MATCH: Record<string, string[]> = {
+  FinCEN: ["FinCEN"],
+  "Cost basis": ["cost basis"],
   "Self-custody": ["self-custody"],
   "Cold storage": ["cold storage"],
   "Proof-of-work": ["proof-of-work"],

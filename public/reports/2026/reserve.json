@@ -1,0 +1,71 @@
+{
+  "title": "Texas Strategic Bitcoin Reserve ledger",
+  "url": "https://texasbitcoin.com/texas-strategic-bitcoin-reserve#reserve-ledger",
+  "updated": "2026-12-12",
+  "funds": {
+    "appropriated_usd": 10000000,
+    "tranches": [
+      {
+        "title": "First IBIT purchase (placeholder)",
+        "date": "2025-11-20",
+        "amount_usd": 5000000,
+        "summary": "About $5 million of the iShares Bitcoin Trust at $51.8694 a share, with Bitcoin near $91,300.",
+        "source_url": "https://www.bondbuyer.com/news/texas-makes-first-purchase-for-states-bitcoin-reserve",
+        "source_label": "The Bond Buyer",
+        "last_verified": "2026-11-23"
+      },
+      {
+        "title": "Second IBIT purchase",
+        "date": "2025-12-15",
+        "amount_usd": 5000000,
+        "summary": "A second roughly $5 million of IBIT, bringing the position to the full $10 million appropriation.",
+        "source_url": "https://www.dallasnews.com/business/2026/03/02/texas-10m-bitcoin-investment-slips-into-the-red-amid-crypto-price-dive/",
+        "source_label": "Dallas Morning News (March 2, 2026)",
+        "last_verified": "2026-11-23"
+      }
+    ],
+    "source_url": "https://capitol.texas.gov/tlodocs/89R/billtext/pdf/SB00001F.pdf#page=1008",
+    "last_verified": "2026-12-12",
+    "appropriation_source_label": "Texas Legislature, enrolled SB 1 appropriation",
+    "appropriation_note": "A $21 million Senate rider was trimmed to $10 million."
+  },
+  "reporting": {
+    "title": "First biennial report",
+    "statute": "\u00a7 403.708",
+    "due": "2026-12-31",
+    "status": "pending",
+    "summary": "The holdings and estimated value are measured on the last day of the preceding fiscal biennium. The report also covers changes by cryptocurrency and actions taken to administer the reserve.",
+    "source_url": "https://capitol.texas.gov/tlodocs/89R/billtext/html/SB00021F.htm",
+    "source_label": "SB 21 (89R) enrolled text, \u00a7 403.708",
+    "last_verified": "2026-12-02",
+    "snapshot_date": "2025-08-31"
+  },
+  "estimate": {
+    "as_of": "2026-12-11",
+    "last_verified": "2026-12-12",
+    "close_usd": 26.28,
+    "source_url": "https://www.ishares.com/us/products/333011/ishares-bitcoin-trust-etf",
+    "history_url": "https://api.nasdaq.com/api/quote/IBIT/historical?assetclass=etf&fromdate=2025-11-20&todate=2026-12-11&limit=266",
+    "deployment_url": "https://www.txsmartbuy.gov/core/media/media.nl?id=33060042&c=852252&h=MiyfME4M1h6ttpBAYe5t3WwnFDSKD57rLq0hB2PTEDdjun1C&_xt=.pdf#page=4",
+    "trading_ranges": [
+      {
+        "date": "2025-11-20",
+        "low": 48.74,
+        "high": 51.97,
+        "source_url": "https://api.nasdaq.com/api/quote/IBIT/historical?assetclass=etf&fromdate=2025-11-20&todate=2026-12-11&limit=266",
+        "last_verified": "2026-12-12"
+      },
+      {
+        "date": "2025-12-15",
+        "low": 48.28,
+        "high": 51,
+        "source_url": "https://api.nasdaq.com/api/quote/IBIT/historical?assetclass=etf&fromdate=2025-11-20&todate=2026-12-11&limit=266",
+        "last_verified": "2026-12-12"
+      }
+    ],
+    "low_usd": 5104852,
+    "high_usd": 5417561,
+    "method": "Assume each reported purchase filled between that day\u2019s Nasdaq low and high. Divide dollars by price, sum shares and multiply by the IBIT close. Assumes unchanged holdings and excludes transaction costs.",
+    "official": false
+  }
+}

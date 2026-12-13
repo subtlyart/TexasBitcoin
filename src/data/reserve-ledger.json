@@ -70,7 +70,7 @@
       }
     ],
     "source_url": "https://capitol.texas.gov/tlodocs/89R/billtext/pdf/SB00001F.pdf#page=1008",
-    "last_verified": "2026-12-01",
+    "last_verified": "2026-12-12",
     "appropriation_source_label": "Texas Legislature, enrolled SB 1 appropriation",
     "appropriation_note": "A $21 million Senate rider was trimmed to $10 million."
   },
@@ -107,22 +107,22 @@
     },
     {
       "id": "rfp",
-      "title": "Custody RFP closed, award pending",
+      "title": "Custody RFP closed",
       "date": "2026-07-10",
       "state": "current",
-      "summary": "The solicitation closed July 10. Its awards section listed no award at the November 27 check.",
+      "summary": "Bids closed July 10. The awards section listed no award on December 12, 2026.",
       "source_url": "https://www.txsmartbuy.gov/esbd/908-26-1778WS",
       "source_label": "Texas SmartBuy ESBD, RFP 908-26-1778WS",
-      "last_verified": "2026-11-27"
+      "last_verified": "2026-12-12"
     },
     {
       "id": "direct",
       "title": "Direct custody in the State's name",
       "state": "upcoming",
-      "summary": "A contracted custodian holds Bitcoin in the State of Texas's name; the IBIT position converts within 60 days of contract execution.",
-      "source_url": "https://cointelegraph.com/news/texas-plans-shift-bitcoin-reserve-from-etf-to-direct-custody",
-      "source_label": "Cointelegraph (May 29, 2026)",
-      "last_verified": "2026-11-23"
+      "summary": "The Trust Company describes selling the shares for cash to buy bitcoin or possibly redeeming them in kind. A transfer still needs its own record.",
+      "source_url": "https://www.txsmartbuy.gov/core/media/media.nl?id=33289148&c=852252&h=0XUFvslJP4lUU2kDF_100-R9KfNMqAtgZz6JadFRCDNIo54Q&_xt=.pdf",
+      "source_label": "Comptroller, Addendum 2, response 1",
+      "last_verified": "2026-12-12"
     }
   ],
   "eligibility": {
@@ -207,5 +207,29 @@
       "source_label": "State Bar of Texas, Legislative Timetable 2026–2027",
       "last_verified": "2026-11-19"
     }
-  ]
+  ],
+  "valuation": {
+    "as_of": "2026-12-11",
+    "last_verified": "2026-12-12",
+    "close_usd": 26.28,
+    "source_url": "https://www.ishares.com/us/products/333011/ishares-bitcoin-trust-etf",
+    "history_url": "https://api.nasdaq.com/api/quote/IBIT/historical?assetclass=etf&fromdate=2025-11-20&todate=2026-12-11&limit=266",
+    "deployment_url": "https://www.txsmartbuy.gov/core/media/media.nl?id=33060042&c=852252&h=MiyfME4M1h6ttpBAYe5t3WwnFDSKD57rLq0hB2PTEDdjun1C&_xt=.pdf#page=4",
+    "trading_ranges": [
+      {
+        "date": "2025-11-20",
+        "low": 48.74,
+        "high": 51.97,
+        "source_url": "https://api.nasdaq.com/api/quote/IBIT/historical?assetclass=etf&fromdate=2025-11-20&todate=2026-12-11&limit=266",
+        "last_verified": "2026-12-12"
+      },
+      {
+        "date": "2025-12-15",
+        "low": 48.28,
+        "high": 51,
+        "source_url": "https://api.nasdaq.com/api/quote/IBIT/historical?assetclass=etf&fromdate=2025-11-20&todate=2026-12-11&limit=266",
+        "last_verified": "2026-12-12"
+      }
+    ]
+  }
 }

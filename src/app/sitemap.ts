@@ -1,3 +1,4 @@
+import { MAP_UPDATED } from "@/lib/mining-sites";
 import editorialUpdates from "@/data/editorial-updates.json";
 import { watchUpdated } from "@/lib/reserve-ledger";
 import type { MetadataRoute } from "next";
@@ -13,23 +14,29 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // to ignore the field). Bump a page's date here when its content materially
   // changes; the case tracker inherits its dataset's generation date.
   // Bump this Texas calendar date for substantive homepage edits outside Latest updates.
-  const homepageRevision = "2026-12-06";
+  const homepageRevision = [watchUpdated, "2026-12-12"].sort().at(-1)!;
   const homepageLastMod = editorialUpdates.reduce(
     (latest, update) => update.date > latest ? update.date : latest,
     homepageRevision,
   );
   const directoryDates = [...meetups, ...conferences, ...cities].map(record => record.last_verified);
   const routes = [
+    { path: "/research", priority: 0.9, changeFrequency: "weekly" as const, lastMod: [watchUpdated, MAP_UPDATED, "2026-12-12"].sort().at(-1)! },
+    { path: "/texas-bitcoin-by-the-numbers-2026", priority: 0.8, changeFrequency: "yearly" as const, lastMod: "2026-12-12" },
+    { path: "/bitcoin-country", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-12-12" },
+    { path: "/buy-house-bitcoin-texas", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-12-12" },
+    { path: "/accepting-bitcoin-texas", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-12-12" },
+    { path: "/kristi-hobbs-ercot", priority: 0.7, changeFrequency: "monthly" as const, lastMod: "2026-12-12" },
     { path: "/", priority: 1, changeFrequency: "weekly" as const, lastMod: homepageLastMod },
-    { path: "/start-here", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-12-06" },
+    { path: "/start-here", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-12-12" },
     { path: "/buy-and-hold-bitcoin-texas", priority: 0.7, changeFrequency: "monthly" as const, lastMod: [watchUpdated, "2026-12-02"].sort().at(-1)! },
-    { path: "/texas-bitcoin-glossary", priority: 0.7, changeFrequency: "monthly" as const, lastMod: "2026-12-05" },
+    { path: "/texas-bitcoin-glossary", priority: 0.7, changeFrequency: "monthly" as const, lastMod: "2026-12-12" },
     { path: "/history-of-bitcoin-in-texas", priority: 0.9, changeFrequency: "monthly" as const, lastMod: "2026-11-30" },
-    { path: "/bitcoin-mining-map-texas", priority: 0.9, changeFrequency: "monthly" as const, lastMod: "2026-12-02" },
-    { path: "/texas-bitcoin-law-timeline", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-12-02" },
+    { path: "/bitcoin-mining-map-texas", priority: 0.9, changeFrequency: "monthly" as const, lastMod: "2026-12-12" },
+    { path: "/texas-bitcoin-law-timeline", priority: 0.8, changeFrequency: "monthly" as const, lastMod: watchUpdated },
     { path: "/texas-strategic-bitcoin-reserve", priority: 0.8, changeFrequency: "monthly" as const, lastMod: [watchUpdated, "2026-12-06"].sort().at(-1)! },
     { path: "/texas-bitcoin-reserve-game-theory", priority: 0.7, changeFrequency: "monthly" as const, lastMod: "2026-10-22" },
-    { path: "/who-holds-the-texas-bitcoin-reserve", priority: 0.8, changeFrequency: "weekly" as const, lastMod: "2026-11-30" },
+    { path: "/who-holds-the-texas-bitcoin-reserve", priority: 0.8, changeFrequency: "weekly" as const, lastMod: watchUpdated },
     { path: "/texas-bitcoin-reserve-report", priority: 0.7, changeFrequency: "weekly" as const, lastMod: watchUpdated },
     { path: "/elon-musk-bitcoin-energy", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-08-19" },
     { path: "/ross-ulbricht-silk-road-bitcoin", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-11-14" },
@@ -37,7 +44,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/greg-abbott-bitcoin", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-09-01" },
     { path: "/dan-patrick-bitcoin", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-11-30" },
     { path: "/kelly-hancock-bitcoin", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-11-30" },
-    { path: "/don-huffines-bitcoin", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-11-23" },
+    { path: "/don-huffines-bitcoin", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-12-12" },
     { path: "/sarah-eckhardt-bitcoin", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-11-23" },
     { path: "/jimmy-song-bitcoin", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-09-11" },
     { path: "/lee-bratcher-bitcoin", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-09-11" },
@@ -59,7 +66,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/texas-department-of-banking-bitcoin", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-10-26" },
     { path: "/texas-comptroller-bitcoin", priority: 0.8, changeFrequency: "monthly" as const, lastMod: [watchUpdated, "2026-12-02"].sort().at(-1)! },
     { path: "/ercot-bitcoin", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-09-30" },
-    { path: "/riot-platforms-bitcoin", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-09-30" },
+    { path: "/riot-platforms-bitcoin", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-12-12" },
     { path: "/mara-holdings-bitcoin", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-09-30" },
     { path: "/core-scientific-bitcoin", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-09-30" },
     { path: "/cipher-mining-bitcoin", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-09-30" },
@@ -88,17 +95,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/es/empieza-aqui", priority: 0.6, changeFrequency: "monthly" as const, lastMod: "2026-12-06" },
     { path: "/texas-bitcoin-resources", priority: 0.7, changeFrequency: "monthly" as const, lastMod: "2026-07-27" },
     // Direct-link only: indexed but never linked from the shell nav.
-    { path: "/bitcoin-mining-ercot", priority: 0.7, changeFrequency: "monthly" as const, lastMod: "2026-12-01" },
+    { path: "/bitcoin-mining-ercot", priority: 0.7, changeFrequency: "monthly" as const, lastMod: "2026-12-12" },
     { path: "/bitcoin-mining-calculator-texas", priority: 0.7, changeFrequency: "monthly" as const, lastMod: "2026-10-31" },
     { path: "/rented-hashrate-cloud-mining", priority: 0.7, changeFrequency: "monthly" as const, lastMod: "2026-10-05" },
-    { path: "/bitcoin-estate-planning-texas", priority: 0.7, changeFrequency: "monthly" as const, lastMod: "2026-08-30" },
+    { path: "/bitcoin-estate-planning-texas", priority: 0.7, changeFrequency: "monthly" as const, lastMod: "2026-12-12" },
     { path: "/texas-gold-vs-bitcoin", priority: 0.7, changeFrequency: "monthly" as const, lastMod: "2026-08-30" },
-    { path: "/texas-bitcoin-miners-ai-pivot", priority: 0.7, changeFrequency: "monthly" as const, lastMod: "2026-08-30" },
+    { path: "/texas-bitcoin-miners-ai-pivot", priority: 0.7, changeFrequency: "monthly" as const, lastMod: "2026-12-12" },
     { path: "/bitcoin-frontier-stack-texas", priority: 0.7, changeFrequency: "monthly" as const, lastMod: "2026-11-30" },
     { path: "/run-a-bitcoin-node-texas", priority: 0.7, changeFrequency: "monthly" as const, lastMod: "2026-11-30" },
     { path: "/bitcoin-privacy-guide-texas", priority: 0.7, changeFrequency: "monthly" as const, lastMod: "2026-11-30" },
-    { path: "/bitcoin-money-transmission-texas", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-12-05" },
-    { path: "/bitcoin-taxes-texas", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-12-05" },
+    { path: "/bitcoin-money-transmission-texas", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-12-12" },
+    { path: "/bitcoin-taxes-texas", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-12-12" },
     { path: "/zcash-privacy-coins-texas", priority: 0.7, changeFrequency: "monthly" as const, lastMod: "2026-12-05" },
     { path: "/ai-quantum-bitcoin-security-texas", priority: 0.7, changeFrequency: "monthly" as const, lastMod: "2026-12-05" },
     { path: "/bitcoin-energy-engineering-texas", priority: 0.7, changeFrequency: "monthly" as const, lastMod: "2026-10-21" },

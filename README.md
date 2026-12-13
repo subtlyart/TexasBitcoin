@@ -49,8 +49,7 @@ into wings:
 | **Reference & entry** | `/start-here`, `/texas-bitcoin-glossary` |
 | **Trust layer** | `/about` (editorial standards), `/disclaimer` |
 
-Header nav is deliberately minimal (History, Events). The mining and law
-verticals are reachable from body copy, not the nav – see `SEAM.md`.
+Header navigation covers Law & Reserve, Mining & Grid, History, Events and Start Here.
 
 ### Figures
 

@@ -1,5 +1,7 @@
 """Verify the public discovery files and editorial assets after deployment."""
 import argparse
+import csv
+import io
 import json
 import re
 from datetime import datetime
@@ -124,11 +126,40 @@ def check_emblems(read):
                 raise ValueError("Linked favicon differs from the checked-out release")
 
 
+def check_exports(base, read):
+    def rows(path):
+        with urlopen(base + path, timeout=15) as response:
+            if response.headers.get_content_type() != "text/csv" or response.headers.get_content_disposition() != "attachment":
+                raise ValueError(f"Invalid CSV download headers at {path}")
+            return list(csv.DictReader(io.StringIO(response.read().decode("utf-8-sig"), newline=""), strict=True))
+
+    mining = "/bitcoin-mining-map-texas/"
+    data = json.loads(read(mining + "sites.json"))
+    sources = {item["id"]: item["url"] for item in data["sources"]}
+    for row, item in zip(rows(mining + "sites.csv"), data["sites"], strict=True):
+        if (row["id"] != item["id"] or row["capacity_context"] != item["mwLabel"] or
+                row["source_urls"].split(" | ") != [sources[key] for key in item["sourceIds"]] or
+                row["last_verified"] != item["verified"] or row["citation_url"] != data["url"]):
+            raise ValueError(f"Mining CSV disagrees with JSON for {item['id']}")
+
+    reserve = "/texas-strategic-bitcoin-reserve/"
+    ledger = json.loads(read(reserve + "ledger.json"))
+    purchases = rows(reserve + "purchases.csv")
+    for row, item in zip(purchases, ledger["funds"]["tranches"], strict=True):
+        if (row["purchase_date"] != item["date"] or int(row["reported_cost_usd"]) != item["amount_usd"] or
+                row["source_url"] != item["source_url"] or row["last_verified"] != item["last_verified"] or
+                row["citation_url"] != ledger["url"]):
+            raise ValueError(f"Purchase CSV disagrees with ledger for {item['date']}")
+    if sum(int(row["reported_cost_usd"]) for row in purchases) != ledger["reported_cost_usd"]:
+        raise ValueError("Purchase CSV total differs from reported cost")
+
+
 def check(base, revision):
     def read(path):
         with urlopen(base + path, timeout=15) as response:
             return response.read().decode("utf-8")
 
+    check_exports(base, read)
     directory = read("/llms.txt")
     if revision and f"<!-- Revision: {revision} -->" not in directory:
         raise ValueError(f"/llms.txt does not identify release {revision}")

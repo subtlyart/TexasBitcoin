@@ -136,7 +136,7 @@ export default function StartHerePage() {
     "@context": "https://schema.org",
     "@type": "FAQPage",
     datePublished: "2026-10-13",
-    dateModified: "2026-12-06",
+    dateModified: "2026-12-12",
     citation: [ledger.reporting.source_url, "https://docs.btcpayserver.org/"],
     mainEntity: faqs.map((f) => ({
       "@type": "Question",
@@ -213,7 +213,32 @@ export default function StartHerePage() {
       </section>
 
       {/* The 60-second version */}
-      <div className="mx-auto max-w-6xl px-5"><PaymentPlate /></div>
+      <div className="mx-auto max-w-6xl px-5">
+        <section id="bitcoin-for-texans" aria-labelledby="practical-heading" className="scroll-mt-24 py-10">
+          <h2 id="practical-heading" className="font-display text-3xl font-semibold">Bitcoin for Texans</h2>
+          <p className="mt-2 text-muted">Choose a task to see which records to keep and what to ask before money changes hands.</p>
+          <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {[
+              ["Buy and hold bitcoin", "Check who controls withdrawals and save your purchase record.", "/buy-and-hold-bitcoin-texas#first-purchase"],
+              ["Work out a gain or loss", "Follow a $40 payment from purchase to tax records.", "/bitcoin-taxes-texas#receipt"],
+              ["Accept a customer payment", "Match an invoice to the amount your shop receives.", "/accepting-bitcoin-texas"],
+              ["Buy a home", "Document a down payment and check earnest money rules.", "/buy-house-bitcoin-texas"],
+              ["Plan an inheritance", "Prepare an inventory and test the plan with your executor.", "/bitcoin-estate-planning-texas#executor-checklist"],
+            ].map(([title, detail, href]) => (
+              <li key={href}>
+                <Link href={href} className="block h-full rounded-lg border border-border bg-surface p-5 hover:border-accent">
+                  <span className="font-display text-xl font-semibold text-accent-soft">{title} →</span>
+                  <span className="mt-2 block text-sm text-muted">{detail}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+        <PaymentPlate />
+        <nav aria-label="Practical guides" className="mt-6 flex flex-wrap gap-x-6 gap-y-3 text-sm text-accent-soft underline underline-offset-4">
+          <Link href="/bitcoin-money-transmission-texas#own-wallet">Self-custody and FinCEN</Link>
+          <Link href="/texas-bitcoin-glossary">Bitcoin glossary</Link>
+        </nav></div>
       <section id="grid-and-law" className="mx-auto max-w-6xl scroll-mt-24 px-5 pt-14">
         <div className="flex items-center gap-2 text-accent">
           <Layers className="h-5 w-5" strokeWidth={1.5} />
@@ -330,7 +355,7 @@ export default function StartHerePage() {
           </Link>.
         </p>
         <p className="mt-8 text-xs text-muted-2">
-          <a href={ledger.reporting.source_url} className="underline">Enrolled Senate Bill 21</a> · By TexasBitcoin · Published October 13, 2026 · Updated December 6, 2026
+          <a href={ledger.reporting.source_url} className="underline">Enrolled Senate Bill 21</a> · By TexasBitcoin · Published October 13, 2026 · Updated December 12, 2026
         </p>
       </section>
     </>

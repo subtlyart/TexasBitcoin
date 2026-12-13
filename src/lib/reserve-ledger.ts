@@ -1,5 +1,6 @@
 // Typed access to src/data/reserve-ledger.json (the living ledger at the top
 // of /texas-strategic-bitcoin-reserve). The JSON is the editable record.
+import { estimatePosition } from "./reserve-estimate";
 import data from "@/data/reserve-ledger.json";
 
 export interface LedgerLink {
@@ -35,6 +36,7 @@ export interface LedgerDated extends LedgerLink {
 }
 
 export const ledger = data as unknown as {
+  valuation: typeof data.valuation;
   structure: LedgerDated;
   office: LedgerDated & { date: string };
   reporting: LedgerDated & { statute: string; due: string; snapshot_date: string; filing_url?: string; status: "pending" | "published" | "late" };
@@ -64,7 +66,7 @@ export const ledger = data as unknown as {
 
 // A filing or award changes the reference and feed together on the next build.
 export const watchUpdated = [
-  ledger.last_verified, ledger.funds.last_verified, ledger.office.last_verified,
+  ledger.valuation.last_verified, ledger.last_verified, ledger.funds.last_verified, ledger.office.last_verified,
   ledger.eligibility.last_verified, ledger.committee.last_verified, ledger.comptroller.last_verified,
   ...ledger.funds.tranches.map(t => t.last_verified), ...ledger.eligibility.assets.map(a => a.last_verified),
   ledger.structure.last_verified, ledger.reporting.last_verified, ...ledger.stages.map((stage) => stage.last_verified), ...ledger.legislative.map((l) => l.last_verified),
@@ -79,3 +81,25 @@ export function usd(n: number): string {
   if (n >= 1e6) return `$${+(n / 1e6).toFixed(1)} million`;
   return `$${n.toLocaleString("en-US")}`;
 }
+
+// This models the two reported purchases, never a confirmed position.
+export const quote = ledger.valuation;
+function sharesAt(end: "high" | "low") {
+  return ledger.funds.tranches.reduce((shares, trade) => {
+    const range = quote.trading_ranges.find(r => r.date === trade.date);
+    if (!range || !(range.low > 0 && range.low <= range.high)) {
+      throw new Error("Missing or invalid IBIT range for " + trade.date);
+    }
+    return shares + trade.amount_usd / range[end];
+  }, 0);
+}
+
+export const modeledShares = { minimum: sharesAt("high"), maximum: sharesAt("low") };
+export const valuation = {
+  ...estimatePosition(modeledShares, quote.close_usd),
+  method: "Assume each reported purchase filled between that day’s Nasdaq low and high. Divide dollars by price, sum shares and multiply by the IBIT close. Assumes unchanged holdings and excludes transaction costs.",
+};
+const millions = (n: number) => "$" + (n / 1e6).toFixed(1) + "M";
+const change = (n: number) => ((n / deployedUsd - 1) * 100).toFixed(0).replace("-", "−") + "%";
+export const valueRange = [valuation.low_usd, valuation.high_usd].map(millions).join("–");
+export const changeRange = [valuation.low_usd, valuation.high_usd].map(change).join(" to ");

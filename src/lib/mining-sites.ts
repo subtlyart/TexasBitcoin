@@ -6,9 +6,10 @@
 // Sites that pivoted to AI/HPC stay on the map: the arc from ASIC to GPU is
 // part of the Texas story, not a departure from it.
 //
-// Dataset re-verified October 26, 2026. Re-verify quarterly with the cornerstone.
+// Keep the date of the last full review separate from targeted site checks.
 
-export const MAP_LAST_VERIFIED = "October 26, 2026";
+export const MAP_UPDATED = "2026-12-12";
+export const MAP_LAST_VERIFIED = "December 12, 2026";
 
 export type SiteStatus = "mining" | "hybrid" | "ai" | "announced" | "historic";
 
@@ -50,6 +51,7 @@ export interface MiningSite {
   pivotYear?: number;
   story: string;
   sourceIds: number[];
+  verified: string;
 }
 
 // Numbered, primary-first. Rendered on-page; every site points here.
@@ -82,6 +84,14 @@ export const miningSources: MiningSource[] = [
   { id: 26, label: "Blockspace — Riot's full 1 GW Corsicana campus under a non-binding LOI to a single tenant; analysts (KBW) identify the Rockdale frontier-lab tenant as Anthropic (August 2026)", url: "https://blockspace.media/insight/riot-corsicana-loi-756mw-ai-data-center/" },
   { id: 27, label: "Bitdeer — June 2026 production and operations update (July 21, 2026): Rockdale 563 MW online electrical capacity, planned usage crypto to colocation/AI cloud, \"in active evaluation of AI transition\"; 179 MW more at Rockdale in planning", url: "https://ir.bitdeer.com/news-releases/news-release-details/bitdeer-announces-june-2026-production-and-operations-update" },
   { id: 28, label: "Cipher Digital — Barber Lake lease extended to 20 years, contracted revenue over $9 billion (September 25, 2026): phased data-hall delivery from Q4 2026 through Q1 2027; first rent commencement expected in Q4 2026; no announcement that power has started", url: "https://www.globenewswire.com/news-release/2026/09/25/3369064/0/en/cipher-digital-expands-barber-lake-lease-term-to-20-years-increasing-revenue-over-9-billion.html" },
+  { id: 29, label: "Riot Platforms — Q3 2026, Form 10-Q", url: "https://www.sec.gov/Archives/edgar/data/1167419/000110465926122417/riot-20260930x10q.htm" },
+  { id: 30, label: "Galaxy Digital — Q3 2026, Form 10-Q", url: "https://www.sec.gov/Archives/edgar/data/1859392/000185939226000112/glxy-20260930.htm" },
+  { id: 31, label: "Cipher Digital — Q3 2026, Form 10-Q", url: "https://www.sec.gov/Archives/edgar/data/1819989/000181998926000050/cifr-20260930.htm" },
+  { id: 32, label: "Bitdeer — Q3 2026, Form 6-K exhibit", url: "https://www.sec.gov/Archives/edgar/data/1899123/000121390026117797/ea031140301ex99-1.htm" },
+  { id: 33, label: "Hut 8 — Q3 2026, Form 10-Q", url: "https://www.sec.gov/Archives/edgar/data/1964789/000119312526446146/hut-20260930.htm" },
+  { id: 34, label: "MARA — Q3 2026, Form 10-Q", url: "https://www.sec.gov/Archives/edgar/data/1507605/000150760526000028/mara-20260930.htm" },
+  { id: 35, label: "MARA Holdings, 2025 Form 10-K, Central Texas operations and Granbury inference capabilities", url: "https://www.sec.gov/Archives/edgar/data/1507605/000150760526000007/mara-20251231.htm" },
+  { id: 36, label: "CoreWeave, October 30, 2025 stockholder vote and termination of the proposed acquisition", url: "https://investors.coreweave.com/news/news-details/2025/CoreWeave-Comments-on-Core-Scientific-Stockholder-Vote/default.aspx" },
 ];
 
 export const miningSites: MiningSite[] = [
@@ -98,8 +108,9 @@ export const miningSites: MiningSite[] = [
     status: "hybrid",
     pivotYear: 2026,
     story:
-      "The flagship, now living its own third act. Built by Whinstone on the grounds of Alcoa's shuttered aluminum smelter, acquired by Riot in May 2021 for roughly $651 million, and expanded to 700 MW — the largest single Bitcoin mine in North America. In 2026 the AI turn reached it: AMD signed as first data-center tenant in January (50 MW contracted), and on August 10 Riot announced a 20-year, 191 MW lease with a leading frontier AI lab worth $9.1 billion over the initial term. The mine still hashes while the campus converts.",
-    sourceIds: [1, 3, 25],
+      "Riot reports roughly 700 MW developed for mining and data center leasing. Its November filing names AMD for 50 MW and Anthropic for 191 MW of critical IT capacity. The latter includes future deliveries.",
+    verified: "2026-12-12",
+    sourceIds: [1, 3, 25, 29],
   },
   {
     id: "bitdeer-rockdale",
@@ -109,12 +120,13 @@ export const miningSites: MiningSite[] = [
     lat: 30.61,
     lng: -97.065,
     mw: 563,
-    mwLabel: "563 MW online electrical capacity (June 2026); AI transition in evaluation",
+    mwLabel: "563 MW online · 179 MW expansion under construction",
     yearOnline: 2019,
     status: "mining",
     story:
-      "Next door to Riot on the same former Alcoa land — the campus where Bitmain first broke ground in 2019. Older profiles put the operating load near 170 MW. Bitdeer's own June 2026 operations update, published July 21, lists 563 MW of online electrical capacity here, planned usage \"Crypto to Colocation / AI Cloud,\" and the note \"In active evaluation of AI transition.\" Another 179 MW at Rockdale is still in planning. Evaluation is not a conversion: the site is still carried here as a mine.",
-    sourceIds: [4, 5, 27],
+      "In November 2026 Bitdeer described an AI transition under evaluation. Its 179 MW expansion was under construction and excluded from the reported 563 MW online.",
+    verified: "2026-12-12",
+    sourceIds: [4, 5, 27, 32],
   },
   {
     id: "riot-corsicana",
@@ -124,13 +136,14 @@ export const miningSites: MiningSite[] = [
     lat: 32.095,
     lng: -96.468,
     mw: 400,
-    mwLabel: "400 MW mining · 1 GW approved",
+    mwLabel: "400 MW developed for mining · 910 MW IT lease",
     yearOnline: 2024,
     status: "hybrid",
     pivotYear: 2025,
     story:
-      "Riot's second Texas gigasite, with a full gigawatt approved by ERCOT. 400 MW mines Bitcoin today; in 2025 Riot halted further mining expansion to evaluate AI/HPC uses for the remaining 600 MW, and by August 2026 the entire campus was reported under a non-binding letter of intent to a single AI tenant.",
-    sourceIds: [2, 26],
+      "Riot’s powered land lease with Anthropic became binding November 4, 2026. Planned delivery of 910 MW of computing capacity starts in June 2027. The 400 MW mining figure describes developed capacity at the September quarter end. These figures overlap.",
+    verified: "2026-12-12",
+    sourceIds: [2, 26, 29],
   },
   {
     id: "mara-granbury",
@@ -140,28 +153,31 @@ export const miningSites: MiningSite[] = [
     lat: 32.442,
     lng: -97.794,
     mw: 300,
-    mwLabel: "~300 MW behind-the-meter",
+    mwLabel: "≈300 MW total site capacity",
     yearOnline: 2022,
-    status: "mining",
+    status: "hybrid",
+    pivotYear: 2025,
     story:
-      "Runs behind-the-meter at the 1,115 MW Wolf Hollow gas plant. MARA bought it in January 2024 in a $178.6 million two-site deal — and its cooling-fan noise made Granbury the center of the state's hardest local fight over mining.",
-    sourceIds: [6, 7, 8, 18],
+      "MARA’s 2025 annual report describes a mining site where the company had begun integrating AI inference, the work of running trained models. It gives no separate megawatt figure for that use. Residents have filed lawsuits alleging noise from the mine.",
+    verified: "2026-12-12",
+    sourceIds: [6, 7, 8, 18, 35],
   },
   {
     id: "corz-denton",
     name: "Core Scientific Denton",
-    operator: "Core Scientific / CoreWeave",
+    operator: "Core Scientific",
     location: "Denton · Denton County",
     lat: 33.215,
     lng: -97.13,
     mw: 260,
-    mwLabel: "~260 MW critical IT (AI conversion)",
+    mwLabel: "≈260 MW contracted critical IT load",
     yearOnline: 2022,
     status: "ai",
     pivotYear: 2024,
     story:
-      "A city-partnered Bitcoin campus that became the template for the AI pivot: a $6.1 billion conversion to high-performance computing for CoreWeave, which then agreed to acquire Core Scientific outright.",
-    sourceIds: [13, 14],
+      "Core Scientific’s February 2025 announcement put the expanded Denton agreement at about 260 MW of computing load. CoreWeave said on October 30, 2025 that the proposed acquisition was terminated after a stockholder vote and the commercial partnership would continue.",
+    verified: "2026-12-12",
+    sourceIds: [13, 14, 36],
   },
   {
     id: "cipher-odessa",
@@ -171,12 +187,13 @@ export const miningSites: MiningSite[] = [
     lat: 31.845,
     lng: -102.367,
     mw: 207,
-    mwLabel: "207 MW",
+    mwLabel: "207 MW mining site",
     yearOnline: 2022,
     status: "mining",
     story:
       "Cipher's Permian Basin workhorse — 207 MW in the middle of oil-and-gas country, where drilling rigs and hashboards share the same skyline.",
-    sourceIds: [9],
+    verified: "2026-12-12",
+    sourceIds: [9, 31],
   },
   {
     id: "cipher-black-pearl",
@@ -186,13 +203,14 @@ export const miningSites: MiningSite[] = [
     lat: 31.751,
     lng: -103.16,
     mw: 300,
-    mwLabel: "300 MW",
+    mwLabel: "300 MW gross lease · phased delivery",
     yearOnline: 2025,
-    status: "hybrid",
-    pivotYear: 2025,
+    status: "ai",
+    pivotYear: 2026,
     story:
-      "Came online mining Bitcoin in 2025 and almost immediately became something bigger: the site is now leased to Amazon for AI infrastructure, with mining winding down as GPUs move in.",
-    sourceIds: [10],
+      "Cipher stopped mining at Black Pearl in February 2026. The initial phase of its computing lease began in August. Contracted gross capacity includes later phases.",
+    verified: "2026-12-12",
+    sourceIds: [10, 31],
   },
   {
     id: "galaxy-helios",
@@ -202,13 +220,14 @@ export const miningSites: MiningSite[] = [
     lat: 33.616,
     lng: -100.837,
     mw: 800,
-    mwLabel: "800 MW approved · 133 MW live for AI",
+    mwLabel: "800 MW gross for phases I–III · first 133 MW of IT load delivered",
     yearOnline: 2022,
     status: "ai",
     pivotYear: 2023,
     story:
-      "Built as Argo's flagship mine, bought by Galaxy for $65 million in December 2022 out of Argo's distress, and reborn as an AI campus: on July 6, 2026 Galaxy delivered its first 133 MW to CoreWeave under a 15-year, 526 MW lease.",
-    sourceIds: [11],
+      "Galaxy reported over 1.6 GW approved across the campus, including 800 MW for the first three phases. The first 133 MW of computing capacity for CoreWeave used about 200 MW of gross power. A further 393 MW of computing capacity was leased for the next two phases.",
+    verified: "2026-12-12",
+    sourceIds: [11, 30],
   },
   {
     id: "hut8-king-mountain",
@@ -223,27 +242,29 @@ export const miningSites: MiningSite[] = [
     status: "mining",
     story:
       "280 MW co-located with the King Mountain wind farm on a West Texas mesa — proof of the Texas thesis that miners are buyers of last resort for renewable power in the middle of nowhere.",
-    sourceIds: [12],
+    verified: "2026-12-12",
+    sourceIds: [12, 33],
   },
   {
     id: "layer1-ward",
     name: "Layer1 (historic)",
     operator: "Layer1 Technologies",
-    location: "Ward County",
+    location: "West Texas · approximate",
     lat: 31.53,
     lng: -103.1,
     mw: 100,
-    mwLabel: "100 MW substation (2020)",
+    mwLabel: "100 MW substation · historical",
     yearOnline: 2020,
     status: "historic",
     story:
-      "The Peter Thiel-backed pioneer. In February 2020 — before Riot, before the China ban — Layer1 was mining in liquid-cooled containers off its own 100 MW West Texas substation and selling power back to the grid when prices spiked. The playbook everyone else later ran.",
+      "In February 2020, Forbes reported that Layer1 had a 100 MW substation. The Block described reaching that scale as a plan. The marker shows approximate geography and the substation rating. Actual mining demand is unknown.",
+    verified: "2026-12-12",
     sourceIds: [15, 16],
   },
   // --- The AI frontier: miner-built campuses that never mined Bitcoin -------
   // Kept distinct (aiNative / announced) so they read as the next step of the
-  // Texas arc, not as operating mines. Excluded from the developed-capacity
-  // headline below; capacity here is contracted/approved, not yet built out.
+  // Texas arc.
+  // Capacity here is contracted or approved, with delivery still to come.
   {
     id: "hut8-beacon-point",
     name: "Hut 8 Beacon Point",
@@ -258,7 +279,8 @@ export const miningSites: MiningSite[] = [
     aiNative: true,
     story:
       "Not a converted mine but Hut 8's purpose-built answer to the AI turn — after an original underwriting for American Bitcoin. The 1 GW campus is fully contracted across two 15-year, 352 MW leases — base-term contract value $19.6 billion, not cash collected — to a single unnamed high-grade tenant. NVIDIA is the design partner for the DSX architecture, not established as the lessee. Interconnection is with AEP Texas. Halls are not delivered.",
-    sourceIds: [21],
+    verified: "2026-12-12",
+    sourceIds: [21, 33],
   },
   {
     id: "cipher-barber-lake",
@@ -268,13 +290,14 @@ export const miningSites: MiningSite[] = [
     lat: 32.41,
     lng: -100.87,
     mw: 300,
-    mwLabel: "300 MW site · halls not yet delivered",
+    mwLabel: "300 MW site · phased start projected for Q4 2026",
     yearOnline: 2026,
     status: "ai",
     aiNative: true,
     story:
-      "Cipher bought the 300 MW Barber Lake site and leased it for AI rather than mining. The Fluidstack lease, which Google backstopped, was extended on September 25, 2026 from 10 years to 20, taking contracted revenue at the site from $3.8 billion to over $9 billion, with a binding follow-on to a leading AI lab. Data halls are scheduled from the fourth quarter of 2026 through the first quarter of 2027; first rent commencement is expected in Q4 2026. As of October 26, 2026, Cipher has not announced that power has started. It never mined a block.",
-    sourceIds: [23, 28],
+      "Cipher projected the first phase of the Fluidstack lease for Q4 2026. The November filing describes construction. Delivery needs separate confirmation.",
+    verified: "2026-12-12",
+    sourceIds: [23, 28, 31],
   },
   {
     id: "mara-matagorda",
@@ -284,35 +307,15 @@ export const miningSites: MiningSite[] = [
     lat: 28.72,
     lng: -96.0,
     mw: 2000,
-    mwLabel: "up to 2 GW · phased 2027–28",
+    mwLabel: "Up to 2 GW · approvals pending",
     yearOnline: 2027,
     status: "announced",
     story:
-      "MARA's coastal megasite-in-waiting. In July 2026 it signed to acquire a 1,200-acre Matagorda County site from HIF carrying up to 2 GW of power, paid in milestones — land, permits, and grid authorization among them — for a campus blending high-performance computing with flexible Bitcoin mining. Initial power is targeted for late 2027, making it exactly the kind of speculative gigawatt the August 2026 queue audit exists to test.",
-    sourceIds: [22],
+      "MARA reports rights under a utility letter agreement for up to 2 GW. Development depends on the ERCOT review and regulatory approvals. The map shows the proposed site in the final timeline year.",
+    verified: "2026-12-12",
+    sourceIds: [22, 34],
   },
 ];
-
-// The AI-frontier campuses (aiNative or announced) are mapped and told, but
-// they're not operating mines — keep them out of the developed/approved
-// headlines so those figures keep describing the working mining backbone.
-function isOperatingMine(s: MiningSite): boolean {
-  return s.status !== "historic" && s.status !== "announced" && !s.aiNative;
-}
-
-/** MW developed/operating today across operating mines (uses live AI-load for converted sites). */
-export const developedMw = miningSites.reduce((sum, s) => {
-  if (s.id === "galaxy-helios") return sum + 133; // delivered, not approved
-  if (!isOperatingMine(s)) return sum;
-  return sum + s.mw;
-}, 0);
-
-/** MW including ERCOT-approved expansion headroom at operating tracked sites. */
-export const approvedMw = miningSites.reduce((sum, s) => {
-  if (s.id === "riot-corsicana") return sum + 1000;
-  if (!isOperatingMine(s)) return sum;
-  return sum + s.mw;
-}, 0);
 
 export const YEAR_MIN = 2019;
 // 2027 reaches the announced coastal megasite (MARA Matagorda's first power);

@@ -30,7 +30,7 @@ export function EventAtlas() {
             const count = groups.length;
             const detail = `${count} ${count === 1 ? "group" : "groups"} · Verified ${formatVerified(city.last_verified)}`;
             return <a key={city.slug} href={`#${city.slug}`} tabIndex={0} aria-label={`${city.name}: ${detail}`}>
-              <title>{city.name} · {detail}</title>
+              <title>{`${city.name} · ${detail}`}</title>
               <path d={`M${x} ${y} L${lx} ${ly+4}`} fill="none" stroke="var(--muted)" strokeWidth=".8"/>
               <circle cx={x} cy={y} r={count ? 4.5*Math.sqrt(count) : 3.5} fill={count ? "var(--star)" : "var(--background)"} stroke="var(--foreground)"/>
               <text x={lx} y={ly} textAnchor={align}>{city.name}</text>
