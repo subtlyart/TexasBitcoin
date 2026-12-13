@@ -121,6 +121,19 @@ try {
       assert.ok((await pin.getAttribute("aria-label")).startsWith(name + ","));
     }
   }
+  const origin = process.argv[2] || "http://localhost:3000";
+  await page.goto(new URL("/start-here#bitcoin-for-texans", origin).href);
+  const hub = page.locator("#bitcoin-for-texans");
+  assert.ok(await hub.evaluate(el => el.scrollWidth <= el.clientWidth));
+  const guides = await hub.locator("a").evaluateAll(links => links.map(link => link.href));
+  assert.equal(new Set(guides).size, 5);
+  for (const href of guides) {
+    const response = await page.goto(href);
+    assert.equal(response.status(), 200, href);
+    const { hash } = new URL(href);
+    await page.locator(hash || "h1").first().waitFor({ state: "visible" });
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), href);
+  }
 } finally {
   await browser.close();
 }

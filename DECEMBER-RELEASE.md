@@ -34,3 +34,9 @@ Use Node 26 and npm ci. Run npm run verify, then test the production server with
 The mining map and reserve ledger now offer CSV beside JSON. This lets reporters filter records and check sources in a spreadsheet. Map marker capacities measure different things and cannot be summed as grid demand. The purchases file excludes modeled valuations. Both pages advertise the CSV in Dataset structured data and retain their existing titles and canonical URLs. Link to the map or the reserve ledger section so readers see the methodology.
 
 After editing the records, run the release check against the built site. It compares CSV rows, dates, sources, capacity labels and reported costs with JSON. Recheck the map labels when operators announce capacity changes and the purchase rows when the Comptroller publishes transactions.
+
+## Bitcoin for Texans
+
+The homepage links to /start-here#bitcoin-for-texans. Five task links use the existing buying, tax, merchant and estate guides plus /buy-house-bitcoin-texas. Keeping one destination per task concentrates links and reduces duplicate updates. The new homebuying article uses the short reference template with Article markup, a social card, sitemap and search entries.
+
+Before each refresh check Fannie Mae Selling Guide B3-4.1-04 for changes to earnest money and loan documentation and the TREC resale form for amendments. Revisit IRS Form 1099-DA instructions each filing season. Check §1014 and Texas Estates Code Chapter 2001 before revising inheritance copy. Test all five paths with scripts/check-mobile-graphics.mjs. Compare search clicks for the guides over the first two complete 28-day periods after release.
