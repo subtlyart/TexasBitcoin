@@ -261,6 +261,18 @@ for (const schema of SCHEMAS) {
   }
   if (!topChecked.has(file)) {
     topChecked.add(file);
+    if (file.endsWith("/reserve-ledger.json")) {
+      const v = data.valuation;
+      const trades = data.funds.tranches;
+      if (!isIsoDate(v.as_of) || v.as_of > v.last_verified || !isHttpsUrl(v.deployment_url) ||
+          !isHttpsUrl(v.history_url) || !Number.isFinite(v.close_usd) || v.close_usd <= 0 ||
+          v.trading_ranges.length !== trades.length ||
+          trades.some(t => v.trading_ranges.filter(r =>
+            r.date === t.date && r.date <= v.as_of && Number.isFinite(r.low) &&
+            Number.isFinite(r.high) && r.low > 0 && r.low <= r.high).length !== 1)) {
+        errors.push(file + ": check the valuation date, price, sources and each trade’s high and low");
+      }
+    }
     if (file.endsWith("/reserve-ledger.json") || file.endsWith("/events.json")) {
       for (const [key, value] of Object.entries(data)) {
         // City records have their own schema; point and related are display metadata.

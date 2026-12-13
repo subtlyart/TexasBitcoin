@@ -24,6 +24,10 @@ export function SiteFooter() {
             <div>
               <h4 className="mb-3 font-medium text-foreground">Read</h4>
               <ul className="space-y-2 text-muted">
+                <li><Link href="/start-here">Start here</Link></li>
+                <li><Link href="/bitcoin-mining-map-texas">Texas mining map</Link></li>
+                <li><Link href="/texas-strategic-bitcoin-reserve#reserve-ledger">Reserve ledger</Link></li>
+                <li><Link href="/texas-bitcoin-glossary">Bitcoin glossary</Link></li>
                 <li>
                   <Link href="/history-of-bitcoin-in-texas" className="hover:text-accent-soft">
                     History of Bitcoin in Texas

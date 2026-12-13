@@ -1,7 +1,7 @@
 import { ClaimPlate } from "@/components/reference-plates";
 import { ledger, usd, watchUpdated } from "@/lib/reserve-ledger";
 import { formatIsoDate } from "@/lib/money-law";
-import { ReserveStatus } from "@/components/reserve-status";
+import { ReserveStatus, ReserveValue } from "@/components/reserve-status";
 import { jsonLd } from "@/lib/json-ld";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -27,7 +27,7 @@ const pageUrl = `${site.url}/texas-strategic-bitcoin-reserve`;
 export const metadata: Metadata = {
   title: "The Texas Strategic Bitcoin Reserve",
   description:
-    "How the Texas Strategic Bitcoin Reserve works and where it stands — SB 21, the $10M appropriation, the $500B floor, and the road to direct custody.",
+    "Track the Texas Strategic Bitcoin Reserve’s estimated value, reported IBIT purchases, $10 million appropriation, custody bids and first reporting deadline.",
   alternates: { canonical: pageUrl },
   openGraph: {
     images: cardImages("texas-strategic-bitcoin-reserve"),
@@ -59,7 +59,7 @@ const faqs = [
   },
   {
     q: "Is a single custodian a concentration risk?",
-    a: "IBIT shares give the holder exposure to bitcoin held by the trust’s custodian. RFP 908-26-1778WS seeks one firm for both custody and liquidity, so whoever wins would hold the keys and run the purchases and sales. The solicitation's security scope names cold storage, encryption, and multifactor authentication, and requires a public transparency website showing the holdings.",
+    a: "IBIT shares give the holder exposure to bitcoin held by the trust’s custodian. RFP 908-26-1778WS allows one or more providers. A single provider for both roles would concentrate control over custody and trading. The solicitation's security scope names cold storage, encryption, and multifactor authentication, and requires a public transparency website showing the holdings.",
   },
   {
     q: "Could the reserve's money be swept back into general revenue?",
@@ -354,14 +354,7 @@ export default function ReservePage() {
           <h1 className="mt-3 font-display text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl">
             The Texas Strategic Bitcoin Reserve
           </h1>
-          <aside className="mt-5 rounded-xl border border-border bg-surface p-4 text-sm leading-relaxed text-muted">
-            <strong>November 3, 2026 general election.</strong> Sarah Eckhardt (D) defeated Don Huffines (R) 5,014,496 (51.30%) to 4,511,185 (46.15%); V. Alonzo Echavarria-Garza (L) received 185,187 (1.89%) and Shehla Faizi (G) 63,817 (0.65%) (100% of polling locations reporting). County canvasses are complete; the statewide canvass that certifies the result runs November 21–December 7, 2026. <a href="https://electionresults.sos.state.tx.us/results.html" className="underline">Texas Secretary of State results</a>.<C n={19} />
-          </aside>
-          <p className="mt-5 text-lg leading-relaxed text-muted">
-            The nation&apos;s first standalone, publicly funded state Bitcoin
-            reserve — what the law built, what the state has actually bought, and
-            where it goes next. Tracked against the primary record.
-          </p>
+          <p id="short-answer" className="mt-5 text-lg leading-relaxed text-muted">{answer}</p>
           <p className="mt-4 text-sm text-muted-2">
             By {site.name} · Published August 9, 2026 · Updated{" "}
             {formatIsoDate(articleUpdated)}
@@ -375,16 +368,6 @@ export default function ReservePage() {
 
         {/* Living ledger: src/data/reserve-ledger.json */}
         <ReserveStatus />
-        <ReserveLedger />
-
-        {/* Direct Answer — self-contained, extractable */}
-        <div className="mt-8 rounded-xl border border-accent/30 bg-surface p-6">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">
-            The short answer
-          </p>
-          <p id="short-answer" className="mt-3 leading-relaxed">{answer}</p>
-        </div>
-
         {/* Key facts — one claim per sentence, each dated and sourced */}
         <div className="mt-6 rounded-xl border border-border bg-surface p-6">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">
@@ -421,6 +404,8 @@ export default function ReservePage() {
         </div>
 
         <ClaimPlate />
+        <ReserveValue />
+        <ReserveLedger />
         <ReserveCustodyFigure />
 
         {/* Reserve timeline */}

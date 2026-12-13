@@ -1,3 +1,4 @@
+import { MobileNavigation } from "./mobile-navigation";
 import Link from "next/link";
 import { nav } from "@/lib/site";
 import { Monogram } from "./monogram";
@@ -19,16 +20,17 @@ export function SiteHeader() {
             Texas<span className="text-accent">Bitcoin</span>
           </span>
         </Link>
-        <nav className="flex items-center gap-0 text-[0.8rem] sm:gap-1 sm:text-sm">
+        <nav aria-label="Main" className="flex items-center gap-0 text-[0.8rem] sm:gap-1 sm:text-sm">
           {nav.map((item) => (
             <Link
               key={item.href}
               href={item.href}
-              className="rounded-md px-1.5 py-1.5 whitespace-nowrap text-muted transition-colors hover:bg-surface-2 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent sm:px-3"
+              className="hidden lg:block rounded-md px-1.5 py-1.5 whitespace-nowrap text-muted transition-colors hover:bg-surface-2 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent sm:px-3"
             >
               {item.label}
             </Link>
           ))}
+          <MobileNavigation />
           <div className="ml-1 flex items-center gap-1 border-l border-border pl-2">
             <LangToggle />
             <CommandPalette />

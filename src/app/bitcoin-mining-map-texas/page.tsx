@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { site } from "@/lib/site";
 import { citations } from "@/lib/citation";
-import { ogImages } from "@/lib/og";
+import { cardImages } from "@/lib/reference-cards";
 import { ReadingRail } from "@/components/reading-rail";
 import { MobileReadingBar } from "@/components/mobile-reading-bar";
 import {
@@ -24,10 +24,7 @@ export const metadata: Metadata = {
     "The interactive, sourced map of industrial Bitcoin mining in Texas — Riot Rockdale, Corsicana, MARA Granbury, and the West Texas sites now turning to AI.",
   alternates: { canonical: `${site.url}/bitcoin-mining-map-texas` },
   openGraph: {
-    images: ogImages("Texas Bitcoin Mining Map", {
-      kicker: "The grid",
-      stat: "Rockdale · Granbury",
-    }),
+    images: cardImages("bitcoin-mining-map-texas"),
     type: "article",
     title: "Texas Bitcoin Mining Map",
     description:

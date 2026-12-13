@@ -20,9 +20,10 @@ export const siteIndex: SiteIndexEntry[] = [
   { title: "Ross Ulbricht & Silk Road", href: "/ross-ulbricht-silk-road-bitcoin", wing: "History & places" },
 
   // Law & policy
+  { title: "Texas Bitcoin reserve value and paper loss", href: "/texas-strategic-bitcoin-reserve#market-value", wing: "Law & policy", keywords: "market price drop IBIT unrealized estimate" },
   { title: "What Texas Law Says About Bitcoin", href: "/what-texas-law-says-about-bitcoin", wing: "Law & policy", keywords: "ucc property" },
   { title: "Texas Bitcoin Law Timeline", href: "/texas-bitcoin-law-timeline", wing: "Law & policy", keywords: "memo 1037 sb 21 hb 1056" },
-  { title: "Texas Strategic Bitcoin Reserve", href: "/texas-strategic-bitcoin-reserve", wing: "Law & policy", keywords: "sb 21 comptroller" },
+  { title: "Texas Strategic Bitcoin Reserve", href: "/texas-strategic-bitcoin-reserve", wing: "Law & policy", keywords: "sb 21 comptroller IBIT ledger" },
   { title: "Texas Bitcoin Reserve Game Theory", href: "/texas-bitcoin-reserve-game-theory", wing: "Law & policy" },
   { title: "Who Holds the Texas Bitcoin Reserve?", href: "/who-holds-the-texas-bitcoin-reserve", wing: "Law & policy", keywords: "custody rfp" },
   { title: "Texas Bitcoin Reserve Report", href: "/texas-bitcoin-reserve-report", wing: "Law & policy" },

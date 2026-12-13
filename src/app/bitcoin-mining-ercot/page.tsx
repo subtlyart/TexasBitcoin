@@ -11,10 +11,6 @@ import { CurtailmentExplorer } from "@/components/curtailment-explorer";
 import { gridScenarios, constant } from "@/lib/grid-scenarios";
 import { GlossaryProse } from "@/components/glossary-prose";
 
-// DISCRETION: sitemap-only, like the Exposure Map. Indexed and in llms.txt,
-// but no inbound links from the shell or sibling pages — this page builds
-// search authority for the mining map quietly. Outbound links are fine.
-
 const pageUrl = `${site.url}/bitcoin-mining-ercot`;
 
 export const metadata: Metadata = {

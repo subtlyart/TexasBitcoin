@@ -117,10 +117,11 @@ for (const [file, location] of artifacts) {
     if (listed.has(path) || searchable.has(path)) errors.push(path + " indexed despite noindex");
     continue;
   }
-  if (["/texas-strategic-bitcoin-reserve", "/texas-bitcoin-law-timeline", "/texas-comptroller-bitcoin", "/buy-and-hold-bitcoin-texas", "/invest-in-texas-bitcoin"].includes(path)) {
+  if (["/", "/texas-bitcoin-reserve-report", "/who-holds-the-texas-bitcoin-reserve", "/texas-strategic-bitcoin-reserve", "/texas-bitcoin-law-timeline", "/texas-comptroller-bitcoin", "/buy-and-hold-bitcoin-texas", "/invest-in-texas-bitcoin"].includes(path)) {
     const panel = doc.querySelector('aside[aria-label="Reserve status"]');
     if (!panel || !panel.querySelectorAll("a").some(a => a.getAttribute("href") === ledger.funds.source_url) ||
         !panel.text.includes(ledger.stages.find(s => s.id === "rfp").summary) ||
+        !panel.text.includes("$" + ledger.valuation.close_usd.toFixed(2)) ||
         !panel.text.includes("Report " + ledger.reporting.status)) errors.push(path + " divergent reserve status");
   }
   if (path === "/texas-strategic-bitcoin-reserve") {

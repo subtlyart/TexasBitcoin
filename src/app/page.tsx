@@ -55,7 +55,7 @@ export default function Home() {
     "@type": "WebPage",
     "@id": `${site.url}/#webpage`,
     url: site.url,
-    name: "Bitcoin in Texas",
+    name: "Bitcoin in Texas Mining, law & the state reserve",
     description: site.description,
     isPartOf: { "@id": `${site.url}/#website` },
     about: { "@id": `${site.url}/#organization` },
