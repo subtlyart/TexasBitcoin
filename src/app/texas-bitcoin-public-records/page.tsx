@@ -1,3 +1,4 @@
+import Tracker from "./Tracker";
 import Link from "next/link";
 import { site } from "@/lib/site";
 import { citations } from "@/lib/citation";
@@ -40,6 +41,7 @@ export default function Records() {
       {stories.map((s, index) => (
         <section key={s.id} id={s.id} className="scroll-mt-24 border-t border-border py-8">
           <p className="text-xs font-semibold uppercase tracking-widest text-accent-soft">0{index + 1} · {s.topic}</p>
+          {s.id === "taxpayer" && <Tracker />}
           <h2 className="my-4 font-display text-3xl font-semibold">{s.title}</h2>
           {s.paragraphs.map(p => <p className="mb-4 leading-relaxed" key={p}>{p}</p>)}
           <ul className="my-5 space-y-2 text-sm text-muted">
