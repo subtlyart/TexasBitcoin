@@ -8,7 +8,7 @@ const record = {
   description: "Using bitcoin toward a Texas home purchase? Check earnest money rules, lender documentation, closing instructions and federal gain or loss records.",
   published: "2026-12-12",
   updated: "2026-12-12",
-  answer: "You can use proceeds from selling bitcoin toward a Texas home purchase. Before making an offer, ask your lender what proof it needs and your title company which payment methods it accepts. Paying a seller directly in bitcoin raises separate contract questions.",
+  answer: "You can use proceeds from selling bitcoin toward a Texas home purchase. Before making an offer, ask your lender what proof it needs and your title company which payment methods it accepts. Paying a seller directly in bitcoin raises separate contract questions. Ask a Texas real estate attorney to review those terms.",
   facts: [
     { text: "Fannie Mae allows documented dollar proceeds for a down payment, closing costs or reserves under its verification rules.", source: 1 },
     { text: "The same guide excludes virtual currency as earnest money.", source: 1 },
