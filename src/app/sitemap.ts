@@ -20,6 +20,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   );
   const directoryDates = [...meetups, ...conferences, ...cities].map(record => record.last_verified);
   const routes = [
+    { path: "/buy-house-bitcoin-texas", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-12-12" },
     { path: "/accepting-bitcoin-texas", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-12-12" },
     { path: "/kristi-hobbs-ercot", priority: 0.7, changeFrequency: "monthly" as const, lastMod: "2026-12-12" },
     { path: "/", priority: 1, changeFrequency: "weekly" as const, lastMod: homepageLastMod },
@@ -93,7 +94,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/bitcoin-mining-ercot", priority: 0.7, changeFrequency: "monthly" as const, lastMod: "2026-12-12" },
     { path: "/bitcoin-mining-calculator-texas", priority: 0.7, changeFrequency: "monthly" as const, lastMod: "2026-10-31" },
     { path: "/rented-hashrate-cloud-mining", priority: 0.7, changeFrequency: "monthly" as const, lastMod: "2026-10-05" },
-    { path: "/bitcoin-estate-planning-texas", priority: 0.7, changeFrequency: "monthly" as const, lastMod: "2026-08-30" },
+    { path: "/bitcoin-estate-planning-texas", priority: 0.7, changeFrequency: "monthly" as const, lastMod: "2026-12-12" },
     { path: "/texas-gold-vs-bitcoin", priority: 0.7, changeFrequency: "monthly" as const, lastMod: "2026-08-30" },
     { path: "/texas-bitcoin-miners-ai-pivot", priority: 0.7, changeFrequency: "monthly" as const, lastMod: "2026-12-12" },
     { path: "/bitcoin-frontier-stack-texas", priority: 0.7, changeFrequency: "monthly" as const, lastMod: "2026-11-30" },

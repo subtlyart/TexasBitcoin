@@ -38,6 +38,8 @@ export default function Page() {
       <p>Self-custody describes control of the keys. It answers one question about the arrangement. A separate question is whether the business also takes deposits, exchanges money or forwards payments for others. The Department’s memo calls for a review of the actual business model. <a href="#source-1">[1]</a></p>
       <h2>What belongs in the sales record?</h2>
       <p>Suppose the shop receives bitcoin worth $40 for the poster. Under IRS Notice 2014-21, $40 is the sale income and the starting basis of the bitcoin. A later disposal is a separate event. For a record someone else can check, pair the invoice with the time, amount of bitcoin, dollar valuation and price source. Keep any fees and refunds separate. <a href="#source-3">[3]</a></p>
+      <h2>How should the shop close out the day?</h2>
+      <p>Match each paid invoice to a wallet receipt or processor report. If a processor deducts $1 from a $40 sale, the $39 bank deposit plus the $1 fee should reconcile to the invoice. Keep the original invoice number on any later refund. Ask your bookkeeper to review differences before changing the sales total.</p>
     </ShortReference>
   );
 }

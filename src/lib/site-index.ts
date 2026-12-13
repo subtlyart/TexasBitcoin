@@ -19,6 +19,8 @@ export const siteIndex: SiteIndexEntry[] = [
   { title: "Fort Worth & Bitcoin", href: "/fort-worth-bitcoin", wing: "History & places", keywords: "city hall mining" },
   { title: "Ross Ulbricht & Silk Road", href: "/ross-ulbricht-silk-road-bitcoin", wing: "History & places" },
 
+  { title: "Can I buy a house with Bitcoin in Texas?", href: "/buy-house-bitcoin-texas", wing: "Law & policy", keywords: "home mortgage real estate down payment earnest money" },
+  { title: "Bitcoin for Texans", href: "/start-here#bitcoin-for-texans", wing: "Law & policy", keywords: "practical guides ownership merchant inheritance" },
   { title: "Can a Texas business accept Bitcoin?", href: "/accepting-bitcoin-texas", wing: "Law & policy", keywords: "merchant payments sales receipts taxes" },
   { title: "Kristi Hobbs on Bitcoin mines and the Texas grid", href: "/kristi-hobbs-ercot", wing: "The grid", keywords: "ERCOT voices AI" },
   { title: "Compare state Bitcoin reserves", href: "/texas-strategic-bitcoin-reserve#state-comparison", wing: "Law & policy", keywords: "Texas vs Arizona New Hampshire" },

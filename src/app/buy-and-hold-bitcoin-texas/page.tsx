@@ -250,6 +250,9 @@ export default function BuyAndHoldPage() {
             <Link href="/texas-crypto-kiosk-scams">the kiosk page</Link>.
           </p>
 
+          <h2 id="first-purchase">What should I check before my first purchase?</h2>
+          <p>Ask what you can withdraw. If you want to hold bitcoin in your own wallet, check whether the provider supports bitcoin withdrawals, which network it uses, the minimum amount and the fee. Compare quotes for the same dollar amount using the bitcoin you would receive after fees.</p>
+          <p>Before moving a larger balance, verify the receiving address on your wallet and try a small transfer if the fees make sense. Save the trade confirmation and withdrawal record separately. Use the <Link href="/bitcoin-taxes-texas#receipt">tax example</Link> to check whether you can reconstruct your cost later.</p>
           <h2>Where does the state itself still hold a claim?</h2>
           <p>
             The reserve’s initial purchase was a shareholding in the iShares Bitcoin Trust.<C n={6} />

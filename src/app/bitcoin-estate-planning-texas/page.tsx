@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   },
 };
 
-const LAST_VERIFIED = "August 30, 2026";
+const LAST_VERIFIED = "December 12, 2026";
 
 const sources = [
   { id: 1, label: "Texas Department of Banking — Supervisory Memorandum 1037 (PDF): exchanging cryptocurrency you own is not money transmission under the Texas Money Services Act", url: "https://www.dob.texas.gov/sites/default/files/files/Laws-Regulations/New-Actions/sm1037.pdf" },
@@ -96,7 +96,7 @@ export default function EstatePage() {
     publisher: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     mainEntityOfPage: pageUrl,
     datePublished: "2026-08-30",
-    dateModified: "2026-08-30",
+    dateModified: "2026-12-12",
   };
 
   const faqJsonLd = {
@@ -286,19 +286,7 @@ export default function EstatePage() {
             (signed July 4, 2025) set the exemption at a permanent,
             inflation-indexed <strong>$15 million per person – $30 million
             per married couple – from January 1, 2026</strong>.<C n={6} />{" "}
-            Below that line, the dominant tax fact is the{" "}
-            <strong>stepped-up basis</strong>: because Bitcoin is property,
-            26 U.S.C. § 1014 resets an heir&apos;s cost basis to fair market
-            value at death – unrealized gains accrued over the
-            decedent&apos;s lifetime are never income-taxed.<C n={7} /><C n={2} />{" "}
-            And community property adds the quiet Texas advantage: under
-            § 1014(b)(6), <strong>both halves</strong> of community-property
-            Bitcoin – including the surviving spouse&apos;s own half – take
-            the date-of-death basis, a double step-up unavailable in
-            common-law states.<C n={7} /><C n={8} /> Executors carry the
-            paperwork: Texas probate requires the estate inventory to state
-            fair market value at death, which also fixes the heirs&apos; new
-            basis.<C n={13} />
+            Inherited bitcoin generally takes a basis equal to its market value at death. That can raise or lower the basis. Under § 1014(b)(6), both halves of qualifying community property can receive the adjustment if at least half of the whole community interest is included in the deceased spouse’s gross estate. Ask a tax professional to check ownership, exceptions and the valuation date.<C n={7} /><C n={8} />
           </p>
 
           <h2>The access problem: why a statute cannot open a hardware wallet</h2>
@@ -334,6 +322,13 @@ export default function EstatePage() {
             deliberately, in advance, with named responsible parties.
           </p>
 
+          <h2 id="executor-checklist">What should I leave my executor?</h2>
+          <ol>
+            <li><strong>Inventory.</strong> List each custodian and wallet, who owns it and where to find statements. Keep recovery words and private keys out of this list.</li>
+            <li><strong>Access plan.</strong> Ask a Texas estate attorney to review fiduciary authority and any account instructions. For self-custody, rehearse the recovery process with an empty practice wallet. Never send a live seed phrase by email.<C n={10} /><C n={11} /></li>
+            <li><strong>Valuation record.</strong> Have the executor preserve balances, timestamps and the dollar price source at death for review with the estate’s tax adviser.<C n={7} /><C n={13} /></li>
+          </ol>
+          <p>Repeat the walk-through whenever you change wallets or executors. Return to <Link href="/start-here#bitcoin-for-texans">Bitcoin for Texans</Link> for purchase and tax records.</p>
           <h2>The honest counterweight</h2>
           <p>
             The friendly numbers above describe the state; they do not make

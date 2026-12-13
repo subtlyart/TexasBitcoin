@@ -352,6 +352,9 @@ export default function BitcoinTaxesTexasPage() {
             who holds them, not what is owed when they are sold.
           </p>
 
+          <h2>What if my broker leaves the basis blank?</h2>
+          <p>Match the sale to your acquisition records before calculating a gain. In the $40 example above, entering zero instead of the documented $25 would overstate the gain by $25. For bitcoin moved between accounts, match the outgoing and incoming transfers too. Ask a tax professional to review gaps or mixed purchases.<C n={15} /></p>
+          <p>For a larger sale, see the <Link href="/buy-house-bitcoin-texas">home down payment example</Link>.</p>
           <h2>The honest counterweight</h2>
           <p>
             Texas&apos;s guidance is thin, and two of its pillars bind no one

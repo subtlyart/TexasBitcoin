@@ -77,6 +77,7 @@ export function NewsDesk() {
           ))}
         </div>
         <Link className="mt-6 inline-block text-accent-soft underline underline-offset-4" href="/start-here">Start here</Link>
+        <Link className="ml-6 inline-block text-accent-soft underline underline-offset-4" href="/start-here#bitcoin-for-texans">Bitcoin for Texans</Link>
       </section>
     </div>
   );
