@@ -31,7 +31,7 @@ export default function DisclaimerPage() {
         <h2>Reader privacy</h2>
         <p>
           Reading requires no account. The site uses Vercel Analytics and Speed Insights
-          to measure usage and performance. We use no advertising pixels or ad networks.
+          to measure usage and performance. We count map filter changes and clicks on dataset downloads and newsletter links. These events omit email addresses and form values. We use no advertising pixels or ad networks.
         </p>
 
         <h2>Not financial, investment, legal, or tax advice</h2>

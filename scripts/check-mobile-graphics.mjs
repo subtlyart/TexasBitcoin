@@ -13,6 +13,8 @@ try {
   });
   await page.addInitScript(() => {
     window.loadShift = 0;
+    window.actions = [];
+    window.va = (type, payload) => { if (type === "event") window.actions.push(payload.name); };
     new PerformanceObserver(list => {
       for (const entry of list.getEntries()) {
         if (!entry.hadRecentInput) window.loadShift += entry.value;
@@ -87,6 +89,8 @@ try {
       assert.notEqual(await output.innerText(), initial);
       assert.equal(await page.locator('aside[aria-label="Reserve status"]').innerText(), published);
       await page.locator("#reserve-calculator button").click();
+      await page.locator("[data-action=reserve_csv_click]").click();
+      assert.deepEqual(await page.evaluate(() => window.actions), ["reserve_csv_click"]);
       assert.equal(await output.innerText(), initial);
     }
     if (path === "/events") {
@@ -109,6 +113,7 @@ try {
       await filter.selectOption("ai");
       const filtered = await page.locator('.site-map [tabindex="0"]').count();
       await filter.selectOption("all");
+      assert.deepEqual(await page.evaluate(() => window.actions), ["map_filter_change", "map_filter_change"]);
       assert.ok(filtered > 0 && filtered < await page.locator('.site-map [tabindex="0"]').count());
       const pin = page.locator('.site-map [tabindex="0"]').last();
       await pin.focus();

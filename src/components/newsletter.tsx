@@ -18,7 +18,7 @@ export function Newsletter() {
         {signup ? "Sign up on the mailing list page." : <>Send a subscription request to {address} from the address you want to use. The email link opens a draft.</>}
       </p>
       <div className="mt-4 flex flex-wrap gap-x-6 gap-y-3 text-sm font-medium text-accent-soft">
-        <a className="inline-flex items-center gap-2 hover:underline" href={signup || request}>
+        <a className="inline-flex items-center gap-2 hover:underline" data-action={signup ? "newsletter_hosted_click" : "newsletter_email_click"} href={signup || request}>
           <Mail size={16} />{signup ? "Sign up for email updates" : "Request email updates"}
         </a>
         <a className="inline-flex items-center gap-2 hover:underline" href="/rss.xml"><Rss size={16} />Follow all updates via RSS</a>

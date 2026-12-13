@@ -301,8 +301,8 @@ export default function MiningMapPage() {
           </p>
           <p className="mt-3 text-sm text-muted">
             Last full source review · {MAP_LAST_VERIFIED} · {miningSites.length} sites.{" "}
-            <a className="text-accent-soft underline" href="/bitcoin-mining-map-texas/sites.csv" download>Download all sites (CSV)</a>{" · "}
-            <a className="text-accent-soft underline" href="/bitcoin-mining-map-texas/sites.json" download>Download all sites and sources (JSON)</a>
+            <a className="text-accent-soft underline" href="/bitcoin-mining-map-texas/sites.csv" data-action="map_csv_click" download>Download all sites (CSV)</a>{" · "}
+            <a className="text-accent-soft underline" href="/bitcoin-mining-map-texas/sites.json" data-action="map_json_click" download>Download all sites and sources (JSON)</a>
           </p>
           <CiteLine
             title="The Texas Bitcoin Mining Map"

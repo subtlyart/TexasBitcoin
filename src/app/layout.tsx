@@ -1,6 +1,7 @@
 import { jsonLd } from "@/lib/json-ld";
 import type { Metadata } from "next";
 import { Geist, Newsreader } from "next/font/google";
+import { ReaderActions } from "@/components/reader-actions";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { site } from "@/lib/site";
@@ -121,6 +122,7 @@ export default function RootLayout({
         </main>
         <SiteFooter />
         <Analytics />
+        <ReaderActions />
         <SpeedInsights />
       </body>
     </html>

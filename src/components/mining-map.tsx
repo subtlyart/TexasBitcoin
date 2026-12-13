@@ -1,4 +1,5 @@
 "use client";
+import { track } from "@vercel/analytics";
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
@@ -106,7 +107,7 @@ export function MiningMap() {
       <label className="mb-4 flex flex-wrap items-center gap-2 text-sm">
         Site status in {year}
         <select className="w-full rounded-lg border border-border bg-background px-3 py-2 sm:w-auto" value={filter}
-          onChange={e => { setPlaying(false); setFilter(e.target.value as SiteStatus | "all"); }}>
+          onChange={e => { setPlaying(false); setFilter(e.target.value as SiteStatus | "all"); track("map_filter_change"); }}>
           <option value="all">All sites</option>
           {Object.entries(STATUS_LABELS).map(([value, label]) => <option value={value} key={value}>{label}</option>)}
         </select>

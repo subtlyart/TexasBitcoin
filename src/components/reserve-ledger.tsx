@@ -35,8 +35,8 @@ export function ReserveLedger() {
 
       <p className="mt-3 text-sm text-muted">Appropriation, purchases, estimated market value, custody milestones and reporting dates for the Texas Strategic Bitcoin Reserve.</p>
       <p className="mt-2 text-sm text-muted">
-        <a className={src} href="/texas-strategic-bitcoin-reserve/purchases.csv" download>Download reported purchases (CSV)</a>{" · "}
-        <a className={src} href="/texas-strategic-bitcoin-reserve/ledger.json" download>Download ledger and sources (JSON)</a>
+        <a className={src} href="/texas-strategic-bitcoin-reserve/purchases.csv" data-action="reserve_csv_click" download>Download reported purchases (CSV)</a>{" · "}
+        <a className={src} href="/texas-strategic-bitcoin-reserve/ledger.json" data-action="reserve_json_click" download>Download ledger and sources (JSON)</a>
         {" · "}Cite TexasBitcoin, “Reserve ledger,” {formatIsoDate(watchUpdated)},{" "}
         <a className={src} href="#reserve-ledger">permanent link</a>.
       </p>
