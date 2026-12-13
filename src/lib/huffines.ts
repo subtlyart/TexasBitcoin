@@ -18,7 +18,7 @@
 // canvass is certified, and when the first SB 21 biennial report posts (due by
 // December 31, 2026).
 
-export const HUFFINES_LAST_VERIFIED = "November 23, 2026";
+export const HUFFINES_LAST_VERIFIED = "December 12, 2026";
 
 export interface HuffinesSource {
   id: number;

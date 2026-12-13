@@ -406,7 +406,7 @@ export default function MiningMapPage() {
 
           <h2>Where are the biggest Bitcoin mines in Texas?</h2>
           <p>
-            The biggest Bitcoin mines in Texas are{" "}
+            Major current and former Bitcoin mining sites in Texas include{" "}
             <Link href="/riot-platforms-bitcoin">Riot</Link>&apos;s Rockdale
             facility (700 MW developed) and Corsicana campus (400 MW developed for mining)<C n={29} />, MARA&apos;s Granbury site (~300 MW), Cipher&apos;s
             former mine at Black Pearl (300 MW gross lease) and Odessa (207 MW)<C n={31} />, and Hut 8&apos;s King
@@ -508,15 +508,7 @@ export default function MiningMapPage() {
             for a campus that will blend high-performance computing with
             flexible Bitcoin mining, paying out as milestones — grid
             authorization among them — are met.<C n={22} /> Even{" "}
-            <Link href="/bitdeer-bitcoin">Bitdeer</Link>&apos;s June 2026
-            operations update lists 563 MW of online electrical capacity at
-            Rockdale — not the 170 MW older profiles still quote — and calls
-            the campus &ldquo;in active evaluation&rdquo; for a move from
-            crypto to colocation and AI cloud, with another 179 MW in
-            planning.<C n={27} /> This is why we keep the mining
-            map and the grid in the same frame: the machines Bitcoin installed
-            are why Texas is now the front line of the AI power crunch — and why
-            the state just hit pause to take inventory.
+            <Link href="/bitdeer-bitcoin">Bitdeer</Link> reported 563 MW online at Rockdale in its November update. A further 179 MW was under construction, and the company was still evaluating a transition to AI.<C n={32} />
           </p>
 
           <MiningDealsFigure />

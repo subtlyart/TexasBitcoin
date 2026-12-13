@@ -46,7 +46,7 @@ const faqs = [
   },
   {
     q: "Has Huffines named a custodian for the Texas Bitcoin reserve?",
-    a: "Not as of October 26, 2026. Responses to the custody RFP were due July 10, 2026, with contract execution targeted for late August. That window passed. The Comptroller's newsroom through October 26 contains no custodian announcement, and HigherGov's mirror of the solicitation posts no award document. The award - and the 60-day conversion of the ETF position into directly held Bitcoin - is the first decision the reserve will record under his name.",
+    a: "Not as of October 26, 2026. Responses to the custody RFP were due July 10, 2026, with contract execution targeted for late August. That window passed. The Comptroller's newsroom through October 26 contains no custodian announcement, and HigherGov's mirror of the solicitation posts no award document. A transfer of the ETF position requires separate confirmation.",
   },
   {
     q: "Was Don Huffines elected comptroller?",
@@ -167,7 +167,7 @@ export default function DonHuffinesBitcoinPage() {
     publisher: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     mainEntityOfPage: pageUrl,
     datePublished: "2026-09-01",
-    dateModified: "2026-11-23",
+    dateModified: "2026-12-12",
     about: aboutGraph([
       { "@type": "Thing", name: "Bitcoin" },
       { "@type": "Person", name: "Don Huffines" },
@@ -449,9 +449,7 @@ export default function DonHuffinesBitcoinPage() {
             now carry his signature. First, <strong>the custodian</strong>:
             RFP 908-26-1778WS, issued by the Comptroller on behalf of the
             Texas Treasury Safekeeping Trust Company, closed July 10, 2026,
-            and the award converts the $10 million iShares Bitcoin Trust
-            placeholder into coin held in the name of the State of Texas
-            within 60 days of contract.<C n={4} /> Second,{" "}
+            with the aim of moving from iShares Bitcoin Trust shares to bitcoin held in the name of the State of Texas.<C n={4} /> Second,{" "}
             <strong>the public ledger</strong>: the RFP requires the winning
             firm to build a website showing the reserve&apos;s holdings and
             valuations. Third, <strong>the report</strong>: by December 31,

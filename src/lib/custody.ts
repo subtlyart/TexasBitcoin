@@ -25,7 +25,7 @@ const rfp = ledger.stages.find(stage => stage.id === "rfp")!;
 export const custodySources: CustodySource[] = [
   { id: 1, label: "Texas SmartBuy ESBD — RFP 908-26-1778WS: custody and liquidity services for the Texas Strategic Bitcoin Reserve (posted May 7, 2026; responses due July 10, 2026). The solicitation page is a JavaScript application; an unrendered shell is not treated here as an award notice", url: "https://www.txsmartbuy.gov/esbd/908-26-1778WS" },
   { id: 2, label: "Texas Comptroller — Acting Comptroller Kelly Hancock Names Strategic Bitcoin Reserve Advisory Committee Members and opens the custody RFP (May 28, 2026)", url: "https://comptroller.texas.gov/about/media-center/news/20260528-acting-texas-comptroller-kelly-hancock-names-strategic-bitcoin-reserve-advisory-committee-members-1778774749224" },
-  { id: 3, label: "Cointelegraph — Texas plans shift of Bitcoin reserve from ETF to direct custody: 60-day conversion window, public transparency website, custody in the name of the State of Texas (May 29, 2026)", url: "https://cointelegraph.com/news/texas-plans-shift-bitcoin-reserve-from-etf-to-direct-custody" },
+  { id: 3, label: "Comptroller, RFP 908-26-1778WS, scope of work §2.2 and custody transition", url: ledger.valuation.deployment_url.split("#")[0] },
   { id: 4, label: "Crypto Briefing — Texas plans to shift $10M Bitcoin holdings from IBIT to direct custody; contract execution targeted for late August 2026", url: "https://cryptobriefing.com/texas-expands-bitcoin-strategic-reserve/" },
   { id: 5, label: "HigherGov — RFP 908-26-1778WS listing: issued by the Comptroller on behalf of the Texas Treasury Safekeeping Trust Company; scope includes cold storage, encryption, multifactor authentication, and a public-facing transparency website", url: "https://www.highergov.com/sl/contract-opportunity/tx-texas-strategic-bitcoin-reserve-67282979/" },
   { id: 6, label: "Hunton — Texas Establishes Strategic Bitcoin Reserve (SB 21): managed by the Comptroller outside the treasury, five-member advisory committee, biennial reporting", url: "https://www.hunton.com/blockchain-legal-resource/texas-establishes-strategic-bitcoin-reserve" },
@@ -40,6 +40,7 @@ export const custodySources: CustodySource[] = [
   { id: 15, label: "Texas Secretary of State — November 3, 2026 general election, unofficial returns at 100% of polling locations reporting (November 4, 2026, 4:59 p.m.): Sarah Eckhardt (D) led Don Huffines (R) for comptroller, 5,014,496 (51.30%) to 4,511,185 (46.15%). Not certified", url: "https://electionresults.sos.state.tx.us/results.html" },
   { id: 16, label: rfp.source_label, url: rfp.source_url },
   ...ledger.funds.tranches.map((t, i) => ({ id: 17 + i, label: t.source_label, url: t.source_url })),
+  { id: 19, label: "Comptroller, Addendum 2, question 1 on transition alternatives", url: ledger.stages.find(s => s.id === "direct")!.source_url },
 ];
 
 // The custody watch — the scannable "who holds what, right now" panel.
@@ -57,7 +58,7 @@ export const custodyStatus: CustodyStatusRow[] = [
   { label: "Contracting entity", value: "The Comptroller of Public Accounts, on behalf of the Texas Treasury Safekeeping Trust Company – the state's investment arm", sourceIds: [1, 5] },
   { label: "Procurement", value: "RFP 908-26-1778WS posted May 7, 2026; the response deadline, first set for June 15, closed July 10, 2026", sourceIds: [1, 2] },
   { label: "Execution target", value: "Contract execution was targeted for late August 2026; the window closed with no award, and the contract now executes under Comptroller Huffines", sourceIds: [4, 10] },
-  { label: "Conversion clock", value: "Once under contract, the custodian has 60 days to move the $10 million from IBIT into directly held Bitcoin", sourceIds: [3] },
+  { label: "Service deadline", value: "Services must begin within 60 days of contract execution", sourceIds: [3] },
   { label: "Public reporting", value: "The custodian must build a public website showing the reserve's holdings and valuations; the Comptroller must publish biennial reports", sourceIds: [3, 5, 6] },
 ];
 
@@ -76,9 +77,9 @@ export const custodyMandate: CustodyMandateItem[] = [
     sourceIds: [3, 5],
   },
   {
-    title: "Retire the ETF placeholder within 60 days",
+    title: "Assist with the ETF transition",
     detail:
-      "Transition the full $10 million IBIT position into directly custodied Bitcoin within 60 days of contract execution.",
+      "Help the Trust Company move from shares to bitcoin. The Trust Company outlined both a cash route and possible in-kind redemption.",
     sourceIds: [3],
   },
   {
@@ -175,9 +176,9 @@ export const custodyTimeline: CustodyEvent[] = [
   {
     date: "2026-10-31",
     dateLabel: "Execution + 60 days",
-    title: "The conversion clock",
+    title: "Service commencement deadline",
     detail:
-      "Whenever the contract executes, a 60-day window opens to convert the $10 million IBIT position into directly held Bitcoin – the moment Texas stops holding a claim and starts holding the asset.",
+      "The provider must begin services within 60 days of execution. Check for a separate record of the transfer.",
     done: false,
     sourceIds: [3],
   },

@@ -141,7 +141,7 @@
       "category": "Reserve Custody",
       "status": "pending",
       "actor": "Comptroller, for the Texas Treasury Safekeeping Trust Company",
-      "summary": "The state solicited a firm to provide custody and liquidity services, move the reserve from the ETF into Bitcoin held directly in the State of Texas's name within 60 days of contract, and build a public transparency website. Responses closed July 10, 2026.",
+      "summary": "The state solicited a firm to provide custody and liquidity services, move the reserve from the ETF into Bitcoin held directly in the State of Texas's name, and build a public transparency website. Responses closed July 10, 2026.",
       "source_url": "https://www.txsmartbuy.gov/esbd/908-26-1778WS",
       "source_label": "Texas SmartBuy ESBD, RFP 908-26-1778WS",
       "additional_sources": [
@@ -152,7 +152,7 @@
         }
       ],
       "related_href": "/who-holds-the-texas-bitcoin-reserve",
-      "last_verified": "2026-11-23"
+      "last_verified": "2026-12-12"
     },
     {
       "id": "custody-award-pending",

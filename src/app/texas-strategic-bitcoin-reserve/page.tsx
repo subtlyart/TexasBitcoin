@@ -55,7 +55,7 @@ const faqs = [
   },
   {
     q: "What happens if the custody contract keeps slipping?",
-    a: "The reserve stays in the ETF. The late-August 2026 date was the procurement's own execution target, and the 60-day clock to convert the ETF into directly held Bitcoin starts only once the Comptroller signs a contract. The next fixed point is statutory: § 403.708 requires the Comptroller to publish a report, and submit it to the Legislature, by December 31, 2026, stating what the reserve holds and the actions taken to administer it.",
+    a: "Section 2.2 of the solicitation gives the provider 60 days from contract execution to begin services. The state would still need to document the transition to bitcoin. The reporting deadline under § 403.708 remains December 31, 2026.",
   },
   {
     q: "Is a single custodian a concentration risk?",
@@ -196,7 +196,7 @@ function ReserveNextFigure() {
 <line x1="256.5" x2="256.5" y1="126" y2="186" stroke="var(--muted-2)"/>
 <circle cx="256.5" cy="120" r="5" fill="var(--muted)" stroke="var(--surface)" strokeWidth="2"/>
 <text x="256.5" y="200" fontSize="12" fontWeight="600" textAnchor="middle" fill="var(--foreground)" fontFamily="var(--font-display)">+60 days (floats)</text>
-<text x="256.5" y="214" fontSize="10" textAnchor="middle" fill="var(--muted-2)">ETF placeholder converts to coin, once under contract</text>
+<text x="256.5" y="214" fontSize="10" textAnchor="middle" fill="var(--muted-2)">Deadline to start services after signing</text>
 <line x1="345.2" x2="345.2" y1="114" y2="112" stroke="var(--muted-2)"/>
 <circle cx="345.2" cy="120" r="5" fill="var(--accent-soft)" stroke="var(--surface)" strokeWidth="2"/>
 <text x="345.2" y="84" fontSize="12" fontWeight="600" textAnchor="middle" fill="var(--foreground)" fontFamily="var(--font-display)">The general</text>
@@ -212,7 +212,7 @@ function ReserveNextFigure() {
 <text x="405.0" y="240" fontSize="10.5" textAnchor="middle" fill="var(--muted-2)">the conversion date floats with the award · everything else is on the statute or the calendar</text>
 </svg>
       <figcaption className="text-sm leading-relaxed text-muted lg:mt-3">
-        What comes next. The custody award is overdue against its own target and starts a 60-day conversion clock whenever it lands; the November 3 result makes Eckhardt the comptroller-elect for the next full term (certification due by December 7); the first biennial report is due December 31; the 90th Legislature convenes January 12, 2027 with the appropriation question open.
+        The service deadline runs from contract execution. The first biennial report is due December 31, 2026, and the 90th Legislature convenes January 12, 2027.
       </figcaption>
     </figure>
   );
@@ -579,7 +579,7 @@ export default function ReservePage() {
             <Link href="/who-holds-the-texas-bitcoin-reserve">
               who holds the Texas Bitcoin reserve
             </Link>{" "}
-            tracks the custodian search, the 60-day conversion clock, and the
+            tracks the custodian search, the deadline to start services, and the
             coming public holdings website. After that come the questions both
             pages keep tracking: what the first biennial report shows, and
             whether the 90th Legislature, convening January 2027, adds to the

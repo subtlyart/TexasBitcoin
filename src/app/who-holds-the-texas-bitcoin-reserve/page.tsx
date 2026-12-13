@@ -20,14 +20,14 @@ const pageUrl = `${site.url}/who-holds-the-texas-bitcoin-reserve`;
 export const metadata: Metadata = {
   title: "Who Holds the Texas Bitcoin Reserve?",
   description:
-    "The custody watch on the Texas Strategic Bitcoin Reserve — who actually holds the state's $10M, the custodian search, the 60-day ETF-to-keys conversion, and what Texas owns vs. what it controls. Updated against the primary record.",
+    "Who holds the Texas Bitcoin reserve? Read the IBIT purchase record, the custody solicitation and what a signed contract would establish.",
   alternates: { canonical: pageUrl },
   openGraph: {
     images: cardImages("who-holds-the-texas-bitcoin-reserve"),
     type: "article",
     title: "Who Holds the Texas Bitcoin Reserve?",
     description:
-      "The living record of the reserve's custody: RFP 908-26-1778WS, the unnamed custodian, the 60-day conversion clock, and the coming public holdings website.",
+      "The living record of the reserve's custody: RFP 908-26-1778WS, the unnamed custodian, the service deadline, and the coming public holdings website.",
     url: pageUrl,
   },
 };
@@ -40,7 +40,7 @@ const faqs = [
   },
   {
     q: "Does Texas hold its own Bitcoin keys?",
-    a: "Not yet. Texas currently holds $10 million of Bitcoin exposure through a spot ETF, meaning the underlying coin is held by the fund's custodian, not the state. The custody contract now in procurement requires the winning firm to hold Bitcoin directly in the name of the State of Texas, converting the ETF position within 60 days of execution.",
+    a: "The state reported buying IBIT shares. The fund holds the underlying bitcoin. The procurement calls for a custodian to hold bitcoin in the state’s name, which still leaves key management with a provider.",
   },
   {
     q: "Who legally controls the Texas Strategic Bitcoin Reserve?",
@@ -52,7 +52,7 @@ const faqs = [
   },
   {
     q: "When does the Texas reserve convert its ETF to real Bitcoin?",
-    a: "Within 60 days of the custody contract executing. The procurement targeted execution for late August 2026, so on that schedule the $10 million iShares Bitcoin Trust position would convert to directly held Bitcoin by roughly late October 2026. As of November 19, 2026, no custodian has been announced, so the clock has not started.",
+    a: "The RFP requires services to start within 60 days of contract execution. Addendum 2 discusses selling the shares for cash or potentially redeeming them in kind. An actual conversion date needs a transaction record.",
   },
 ];
 
@@ -133,10 +133,10 @@ function CustodyMandateFigure() {
 <text x="42" y="139" fontSize="9.5" fill="var(--muted-2)">the state&apos;s name – not as a fund share,…</text>
 <rect x="286" y="50" width="246" height="104" rx="10" fill="var(--surface-2)" stroke="var(--border)"/>
 <text x="300" y="72" fontSize="10.5" fontWeight="600" letterSpacing="1.5" fill="var(--accent)">02</text>
-<text x="300" y="94" fontSize="12.5" fontWeight="600" fill="var(--foreground)" fontFamily="var(--font-display)">Retire the ETF placeholder</text>
+<text x="300" y="94" fontSize="12.5" fontWeight="600" fill="var(--foreground)" fontFamily="var(--font-display)">Start contracted services</text>
 <text x="300" y="110" fontSize="12.5" fontWeight="600" fill="var(--foreground)" fontFamily="var(--font-display)">within 60 days</text>
-<text x="300" y="126" fontSize="9.5" fill="var(--muted-2)">Transition the full $10 million IBIT</text>
-<text x="300" y="139" fontSize="9.5" fill="var(--muted-2)">position into directly custodied Bitcoin…</text>
+<text x="300" y="126" fontSize="9.5" fill="var(--muted-2)">Assist with the planned transition</text>
+<text x="300" y="139" fontSize="9.5" fill="var(--muted-2)">from IBIT into direct custody.</text>
 <rect x="544" y="50" width="246" height="104" rx="10" fill="var(--surface-2)" stroke="var(--border)"/>
 <text x="558" y="72" fontSize="10.5" fontWeight="600" letterSpacing="1.5" fill="var(--accent)">03</text>
 <text x="558" y="94" fontSize="12.5" fontWeight="600" fill="var(--foreground)" fontFamily="var(--font-display)">Run cold storage with layered</text>
@@ -162,7 +162,7 @@ function CustodyMandateFigure() {
 <text x="405.0" y="290" fontSize="10.5" textAnchor="middle" fill="var(--muted-2)">RFP 908-26-1778WS scope, as summarized in the dataset this page renders · six duties, one contractor</text>
 </svg>
       <figcaption className="mt-3 text-xs leading-relaxed text-muted-2">
-        The mandate. Six duties from the RFP&apos;s scope: hold the coin in the state&apos;s own name, retire the ETF placeholder within 60 days, run cold storage with layered controls, provide liquidity both ways, build the public transparency website, and support the statute&apos;s reporting. Vaulting keys is the smallest part of it.
+        The mandate. Six duties from the RFP&apos;s scope: hold the coin in the state&apos;s own name, help transition from the ETF and begin services within 60 days of contract execution, run cold storage with layered controls, provide liquidity both ways, build the public transparency website, and support the statute&apos;s reporting. Vaulting keys is the smallest part of it.
       </figcaption>
     </figure>
   );
@@ -217,12 +217,12 @@ function CustodyWindowFigure() {
 <text x="556.7" y="176" fontSize="12" fontWeight="600" textAnchor="start" fill="var(--foreground)" fontFamily="var(--font-display)">September checkpoint</text>
 <text x="556.7" y="190" fontSize="10" textAnchor="start" fill="var(--muted-2)">Sept 19 · 71 days since close</text>
 <line x1="548.7" x2="744" y1="118" y2="118" stroke="var(--accent)" strokeWidth="2" strokeDasharray="4 4"/>
-<text x="740.0" y="96" fontSize="10.5" textAnchor="end" fill="var(--muted)">once signed: +60 days to convert,</text>
-<text x="740.0" y="110" fontSize="10.5" textAnchor="end" fill="var(--muted)">and the public website goes live</text>
+<text x="740.0" y="96" fontSize="10.5" textAnchor="end" fill="var(--muted)">services due within 60 days</text>
+<text x="740.0" y="110" fontSize="10.5" textAnchor="end" fill="var(--muted)">of contract execution</text>
 <text x="405.0" y="250" fontSize="10.5" textAnchor="middle" fill="var(--muted-2)">Texas SmartBuy ESBD; Crypto Briefing on the target · to scale by day · the red band is the overdue window</text>
 </svg>
       <figcaption className="mt-3 text-xs leading-relaxed text-muted-2">
-        The window, day by day. The solicitation was open nine weeks, closed July 10 after a deadline extension, and targeted execution for late August. The red band is the overdue window; the dashed tail is what starts the day the award posts: a 60-day conversion clock and the public holdings website.
+        The window, day by day. The solicitation was open nine weeks, closed July 10 after a deadline extension, and targeted execution for late August. The red band shows the missed target. The service deadline runs from contract execution.
       </figcaption>
     </figure>
   );
@@ -401,7 +401,7 @@ export default function CustodyPage() {
               the reserve explainer
             </Link>
             : not what the law built, but whose hands the coin sits in – the
-            custodian search, the conversion clock, and the difference between
+            custodian search, the service deadline, and the difference between
             what Texas owns and what Texas controls. Updated as the record
             moves.
           </p>
@@ -418,13 +418,7 @@ export default function CustodyPage() {
             The short answer
           </p>
           <p className="mt-3 leading-relaxed">
-            No one holds Bitcoin for Texas yet – not directly. The Texas
-            Strategic Bitcoin Reserve&apos;s $10 million sits in the iShares
-            Bitcoin Trust, a spot ETF whose custodian holds the underlying
-            coin. The Texas Comptroller&apos;s custody RFP closed July 10,
-            2026, with contract execution targeted for late August 2026; the
-            winning firm, still unannounced, must convert the ETF position to
-            Bitcoin held in the name of the State of Texas within 60 days.
+            The Comptroller’s solicitation says the state bought iShares Bitcoin Trust shares with the $10 million appropriation. The fund holds the underlying bitcoin. The state sought custody in its own name, but the bid record alone cannot establish that a transfer occurred.<C n={1} /><C n={3} />
           </p>
         </div>
 
@@ -450,9 +444,7 @@ export default function CustodyPage() {
               state&apos;s investment arm.<C n={1} /><C n={5} />
             </li>
             <li>
-              The winning custodian must convert the reserve&apos;s $10
-              million iShares Bitcoin Trust position into directly held
-              Bitcoin within 60 days of contract execution.<C n={3} />
+              Services must start within 60 days of contract execution under RFP §2.2. The Trust Company describes two possible paths out of the ETF in Addendum 2.<C n={19} /><C n={3} />
             </li>
             <li>
               The custodian must hold the Bitcoin in the name of the State of
@@ -638,13 +630,7 @@ export default function CustodyPage() {
 
           <h2>What happens after the contract executes?</h2>
           <p>
-            Two clocks start. The first is the{" "}
-            <strong>60-day conversion window</strong>: the custodian must
-            retire the $10 million ETF placeholder for directly held Bitcoin
-            within 60 days of execution – on the late-August target, that
-            would have landed the conversion by roughly late October 2026, and
-            every week without an award pushes it back.<C n={3} /> The
-            second is transparency: the RFP requires a{" "}
+            Section 2.2 requires services to begin within 60 days of contract execution. In Addendum 2 the Trust Company says it plans to handle the ETF sale and work with the provider to buy bitcoin. It also leaves open a redemption in kind, where shares are exchanged for bitcoin. Either route needs separate confirmation.<C n={19} /><C n={3} /> The solicitation also calls for a{" "}
             <strong>dedicated public website</strong> showing the
             reserve&apos;s holdings and valuations, which would make Texas the
             first state whose Bitcoin position is publicly visible as a matter
