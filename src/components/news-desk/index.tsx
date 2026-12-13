@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import updates from "@/data/editorial-updates.json";
 import { Map, Landmark, BookOpen } from "lucide-react";
+import { Newsletter } from "../newsletter";
 import { ReserveStatus } from "../reserve-status";
 import { LoneStar } from "../lone-star";
 import skyline from "./art/dallas.webp";
@@ -62,6 +63,7 @@ export function NewsDesk() {
           </article>
         ))}
       </section>
+      <Newsletter />
       <section id="coverage" aria-labelledby="coverage-heading" className="scroll-mt-20 py-8">
         <h2 id="coverage-heading" className="mb-4 font-display text-3xl font-semibold">Explore the coverage</h2>
         <div className="grid grid-cols-3 gap-2 sm:gap-4">
