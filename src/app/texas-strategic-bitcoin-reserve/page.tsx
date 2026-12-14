@@ -25,16 +25,14 @@ const answer = `Texas established the Strategic Bitcoin Reserve as a special fun
 const pageUrl = `${site.url}/texas-strategic-bitcoin-reserve`;
 
 export const metadata: Metadata = {
-  title: "The Texas Strategic Bitcoin Reserve",
-  description:
-    "Track the Texas Strategic Bitcoin Reserve’s estimated value, reported IBIT purchases, $10 million appropriation, custody bids and first reporting deadline.",
+  title: "Texas Strategic Bitcoin Reserve | IBIT Ledger",
+  description: "Track Texas’s reported $10 million in IBIT purchases, estimated gains or losses, custody records and the December 31, 2026 reporting deadline.",
   alternates: { canonical: pageUrl },
   openGraph: {
     images: cardImages("texas-strategic-bitcoin-reserve"),
     type: "article",
-    title: "The Texas Strategic Bitcoin Reserve",
-    description:
-      "The sourced reference on Texas's state Bitcoin reserve — SB 21, funding, the $500B floor, the first purchase, and the road to direct custody. Tracked and updated.",
+    title: "Texas Strategic Bitcoin Reserve | IBIT Ledger",
+    description: "Track Texas’s reported $10 million in IBIT purchases, estimated gains or losses, custody records and the December 31, 2026 reporting deadline.",
     url: pageUrl,
   },
 };
@@ -87,7 +85,7 @@ function C({ n }: { n: number }) {
 
 // reserve-figs:start
 // Supporting figures for the reserve chapters.
-const articleUpdated = [watchUpdated, "2026-12-06"].sort().at(-1)!;
+const articleUpdated = [watchUpdated, "2026-12-13"].sort().at(-1)!;
 
 function ReserveGrowthFigure() {
   return (
@@ -236,12 +234,15 @@ export default function ReservePage() {
   const articleJsonLd = {
     "@context": "https://schema.org",
     "@type": "Article",
+    "@id": `${site.url}/texas-strategic-bitcoin-reserve#article`,
+    image: site.url + cardImages("texas-strategic-bitcoin-reserve")[0].url,
     citation: citations(reserveSources),
     headline: "The Texas Strategic Bitcoin Reserve",
     description: answer,
-    author: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
-    publisher: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
+    author: { "@type": "Organization", "@id": `${site.url}/#organization`, name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
+    publisher: { "@type": "Organization", "@id": `${site.url}/#organization`, name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     mainEntityOfPage: pageUrl,
+    hasPart: { "@id": pageUrl + "#dataset" },
     datePublished: "2026-08-09",
     dateModified: articleUpdated,
   };
@@ -249,7 +250,9 @@ export default function ReservePage() {
   const dataset = {
     "@context": "https://schema.org",
     "@type": "Dataset",
-    name: "Reserve ledger",
+    "@id": pageUrl + "#dataset",
+    name: "Texas Strategic Bitcoin Reserve ledger",
+    variableMeasured: ["Appropriation (USD)", "Reported purchases (USD)", "Estimated market value (USD)", "Custody status"],
     description: "Appropriation, purchases, estimated market value, custody milestones and reporting dates for the Texas Strategic Bitcoin Reserve.",
     url: pageUrl + "#reserve-ledger",
     creator: articleJsonLd.author,
@@ -393,7 +396,7 @@ export default function ReservePage() {
                   <span
                     className="rounded-full border px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider"
                     style={{
-                      color: e.done ? "var(--accent)" : "#6f9e6a",
+                      color: e.done ? "var(--accent-soft)" : "var(--positive)",
                       borderColor: e.done
                         ? "color-mix(in srgb, var(--accent) 45%, transparent)"
                         : "color-mix(in srgb, #6f9e6a 55%, transparent)",

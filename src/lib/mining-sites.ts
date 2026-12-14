@@ -8,7 +8,7 @@
 //
 // Keep the date of the last full review separate from targeted site checks.
 
-export const MAP_UPDATED = "2026-12-12";
+export const MAP_UPDATED = "2026-12-13";
 export const MAP_LAST_VERIFIED = "December 12, 2026";
 
 export type SiteStatus = "mining" | "hybrid" | "ai" | "announced" | "historic";

@@ -22,7 +22,7 @@ export function SiteFooter() {
           </div>
           <div className="flex gap-12 text-sm">
             <div>
-              <h4 className="mb-3 font-medium text-foreground">Read</h4>
+              <h2 className="mb-3 font-medium text-foreground">Read</h2>
               <ul className="space-y-2 text-muted">
                 <li><Link href="/start-here">Start here</Link></li>
                 <li><Link href="/bitcoin-mining-map-texas">Texas mining map</Link></li>
@@ -49,7 +49,7 @@ export function SiteFooter() {
               </ul>
             </div>
             <div>
-              <h4 className="mb-3 font-medium text-foreground">Legal</h4>
+              <h2 className="mb-3 font-medium text-foreground">Legal</h2>
               <ul className="space-y-2 text-muted">
                 <li>
                   <Link href="/disclaimer" className="hover:text-accent-soft">

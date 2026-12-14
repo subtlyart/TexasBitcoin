@@ -13,16 +13,14 @@ import { SourcePacket } from "@/components/source-packet";
 import { GlossaryProse } from "@/components/glossary-prose";
 
 export const metadata: Metadata = {
-  title: "The History of Bitcoin in Texas",
-  description:
-    "How a 2014 banking memo, China's mining ban, an idled aluminum smelter, and a 2025 state reserve made Texas the capital of Bitcoin — sourced.",
+  title: "History of Bitcoin in Texas | Mines & State Law",
+  description: "Trace Bitcoin in Texas from the 2014 banking memo through the Rockdale mining boom to the 2025 reserve law, with sources for each chapter.",
   alternates: { canonical: `${site.url}/history-of-bitcoin-in-texas` },
   openGraph: {
     images: cardImages("history-of-bitcoin-in-texas"),
     type: "article",
-    title: "The History of Bitcoin in Texas",
-    description:
-      "From Supervisory Memo 1037 to a state Strategic Bitcoin Reserve — the definitive, sourced account of how Texas became the capital of Bitcoin.",
+    title: "History of Bitcoin in Texas | Mines & State Law",
+    description: "Trace Bitcoin in Texas from the 2014 banking memo through the Rockdale mining boom to the 2025 reserve law, with sources for each chapter.",
     url: `${site.url}/history-of-bitcoin-in-texas`,
   },
 };
@@ -339,13 +337,15 @@ export default function HistoryPage() {
   const articleJsonLd = {
     "@context": "https://schema.org",
     "@type": "Article",
+    "@id": `${site.url}/history-of-bitcoin-in-texas#article`,
+    image: site.url + cardImages("history-of-bitcoin-in-texas")[0].url,
     citation: citations(sources),
     headline: "The History of Bitcoin in Texas",
-    author: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
-    publisher: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
+    author: { "@type": "Organization", "@id": `${site.url}/#organization`, name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
+    publisher: { "@type": "Organization", "@id": `${site.url}/#organization`, name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     mainEntityOfPage: `${site.url}/history-of-bitcoin-in-texas`,
     datePublished: "2026-06-28",
-    dateModified: "2026-09-05",
+    dateModified: "2026-11-30",
   };
 
   const faqJsonLd = {
@@ -415,11 +415,11 @@ export default function HistoryPage() {
             and the proving ground for what comes next.
           </p>
           <p className="mt-4 text-sm text-muted-2">
-            By {site.name} · Published June 28, 2026 · Updated September 5, 2026
+            By {site.name} · Published June 28, 2026 · Updated November 30, 2026
           </p>
           <CiteLine
             title="The History of Bitcoin in Texas"
-            updated="September 5, 2026"
+            updated="November 30, 2026"
             url={`${site.url}/history-of-bitcoin-in-texas`}
           />
         </header>

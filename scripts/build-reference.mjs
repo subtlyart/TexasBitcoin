@@ -414,7 +414,13 @@ const finderRows = finderTopics.map(({ question, title, url, guide, guideLabel }
   return `<li><h3>${escape(question)}</h3><a href="${escape(url)}">${escape(title)}</a><small><a href="${escape(guide)}">${escape(guideLabel)}</a></small></li>`;
 }).join("");
 const finder = `<section aria-labelledby="find-record"><h2 id="find-record">Find a primary record</h2><ul class="finder">${finderRows}</ul></section>`;
-await writeFile("public/sources.html", `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Primary Record &amp; Docket Index · TexasBitcoin</title><link rel="canonical" href="${origin}/sources"><link rel="alternate" type="application/atom+xml" href="/feed.xml"><style>html{color-scheme:light dark}body{font:1rem/1.55 system-ui;max-width:65rem;margin:2rem auto;padding:0 1rem}details{padding:.4rem 0}summary{cursor:pointer;font-weight:600}li{margin:.65rem 0;overflow-wrap:anywhere}small{display:block}
+await writeFile("public/sources.html", `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Primary Record &amp; Docket Index · TexasBitcoin</title><link rel="canonical" href="${origin}/sources">
+<meta name="description" content="Find Texas Bitcoin statutes, agency records, ERCOT filings and court dockets by publisher, with links to the articles that cite them.">
+<meta property="og:title" content="Texas Bitcoin primary records and dockets">
+<meta property="og:type" content="website">
+<meta property="og:url" content="${origin}/sources">
+<meta property="og:description" content="Browse the public records behind TexasBitcoin by publisher and follow each citation back to the reporting.">
+<meta property="og:image" content="${origin}/opengraph-image"><link rel="alternate" type="application/atom+xml" href="/feed.xml"><style>html{color-scheme:light dark}body{font:1rem/1.55 system-ui;max-width:65rem;margin:2rem auto;padding:0 1rem}details{padding:.4rem 0}summary{cursor:pointer;font-weight:600}li{margin:.65rem 0;overflow-wrap:anywhere}small{display:block}
 .finder{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(17rem,100%),1fr));gap:0 1.5rem;list-style:none;margin:0;padding:0}
 .finder li{border-top:1px solid currentColor;padding-top:.6rem;margin:0 0 .75rem}
 .finder h3{font:600 1.12rem/1.35 Georgia,serif;margin:0 0 .25rem}

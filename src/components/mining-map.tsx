@@ -6,6 +6,7 @@ import Link from "next/link";
 import { Pause, Play } from "lucide-react";
 import {
   miningSites,
+  MAP_UPDATED,
   siteLaw,
   STATUS_LABELS,
   YEAR_MAX,
@@ -31,7 +32,7 @@ const STATUS_COLORS: Record<SiteStatus, string> = {
   hybrid: "#ffb454",
   ai: "#6fc7b4",
   announced: "#8b93c9", // periwinkle — planned, not yet built
-  historic: "#756f63",
+  historic: "#948c7e",
 };
 
 /** Status as of a given map year — sites pivot color the year the GPUs arrive. */
@@ -44,14 +45,26 @@ function statusAt(site: MiningSite, year: number): SiteStatus {
   return "mining";
 }
 
+type Filter = SiteStatus | "all" | "converted" | "native";
+
+function sitesAt(year: number, filter: Filter) {
+  return miningSites.filter(site => {
+    if (site.yearOnline > year) return false;
+    const status = statusAt(site, year);
+    if (filter === "converted") return status === "ai" && !site.aiNative;
+    if (filter === "native") return status === "ai" && site.aiNative;
+    return filter === "all" || status === filter;
+  });
+}
+
 function pinRadius(mw: number) {
   return 3 + Math.sqrt(mw) * 0.45;
 }
 
 export function MiningMap() {
   // Default to the present; the final scrubber year reveals announced sites.
-  const [filter, setFilter] = useState<SiteStatus | "all">("all");
-  const [year, setYear] = useState(2026);
+  const [filter, setFilter] = useState<Filter>("all");
+  const [year, setYear] = useState(Number(MAP_UPDATED.slice(0, 4)));
   const [playing, setPlaying] = useState(false);
   const [selectedId, setSelectedId] = useState<string | null>("riot-rockdale");
   const [hoveredId, setHoveredId] = useState<string | null>(null);
@@ -73,29 +86,14 @@ export function MiningMap() {
     };
   }, [playing]);
 
-  const visible = useMemo(
-    () => miningSites.filter((s) => s.yearOnline <= year && (filter === "all" || statusAt(s, year) === filter)),
-    [year, filter]
-  );
-  const shownMw = visible.reduce((sum, s) => sum + s.mw, 0);
-
-  // Cumulative capacity online by year — the "gigawatts bloom" curve.
-  const mwByYear = useMemo(() => {
-    const out: { year: number; mw: number }[] = [];
-    for (let y = YEAR_MIN; y <= YEAR_MAX; y++) {
-      out.push({
-        year: y,
-        mw: miningSites
-          .filter((s) => s.yearOnline <= y && (filter === "all" || statusAt(s, y) === filter))
-          .reduce((sum, s) => sum + s.mw, 0),
-      });
-    }
-    return out;
-  }, [filter]);
-  const maxMw = Math.max(1, ...mwByYear.map(p => p.mw));
-
-  const selected = miningSites.find((s) => s.id === selectedId) ?? null;
-  const selectedVisible = selected && visible.includes(selected);
+  const visible = sitesAt(year, filter);
+  // MW labels mix developed, leased and proposed capacity. Only count sites.
+  const counts = useMemo(() => Array.from({ length: YEAR_MAX - YEAR_MIN + 1 }, (_, i) => {
+    const year = YEAR_MIN + i;
+    return { year, count: sitesAt(year, filter).length };
+  }), [filter]);
+  const peak = Math.max(...counts.map(point => point.count));
+  const selected = visible.find(site => site.id === selectedId) ?? visible[0];
 
   function togglePlay() {
     if (!playing && year >= YEAR_MAX) setYear(YEAR_MIN);
@@ -106,13 +104,15 @@ export function MiningMap() {
     <figure className="rounded-2xl border border-border bg-surface p-4 sm:p-6">
       <label className="mb-4 flex flex-wrap items-center gap-2 text-sm">
         Site status in {year}
-        <select className="w-full rounded-lg border border-border bg-background px-3 py-2 sm:w-auto" value={filter}
-          onChange={e => { setPlaying(false); setFilter(e.target.value as SiteStatus | "all"); track("map_filter_change"); }}>
+        <select className="min-h-11 min-w-0 w-full rounded-lg border border-border bg-background px-3 py-2 sm:w-auto" value={filter}
+          onChange={e => { setPlaying(false); setFilter(e.target.value as Filter); track("map_filter_change"); }}>
           <option value="all">All sites</option>
+          <option value="converted">AI sites that mined Bitcoin</option>
+          <option value="native">Purpose-built AI sites</option>
           {Object.entries(STATUS_LABELS).map(([value, label]) => <option value={value} key={value}>{label}</option>)}
         </select>
       </label>
-      <p className="mb-4 text-xs text-muted">The timeline groups sites by year. Marker sizes use the latest capacity labels, including plans and leases. Totals do not measure grid demand.</p>
+      <p className="mb-4 text-xs text-muted">Pin size uses the latest reported MW, even in earlier years. A lease, a plan and a working mine measure different things. Read the capacity note for each site.</p>
       <div className="flex flex-wrap items-center gap-4">
         <button
           type="button"
@@ -145,23 +145,16 @@ export function MiningMap() {
           <span className="font-display text-3xl font-semibold tabular-nums text-accent">
             {year}
           </span>
-          <span className="text-xs text-muted-2 tabular-nums">
-            {visible.length} site{visible.length === 1 ? "" : "s"} ·{" "}
-            {shownMw.toLocaleString("en-US")} MW shown
+          <span role="status" aria-live={playing ? "off" : "polite"} className="text-sm text-muted tabular-nums">
+            {visible.length ? `${visible.length} ${visible.length === 1 ? "site" : "sites"}` : "No matches. Try another year or choose All sites."}
           </span>
         </div>
       </div>
 
-      {/* Capacity-over-time sparkline — the growth curve under the timeline */}
       <div className="mt-4">
-        <div className="mb-1 flex items-baseline justify-between text-[10px] uppercase tracking-[0.14em] text-muted-2">
-          <span>Capacity of mapped sites</span>
-          <span className="tabular-nums">
-            {(maxMw / 1000).toLocaleString("en-US", {
-              maximumFractionDigits: 1,
-            })}{" "}
-            GW peak shown
-          </span>
+        <div className="mb-1 flex justify-between text-xs text-muted">
+          <span>Matching sites by year</span>
+          <span>Peak count · {peak}</span>
         </div>
         <svg
           viewBox="0 0 700 48"
@@ -170,34 +163,34 @@ export function MiningMap() {
           aria-labelledby="capacity-curve-title"
           className="h-12 w-full"
         >
-          <title id="capacity-curve-title">{`Mapped site capacity through ${year}: ${shownMw.toLocaleString("en-US")} MW`}</title>
+          <title id="capacity-curve-title">{`Matching sites through ${year}: ${visible.length}`}</title>
           {(() => {
             const W = 700;
             const H = 48;
             const PAD_T = 5;
             const sx = (yr: number) =>
               ((yr - YEAR_MIN) / (YEAR_MAX - YEAR_MIN)) * W;
-            const sy = (mw: number) => PAD_T + (H - PAD_T) * (1 - mw / maxMw);
-            const line = (pts: { year: number; mw: number }[]) =>
+            const sy = (count: number) => PAD_T + (H - PAD_T) * (1 - count / Math.max(1, peak));
+            const line = (pts: { year: number; count: number }[]) =>
               pts
                 .map(
                   (p, i) =>
-                    `${i ? "L" : "M"}${sx(p.year).toFixed(1)} ${sy(p.mw).toFixed(1)}`
+                    `${i ? "L" : "M"}${sx(p.year).toFixed(1)} ${sy(p.count).toFixed(1)}`
                 )
                 .join(" ");
-            const upto = mwByYear.filter((p) => p.year <= year);
+            const upto = counts.filter((p) => p.year <= year);
             const curr = upto[upto.length - 1];
             const area =
               `M${sx(YEAR_MIN).toFixed(1)} ${H} ` +
               upto
-                .map((p) => `L${sx(p.year).toFixed(1)} ${sy(p.mw).toFixed(1)}`)
+                .map((p) => `L${sx(p.year).toFixed(1)} ${sy(p.count).toFixed(1)}`)
                 .join(" ") +
               ` L${sx(curr.year).toFixed(1)} ${H} Z`;
             return (
               <>
                 {/* full curve, faint — the whole arc of the story */}
                 <path
-                  d={line(mwByYear)}
+                  d={line(counts)}
                   fill="none"
                   stroke="var(--border)"
                   strokeWidth="1.5"
@@ -213,7 +206,7 @@ export function MiningMap() {
                 />
                 <circle
                   cx={sx(curr.year)}
-                  cy={sy(curr.mw)}
+                  cy={sy(curr.count)}
                   r="3"
                   fill="var(--accent)"
                 />
@@ -266,7 +259,7 @@ export function MiningMap() {
           const color = STATUS_COLORS[st];
           const isAnnounced = st === "announced";
           const r = pinRadius(site.mw);
-          const isSelected = selectedId === site.id;
+          const isSelected = selected?.id === site.id;
           const isHovered = hoveredId === site.id;
           return (
             <g
@@ -387,8 +380,16 @@ export function MiningMap() {
         <span className="text-muted-2">Larger pins indicate greater capacity</span>
       </div>
 
-      {/* Selected site card */}
-      {selected && selectedVisible ? (
+      {selected && (
+        <label className="mt-4 block text-sm">
+          Read a site record
+          <select className="mt-1 block min-h-11 w-full rounded-lg border border-border bg-background px-3"
+            value={selected.id} onChange={event => { setPlaying(false); setSelectedId(event.target.value); }}>
+            {visible.map(site => <option key={site.id} value={site.id}>{site.name}</option>)}
+          </select>
+        </label>
+      )}
+      {selected ? (
         <figcaption aria-label="Selected site" className="mt-4 rounded-xl border border-border bg-background p-5">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <p className="font-display text-lg font-semibold">{selected.name}</p>
@@ -414,7 +415,7 @@ export function MiningMap() {
           )}
         </figcaption>
       ) : (
-        <figcaption className="mt-4 rounded-xl border border-border p-5">Select a visible site to read its capacity and sources.</figcaption>
+        <figcaption className="mt-4 rounded-xl border border-border p-5">No site records for this selection.</figcaption>
       )}
     </figure>
   );

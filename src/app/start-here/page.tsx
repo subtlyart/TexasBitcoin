@@ -20,16 +20,14 @@ import { cityPath, meetupRegions } from "@/lib/cities";
 const pageUrl = `${site.url}/start-here`;
 
 export const metadata: Metadata = {
-  title: "Start Here — New to Bitcoin in Texas?",
-  description:
-    "New to Bitcoin in Texas? Read the history, see the grid and the statutes, or find a meetup. Nothing here asks you to buy.",
+  title: "Bitcoin in Texas | Start Here",
+  description: "Start with Texas Bitcoin history, then follow the mining map, state laws and reserve ledger. Find a local meetup or look up a term.",
   alternates: { canonical: pageUrl, languages: { "en-US": pageUrl, "es-US": `${site.url}/es/empieza-aqui` } },
   openGraph: {
     images: cardImages("start-here"),
     type: "website",
-    title: "Start Here — New to Bitcoin in Texas?",
-    description:
-      "New to Bitcoin in Texas? Read the history, see the grid and the statutes, or find a meetup. Nothing here asks you to buy.",
+    title: "Bitcoin in Texas | Start Here",
+    description: "Start with Texas Bitcoin history, then follow the mining map, state laws and reserve ledger. Find a local meetup or look up a term.",
     url: pageUrl,
   },
 };
@@ -136,7 +134,7 @@ export default function StartHerePage() {
     "@context": "https://schema.org",
     "@type": "FAQPage",
     datePublished: "2026-10-13",
-    dateModified: "2026-12-12",
+    dateModified: "2026-12-13",
     citation: [ledger.reporting.source_url, "https://docs.btcpayserver.org/"],
     mainEntity: faqs.map((f) => ({
       "@type": "Question",
@@ -191,7 +189,6 @@ export default function StartHerePage() {
                 <li key={href} className="min-w-0">
                   <Link
                     href={href}
-                    aria-labelledby={id}
                     className="group grid h-full grid-cols-[auto_minmax(0,1fr)_auto] items-start gap-3 rounded-xl border border-border bg-surface p-4 transition-colors hover:bg-surface-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent md:grid-cols-[minmax(0,1fr)_auto] md:gap-y-3 md:p-5"
                   >
                     <Icon aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-accent md:col-span-2 md:mt-0" strokeWidth={1.5} />
@@ -237,6 +234,7 @@ export default function StartHerePage() {
         <PaymentPlate />
         <nav aria-label="Practical guides" className="mt-6 flex flex-wrap gap-x-6 gap-y-3 text-sm text-accent-soft underline underline-offset-4">
           <Link href="/bitcoin-money-transmission-texas#own-wallet">Self-custody and FinCEN</Link>
+          <Link href="/texas-strategic-bitcoin-reserve#reserve-ledger">Texas reserve ledger</Link>
           <Link href="/texas-bitcoin-glossary">Bitcoin glossary</Link>
         </nav></div>
       <section id="grid-and-law" className="mx-auto max-w-6xl scroll-mt-24 px-5 pt-14">
@@ -355,7 +353,7 @@ export default function StartHerePage() {
           </Link>.
         </p>
         <p className="mt-8 text-xs text-muted-2">
-          <a href={ledger.reporting.source_url} className="underline">Enrolled Senate Bill 21</a> · By TexasBitcoin · Published October 13, 2026 · Updated December 12, 2026
+          <a href={ledger.reporting.source_url} className="underline">Enrolled Senate Bill 21</a> · By TexasBitcoin · Published October 13, 2026 · Updated December 13, 2026
         </p>
       </section>
     </>

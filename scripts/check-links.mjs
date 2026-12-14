@@ -58,7 +58,7 @@ async function probe(url) {
       });
       res.body?.cancel().catch(() => {});
       if (res.ok) return { ok: true, status: res.status };
-      if (method === "HEAD" && (res.status === 405 || res.status === 403 || res.status >= 500)) continue;
+      if (method === "HEAD" && (BROKEN_STATUS.has(res.status) || res.status === 405 || res.status === 403 || res.status >= 500)) continue;
       return { ok: false, status: res.status };
     } catch (e) {
       if (method === "HEAD") continue;

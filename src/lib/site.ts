@@ -6,7 +6,7 @@ export const site = {
   logo: "https://texasbitcoin.com/logo",
   tagline: "Where Bitcoin meets the physical world — and the financial future.",
   description:
-    "Howdy from the record on Bitcoin in Texas: the mines on the ERCOT grid, the laws out of Austin, the state reserve, and the payments folks are building on Bitcoin.",
+    "Follow Bitcoin in Texas from the ERCOT grid to the Capitol. Explore the mining map, state law timeline and Texas Strategic Bitcoin Reserve ledger.",
   // Editorial positioning — used across trust-layer pages.
   positioning:
     "A research and reference publication. Not financial, investment, legal, or tax advice. We do not custody, transmit, or facilitate transactions in any digital asset.",

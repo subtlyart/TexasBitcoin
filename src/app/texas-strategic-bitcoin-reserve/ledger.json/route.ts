@@ -12,6 +12,9 @@ export function GET() {
     updated: watchUpdated,
     structure, funds, stages, reporting,
     reported_cost_usd: deployedUsd,
-    estimate: { ...ledger.valuation, ...valuation, official: false },
+    estimate: {
+      ...ledger.valuation, ...valuation, official: false,
+      unrealized_change_usd: { low: valuation.low_usd - deployedUsd, high: valuation.high_usd - deployedUsd },
+    },
   });
 }

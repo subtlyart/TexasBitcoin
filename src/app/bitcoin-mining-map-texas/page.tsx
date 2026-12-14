@@ -10,6 +10,8 @@ import {
   MAP_LAST_VERIFIED,
   STATUS_LABELS,
   MAP_UPDATED,
+  YEAR_MIN,
+  YEAR_MAX,
   miningSites,
   miningSources,
 } from "@/lib/mining-sites";
@@ -19,16 +21,14 @@ import { SeamMark } from "@/components/seam-mark";
 import { GlossaryProse } from "@/components/glossary-prose";
 
 export const metadata: Metadata = {
-  title: "Texas Bitcoin Mining Map — Every Major Mine",
-  description:
-    "The interactive, sourced map of industrial Bitcoin mining in Texas — Riot Rockdale, Corsicana, MARA Granbury, and the West Texas sites now turning to AI.",
+  title: "Texas Bitcoin Mining Map | MW & AI Conversions",
+  description: "Compare Texas Bitcoin mines by operator, county and reported capacity. Trace AI conversions from Rockdale to West Texas and download the site records.",
   alternates: { canonical: `${site.url}/bitcoin-mining-map-texas` },
   openGraph: {
     images: cardImages("bitcoin-mining-map-texas"),
     type: "article",
-    title: "Texas Bitcoin Mining Map",
-    description:
-      "Every major Bitcoin mine in Texas, mapped and sourced — from Rockdale's 700 MW flagship to the former mines becoming AI data centers.",
+    title: "Texas Bitcoin Mining Map | MW & AI Conversions",
+    description: "Compare Texas Bitcoin mines by operator, county and reported capacity. Trace AI conversions from Rockdale to West Texas and download the site records.",
     url: `${site.url}/bitcoin-mining-map-texas`,
   },
 };
@@ -201,13 +201,14 @@ export default function MiningMapPage() {
   const datasetJsonLd = {
     "@context": "https://schema.org",
     "@type": "Dataset",
+    "@id": pageUrl + "#dataset",
     name: "Texas Bitcoin Mining Map",
     description:
       "Sourced dataset of major industrial Bitcoin mining facilities in Texas: operator, location, capacity, year online, and current status including AI/HPC conversions.",
     url: pageUrl,
-    creator: { "@type": "Organization", name: site.name, url: site.url },
+    creator: { "@type": "Organization", "@id": `${site.url}/#organization`, name: site.name, url: site.url },
     license: "https://creativecommons.org/licenses/by/4.0/",
-    temporalCoverage: "2019/2026",
+    temporalCoverage: `${YEAR_MIN}/${YEAR_MAX}`,
     spatialCoverage: { "@type": "Place", name: "Texas, United States" },
     variableMeasured: [
       "operator",
@@ -215,6 +216,7 @@ export default function MiningMapPage() {
       "capacity (MW)",
       "year online",
       "status",
+      "purpose-built AI campus",
     ],
     dateModified: MAP_UPDATED,
     distribution: [
@@ -226,11 +228,14 @@ export default function MiningMapPage() {
   const articleJsonLd = {
     "@context": "https://schema.org",
     "@type": "Article",
+    "@id": `${site.url}/bitcoin-mining-map-texas#article`,
+    image: site.url + cardImages("bitcoin-mining-map-texas")[0].url,
     citation: citations(miningSources),
     headline: "The Texas Bitcoin Mining Map",
-    author: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
-    publisher: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
+    author: { "@type": "Organization", "@id": `${site.url}/#organization`, name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
+    publisher: { "@type": "Organization", "@id": `${site.url}/#organization`, name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     mainEntityOfPage: pageUrl,
+    hasPart: { "@id": pageUrl + "#dataset" },
     datePublished: "2026-07-22",
     dateModified: MAP_UPDATED,
   };
@@ -292,12 +297,12 @@ export default function MiningMapPage() {
             The Texas Bitcoin Mining Map
           </h1>
           <p className="mt-5 text-lg leading-relaxed text-muted">
-            Every major industrial Bitcoin mine in Texas — where it is, how big
+            Track industrial Bitcoin mining in Texas — where each site is, how big
             it is, when it switched on, and what it&apos;s becoming. Drag the
             timeline and watch the buildout since 2019.
           </p>
           <p className="mt-4 text-sm text-muted-2">
-            By {site.name} · Published July 22, 2026 · Updated December 12, 2026
+            By {site.name} · Published July 22, 2026 · Updated December 13, 2026
           </p>
           <p className="mt-3 text-sm text-muted">
             Last full source review · {MAP_LAST_VERIFIED} · {miningSites.length} sites.{" "}
@@ -306,7 +311,7 @@ export default function MiningMapPage() {
           </p>
           <CiteLine
             title="The Texas Bitcoin Mining Map"
-            updated="December 12, 2026"
+            updated="December 13, 2026"
             url={`${site.url}/bitcoin-mining-map-texas`}
           />
         </header>
@@ -370,7 +375,17 @@ export default function MiningMapPage() {
 
         {/* The map */}
         <div className="mt-10">
+          <h2 className="mb-3 font-display text-3xl">Which AI sites started as mines?</h2>
+          <p className="mb-4 text-sm leading-relaxed text-muted">
+            Of the {miningSites.filter(site => site.status === "ai").length} sites classified as AI data centers,
+            {" "}{miningSites.filter(site => site.status === "ai" && !site.aiNative).length} mined Bitcoin first.
+            Another {miningSites.filter(site => site.status === "hybrid").length} sites still mine while pursuing AI work.
+            {" "}<a href="#site-capacity" className="underline">Compare all capacity records</a>.
+          </p>
           <MapLoader />
+          <p className="mt-4 text-sm text-muted">
+            For the state’s own Bitcoin exposure, see the <Link className="text-accent-soft underline" href="/texas-strategic-bitcoin-reserve#reserve-ledger">Texas reserve ledger</Link>.
+          </p>
           <p className="mt-3 text-sm text-muted">
             Where these sites sit is half the story; when they switch off is the
             other.{" "}

@@ -14,6 +14,7 @@ export function GET() {
     latitude: record.lat,
     longitude: record.lng,
     status: STATUS_LABELS[record.status],
+    purpose_built_ai: record.aiNative ? "yes" : "no",
     capacity_context: record.mwLabel,
     map_marker_mw_non_additive: record.mw,
     actual_or_proposed_start_year: record.yearOnline,

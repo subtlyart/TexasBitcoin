@@ -1,7 +1,7 @@
 import { ReserveCalculator } from "./reserve-calculator";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { changeRange, deployedUsd, ledger, modeledShares, quote, usd, valueRange } from "@/lib/reserve-ledger";
+import { changeRange, deployedUsd, ledger, modeledShares, quote, usd, valuation, valueRange } from "@/lib/reserve-ledger";
 import { formatIsoDate } from "@/lib/money-law";
 
 const link = "underline decoration-accent/50 underline-offset-[3px] hover:text-accent-soft";
@@ -10,6 +10,14 @@ const procurement = ledger.stages.find(s => s.id === "rfp")!;
 const direct = ledger.stages.find(s => s.id === "direct")!;
 const report = ledger.reporting;
 const compact = (n: number) => "$" + n / 1e6 + "M";
+
+const scale = Math.max(deployedUsd, valuation.high_usd);
+const width = (value: number) => `${100 * value / scale}%`;
+const signed = new Intl.NumberFormat("en-US", {
+  style: "currency", currency: "USD", notation: "compact", maximumFractionDigits: 2, signDisplay: "exceptZero",
+});
+const paperChange = [valuation.low_usd, valuation.high_usd]
+  .map(value => signed.format(value - deployedUsd)).join(" to ");
 
 export function ReserveStatus() {
   const figures = [
@@ -36,8 +44,22 @@ export function ReserveStatus() {
           </div>
         ))}
       </dl>
+      <figure className="mb-4">
+        <figcaption className="text-sm">
+          Estimated paper gain or loss <strong className="whitespace-nowrap text-accent-soft">{paperChange}</strong>
+        </figcaption>
+        <div aria-hidden="true" className="mt-2 grid grid-cols-[auto_1fr] items-center gap-x-3 gap-y-1 text-xs text-muted">
+          Cost
+          <div className="h-2 bg-surface-2"><div className="h-full bg-muted" style={{ width: width(deployedUsd) }} /></div>
+          Value
+          <div className="flex h-2 bg-surface-2">
+            <div className="bg-accent" style={{ width: width(valuation.low_usd) }} />
+            <div className="bg-accent-soft" style={{ width: width(valuation.high_usd - valuation.low_usd) }} />
+          </div>
+        </div>
+      </figure>
       <p className="text-sm leading-relaxed text-muted">
-        This estimate assumes Texas kept its <Link className={link} href="/texas-bitcoin-glossary#term-etf-placeholder">ETF placeholder</Link> shares.{" "}
+        The end segment spans the estimated range. This assumes Texas kept its <Link className={link} href="/texas-bitcoin-glossary#term-etf-placeholder">ETF placeholder</Link> shares.{" "}
         <Link className={link} href={reserve + "#market-value"}>See the calculation</Link>
       </p>
       <p className="mt-2 text-sm leading-relaxed text-muted">
@@ -45,8 +67,9 @@ export function ReserveStatus() {
         <a className={link} href={direct.source_url}>{direct.title}</a> · {direct.state === "upcoming" ? "Target" : direct.state}.
       </p>
       <p className="mt-2 text-sm leading-relaxed text-muted">
-        <Link className={link} href="/texas-bitcoin-reserve-report">Biennial report</Link> due{" "}
+        <Link className={link} href="/texas-bitcoin-reserve-report">Biennial report</Link> · {report.status} as of {formatIsoDate(report.last_verified)}. Deadline{" "}
         <a className={link} href={report.source_url}>{formatIsoDate(report.due)} ({report.statute})</a>.
+        {" "}The holdings snapshot dates to {formatIsoDate(report.snapshot_date)}{ledger.funds.tranches.every(t => t.date > report.snapshot_date) ? ", before the reported purchases" : ""}.
         {report.status === "published" && <> <a href={report.filing_url} className={link}>Read the filing</a></>}
       </p>
       <div className="mt-4 flex flex-wrap items-baseline justify-between gap-3 text-sm">
@@ -73,8 +96,8 @@ export function ReserveStatus() {
 export function ReserveValue() {
   return (
     <section id="market-value" className="my-10 scroll-mt-28 space-y-4 leading-relaxed">
-      <h2 className="font-display text-3xl font-semibold">What does the drop mean for Texas?</h2>
-      <p>If Texas kept both reported purchases, the shares were worth roughly {valueRange} at the {formatIsoDate(quote.as_of)} close. That would be an unrealized loss. A sale record would be needed to establish a realized loss.</p>
+      <h2 className="font-display text-3xl font-semibold">How does the IBIT position compare with cost?</h2>
+      <p>If Texas kept both reported purchases, the shares were worth roughly {valueRange} at the {formatIsoDate(quote.as_of)} close. That puts the estimated paper change at {paperChange}. A sale record would be needed to establish a realized gain or loss.</p>
       <p>The <a className={link} href={quote.deployment_url}>Comptroller’s solicitation (§1.2)</a> confirms the {usd(deployedUsd)} went into the iShares Bitcoin Trust (IBIT). We lack a verified current share count. The ledger reports a price for the first purchase, but the calculation uses the same method for both dates. We model each purchase using <a className={link} href={quote.history_url}>Nasdaq’s daily highs and lows</a>.</p>
       <ul className="list-disc space-y-2 pl-5">
         {quote.trading_ranges.map(r => {

@@ -85,7 +85,7 @@ export function EligibilityChecker({
       </div>
 
       <p className="mt-3 text-sm leading-relaxed text-muted" aria-live="polite">
-        <strong className={passes ? "text-[#6f9e6a]" : "text-[#c06a5e]"}>
+        <strong className={passes ? "text-[var(--positive)]" : "text-[var(--negative)]"}>
           {passes ? "Clears the floor." : "Falls short."}
         </strong>{" "}
         {usingCustom ? (

@@ -30,8 +30,8 @@ export const siteIndex: SiteIndexEntry[] = [
   { title: "Compare state Bitcoin reserves", href: "/texas-strategic-bitcoin-reserve#state-comparison", wing: "Law & policy", keywords: "Texas vs Arizona New Hampshire" },
   // Law & policy
   { title: "Reserve value calculator", href: "/texas-strategic-bitcoin-reserve#reserve-calculator", wing: "Law & policy", keywords: "Texas IBIT shares price scenario" },
-  { title: "Texas Bitcoin reserve value and paper loss", href: "/texas-strategic-bitcoin-reserve#market-value", wing: "Law & policy", keywords: "market price drop IBIT unrealized estimate" },
-  { title: "What Texas Law Says About Bitcoin", href: "/what-texas-law-says-about-bitcoin", wing: "Law & policy", keywords: "ucc property" },
+  { title: "Texas Bitcoin reserve value and paper gain or loss", href: "/texas-strategic-bitcoin-reserve#market-value", wing: "Law & policy", keywords: "market price drop IBIT unrealized estimate" },
+  { title: "What Texas Law Says About Bitcoin", href: "/what-texas-law-says-about-bitcoin", wing: "Law & policy", keywords: "ucc property is bitcoin legal in texas licensing" },
   { title: "Texas Bitcoin Law Timeline", href: "/texas-bitcoin-law-timeline", wing: "Law & policy", keywords: "memo 1037 sb 21 hb 1056" },
   { title: "Texas Strategic Bitcoin Reserve", href: "/texas-strategic-bitcoin-reserve", wing: "Law & policy", keywords: "sb 21 comptroller IBIT ledger" },
   { title: "Texas Bitcoin Reserve Game Theory", href: "/texas-bitcoin-reserve-game-theory", wing: "Law & policy" },
@@ -49,7 +49,7 @@ export const siteIndex: SiteIndexEntry[] = [
 
   // The grid
   { title: "Bitcoin Mining & ERCOT", href: "/bitcoin-mining-ercot", wing: "The grid", keywords: "demand response grid" },
-  { title: "Texas Bitcoin Mining Map", href: "/bitcoin-mining-map-texas", wing: "The grid" },
+  { title: "Texas Bitcoin Mining Map", href: "/bitcoin-mining-map-texas", wing: "The grid", keywords: "AI conversions capacity MW data centers" },
   { title: "Texas Bitcoin Mining Calculator", href: "/bitcoin-mining-calculator-texas", wing: "The grid" },
   { title: "Texas Bitcoin Miners & the AI Pivot", href: "/texas-bitcoin-miners-ai-pivot", wing: "The grid", keywords: "hpc" },
   { title: "Elon Musk, Bitcoin & Energy", href: "/elon-musk-bitcoin-energy", wing: "The grid" },

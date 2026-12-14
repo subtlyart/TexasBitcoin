@@ -47,6 +47,7 @@ export function CommandPalette() {
   const [query, setQuery] = useState("");
   const [wingFilter, setWingFilter] = useState("All");
   const [active, setActive] = useState(0);
+  const dialogRef = useRef<HTMLDialogElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const router = useRouter();
 
@@ -85,9 +86,15 @@ export function CommandPalette() {
   }, []);
 
   useEffect(() => {
-    if (open) {
-      setTimeout(() => inputRef.current?.focus(), 10);
-    }
+    const dialog = dialogRef.current;
+    if (!open || !dialog) return;
+    const trigger = document.activeElement;
+    dialog.showModal();
+    inputRef.current?.focus();
+    return () => {
+      dialog.close();
+      if (trigger instanceof HTMLElement) trigger.focus();
+    };
   }, [open]);
 
   const [siteIndex, setSiteIndex] = useState<SiteIndexEntry[]>([]);
@@ -110,13 +117,18 @@ export function CommandPalette() {
     const filter = FILTERS.find((f) => f.label === wingFilter) ?? FILTERS[0];
     const pool = siteIndex.filter(filter.test);
     if (!q) return pool.slice(0, 14);
+    const terms = q.split(/\s+/);
     return pool
       .filter((item) => {
         const hay = `${item.title} ${item.wing} ${item.keywords ?? ""}`.toLowerCase();
-        return hay.includes(q);
+        return terms.every(term => hay.includes(term));
       })
       .slice(0, 14);
   }, [query, wingFilter, siteIndex]);
+
+  useEffect(() => {
+    if (open) dialogRef.current?.querySelector('[aria-current="true"]')?.scrollIntoView({ block: "nearest" });
+  }, [open, active, results]);
 
   function navigate(entry: SiteIndexEntry) {
     setOpen(false);
@@ -146,7 +158,7 @@ export function CommandPalette() {
         aria-expanded={open}
         aria-haspopup="dialog"
         onClick={openPalette}
-        aria-label="Search pages (Cmd+K)"
+        aria-keyshortcuts="Control+k Meta+k"
         title="Search pages (Cmd+K)"
         className="inline-flex h-8 items-center gap-1.5 rounded-md border border-border bg-surface px-2 text-xs text-muted transition-colors hover:bg-surface-2 hover:text-foreground"
       >
@@ -155,24 +167,26 @@ export function CommandPalette() {
         <kbd className="hidden rounded border border-border px-1 font-mono text-[10px] text-muted-2 md:inline">
           ⌘K
         </kbd>
+        <span className="sr-only">Search pages</span>
       </button>
 
       {open && (
-        <div
-          className="fixed inset-0 z-50 flex items-start justify-center bg-black/60 px-4 pt-20 backdrop-blur-sm"
+        <dialog
+          ref={dialogRef}
+          aria-label="Index"
+          onCancel={() => setOpen(false)}
+          className="fixed inset-0 m-0 flex h-dvh max-h-none w-full max-w-none items-start justify-center overflow-y-auto bg-transparent px-4 pt-20 text-foreground backdrop:bg-black/60 backdrop:backdrop-blur-sm"
           onClick={() => setOpen(false)}
         >
           <div
             className="w-full max-w-xl overflow-hidden rounded-xl border border-border bg-surface shadow-2xl"
-            role="dialog"
-            aria-modal="true"
-            aria-label="Index"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center gap-2.5 border-b border-border px-3.5 py-3">
               <Search className="h-4 w-4 shrink-0 text-muted" />
               <input
                 ref={inputRef}
+                aria-label="Search the index"
                 type="text"
                 value={query}
                 onChange={(e) => {
@@ -181,7 +195,7 @@ export function CommandPalette() {
                 }}
                 onKeyDown={onInputKeyDown}
                 placeholder="Jump to a page, wing, bill, or institution…"
-                className="w-full bg-transparent text-sm text-foreground placeholder:text-muted-2 focus:outline-none"
+                className="min-w-0 flex-1 bg-transparent text-base text-foreground placeholder:text-muted-2 focus-visible:outline-accent"
               />
               <button
                 type="button"
@@ -254,7 +268,7 @@ export function CommandPalette() {
               )}
             </div>
           </div>
-        </div>
+        </dialog>
       )}
     </>
   );

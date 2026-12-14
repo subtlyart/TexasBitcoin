@@ -19,16 +19,14 @@ import { MobileReadingBar } from "@/components/mobile-reading-bar";
 import { GlossaryProse } from "@/components/glossary-prose";
 
 export const metadata: Metadata = {
-  title: "The Texas Bitcoin Law Timeline",
-  description:
-    "The interactive timeline of Bitcoin law in Texas — from the 2014 'not money' memo to the 2025 Strategic Bitcoin Reserve, every bill and memo verified.",
+  title: "Texas Bitcoin Law Timeline | Bills & Statutes",
+  description: "Follow Texas Bitcoin law from Banking Memo 1037 to SB 21. Read the bills, agency guidance and statutes behind the mining rules and state reserve.",
   alternates: { canonical: `${site.url}/texas-bitcoin-law-timeline` },
   openGraph: {
     images: cardImages("texas-bitcoin-law-timeline"),
     type: "article",
-    title: "The Texas Bitcoin Law Timeline",
-    description:
-      "Every Bitcoin law, memo, and failed bill in Texas on one interactive timeline — from the 2014 'not money' memo to the 2025 Strategic Bitcoin Reserve, sourced end to end.",
+    title: "Texas Bitcoin Law Timeline | Bills & Statutes",
+    description: "Follow Texas Bitcoin law from Banking Memo 1037 to SB 21. Read the bills, agency guidance and statutes behind the mining rules and state reserve.",
     url: `${site.url}/texas-bitcoin-law-timeline`,
   },
 };
@@ -342,11 +340,13 @@ export default function LawTimelinePage() {
   const articleJsonLd = {
     "@context": "https://schema.org",
     "@type": "Article",
+    "@id": `${site.url}/texas-bitcoin-law-timeline#article`,
+    image: site.url + cardImages("texas-bitcoin-law-timeline")[0].url,
     citation: citations(lawSources),
     headline: "The Texas Bitcoin Law Timeline",
     description: answer,
-    author: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
-    publisher: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
+    author: { "@type": "Organization", "@id": `${site.url}/#organization`, name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
+    publisher: { "@type": "Organization", "@id": `${site.url}/#organization`, name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     mainEntityOfPage: pageUrl,
     datePublished: "2026-07-22",
     dateModified: updated,

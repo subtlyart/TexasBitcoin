@@ -6,11 +6,13 @@
   --surface-2: #1b1916;
   --foreground: #f3eee3;
   --muted: #a59f91;
-  --muted-2: #756f63;
+  --muted-2: #948c7e;
   --border: #2a2722;
   --accent: #f7931a;
   --accent-soft: #ffb454;
   --star: #d8b06a;
+  --positive: #88b582;
+  --negative: #e58b7f;
   /* Card fill sits one step off the page. Hover is a hair lighter, not a glow. */
   --card: #131210;
   --card-hover: #171614;
@@ -22,14 +24,21 @@ html[data-theme="light"] {
   --surface-2: #e8e1d3;
   --foreground: #171410;
   --muted: #5c5448;
-  --muted-2: #847a6a;
+  --muted-2: #675e51;
   --border: #dfd7c8;
   --accent: #c96a00;
-  --accent-soft: #a85500;
-  --star: #9a7228;
+  --accent-soft: #904600;
+  --star: #785619;
+  --positive: #386735;
+  --negative: #943d33;
   /* Cream cards stay lighter than the page so the left rule reads, not a dark slab. */
   --card: #f4efe4;
   --card-hover: #ebe4d6;
+}
+
+/* Keep orange fills bright enough for dark button labels on cream. */
+html[data-theme="light"] .text-accent {
+  color: var(--accent-soft);
 }
 
 @theme inline {

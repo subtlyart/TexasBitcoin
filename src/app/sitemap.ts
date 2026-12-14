@@ -14,7 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // to ignore the field). Bump a page's date here when its content materially
   // changes; the case tracker inherits its dataset's generation date.
   // Bump this Texas calendar date for substantive homepage edits outside Latest updates.
-  const homepageRevision = [watchUpdated, "2026-12-12"].sort().at(-1)!;
+  const homepageRevision = [watchUpdated, "2026-12-13"].sort().at(-1)!;
   const homepageLastMod = editorialUpdates.reduce(
     (latest, update) => update.date > latest ? update.date : latest,
     homepageRevision,
@@ -29,13 +29,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/accepting-bitcoin-texas", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-12-12" },
     { path: "/kristi-hobbs-ercot", priority: 0.7, changeFrequency: "monthly" as const, lastMod: "2026-12-12" },
     { path: "/", priority: 1, changeFrequency: "weekly" as const, lastMod: homepageLastMod },
-    { path: "/start-here", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-12-12" },
+    { path: "/start-here", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-12-13" },
     { path: "/buy-and-hold-bitcoin-texas", priority: 0.7, changeFrequency: "monthly" as const, lastMod: [watchUpdated, "2026-12-02"].sort().at(-1)! },
     { path: "/texas-bitcoin-glossary", priority: 0.7, changeFrequency: "monthly" as const, lastMod: "2026-12-12" },
     { path: "/history-of-bitcoin-in-texas", priority: 0.9, changeFrequency: "monthly" as const, lastMod: "2026-11-30" },
-    { path: "/bitcoin-mining-map-texas", priority: 0.9, changeFrequency: "monthly" as const, lastMod: "2026-12-12" },
+    { path: "/bitcoin-mining-map-texas", priority: 0.9, changeFrequency: "monthly" as const, lastMod: MAP_UPDATED },
     { path: "/texas-bitcoin-law-timeline", priority: 0.8, changeFrequency: "monthly" as const, lastMod: watchUpdated },
-    { path: "/texas-strategic-bitcoin-reserve", priority: 0.8, changeFrequency: "monthly" as const, lastMod: [watchUpdated, "2026-12-06"].sort().at(-1)! },
+    { path: "/texas-strategic-bitcoin-reserve", priority: 0.8, changeFrequency: "monthly" as const, lastMod: [watchUpdated, "2026-12-13"].sort().at(-1)! },
     { path: "/texas-bitcoin-reserve-game-theory", priority: 0.7, changeFrequency: "monthly" as const, lastMod: "2026-10-22" },
     { path: "/who-holds-the-texas-bitcoin-reserve", priority: 0.8, changeFrequency: "weekly" as const, lastMod: watchUpdated },
     { path: "/texas-bitcoin-reserve-report", priority: 0.7, changeFrequency: "weekly" as const, lastMod: watchUpdated },

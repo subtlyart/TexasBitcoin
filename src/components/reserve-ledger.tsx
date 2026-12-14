@@ -89,7 +89,7 @@ export function ReserveLedger() {
                   ? "border-accent bg-accent/[0.07]"
                   : s.state === "done"
                     ? "border-border"
-                    : "border-dashed border-border opacity-80"
+                    : "border-dashed border-border"
               }`}
             >
               <div className="flex items-center gap-1.5">

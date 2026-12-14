@@ -35,7 +35,7 @@ export function StackLayerBar() {
   const L = STACK_LAYERS[layer];
   const trackers = pathname === "/buy-and-hold-bitcoin-texas" ? STACK_LAYERS.law.trackers : L.trackers;
   const ref = RELATED.find((r) => r.path === pathname);
-  const link = "underline decoration-accent/30 underline-offset-2 hover:text-accent-soft";
+  const link = "inline-flex min-h-6 items-center underline decoration-accent/30 underline-offset-2 hover:text-accent-soft";
 
   return (
     <div className="mx-auto mt-10 max-w-6xl px-5 text-xs text-muted-2">
@@ -111,7 +111,7 @@ export function StackLayerBar() {
                 key={t.href}
                 href={t.href}
                 aria-current={t.href === pathname ? "page" : undefined}
-                className="underline decoration-accent/30 underline-offset-2 hover:text-accent-soft"
+                className="inline-flex min-h-6 items-center underline decoration-accent/30 underline-offset-2 hover:text-accent-soft"
               >
                 {t.label}
               </Link>

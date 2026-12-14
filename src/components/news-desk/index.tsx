@@ -35,7 +35,6 @@ export function NewsDesk() {
   return (
     <div className="mx-auto max-w-6xl px-5">
       <section aria-labelledby="desk-heading" className="relative isolate mt-5 overflow-hidden border-b border-border pb-5 sm:mt-8 md:py-10 lg:py-14">
-        <Image src={skyline} alt="Dallas skyline in a gold engraving" className="absolute inset-y-0 right-0 -z-10 h-full w-[49%] object-cover object-left [mask-image:linear-gradient(to_right,transparent,black_38%)] max-md:hidden" sizes="600px" preload unoptimized />
         <p className="flex items-center gap-2 text-[.68rem] font-semibold uppercase tracking-[.17em] text-star">
           <LoneStar className="size-4" /> Independent research &amp; reference
         </p>
@@ -43,7 +42,7 @@ export function NewsDesk() {
           <span className="block text-[clamp(2.5rem,6.6vw,4.9rem)] leading-none">Bitcoin in Texas</span>{" "}
           <span className="block text-[clamp(1.25rem,2.8vw,2.25rem)] font-normal italic tracking-normal text-star">Mining, law &amp; the state reserve</span>
         </h1>
-        <Image src={skyline} alt="Dallas skyline in a gold engraving" className="mt-3 aspect-[3/1] w-full object-cover object-[center_22%] md:hidden" sizes="100vw" unoptimized />
+        <Image src={skyline} alt="Dallas skyline in a gold engraving" className="mt-3 aspect-[3/1] w-full object-cover object-[center_22%] md:absolute md:inset-y-0 md:right-0 md:-z-10 md:mt-0 md:h-full md:w-[49%] md:object-left md:[mask-image:linear-gradient(to_right,transparent,black_38%)]" sizes="(min-width: 1152px) 545px, (min-width: 768px) 49vw, calc(100vw - 40px)" loading="eager" fetchPriority="high" />
         <nav aria-label="Texas Bitcoin references" className="mt-5 flex gap-2 sm:gap-3 md:mt-7">
           {shortcuts.map(({label, href, Icon}, i) => (
             <Link key={href} href={href} className={"flex min-h-11 items-center justify-center gap-2 rounded-lg border px-2 text-xs font-medium max-sm:grow max-sm:flex-col max-sm:gap-1 max-sm:py-2 sm:px-4 sm:text-sm md:max-lg:px-2 " +
@@ -80,7 +79,7 @@ export function NewsDesk() {
         <div className="grid grid-cols-3 gap-2 sm:gap-4">
           {coverage.map(item => (
             <Link key={item.title} href={item.href} className="group">
-              <Image src={item.image} alt="" unoptimized className="aspect-[8/5] w-full object-cover"/>
+              <Image src={item.image} alt="" sizes="(min-width: 1152px) 360px, 32vw" className="aspect-[8/5] w-full object-cover"/>
               <span className="mt-2 block font-display text-xl italic group-hover:underline sm:text-2xl">{item.title}</span>
             </Link>
           ))}
