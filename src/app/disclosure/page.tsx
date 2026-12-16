@@ -15,6 +15,7 @@ export default function Disclosure() {
       <p>A supporter may pay a flat fee for a labeled acknowledgment. That buys no right to review, change or withdraw a story.</p>
       <h2>Referral fees</h2>
       <p>If you use a marked link or code, we may earn a fee. Look beside the link for the terms. We count clicks on our server by partner and page. We load no third-party advertising scripts or ad-network pixels.</p>
+      <p>For proposed agreements see <Link href="/partners">underwriting and referrals</Link>.</p>
       <p>Read the <Link href="/disclaimer">full policy and list of pages kept free of placements</Link>.</p>
     </article>
   );

@@ -50,6 +50,8 @@ const referencePublished = new Map(Object.entries({
   "/bitcoin-mining-calculator-texas": "2026-10-31T15:41:37-05:00",
 }));
 const texasToday = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Chicago", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+import { eligible } from "../src/lib/partner-policy.mjs";
+const partners = JSON.parse(await read("src/data/partners.json")).partners;
 const ledger = JSON.parse(await read("src/data/reserve-ledger.json"));
 const eventData = JSON.parse(await read("src/data/events.json"));
 const cities = eventData.cities;
@@ -108,6 +110,15 @@ for (const [file, location] of artifacts) {
   for (const a of doc.querySelectorAll("a[href]")) {
     const u = new URL(a.getAttribute("href"), origin + path);
     if (u.origin === origin) {
+      if (u.pathname.startsWith("/r/")) {
+        const partner = partners.find(p => "/r/" + p.slug === u.pathname);
+        if (!partner || partner.fee_model !== "referral" || !eligible(partner, path) ||
+            !index.some(entry => entry.href === path && entry.commercial) ||
+            u.searchParams.get("from") !== path || a.getAttribute("rel") !== "sponsored nofollow noopener" ||
+            !a.closest("[data-partner]")?.querySelector('[data-disclosure] a[href="/disclosure"]'))
+          errors.push(path + " invalid or undisclosed referral");
+        continue;
+      }
       links.push([path, u.pathname, decodeURIComponent(u.hash.slice(1))]);
       if (u.pathname !== path) inbound.add(u.pathname);
     }
@@ -331,7 +342,7 @@ addEntry("/sources", "Primary Record & Docket Index", sourceIndexPublished,
 const feedPaths = new Set(entries.map((e) => e.path));
 if (feedPaths.size !== entries.length) errors.push("Duplicate canonical feed entry");
 for (const path of listed) {
-  const utility = ["/", "/about", "/disclaimer", "/events/submit"].includes(path);
+  const utility = ["/", "/about", "/disclaimer", "/disclosure", "/partners", "/events/submit"].includes(path);
   if (!utility && !path.startsWith("/texas-bitcoin-case-tracker/") && !feedPaths.has(path)) errors.push("Missing dated feed entry: " + path);
   if (!searchable.has(path) || (!pages.has(path) && path !== "/sources")) errors.push("Sitemap route missing from search or build: " + path);
 }

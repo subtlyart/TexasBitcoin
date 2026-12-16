@@ -35,10 +35,19 @@ function walk(v, where) {
   else if (v && typeof v === "object") Object.values(v).forEach((x) => walk(x, where));
 }
 
+import { destination } from "../src/lib/partner-policy.mjs";
+const live = new Set();
 const dataDir = join(root, "src/data");
 for (const f of readdirSync(dataDir).filter((f) => f.endsWith(".json"))) {
   if (GENERATED.has(f) && !withCases) continue;
-  walk(JSON.parse(readFileSync(join(dataDir, f), "utf8")), `src/data/${f}`);
+  const data = JSON.parse(readFileSync(join(dataDir, f), "utf8"));
+  if (f === "partners.json") {
+    for (const p of data.partners.filter(p => p.status === "live")) {
+      const target = p.fee_model === "flat" ? p.url : destination(p);
+      live.add(target);
+      add(target, "partner " + p.slug);
+    }
+  } else walk(data, `src/data/${f}`);
 }
 const events = readFileSync(join(root, "src/lib/events.ts"), "utf8");
 for (const m of events.matchAll(/url:\s*"([^"]+)"/g)) add(m[1], "src/lib/events.ts");
@@ -58,7 +67,7 @@ async function probe(url) {
       });
       res.body?.cancel().catch(() => {});
       if (res.ok) return { ok: true, status: res.status };
-      if (method === "HEAD" && (res.status === 405 || res.status === 403 || res.status >= 500)) continue;
+      if (method === "HEAD" && (BROKEN_STATUS.has(res.status) || res.status === 405 || res.status === 403 || res.status >= 500)) continue;
       return { ok: false, status: res.status };
     } catch (e) {
       if (method === "HEAD") continue;
@@ -87,4 +96,4 @@ const where = (u) => [...urls.get(u)].join(", ");
 console.log(`Checked ${results.length} unique URLs: ${results.length - broken.length - blocked.length} ok, ${blocked.length} to check by hand, ${broken.length} broken.`);
 for (const r of blocked) console.log(`  ! ${r.status || r.error} ${r.url}  (${where(r.url)})`);
 for (const r of broken) console.log(`  ✗ ${r.status || r.error} ${r.url}  (${where(r.url)})`);
-if (broken.length) process.exit(1);
+if (broken.length || blocked.some(r => live.has(r.url))) process.exit(1);

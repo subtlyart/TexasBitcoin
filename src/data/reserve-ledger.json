@@ -213,7 +213,7 @@
     "last_verified": "2026-12-12",
     "close_usd": 26.28,
     "source_url": "https://www.ishares.com/us/products/333011/ishares-bitcoin-trust-etf",
-    "history_url": "https://api.nasdaq.com/api/quote/IBIT/historical?assetclass=etf&fromdate=2025-11-20&todate=2026-12-11&limit=266",
+    "history_url": "https://www.nasdaq.com/market-activity/etf/ibit/historical",
     "deployment_url": "https://www.txsmartbuy.gov/core/media/media.nl?id=33060042&c=852252&h=MiyfME4M1h6ttpBAYe5t3WwnFDSKD57rLq0hB2PTEDdjun1C&_xt=.pdf#page=4",
     "trading_ranges": [
       {
