@@ -84,7 +84,7 @@ export default function EventsPage() {
                 <p className="mt-2 text-xs tabular-nums text-muted">Region verified <time dateTime={hub.last_verified}>{formatVerified(hub.last_verified)}</time></p>
                 <div className="no-print flex flex-wrap gap-x-4 text-sm">
                   <Link href={cityPath(hub)} className="directory-link" aria-label={name + " regional hub"}>Regional hub</Link>
-                  <Link href={cityPath(hub) + "/flyer"} className="directory-link" aria-label={name + " printable meetup flyer"}><EventSymbol kind="flyer" />Printable flyer</Link>
+                  <Link href={cityPath(hub) + "/flyer"} className="directory-link" aria-label={"Printable flyer for " + name}><EventSymbol kind="flyer" />Printable flyer</Link>
                 </div>
               </div>
               <div>
