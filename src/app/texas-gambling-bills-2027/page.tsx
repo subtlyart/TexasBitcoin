@@ -15,6 +15,10 @@ export default function GamblingBills() {
       <p>Checked {formatIsoDate(data.last_verified)} against the <a href="https://capitol.texas.gov/Reports/Report.aspx?LegSess=90R&ID=subject&Code=S1232">Legislature’s gambling index</a>. The {data.bills.length} measures below range from sports wagering to penalties for keeping a gambling place.</p>
       <h2>What would change?</h2>
       <p>Start with <a href="#HJR52">HJR 52</a> and <a href="#SJR11">SJR 11</a>. Both ask voters to give the Legislature authority to regulate casino gaming and sports wagering. Neither filing opens a sportsbook. Compare the <Link href="/texas-online-casino">current Texas record</Link>.</p>
+      <h2>Would either measure allow an online casino?</h2>
+      <p>Both introduced texts restrict casino games to the physical premises of a licensed operator. They leave the location of sports wagering to a later decision. Neither names bitcoin or sets a rule for digital deposits or withdrawals.</p>
+      <p>Compare <a href="https://capitol.texas.gov/tlodocs/90R/billtext/html/HJ00052I.htm">HJR 52, Section 1(f)(3–4)</a> with <a href="https://capitol.texas.gov/tlodocs/90R/billtext/html/SJ00011I.htm">SJR 11, Section 1(f)(4–5)</a>. The House proposal puts the location decision in statute. The Senate proposal assigns it to a commission.</p>
+      <h2>How to read the record</h2>
       <p>The author files the measure. The sponsor carries it in the other chamber. “None listed” means the linked history showed no assignment when checked.</p>
       <h2>Bill histories</h2>
       {data.bills.map(b => (

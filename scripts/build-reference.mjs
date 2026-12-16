@@ -110,9 +110,9 @@ for (const [file, location] of artifacts) {
     if (svg.getAttribute("role") === "img" && !svg.querySelector("title")?.text.trim()) errors.push(path + " unnamed graphic");
   }
   for (const img of doc.querySelectorAll("img")) if (!img.hasAttribute("alt")) errors.push(path + " image missing alt");
-  for (const module of doc.querySelectorAll("[data-partner]")) {
+  for (const placement of doc.querySelectorAll("[data-partner]")) {
     if (!index.some(entry => entry.href === path && entry.commercial) ||
-        !module.querySelector('[data-disclosure] a[href="/disclosure"]') ||
+        !placement.querySelector('[data-disclosure] a[href="/disclosure"]') ||
         !partners.some(p => eligible(p, path))) errors.push(path + " unauthorized commercial module");
   }
   for (const a of doc.querySelectorAll("a[href]")) {
