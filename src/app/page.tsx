@@ -2,6 +2,8 @@ import { jsonLd } from "@/lib/json-ld";
 import Link from "next/link";
 import { ArrowRight, Zap, Scale, Layers, Cpu } from "lucide-react";
 import Image from "next/image";
+import prairie from "@/components/news-desk/art/prairie-1760x880.webp";
+import { LoneStar } from "@/components/lone-star";
 import grid from "@/components/news-desk/art/grid-960x600.webp";
 import { NewsDesk } from "@/components/news-desk";
 import { SeamMark } from "@/components/seam-mark";
@@ -63,6 +65,28 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: jsonLd(webPageJsonLd) }}
       />
       <NewsDesk />
+      <figure className="bg-background">
+        <Image
+          src={prairie} width={prairie.width} height={prairie.height}
+          placeholder="blur" blurDataURL={prairie.blurDataURL}
+          alt="A West Texas fence line runs toward grain silos and a water tower in Bitcoin Country"
+          loading="lazy" sizes="100vw"
+          className="aspect-[2/1] w-full object-cover object-right sm:aspect-[3/1] lg:aspect-[4/1]"
+        />
+        <div className="mx-auto mt-8 flex max-w-xs items-center gap-4 px-5 text-star" aria-hidden="true">
+          <span className="h-px flex-1 bg-star/60" />
+          <LoneStar className="size-5" />
+          <span className="h-px flex-1 bg-star/60" />
+        </div>
+        <blockquote cite="/bitcoin-country#short-answer" className="mx-auto mt-5 max-w-3xl px-5 text-center font-display text-3xl italic leading-tight text-balance sm:text-5xl">
+          “Three Texas stories turn on who pays for the power.”
+        </blockquote>
+        <figcaption className="mt-4 pb-10 text-center text-sm">
+          <Link href="/bitcoin-country#short-answer" className={`text-accent-soft underline underline-offset-4 ${focusRing}`}>
+            Bitcoin Country
+          </Link>
+        </figcaption>
+      </figure>
       <section id="one-stack" className="scroll-mt-20 border-b border-border bg-surface">
         <div className="mx-auto max-w-6xl px-5 py-20">
         <div className="max-w-2xl">
