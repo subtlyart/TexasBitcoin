@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import grid from "@/components/news-desk/art/grid.webp";
+import grid from "@/components/news-desk/art/grid-960x600.webp";
 import { citations } from "@/lib/citation";
 import { jsonLd } from "@/lib/json-ld";
 import { cardImages } from "@/lib/reference-cards";

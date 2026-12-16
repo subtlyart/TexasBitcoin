@@ -2,7 +2,7 @@ import { jsonLd } from "@/lib/json-ld";
 import Link from "next/link";
 import { ArrowRight, Zap, Scale, Layers, Cpu } from "lucide-react";
 import Image from "next/image";
-import grid from "@/components/news-desk/art/grid.webp";
+import grid from "@/components/news-desk/art/grid-960x600.webp";
 import { NewsDesk } from "@/components/news-desk";
 import { SeamMark } from "@/components/seam-mark";
 import { site } from "@/lib/site";

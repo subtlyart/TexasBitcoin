@@ -6,9 +6,9 @@ import { Map, Landmark, BookOpen } from "lucide-react";
 import { Newsletter } from "../newsletter";
 import { ReserveStatus } from "../reserve-status";
 import skyline from "./art/dallas.webp";
-import grid from "./art/grid.webp";
-import law from "./art/law.webp";
-import payments from "./art/payments.webp";
+import grid from "./art/grid-960x600.webp";
+import law from "./art/law-960x600.webp";
+import payments from "./art/payments-960x600.webp";
 
 const coverage = [
   { title: "Grid", href: "/bitcoin-mining-map-texas", image: grid },
