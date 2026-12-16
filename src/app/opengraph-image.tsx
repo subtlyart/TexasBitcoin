@@ -1,74 +1,15 @@
-import { BigTexEmblem } from "@/components/big-tex-emblem";
-import { ImageResponse } from "next/og";
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
+import { socialCardSize } from "@/lib/graphic-theme";
 
-export const runtime = "nodejs";
 export const alt = "Bitcoin in Texas — Mining, Law & the State Reserve";
-export const size = { width: 1200, height: 630 };
-export const contentType = "image/png";
+export const size = socialCardSize;
+export const contentType = "image/jpeg";
 
-const STAR_PATH =
-  "M12 1.5l2.95 6.4 7.05.62-5.32 4.65 1.6 6.83L12 16.9 5.72 20.5l1.6-6.83L2 9.02l7.05-.62L12 1.5z";
-
-export default function OgImage() {
-  return new ImageResponse(
-    (
-      <div
-        style={{
-          width: "100%",
-          height: "100%",
-          display: "flex",
-          flexDirection: "column",
-          justifyContent: "space-between",
-          padding: 72,
-          background: "linear-gradient(135deg, #0c0b09 0%, #1b1916 100%)",
-          color: "#f3eee3",
-          fontFamily: "sans-serif",
-          position: "relative",
-        }}
-      >
-        {/* Oversized watermark star, echoing the site's hero motif */}
-        <svg
-          viewBox="0 0 24 24"
-          width={560}
-          height={560}
-          style={{ position: "absolute", right: -120, top: -140 }}
-        >
-          <path d={STAR_PATH} fill="rgba(247, 147, 26, 0.08)" />
-        </svg>
-
-        <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-          <BigTexEmblem variant="nav" decorative size={64} />
-          <div
-            style={{
-              fontSize: 28,
-              fontWeight: 700,
-              letterSpacing: 6,
-              textTransform: "uppercase",
-              color: "#f7931a",
-            }}
-          >
-            TexasBitcoin
-          </div>
-        </div>
-
-        <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
-          <div
-            style={{
-              fontSize: 64,
-              fontWeight: 700,
-              lineHeight: 1.1,
-              letterSpacing: -1.5,
-              maxWidth: 900,
-            }}
-          >
-            Where Bitcoin meets the physical world — and the financial future.
-          </div>
-          <div style={{ fontSize: 28, color: "#b8b0a0" }}>
-            The authority on Bitcoin in Texas · texasbitcoin.com
-          </div>
-        </div>
-      </div>
-    ),
-    size
-  );
+// Keep the existing discovery URL for the source index and inherited metadata.
+export default async function OgImage() {
+  const file = join(process.cwd(), "public/social/home-1200x630.jpg");
+  return new Response(new Uint8Array(await readFile(file)), {
+    headers: { "Content-Type": contentType },
+  });
 }

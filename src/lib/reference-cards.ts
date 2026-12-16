@@ -1,3 +1,4 @@
+import plates from "@/data/social-plates.json";
 import auditArticle from "@/app/ai-quantum-bitcoin-security-texas/article.json";
 import { trackerStats } from "@/lib/case-tracker";
 import { cities } from "@/lib/cities";
@@ -32,5 +33,6 @@ export const cards: Record<string, { title: string; kicker: string; stat?: strin
 };
 
 export function cardImages(key: string, alt = cards[key].title) {
-  return [{ url: "/reference-card/" + key, ...socialCardSize, alt }];
+  const url = Object.hasOwn(plates, key) ? `/social/${key}-1200x630.jpg` : "/reference-card/" + key;
+  return [{ url, ...socialCardSize, alt }];
 }
