@@ -24,18 +24,14 @@ export default function AboutPage() {
         About &amp; Editorial Standards
       </h1>
       <p className="mt-5 text-lg leading-relaxed text-muted">
-        {site.name} is an independent research and reference publication about
-        Bitcoin in Texas — the energy and mining base layer, the money law, and
-        the programmable-money frontier built on top.
+        {site.description}
       </p>
-
       <GlossaryProse className="prose-tx mt-10">
         <h2>What we cover</h2>
         <ul>
-          <li><a href="/start-here">Base layer and payments</a> — how readers hold bitcoin and how payments settle.</li>
-          <li><a href="/bitcoin-mining-map-texas">ERCOT grid and mining</a> — where mining loads operate and how they respond to grid conditions.</li>
-          <li><a href="/texas-bitcoin-law-timeline">Money law</a> and the <a href="/texas-strategic-bitcoin-reserve">strategic reserve</a> — what the Legislature authorized and what the public record shows.</li>
-          <li><Link href="/events">Texas community</Link> — recurring meetups and conferences, linked directly to organizers.</li>
+          <li><a href="/start-here">Bitcoin and money</a>. How Texans hold bitcoin, pay merchants and find <Link href="/events">local meetups</Link>.</li>
+          <li><a href="/bitcoin-mining-map-texas">ERCOT and the grid</a>. Where miners draw power and when they cut demand.</li>
+          <li><a href="/texas-bitcoin-law-timeline">The statutes and financial infrastructure</a>. What Texas law permits, who holds the <a href="/texas-strategic-bitcoin-reserve">state reserve</a> and how money moves.</li>
         </ul>
         <p>The <a href="/texas-crypto-archive">Archive</a> documents the wider Texas digital-asset record.</p>
 
@@ -72,7 +68,7 @@ export default function AboutPage() {
         <h2>Independence &amp; disclosure</h2>
         <p>
           Editors choose the questions, sources and conclusions. Listings are free.
-          We take no referral fees. Read the <a href="/disclaimer">underwriting and disclosure policy</a>
+          We may earn flat underwriting fees and disclosed referral fees. Payment buys no editorial rights. Read the <a href="/disclaimer">underwriting and disclosure policy</a>
           {" "}or browse the <a href="/sources">primary record and docket index</a> to inspect the evidence.
         </p>
 

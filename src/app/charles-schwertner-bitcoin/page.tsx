@@ -1,3 +1,4 @@
+import { ElectionReturnsNote } from "@/components/election-returns-note";
 import { jsonLd } from "@/lib/json-ld";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -76,7 +77,7 @@ function C({ n }: { n: number }) {
 // sourced facts on this page (Sept 2026). Server-rendered SVG, no client JS.
 function SchwertnerVotesFigure() {
   return (
-    <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
+    <figure tabIndex={0} className="mt-8 overflow-x-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded-xl border border-border bg-surface p-4 sm:p-6">
 <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 280" role="img">
   <title>{"The vote ledger for SB 21: committee 10 to 0, Senate 25 to 5, House committee 8 to 4, House 101 to 42"}</title>
 <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">THE VOTE LEDGER · SB 21 AT EVERY STOP, YES AGAINST NO</text>
@@ -118,7 +119,7 @@ function SchwertnerVotesFigure() {
 
 function SchwertnerBothSidesFigure() {
   return (
-    <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
+    <figure tabIndex={0} className="mt-8 overflow-x-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded-xl border border-border bg-surface p-4 sm:p-6">
 <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 300" role="img">
   <title>{"Bullish on the coin, tough on the load: Schwertner's reserve bills beside his grid bills"}</title>
 <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">BULLISH ON THE COIN, TOUGH ON THE LOAD · THE SAME AUTHOR, BOTH SIDES OF THE METER</text>
@@ -164,7 +165,7 @@ export default function CharlesSchwertnerBitcoinPage() {
     publisher: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     mainEntityOfPage: pageUrl,
     datePublished: "2026-09-01",
-    dateModified: "2026-11-23",
+    dateModified: "2026-12-16",
     about: aboutGraph([
       { "@type": "Thing", name: "Bitcoin" },
       { "@type": "Person", name: "Charles Schwertner" },
@@ -225,8 +226,9 @@ export default function CharlesSchwertnerBitcoinPage() {
           <h1 className="mt-3 font-display text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl">
             Charles Schwertner: The Surgeon Who Wrote the Reserve
           </h1>
+          <ElectionReturnsNote />
           <aside className="mt-5 rounded-xl border border-border bg-surface p-4 text-sm leading-relaxed text-muted">
-            <strong>November 3, 2026 general election.</strong> Charles Schwertner (R) defeated Paul Thomasson (D) 197,912 (53.30%) to 173,380 (46.70%) in Senate District 5 (100% of polling locations reporting). County canvasses are complete; the statewide canvass that certifies the result runs November 21–December 7, 2026. <a href="https://electionresults.sos.state.tx.us/results.html" className="underline">Texas Secretary of State results</a>.<C n={25} />
+            <strong>November 3, 2026 general election.</strong> Charles Schwertner (R) led Paul Thomasson (D) 197,912 (53.30%) to 173,380 (46.70%) in Senate District 5.<C n={25} />
           </aside>
           <p className="mt-5 text-lg leading-relaxed text-muted">
             Every other page in this cluster leans on one sentence: Abbott
@@ -330,7 +332,7 @@ export default function CharlesSchwertnerBitcoinPage() {
                     <span
                       className="rounded-full border px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider"
                       style={{
-                        color: s.color,
+                        color: "var(--foreground)",
                         borderColor: `color-mix(in srgb, ${s.color} 50%, transparent)`,
                       }}
                     >

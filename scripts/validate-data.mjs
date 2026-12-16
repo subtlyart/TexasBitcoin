@@ -6,6 +6,7 @@
 // Errors name the file, the entry, and the field, so an editor can fix a
 // typo in seconds. Exit code 1 on any error.
 
+import { destination, inventory } from "../src/lib/partner-policy.mjs";
 import { readFileSync, existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
@@ -29,7 +30,56 @@ const isHttpsUrl = (v) => {
 };
 const nonEmpty = (v) => typeof v === "string" && v.trim().length > 0;
 
+
 const SCHEMAS = [
+  {
+    file: "src/data/gambling-bills.json", list: "bills", key: "bill",
+    required: ["bill", "author", "status", "filed", "caption", "source_url", "last_verified"],
+    dates: ["filed", "last_verified"], urls: ["source_url"],
+    check: rows => rows.flatMap(b => [
+      ...(!/^[HS](B|JR)[1-9]\d*$/.test(b.bill) ||
+        b.source_url !== "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=" + b.bill
+        ? [b.bill + ": check bill history URL"] : []),
+      ...(["sponsor", "committee"].filter(key => b[key] !== null && !nonEmpty(b[key])).map(key => b.bill + ": missing " + key)),
+      ...(b.filed > b.last_verified ? [b.bill + ": verification predates filing"] : []),
+    ]),
+  },
+  {
+    file: "src/data/partners.json", list: "partners", key: "slug", allowEmpty: true,
+    required: ["slug", "name", "category", "url", "status", "disclosure_note", "fee_model", "last_verified"],
+    slugs: ["slug"], dates: ["last_verified"], urls: ["url"],
+    enums: { category: ["exchange", "sweepstakes", "crypto-casino", "custody", "hardware", "mining", "other"],
+      status: ["draft", "paused", "live"], fee_model: ["flat", "referral"] },
+    check(rows) {
+      const issues = [];
+      for (const p of rows) {
+        const fail = msg => issues.push(p.slug + ": " + msg);
+        if (p.code !== null && !nonEmpty(p.code)) fail("code must be text or null");
+        if (p.fee_model === "flat" && p.code !== null) fail("underwriters cannot have codes");
+        if (p.texas_record !== null && !nonEmpty(p.texas_record)) fail("texas_record must be text or null");
+        if (!p.utm || typeof p.utm !== "object" || Array.isArray(p.utm) ||
+          Object.entries(p.utm).some(([k,v]) => !/^utm_(medium|campaign|term|content|id)$/.test(k) || !nonEmpty(v))) fail("invalid UTM map");
+        if (/\b(best|top-rated|leading|guaranteed|trusted|safe)\b/i.test([p.name,p.disclosure_note,p.texas_record].join(" "))) fail("promotional language");
+        if (!Array.isArray(p.allowed_paths) || !Array.isArray(p.excluded_paths)) {
+          fail("allowed_paths and excluded_paths must be arrays");
+          continue;
+        }
+        if (p.excluded_paths.some(x => typeof x !== "string" || !/^\/[a-z0-9/-]*$/.test(x))) fail("invalid exclusion");
+        for (const path of p.allowed_paths) {
+          if (!Object.hasOwn(inventory, path) || !inventory[path].includes(p.category) || p.excluded_paths.includes(path))
+            fail("invalid placement " + path);
+        }
+        if (p.status === "live") {
+          if (!nonEmpty(p.texas_record)) fail("missing Texas evidence");
+          if (Date.parse(today) - Date.parse(p.last_verified) > 90 * 86400000) fail("verification older than 90 days");
+          if (!p.allowed_paths.length) fail("no allowed paths");
+          try { destination(p); } catch { fail("invalid destination"); }
+        }
+      }
+      return issues;
+    },
+  },
+
   { file: "src/data/reserve-ledger.json", list: "funds", pick: (d) => [d.funds], key: "source_url", required: ["source_url", "last_verified"], urls: ["source_url"], dates: ["last_verified"] },
   {
     file: "src/data/money-law.json",
@@ -280,10 +330,10 @@ for (const schema of SCHEMAS) {
         checkProvenance(value, file + "." + key);
       }
     }
-    if (!isIsoDate(data.last_verified)) errors.push(`${file}: top-level last_verified must be YYYY-MM-DD`);
+    if (!isIsoDate(data.last_verified) || data.last_verified > today) errors.push(`${file}: top-level last_verified must be YYYY-MM-DD and cannot be in the future`);
   }
   const rows = schema.pick ? schema.pick(data) : get(data, schema.list);
-  if (!Array.isArray(rows) || rows.length === 0) {
+  if (!Array.isArray(rows) || (!schema.allowEmpty && rows.length === 0)) {
     errors.push(`${file}: "${schema.list}" must be a non-empty array`);
     continue;
   }

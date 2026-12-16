@@ -1,3 +1,4 @@
+import { site } from "@/lib/site";
 import { BitcoinBrief } from "./brief";
 import Image from "next/image";
 import Link from "next/link";
@@ -40,9 +41,9 @@ export function NewsDesk() {
           <LoneStar className="size-4" /> Independent research &amp; reference
         </p>
         <h1 id="desk-heading" className="mt-5 font-display font-semibold tracking-tight">
-          <span className="block text-[clamp(2.5rem,6.6vw,4.9rem)] leading-none">Bitcoin in Texas</span>{" "}
-          <span className="block text-[clamp(1.25rem,2.8vw,2.25rem)] font-normal italic tracking-normal text-star">Mining, law &amp; the state reserve</span>
+          <span className="block text-[clamp(2.5rem,6.6vw,4.9rem)] leading-none">Bitcoin in Texas</span>
         </h1>
+        <p className="mt-2 font-display text-xl italic leading-snug text-star sm:text-2xl">{site.description}</p>
         <Image src={skyline} alt="Dallas skyline in a gold engraving" className="mt-3 aspect-[3/1] w-full object-cover object-[center_22%] md:hidden" sizes="100vw" unoptimized />
         <nav aria-label="Texas Bitcoin references" className="mt-5 flex gap-2 sm:gap-3 md:mt-7">
           {shortcuts.map(({label, href, Icon}, i) => (

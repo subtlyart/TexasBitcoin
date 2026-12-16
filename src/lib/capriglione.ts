@@ -14,12 +14,10 @@
 // council while still holding his seat, and the reserve he carried spent
 // its first months under water.
 //
-// Verified September 13, 2026. Re-verify after the November 3, 2026
-// general (HD-98 successor), when the 90th Legislature files reserve bills
-// (from November 9, 2026), and after the North American Blockchain Summit
-// (November 18–19, 2026).
+// HD 98 checked December 16, 2026 against Tarrant County's official report.
+// Keep the county attribution until the state canvass is independently checked.
 
-export const CAPRIGLIONE_LAST_VERIFIED = "November 23, 2026";
+export const CAPRIGLIONE_LAST_VERIFIED = "December 16, 2026";
 
 export interface CapriglioneSource {
   id: number;
@@ -30,6 +28,8 @@ export interface CapriglioneSource {
 // Numbered, primary-first: the Legislature's own record, then the House
 // and the Tribune directory, then the council, then Texas press, then
 // trade press.
+export const hd98Report = "https://www.tarrantcountytx.gov/content/dam/main/elections/2026/1126/reports/cumulative.pdf#page=9";
+
 export const capriglioneSources: CapriglioneSource[] = [
   { id: 1, label: "Texas House of Representatives - Rep. Giovanni Capriglione, District 98 (Tarrant, part); district office Keller", url: "https://house.texas.gov/members/member-page?district=98" },
   { id: 2, label: "Texas Policy Research - State Rep. Giovanni Capriglione: Southlake; first elected 2012; private equity and semiconductor design; Chair, Delivery of Government Efficiency (89R); 72 bills authored in the 89th", url: "https://www.texaspolicyresearch.com/legislative-directory-texas-house-of-representatives/texas-house-of-representatives/state-rep-giovanni-capriglione/" },
@@ -61,7 +61,8 @@ export const capriglioneSources: CapriglioneSource[] = [
   { id: 28, label: "KERA News - Armin Mizani, Cate Brennan lead race for Texas House District 98 primary (March 4, 2026): Mizani 53.5%, Tate 43%; Brennan 78%", url: "https://www.keranews.org/elections-2026/2026-03-04/armin-mizani-cate-brennan-lead-race-for-texas-house-district-98-primary-here-are-tarrant-election-results" },
   { id: 29, label: "Dallas Morning News - Texas' $10M bitcoin investment slips into the red amid crypto price dive (March 2, 2026): ~$5M on Nov 20, 2025 near $91,000; ~$5M on Dec 15 near $87,000; valued ~$7.8M", url: "https://www.dallasnews.com/business/2026/03/02/texas-10m-bitcoin-investment-slips-into-the-red-amid-crypto-price-dive/" },
   { id: 30, label: "Disruption Banking - Why the Texas Blockchain Council's North American Blockchain Summit Matters (June 9, 2026): November 18–19, 2026, National Medal of Honor Museum, Arlington; Capriglione as President", url: "https://www.disruptionbanking.com/2026/06/09/why-the-texas-blockchain-councils-north-american-blockchain-summit-matters/" },
-  { id: 31, label: "Texas Secretary of State — November 3, 2026 general election, unofficial returns at 100% of polling locations reporting (November 4, 2026, 4:59 p.m.): Armin Mizani (R) led Cate Brennan (D) in House District 98, 51,794 (59.92%) to 34,645 (40.08%).", url: "https://electionresults.sos.state.tx.us/results.html" },
+  { id: 31, label: "Texas Secretary of State, November 4, 2026 unofficial returns for House District 98. Superseded here by the county report.", url: "https://electionresults.sos.state.tx.us/results.html" },
+  { id: 32, label: "Tarrant County Elections, November 3, 2026 general election, official cumulative report dated November 17, page 9. House District 98 recorded 86,632 votes.", url: hd98Report },
 ];
 
 export type CapriglioneTimelineKind = "path" | "statute" | "reserve" | "watch";
@@ -198,9 +199,9 @@ export const capriglioneTimeline: CapriglioneEvent[] = [
   {
     date: "2026-11-03",
     dateLabel: "November 3, 2026",
-    title: "General-election returns",
-    detail: "At 100% of polling locations reporting, Armin Mizani (R) defeated Cate Brennan (D) in House District 98, 51,794 (59.92%) to 34,645 (40.08%). County canvasses are complete; statewide certification is due by December 7, 2026.",
+    title: "House District 98 general election",
+    detail: "Tarrant County’s November 17 report recorded 51,885 votes (59.89%) for Armin Mizani and 34,747 (40.11%) for Cate Brennan.",
     kind: "watch",
-    sourceIds: [31],
+    sourceIds: [32],
   },
 ];

@@ -113,7 +113,7 @@ const faqs = [
   },
   {
     q: "Do I need to buy anything to get started?",
-    a: "No. Nothing on TexasBitcoin asks you to buy, deposit, or sign up for anything. You can start by reading the history, finding a local meetup, and asking questions in person. We don't sell Bitcoin, custody it, or take referral fees — this is a reference publication, not a store.",
+    a: "No. Reading the records and finding a local meetup are free. We may earn a fee if you use a labeled referral link or code. We do not sell or hold bitcoin for you.",
   },
   {
     q: "Is any of this financial advice?",
@@ -191,7 +191,6 @@ export default function StartHerePage() {
                 <li key={href} className="min-w-0">
                   <Link
                     href={href}
-                    aria-labelledby={id}
                     className="group grid h-full grid-cols-[auto_minmax(0,1fr)_auto] items-start gap-3 rounded-xl border border-border bg-surface p-4 transition-colors hover:bg-surface-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent md:grid-cols-[minmax(0,1fr)_auto] md:gap-y-3 md:p-5"
                   >
                     <Icon aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-accent md:col-span-2 md:mt-0" strokeWidth={1.5} />
@@ -323,6 +322,11 @@ export default function StartHerePage() {
           </div>
         </div>
       </section>
+
+      <p className="mt-8 text-muted">
+        Compare <Link className="underline" href="/where-to-buy-bitcoin-texas">fees on a $100 bitcoin purchase</Link> or
+        check <Link className="underline" href="/texas-online-casino">Texas law on online gambling</Link>.
+      </p>
 
       {/* FAQ */}
       <section className="mx-auto max-w-6xl px-5 pt-14">

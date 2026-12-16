@@ -1,3 +1,4 @@
+import { ElectionReturnsNote } from "@/components/election-returns-note";
 import { watchUpdated } from "@/lib/reserve-ledger";
 import { ReserveStatus } from "@/components/reserve-status";
 import { jsonLd } from "@/lib/json-ld";
@@ -44,7 +45,7 @@ const faqs = [
   },
   {
     q: "Who legally controls the Texas Strategic Bitcoin Reserve?",
-    a: "The Texas Comptroller of Public Accounts manages the reserve as a dedicated fund (Fund 1018) held outside the state treasury, advised by a five-member committee the Comptroller sits on and appoints. Since August 1, 2026 that Comptroller is Don Huffines, appointed after Kelly Hancock resigned — but he holds the office only to the unexpired term. On November 3, 2026, at 100% of polling locations reporting, Sarah Eckhardt (D) defeated him 51.30% to 46.15% for the full term beginning January 2027, so custody of the reserve, the open procurement, and the committee chairmanship all change hands in January 2027; county canvasses are complete, with final statewide certification due by December 7, 2026. The custody procurement runs through the Comptroller on behalf of the Texas Treasury Safekeeping Trust Company, the state's investment arm.",
+    a: "The Texas Comptroller of Public Accounts manages the reserve as a dedicated fund (Fund 1018) held outside the state treasury, advised by a five-member committee the Comptroller sits on and appoints. Since August 1, 2026 that Comptroller is Don Huffines, appointed after Kelly Hancock resigned — but he holds the office only to the unexpired term. In the unofficial November 4, 2026 returns, Sarah Eckhardt (D) led him 51.30% to 46.15% for the full term beginning January 2027, so custody of the reserve, the open procurement, and the committee chairmanship all change hands in January 2027. The custody procurement runs through the Comptroller on behalf of the Texas Treasury Safekeeping Trust Company, the state's investment arm.",
   },
   {
     q: "How will the public see what the reserve holds?",
@@ -71,7 +72,7 @@ function C({ n }: { n: number }) {
 // dates the page cites (Sept 2026). Server-rendered SVG, no client JS.
 function CustodyChainFigure() {
   return (
-    <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
+    <figure tabIndex={0} className="mt-8 overflow-x-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded-xl border border-border bg-surface p-4 sm:p-6">
 <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 330" role="img">
   <title>{"The chain of custody: how many links stand between Texas and its Bitcoin, now and after the contract"}</title>
 <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">THE CHAIN OF CUSTODY · HOW MANY HANDS STAND BETWEEN TEXAS AND ITS BITCOIN</text>
@@ -121,7 +122,7 @@ function CustodyChainFigure() {
 
 function CustodyMandateFigure() {
   return (
-    <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
+    <figure tabIndex={0} className="mt-8 overflow-x-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded-xl border border-border bg-surface p-4 sm:p-6">
 <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 300" role="img">
   <title>{"The custodian's mandate: six duties from the RFP scope"}</title>
 <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">THE MANDATE · WHAT THE WINNING FIRM IS ON THE HOOK FOR, FROM THE RFP SCOPE</text>
@@ -170,7 +171,7 @@ function CustodyMandateFigure() {
 
 function CustodyWindowFigure() {
   return (
-    <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
+    <figure tabIndex={0} className="mt-8 overflow-x-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded-xl border border-border bg-surface p-4 sm:p-6">
 <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 260" role="img">
   <title>{"The procurement window, day by day: posted May 7, closed July 10, late-August target, and the September 19 checkpoint"}</title>
 <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">THE WINDOW, DAY BY DAY · RFP 908-26-1778WS AGAINST ITS OWN CALENDAR</text>
@@ -230,7 +231,7 @@ function CustodyWindowFigure() {
 
 function CustodyWatchersFigure() {
   return (
-    <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
+    <figure tabIndex={0} className="mt-8 overflow-x-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded-xl border border-border bg-surface p-4 sm:p-6">
 <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 320" role="img">
   <title>{"Who decides and who watches: the Comptroller, the advisory committee, and the statute"}</title>
 <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">WHO DECIDES, WHO WATCHES · THE SIGNATURE, THE BENCH, AND THE STATUTE</text>
@@ -264,7 +265,7 @@ function CustodyWatchersFigure() {
 
 function CustodyTradeFigure() {
   return (
-    <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
+    <figure tabIndex={0} className="mt-8 overflow-x-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded-xl border border-border bg-surface p-4 sm:p-6">
 <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 300" role="img">
   <title>{"The trade: what Texas gives up and takes on by moving from an ETF to direct custody"}</title>
 <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">THE TRADE · WHAT CHANGES HANDS WHEN A CLAIM BECOMES THE KEYS</text>
@@ -311,7 +312,7 @@ export default function CustodyPage() {
     publisher: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     mainEntityOfPage: pageUrl,
     datePublished: "2026-08-30",
-    dateModified: watchUpdated,
+    dateModified: [watchUpdated, "2026-12-16"].sort().at(-1)!,
   };
 
   const faqJsonLd = {
@@ -379,12 +380,11 @@ export default function CustodyPage() {
           <h1 className="mt-3 font-display text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl">
             Who holds the Texas Bitcoin reserve?
           </h1>
+          <ElectionReturnsNote />
           <p className="mt-4 text-sm leading-relaxed text-muted-2">
             <strong>November 3, 2026 general election.</strong>{" "}
-            <Link href="/sarah-eckhardt-bitcoin">Sarah Eckhardt</Link> (D) defeated Don Huffines (R) for comptroller 5,014,496
-            (51.30%) to 4,511,185 (46.15%), at 100% of polling locations reporting.
-            County canvasses are complete; the statewide canvass that certifies
-            the result runs November 21–December 7, 2026. With it the office — and
+            <Link href="/sarah-eckhardt-bitcoin">Sarah Eckhardt</Link> (D) led Don Huffines (R) for comptroller 5,014,496
+            (51.30%) to 4,511,185 (46.15%), in unofficial returns. The office — and
             custody of the reserve, the open procurement, and the advisory
             committee chairmanship — changes hands in January 2027.{" "}
             <a
@@ -510,7 +510,7 @@ export default function CustodyPage() {
                   <span
                     className="rounded-full border px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider"
                     style={{
-                      color: e.done ? "var(--accent)" : "#6f9e6a",
+                      color: e.done ? "var(--accent-soft)" : "var(--foreground)",
                       borderColor: e.done
                         ? "color-mix(in srgb, var(--accent) 45%, transparent)"
                         : "color-mix(in srgb, #6f9e6a 55%, transparent)",

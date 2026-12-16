@@ -7,6 +7,7 @@ import { ogImages } from "@/lib/og";
 import { aboutGraph } from "@/lib/same-as";
 import {
   CAPRIGLIONE_LAST_VERIFIED,
+  hd98Report,
   capriglioneSources,
   capriglioneTimeline,
   type CapriglioneTimelineKind,
@@ -50,7 +51,7 @@ const faqs = [
   },
   {
     q: "Is Capriglione still in the Texas House?",
-    a: "Through January 2027. He announced on July 23, 2025 that he would not seek an eighth term, and on January 5, 2026 became president of the Texas Blockchain Council, the industry association that lobbied for the reserve, while continuing to hold his seat. Keller Mayor Armin Mizani won the March 3, 2026 Republican primary for House District 98 with 53.5%; on November 3, 2026 Mizani defeated Democrat Cate Brennan, 51,794 to 34,645 (59.92% to 40.08%).",
+    a: "Through January 2027. He announced on July 23, 2025 that he would not seek an eighth term, and on January 5, 2026 became president of the Texas Blockchain Council, the industry association that lobbied for the reserve, while continuing to hold his seat. Keller Mayor Armin Mizani won the March 3, 2026 Republican primary for House District 98 with 53.5%. Tarrant County’s official November 17 report shows 51,885 votes for Mizani (59.89%) and 34,747 for Cate Brennan (40.11%) in the general election.",
   },
 ];
 
@@ -87,7 +88,7 @@ function CapriglioneStatutesFigure() {
     { x: 680, tx: 770, anchor: "end", up: false, bill: "HB 1598", what: "the first reserve bill, filed", when: "Dec 12, 2024", color: "var(--accent)" },
   ];
   return (
-    <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
+    <figure tabIndex={0} className="mt-8 overflow-x-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded-xl border border-border bg-surface p-4 sm:p-6">
       <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 250" role="img">
         <title>{"Ten years of Capriglione statutes on a timeline: the Bullion Depository in 2015, the blockchain work group and UCC definition in 2021, the flared-gas exemption and commingling ban in 2023, HB 1598 filed December 2024, and SB 21 carried in 2025"}</title>
         <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">THE STATUTES UNDERNEATH · TEN YEARS OF ONE REPRESENTATIVE&apos;S HARD-MONEY BILLS</text>
@@ -137,7 +138,7 @@ function CapriglioneTwoDesignsFigure() {
     { k: "Fate", a: "no hearing in his committee", b: "8–4 out of his committee; 101–42; signed" },
   ];
   return (
-    <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
+    <figure tabIndex={0} className="mt-8 overflow-x-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded-xl border border-border bg-surface p-4 sm:p-6">
       <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 310" role="img">
         <title>{"Two reserve designs side by side: Capriglione's HB 1598 against Schwertner's SB 21 on location, hold period, donations, eligibility, money, and fate"}</title>
         <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">TWO DESIGNS · THE BILL HE FILED AGAINST THE BILL HE CARRIED</text>
@@ -174,7 +175,7 @@ export default function GiovanniCapriglioneBitcoinPage() {
     publisher: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     mainEntityOfPage: pageUrl,
     datePublished: "2026-09-13",
-    dateModified: "2026-11-23",
+    dateModified: "2026-12-16",
     about: aboutGraph([
       { "@type": "Thing", name: "Bitcoin" },
       { "@type": "Person", name: "Giovanni Capriglione" },
@@ -238,7 +239,14 @@ export default function GiovanniCapriglioneBitcoinPage() {
             Giovanni Capriglione: The Chairman Who Carried the Reserve
           </h1>
           <aside className="mt-5 rounded-xl border border-border bg-surface p-4 text-sm leading-relaxed text-muted">
-            <strong>November 3, 2026 general election.</strong> Armin Mizani (R) defeated Cate Brennan (D) 51,794 (59.92%) to 34,645 (40.08%) in House District 98 (100% of polling locations reporting). County canvasses are complete; the statewide canvass that certifies the result runs November 21–December 7, 2026. <a href="https://electionresults.sos.state.tx.us/results.html" className="underline">Texas Secretary of State results</a>.<C n={31} />
+            <strong>House District 98 · November 3, 2026.</strong> Tarrant County’s{" "}
+            <a className="underline" href={hd98Report}>official count on page 9</a> shows
+            Armin Mizani (R) with 51,885 votes (59.89%) and Cate Brennan (D) with 34,747 (40.11%).<C n={32} />
+            <p className="mt-2">
+              <strong>Correction.</strong> The November 17 county report counts 193 more votes in this race
+              than the November 4 returns we first cited.<C n={31} /> The{" "}
+              <a className="underline" href="https://www.sos.texas.gov/elections/election-advisories/election-advisory-no-2026-28">state canvass</a> determines the final district result.
+            </p>
           </aside>
           <p className="mt-5 text-lg leading-relaxed text-muted">
             The Senate page of this cluster ends on one sentence: Schwertner
@@ -348,7 +356,7 @@ export default function GiovanniCapriglioneBitcoinPage() {
                     <span
                       className="rounded-full border px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider"
                       style={{
-                        color: s.color,
+                        color: "var(--foreground)",
                         borderColor: `color-mix(in srgb, ${s.color} 50%, transparent)`,
                       }}
                     >
@@ -537,15 +545,13 @@ export default function GiovanniCapriglioneBitcoinPage() {
 
           <h2>Where does the Capriglione record stand today?</h2>
           <p>
-            As of September 2026: he holds House District 98 until the 90th
+            Capriglione holds House District 98 until the 90th
             Legislature convenes on January 12, 2027, and will not be in it.
             Keller Mayor Armin Mizani, whom he beat in the 2018 primary,
             won the March 3, 2026 Republican primary for the seat with
-            53.5%; he defeated Democratic nominee Cate Brennan on November 3,
-            2026.<C n={28} /><C n={31} /> Two weeks after that, on
-            November 18–19, he hosts his first North American Blockchain
-            Summit as the council&apos;s president, at the National Medal of
-            Honor Museum in Arlington.<C n={30} /> The reserve he carried is
+            53.5% and led Cate Brennan in the county’s November 17 count.<C n={28} /><C n={32} />
+            The council scheduled its November 18–19 summit at the National Medal of
+            Honor Museum in Arlington with Capriglione as president.<C n={30} /> The reserve he carried is
             in the hands of Comptroller{" "}
             <Link href="/don-huffines-bitcoin">Don Huffines</Link>, its
             custodian still unawarded, its first biennial report due

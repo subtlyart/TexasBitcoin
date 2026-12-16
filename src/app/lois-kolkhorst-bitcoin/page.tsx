@@ -1,3 +1,4 @@
+import { ElectionReturnsNote } from "@/components/election-returns-note";
 import { jsonLd } from "@/lib/json-ld";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -100,7 +101,7 @@ function KolkhorstThreePartsFigure() {
     },
   ];
   return (
-    <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
+    <figure tabIndex={0} className="mt-8 overflow-x-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded-xl border border-border bg-surface p-4 sm:p-6">
       <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 300" role="img">
         <title>{"SB 1751 in three parts and what became of each: registration became law twice under other authors, the 10 percent demand-response cap died, the abatement ban died"}</title>
         <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">THREE PARTS, THREE FATES · SB 1751 (2023) AND WHAT THE LEGISLATURE DID WITH EACH</text>
@@ -137,7 +138,7 @@ function KolkhorstVotesFigure() {
     { label: "House State Affairs", date: "Apr 24 → May 29, 2023", yes: 0, no: 0, note: "no hearing" },
   ];
   return (
-    <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
+    <figure tabIndex={0} className="mt-8 overflow-x-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded-xl border border-border bg-surface p-4 sm:p-6">
       <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 230" role="img">
         <title>{"The vote ledger for SB 1751: committee 11 to 0, Senate 31 to 0, House State Affairs no hearing"}</title>
         <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">THE VOTE LEDGER · SB 1751 AT EVERY STOP, THEN THE STOP THAT NEVER CAME</text>
@@ -188,7 +189,7 @@ export default function LoisKolkhorstBitcoinPage() {
     publisher: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     mainEntityOfPage: pageUrl,
     datePublished: "2026-09-13",
-    dateModified: "2026-11-23",
+    dateModified: "2026-12-16",
     about: aboutGraph([
       { "@type": "Thing", name: "Bitcoin" },
       { "@type": "Person", name: "Lois Kolkhorst" },
@@ -250,8 +251,9 @@ export default function LoisKolkhorstBitcoinPage() {
           <h1 className="mt-3 font-display text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl">
             Lois Kolkhorst: The Senator Who Wrote the Brake
           </h1>
+          <ElectionReturnsNote />
           <aside className="mt-5 rounded-xl border border-border bg-surface p-4 text-sm leading-relaxed text-muted">
-            <strong>November 3, 2026 general election.</strong> Lois Kolkhorst (R) defeated Erica Gillum (D) 196,125 (54.30%) to 165,093 (45.70%) in Senate District 18 (100% of polling locations reporting). County canvasses are complete; the statewide canvass that certifies the result runs November 21–December 7, 2026. <a href="https://electionresults.sos.state.tx.us/results.html" className="underline">Texas Secretary of State results</a>.<C n={26} />
+            <strong>November 3, 2026 general election.</strong> Lois Kolkhorst (R) led Erica Gillum (D) 196,125 (54.30%) to 165,093 (45.70%) in Senate District 18.<C n={26} />
           </aside>
           <p className="mt-5 text-lg leading-relaxed text-muted">
             Every other page in this cluster is someone who moved the asset
@@ -357,7 +359,7 @@ export default function LoisKolkhorstBitcoinPage() {
                     <span
                       className="rounded-full border px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider"
                       style={{
-                        color: s.color,
+                        color: "var(--foreground)",
                         borderColor: `color-mix(in srgb, ${s.color} 50%, transparent)`,
                       }}
                     >

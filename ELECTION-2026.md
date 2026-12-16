@@ -4,6 +4,14 @@
 against the primary record, not a research day. Nothing here is published
 until results are in; every outcome line below is conditional.*
 
+## December 16 source check
+
+- [Secretary of State returns](https://electionresults.sos.state.tx.us/results.html), November 4 at 4:59 p.m. Use the unofficial label for comptroller, attorney general, SD 5, SD 18 and HD 88. All polling locations reporting does not establish certification.
+- [Tarrant County official cumulative report, page 9](https://www.tarrantcountytx.gov/content/dam/main/elections/2026/1126/reports/cumulative.pdf#page=9), November 17. In HD 98, Mizani rose from 51,794 to 51,885 and Brennan from 34,645 to 34,747. The 56 HD 98 rows in the [precinct report](https://www.tarrantcountytx.gov/content/dam/main/elections/2026/1126/reports/precinct.pdf) sum to the same 86,632 votes. The precinct report is labeled unofficial.
+- [SOS Advisory 2026-28](https://www.sos.texas.gov/elections/election-advisories/election-advisory-no-2026-28) confirms the state canvass governs even single-county districts. The statutory deadline is not evidence of the certified totals.
+- Obtain the signed tabulations or state election register entries for all six contests through the [SOS archive](https://www.sos.texas.gov/elections/research-election-data) or [Elections Division records process](https://www.sos.texas.gov/policies/open-records-policy). See [Election Code §§ 67.010–67.015](https://tcss.legis.texas.gov/resources/EL/htm/EL.67.htm#67.010). Governor and lieutenant governor have a separate legislative canvass.
+- Compare all candidates and any write-ins before recomputing percentages. Update each affected profile, FAQ, timeline, chart and source label together. Remove the shared returns note only on pages whose results have been reconciled.
+
 ## Sources to add on the day
 
 Cite results to the primary record first, then one wire story:
@@ -53,8 +61,8 @@ lib files drop the first name or the hyphen. Use these exact paths:
 | Senate District 5 | Charles Schwertner (incumbent) | (opponent per Ballotpedia source 20) | schwertner | SB 21 author. |
 | Senate District 18 | Lois Kolkhorst (incumbent) | Erica Gillum | kolkhorst | The large-load brake. |
 | House District 98 (open) | Armin Mizani | Cate Brennan | capriglione | Capriglione's seat; he leaves in January regardless. |
-| Governor | Greg Abbott (incumbent) | Gina Hinojosa | greg-abbott | **Correction (Dec 16):** this row previously listed Abbott as not on the ballot. AP called the race for Hinojosa; Abbott conceded. Unofficial until the SOS canvass. |
-| Lieutenant Governor | Dan Patrick (incumbent) | Vikki Goodwin | dan-patrick, bills-2027 | **Correction (Dec 16):** this row previously listed Patrick as not on the ballot. AP called the race for Goodwin (~52–46). Unofficial until the SOS canvass. Presiding officer over the Senate for 2027 Bitcoin bills; see `LEGE-2027-GAMBLING.md`. |
+| Governor | Greg Abbott (incumbent) | Gina Hinojosa | greg-abbott | **Correction (Dec 16):** this row previously listed Abbott as not on the ballot. AP called the race for Hinojosa; Abbott conceded. The Legislature canvasses this office under Election Code § 67.011. |
+| Lieutenant Governor | Dan Patrick (incumbent) | Vikki Goodwin | dan-patrick, bills-2027 | **Correction (Dec 16):** this row previously listed Patrick as not on the ballot. AP called the race for Goodwin (~52–46). The Legislature canvasses this office under Election Code § 67.011. Presiding officer over the Senate for 2027 Bitcoin bills; see `LEGE-2027-GAMBLING.md`. |
 | Not on the ballot | — | — | angela-paxton (SD-8, 2028), tan-parker (SD-12, 2028), ted-cruz (2030) | Confirm no edit needed; the Paxton page already states she is not up. |
 
 ## Per-page edits

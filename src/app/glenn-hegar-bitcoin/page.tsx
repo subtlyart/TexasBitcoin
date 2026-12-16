@@ -1,3 +1,4 @@
+import { ElectionReturnsNote } from "@/components/election-returns-note";
 import { jsonLd } from "@/lib/json-ld";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -92,7 +93,7 @@ function HegarAuthorityFigure() {
   ];
   const y = 150;
   return (
-    <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
+    <figure tabIndex={0} className="mt-8 overflow-x-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded-xl border border-border bg-surface p-4 sm:p-6">
       <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 290" role="img">
         <title>{"The authority and the action: from the SEC's approval of spot Bitcoin ETFs in January 2024, the Texas comptroller could invest state funds in one; Hegar did not through eighteen months, told the Senate 'I can do that already' on February 18, 2025, created Fund 1018 on June 25, left July 1, and the first purchase was made by Hancock on November 20, 2025"}</title>
         <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">THE AUTHORITY AND THE ACTION · JANUARY 2024 → NOVEMBER 2025</text>
@@ -153,7 +154,7 @@ function HegarTwoReservesFigure() {
     },
   ];
   return (
-    <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
+    <figure tabIndex={0} className="mt-8 overflow-x-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded-xl border border-border bg-surface p-4 sm:p-6">
       <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 250" role="img">
         <title>{"Two state reserves in the comptroller's office: the Bullion Depository, opened by Hegar in 2018, holding private metal and none of the state's own gold; and the Bitcoin reserve, effective June 2025, whose fund Hegar opened and whose first purchase Hancock made"}</title>
         <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">TWO RESERVES, ONE OFFICE · WHAT EACH ACTUALLY HOLDS</text>
@@ -196,7 +197,7 @@ export default function GlennHegarBitcoinPage() {
     publisher: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     mainEntityOfPage: pageUrl,
     datePublished: "2026-09-24",
-    dateModified: "2026-11-23",
+    dateModified: "2026-12-16",
     about: aboutGraph([
       { "@type": "Thing", name: "Bitcoin" },
       { "@type": "Person", name: "Glenn Hegar" },
@@ -258,6 +259,7 @@ export default function GlennHegarBitcoinPage() {
           <h1 className="mt-3 font-display text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl">
             Glenn Hegar: The Comptroller Who Could Already Buy It
           </h1>
+          <ElectionReturnsNote />
           <p className="mt-5 text-lg leading-relaxed text-muted">
             Senate Bill 21 is addressed to one office, and for ten and a
             half years that office was Glenn Hegar&apos;s. He ran the
@@ -365,7 +367,7 @@ export default function GlennHegarBitcoinPage() {
                     <span
                       className="rounded-full border px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider"
                       style={{
-                        color: s.color,
+                        color: "var(--foreground)",
                         borderColor: `color-mix(in srgb, ${s.color} 50%, transparent)`,
                       }}
                     >
@@ -591,7 +593,7 @@ export default function GlennHegarBitcoinPage() {
             As of September 2026: Chancellor of the Texas A&amp;M University
             System since July 1, 2025, on no ballot, with no public position
             on the reserve since he left it.<C n={23} /> The office he ran is
-            Don Huffines&apos;s until the January 2027 term begins; on November 3, 2026 Sarah Eckhardt defeated him for that term, with statewide certification due by December 7.<C n={30} /> The fund he opened holds the state&apos;s first bitcoin;
+            Don Huffines&apos;s until the January 2027 term begins; on November 3, 2026 Sarah Eckhardt defeated him for that term.<C n={30} /> The fund he opened holds the state&apos;s first bitcoin;
             the vault he opened holds other people&apos;s gold. The
             comptroller who bought is on{" "}
             <Link href="/kelly-hancock-bitcoin">Kelly Hancock and Bitcoin</Link>

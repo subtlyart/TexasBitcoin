@@ -1,3 +1,4 @@
+import { ElectionReturnsNote } from "@/components/election-returns-note";
 import { jsonLd } from "@/lib/json-ld";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -101,7 +102,7 @@ function KenKingAmendmentFigure() {
   const y0 = 92;
   const rh = 46;
   return (
-    <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
+    <figure tabIndex={0} className="mt-8 overflow-x-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded-xl border border-border bg-surface p-4 sm:p-6">
       <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 330" role="img">
         <title>{"What the House amendment changed in SB 6: the kill switch narrowed to customers with backup generation, the fast-track struck, co-location decisions moved from ERCOT to the PUC, customers held harmless; adopted 136 to 3 on May 26, 2025"}</title>
         <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">SENATE BILL 6 · WHAT THE HOUSE AMENDMENT CHANGED · MAY 26, 2025</text>
@@ -160,7 +161,7 @@ function KenKingLedgerFigure() {
     </g>
   );
   return (
-    <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
+    <figure tabIndex={0} className="mt-8 overflow-x-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded-xl border border-border bg-surface p-4 sm:p-6">
       <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 300" role="img">
         <title>{"The chairman's ledger: eight yea votes on every Bitcoin bill that reached the House floor, one large-load law carried, zero digital-asset bills authored beside five grid and wildfire bills"}</title>
         <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">THE CHAIRMAN&apos;S LEDGER · VOTED, CARRIED, WROTE</text>
@@ -203,7 +204,7 @@ export default function KenKingBitcoinPage() {
     publisher: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     mainEntityOfPage: pageUrl,
     datePublished: "2026-09-24",
-    dateModified: "2026-11-23",
+    dateModified: "2026-12-16",
     about: aboutGraph([
       { "@type": "Thing", name: "Bitcoin" },
       { "@type": "Person", name: "Ken King" },
@@ -265,8 +266,9 @@ export default function KenKingBitcoinPage() {
           <h1 className="mt-3 font-display text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl">
             Ken King: The Chairman Who Rewrote the Load Law
           </h1>
+          <ElectionReturnsNote />
           <aside className="mt-5 rounded-xl border border-border bg-surface p-4 text-sm leading-relaxed text-muted">
-            <strong>November 3, 2026 general election.</strong> Ken King (R) defeated Heather Wallace (D) 36,488 (78.05%) to 10,259 (21.95%) in House District 88 (100% of polling locations reporting). County canvasses are complete; the statewide canvass that certifies the result runs November 21–December 7, 2026. <a href="https://electionresults.sos.state.tx.us/results.html" className="underline">Texas Secretary of State results</a>.<C n={38} />
+            <strong>November 3, 2026 general election.</strong> Ken King (R) led Heather Wallace (D) 36,488 (78.05%) to 10,259 (21.95%) in House District 88.<C n={38} />
           </aside>
           <p className="mt-5 text-lg leading-relaxed text-muted">
             There are two Kings in the Texas Legislature and the large-load
@@ -378,7 +380,7 @@ export default function KenKingBitcoinPage() {
                     <span
                       className="rounded-full border px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider"
                       style={{
-                        color: s.color,
+                        color: "var(--foreground)",
                         borderColor: `color-mix(in srgb, ${s.color} 50%, transparent)`,
                       }}
                     >

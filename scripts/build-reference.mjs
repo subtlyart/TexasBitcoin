@@ -1,4 +1,5 @@
 // Read the HTML readers receive, so citation lists and feed dates have one editor.
+import { eligible } from "../src/lib/partner-policy.mjs";
 import { mkdir, readdir, readFile, writeFile, access, copyFile } from "node:fs/promises";
 import htmlParser from "next/dist/compiled/node-html-parser/index.js";
 
@@ -41,6 +42,9 @@ const lastModified = (path) => sitemapRows.get(path)?.querySelector("lastmod")?.
 // First appearance on main, from git log --first-parent --diff-filter=A for
 // these reference pages. Article publication dates come from their JSON-LD.
 const referencePublished = new Map(Object.entries({
+  "/texas-online-casino": "2026-12-16",
+  "/texas-gambling-bills-2027": "2026-12-16",
+  "/where-to-buy-bitcoin-texas": "2026-12-16",
   "/research": "2026-12-12",
   "/start-here": "2026-10-13T23:34:04-05:00",
   "/texas-bitcoin-glossary": "2026-10-14T00:25:07-05:00",
@@ -50,6 +54,7 @@ const referencePublished = new Map(Object.entries({
   "/bitcoin-mining-calculator-texas": "2026-10-31T15:41:37-05:00",
 }));
 const texasToday = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Chicago", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+const partners = JSON.parse(await read("src/data/partners.json")).partners;
 const ledger = JSON.parse(await read("src/data/reserve-ledger.json"));
 const eventData = JSON.parse(await read("src/data/events.json"));
 const cities = eventData.cities;
@@ -105,9 +110,23 @@ for (const [file, location] of artifacts) {
     if (svg.getAttribute("role") === "img" && !svg.querySelector("title")?.text.trim()) errors.push(path + " unnamed graphic");
   }
   for (const img of doc.querySelectorAll("img")) if (!img.hasAttribute("alt")) errors.push(path + " image missing alt");
+  for (const placement of doc.querySelectorAll("[data-partner]")) {
+    if (!index.some(entry => entry.href === path && entry.commercial) ||
+        !placement.querySelector('[data-disclosure] a[href="/disclosure"]') ||
+        !partners.some(p => eligible(p, path))) errors.push(path + " unauthorized commercial module");
+  }
   for (const a of doc.querySelectorAll("a[href]")) {
     const u = new URL(a.getAttribute("href"), origin + path);
     if (u.origin === origin) {
+      if (u.pathname.startsWith("/r/")) {
+        const partner = partners.find(p => "/r/" + p.slug === u.pathname);
+        if (!partner || partner.fee_model !== "referral" || !eligible(partner, path) ||
+            !index.some(entry => entry.href === path && entry.commercial) ||
+            u.searchParams.get("from") !== path || a.getAttribute("rel") !== "sponsored nofollow noopener" ||
+            !a.closest("[data-partner]")?.querySelector('[data-disclosure] a[href="/disclosure"]'))
+          errors.push(path + " invalid or undisclosed referral");
+        continue;
+      }
       links.push([path, u.pathname, decodeURIComponent(u.hash.slice(1))]);
       if (u.pathname !== path) inbound.add(u.pathname);
     }
@@ -331,7 +350,7 @@ addEntry("/sources", "Primary Record & Docket Index", sourceIndexPublished,
 const feedPaths = new Set(entries.map((e) => e.path));
 if (feedPaths.size !== entries.length) errors.push("Duplicate canonical feed entry");
 for (const path of listed) {
-  const utility = ["/", "/about", "/disclaimer", "/events/submit"].includes(path);
+  const utility = ["/", "/about", "/disclaimer", "/disclosure", "/partners", "/events/submit"].includes(path);
   if (!utility && !path.startsWith("/texas-bitcoin-case-tracker/") && !feedPaths.has(path)) errors.push("Missing dated feed entry: " + path);
   if (!searchable.has(path) || (!pages.has(path) && path !== "/sources")) errors.push("Sitemap route missing from search or build: " + path);
 }
@@ -429,8 +448,8 @@ const directory = [...listed].sort().map(path => {
 });
 const revision = process.env.VERCEL_GIT_COMMIT_SHA || process.env.GITHUB_SHA;
 await writeFile("public/llms.txt", [
-  "# TexasBitcoin", "", "> Independent research and reference on Bitcoin, Texas law, public funds, mining and the electrical grid.",
-  "Free to read. No logins, sales or referral fees. No financial, investment, legal or tax advice.",
+  "# TexasBitcoin", "", "> Independent intelligence on Bitcoin, energy and financial infrastructure in Texas.",
+  "Free to read. Underwriting and referral fees are disclosed at the point of use. No financial, investment, legal or tax advice.",
   ...(/^[a-f0-9]{40}$/.test(revision ?? "") ? [`<!-- Revision: ${revision} -->`] : []),
   "", "## Canonical pages", "", ...directory, "",
 ].join("\n"));

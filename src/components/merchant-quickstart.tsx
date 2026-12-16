@@ -48,8 +48,7 @@ export function MerchantQuickstart() {
       </h2>
       <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted">
         Three common ways to hold or accept Bitcoin, compared plainly. Nothing
-        here is a product recommendation or financial advice, and we take no
-        referral fees. Under Texas&apos;s{" "}
+        here is a product recommendation or financial advice. We label any paid referral. Under Texas&apos;s{" "}
         <Link href="/what-texas-law-says-about-bitcoin" className="underline decoration-accent/30 underline-offset-2 hover:text-accent-soft">
           Memo 1037
         </Link>

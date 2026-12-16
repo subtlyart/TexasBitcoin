@@ -38,6 +38,7 @@ export function SiteFooter() {
                     Texas Bitcoin Events
                   </Link>
                 </li>
+                <li><Link href="/texas-online-casino" className="hover:text-accent-soft">Texas gambling law</Link></li>
                 <li><Link href="/research" className="hover:text-accent-soft">Research library</Link></li>
                 <li><a href="/sources" className="hover:text-accent-soft">Primary sources</a></li>
                 <li><a href="/rss.xml" className="hover:text-accent-soft">RSS feed</a></li>
@@ -52,8 +53,11 @@ export function SiteFooter() {
               <h4 className="mb-3 font-medium text-foreground">Legal</h4>
               <ul className="space-y-2 text-muted">
                 <li>
+                  <Link href="/disclosure" className="hover:text-accent-soft">Funding disclosure</Link>
+                </li>
+                <li>
                   <Link href="/disclaimer" className="hover:text-accent-soft">
-                    Disclosures
+                    Legal disclaimer
                   </Link>
                 </li>
               </ul>
@@ -71,8 +75,7 @@ export function SiteFooter() {
             professional for advice specific to your situation.
           </p>
           <p className="mt-3">
-            © TexasBitcoin.com · Independent publisher with no ties to government
-            agencies, exchanges, or mining companies.
+            © TexasBitcoin.com · Independent publisher. No government affiliation. Editors control coverage.
           </p>
         </div>
       </div>

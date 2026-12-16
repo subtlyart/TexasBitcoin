@@ -1,3 +1,4 @@
+import { ElectionReturnsNote } from "@/components/election-returns-note";
 import { jsonLd } from "@/lib/json-ld";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -50,7 +51,7 @@ const faqs = [
   },
   {
     q: "Who manages the Texas Bitcoin Reserve after Hancock?",
-    a: "Don Huffines, sworn in as Texas Comptroller on August 1, 2026 after Governor Abbott appointed him to Hancock's unexpired term. Under Senate Bill 21, custody of the reserve and the comptroller's seat on its advisory committee pass with the office. Huffines inherited the $10 million ETF position with the custodian still unnamed. Sarah Eckhardt (D) defeated him on November 3, 2026 for the full term beginning January 2027; county canvasses are complete, with statewide certification due by December 7, 2026. Source: Texas Secretary of State election results (100% of polling locations reporting).",
+    a: "Don Huffines, sworn in as Texas Comptroller on August 1, 2026 after Governor Abbott appointed him to Hancock's unexpired term. Under Senate Bill 21, custody of the reserve and the comptroller's seat on its advisory committee pass with the office. Huffines inherited the $10 million ETF position with the custodian still unnamed. Sarah Eckhardt (D) defeated him on November 3, 2026 for the full term beginning January 2027. Source: Texas Secretary of State unofficial returns, November 4, 2026.",
   },
 ];
 
@@ -76,7 +77,7 @@ function C({ n }: { n: number }) {
 // sourced facts on this page (Sept 2026). Server-rendered SVG, no client JS.
 function HancockThreeMovesFigure() {
   return (
-    <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
+    <figure tabIndex={0} className="mt-8 overflow-x-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded-xl border border-border bg-surface p-4 sm:p-6">
 <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 260" role="img">
   <title>{"Kelly Hancock's three moves: the first purchase, the build to $10 million, the committee and RFP"}</title>
 <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">THREE MOVES IN TWELVE MONTHS · WHAT THE ACTING COMPTROLLER ACTUALLY DID</text>
@@ -114,7 +115,7 @@ function HancockThreeMovesFigure() {
 
 function HancockHandoffFigure() {
   return (
-    <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
+    <figure tabIndex={0} className="mt-8 overflow-x-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded-xl border border-border bg-surface p-4 sm:p-6">
 <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 280" role="img">
   <title>{"The handoff of August 1, 2026: what transferred in structure and what did not in substance"}</title>
 <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">THE HANDOFF · AUGUST 1, 2026 · STRUCTURE TRANSFERRED, SUBSTANCE STILL IN PROCUREMENT</text>
@@ -166,7 +167,7 @@ export default function KellyHancockBitcoinPage() {
     publisher: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     mainEntityOfPage: pageUrl,
     datePublished: "2026-08-28",
-    dateModified: "2026-11-23",
+    dateModified: "2026-12-16",
     about: aboutGraph([
       { "@type": "Thing", name: "Bitcoin" },
       { "@type": "Person", name: "Kelly Hancock" },
@@ -226,6 +227,7 @@ export default function KellyHancockBitcoinPage() {
           <h1 className="mt-3 font-display text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl">
             Kelly Hancock: The Man Who Bought Texas Its Bitcoin
           </h1>
+          <ElectionReturnsNote />
           <p className="mt-5 text-lg leading-relaxed text-muted">
             Governor Abbott signed the reserve. Lieutenant Governor Patrick
             prioritized it.{" "}
@@ -333,7 +335,7 @@ export default function KellyHancockBitcoinPage() {
                     <span
                       className="rounded-full border px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider"
                       style={{
-                        color: s.color,
+                        color: "var(--foreground)",
                         borderColor: `color-mix(in srgb, ${s.color} 50%, transparent)`,
                       }}
                     >

@@ -1,0 +1,104 @@
+{
+  "last_verified": "2026-12-16",
+  "bills": [
+    {
+      "bill": "HB1031",
+      "author": "Shaheen",
+      "sponsor": null,
+      "committee": null,
+      "status": "Filed",
+      "filed": "2026-11-10",
+      "caption": "Relating to the definitions of bet and paid fantasy sports league for gambling criminal offenses purposes.",
+      "source_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB1031",
+      "last_verified": "2026-12-16"
+    },
+    {
+      "bill": "HB1033",
+      "author": "Shaheen",
+      "sponsor": null,
+      "committee": null,
+      "status": "Filed",
+      "filed": "2026-11-10",
+      "caption": "Relating to the definition of private place for gambling criminal offense purposes.",
+      "source_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB1033",
+      "last_verified": "2026-12-16"
+    },
+    {
+      "bill": "HB1290",
+      "author": "Tepper",
+      "sponsor": null,
+      "committee": null,
+      "status": "Filed",
+      "filed": "2026-11-30",
+      "caption": "Relating to definitions for county game room regulation and gambling criminal offense purposes.",
+      "source_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB1290",
+      "last_verified": "2026-12-16"
+    },
+    {
+      "bill": "HJR52",
+      "author": "Geren",
+      "sponsor": null,
+      "committee": null,
+      "status": "Filed",
+      "filed": "2026-11-09",
+      "caption": "Proposing a constitutional amendment, to be submitted to the voters of Texas for approval, authorizing the legislature to strictly regulate and authorize casino gaming and sports wagering by general law and establishing certain requirements for such law, including imposition of a tax on casino gaming and sports wagering revenue, requiring licensing of casino gaming and sports wagering operators, and requiring license application fees.",
+      "source_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HJR52",
+      "last_verified": "2026-12-16"
+    },
+    {
+      "bill": "SB194",
+      "author": "Hall",
+      "sponsor": null,
+      "committee": null,
+      "status": "Filed",
+      "filed": "2026-11-09",
+      "caption": "Relating to prohibited participation in an intercollegiate athletic competition by a student athlete who bet on an intercollegiate athletic competition in which the athlete participated.",
+      "source_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=SB194",
+      "last_verified": "2026-12-16"
+    },
+    {
+      "bill": "SB508",
+      "author": "Hall",
+      "sponsor": null,
+      "committee": null,
+      "status": "Filed",
+      "filed": "2026-12-09",
+      "caption": "Relating to increasing the penalty for the criminal offense of keeping a gambling place.",
+      "source_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=SB508",
+      "last_verified": "2026-12-16"
+    },
+    {
+      "bill": "SJR11",
+      "author": "Alvarado",
+      "sponsor": null,
+      "committee": null,
+      "status": "Filed",
+      "filed": "2026-11-09",
+      "caption": "Proposing a constitutional amendment, to be submitted to the voters of Texas for approval, authorizing the legislature to strictly regulate and authorize casino gaming and sports wagering by general law and establishing certain requirements for such law, including establishment of a state agency with powers to regulate all lotteries and gift enterprises, imposition of a tax on casino gaming and sports wagering revenue, requiring licensing of casino gaming and sports wagering operators, and requiring license application fees.",
+      "source_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=SJR11",
+      "last_verified": "2026-12-16"
+    },
+    {
+      "bill": "SJR12",
+      "author": "Gutierrez",
+      "sponsor": null,
+      "committee": null,
+      "status": "Filed",
+      "filed": "2026-11-09",
+      "caption": "Proposing a constitutional amendment authorizing the Kickapoo Traditional Tribe of Texas to conduct gaming by executing a gaming compact with this state; providing for occupational licensing  under the compact; limiting certain taxes and fees.",
+      "source_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=SJR12",
+      "last_verified": "2026-12-16"
+    },
+    {
+      "bill": "SJR13",
+      "author": "Gutierrez",
+      "sponsor": null,
+      "committee": null,
+      "status": "Filed",
+      "filed": "2026-11-09",
+      "caption": "Proposing a constitutional amendment authorizing the Kickapoo Traditional Tribe of Texas to conduct gaming on certain lands under state law; limiting certain taxes and fees.",
+      "source_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=SJR13",
+      "last_verified": "2026-12-16"
+    }
+  ]
+}

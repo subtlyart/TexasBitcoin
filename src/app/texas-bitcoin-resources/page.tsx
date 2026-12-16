@@ -71,8 +71,7 @@ export default function ResourcesPage() {
             without taking our word or anyone else&apos;s.
           </p>
           <p className="mt-3 text-sm text-muted-2">
-            Verified {RESOURCES_LAST_VERIFIED}. We list reference tools only —
-            no exchanges, no brokers, no referral links. Nothing here pays us.
+            Verified {RESOURCES_LAST_VERIFIED}. The shelf covers reference tools. We label paid acknowledgments and referral links wherever they appear. <Link href="/disclosure" className="underline">How funding works</Link>.
           </p>
         </div>
       </section>

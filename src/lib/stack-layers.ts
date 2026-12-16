@@ -91,11 +91,12 @@ const HREF_LAYER: Record<string, StackLayer> = {
   "/hut-8-bitcoin": "grid",
   "/doctor-bitcoin": "law",
   "/doctor-bitcoin-interviews": "base",
+  "/where-to-buy-bitcoin-texas": "base",
   "/buy-and-hold-bitcoin-texas": "base",
 };
 
 // Index, trust and entry pages carry no layer bar.
-const NO_BAR = new Set(["/", "/about", "/disclaimer", "/start-here", "/es/empieza-aqui", "/texas-bitcoin-glossary", "/events", "/events/submit"]);
+const NO_BAR = new Set(["/", "/about", "/disclaimer", "/disclosure", "/partners", "/start-here", "/es/empieza-aqui", "/texas-bitcoin-glossary", "/events", "/events/submit"]);
 
 export function layerForPath(pathname: string): StackLayer | null {
   if (NO_BAR.has(pathname)) return null;

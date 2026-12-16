@@ -20,13 +20,14 @@ export default function DisclaimerPage() {
       </h1>
 
       <GlossaryProse className="prose-tx mt-10">
-        <h2>Editorial independence and underwriting</h2>
-        <p>
-          Meetup listings are free. We accept no referral fees, paid placements or sponsored rankings.
-          Editors retain sole authority over coverage, sourcing, publication and corrections.
-          Any underwriting acknowledgment must identify the supporter separately from the research.
-          Supporters have no right to review, approve or withdraw editorial work.
-        </p>
+        <h2>Editorial independence</h2>
+        <p>Editors alone decide what to cover, which records to cite, when to publish and what to correct. Meetup listings are free. Nobody can buy a ranking or a conclusion.</p>
+        <h2>Underwriting</h2>
+        <p>A flat fee buys a separate acknowledgment labeled “Underwriter”. Supporters have no right to review, approve or withdraw our work.</p>
+        <p>We keep underwriting and referral links off the law timeline, the reserve ledger and custody watch, the case tracker and every case and district page, the primary source index and unlisted editorial pages.</p>
+        <h2>Referral codes</h2>
+        <p>Some outbound links may include a referral identifier. If you use a link or code, we may earn a fee. We disclose the arrangement beside the link or code. A fee never buys a ranking. Read <a href="/disclosure">how we earn money</a>.</p>
+        <p>Referral tracking runs on our server through a first-party redirect. We load no third-party advertising scripts or ad-network pixels.</p>
 
         <h2>Reader privacy</h2>
         <p>

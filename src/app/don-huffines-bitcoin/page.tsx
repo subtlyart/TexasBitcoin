@@ -1,3 +1,4 @@
+import { ElectionReturnsNote } from "@/components/election-returns-note";
 import { jsonLd } from "@/lib/json-ld";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -50,7 +51,7 @@ const faqs = [
   },
   {
     q: "Was Don Huffines elected comptroller?",
-    a: "No. He holds the office by gubernatorial appointment to an unexpired term. On November 3, 2026, Sarah Eckhardt (D) defeated him for the full term beginning January 2027, at 100% of polling locations reporting; county canvasses are complete and the statewide canvass that certifies the result runs November 21–December 7, 2026. He remains the appointed incumbent pending the January 2027 handover; the first SB 21 reserve report is due December 31, 2026 under the sitting comptroller.",
+    a: "No. He holds the office by gubernatorial appointment to an unexpired term. On November 3, 2026, Sarah Eckhardt (D) defeated him for the full term beginning January 2027, according to the unofficial November 4 returns. He remains the appointed incumbent pending the January 2027 handover; the first SB 21 reserve report is due December 31, 2026 under the sitting comptroller.",
   },
 ];
 
@@ -76,7 +77,7 @@ function C({ n }: { n: number }) {
 // sourced facts on this page (Sept 2026). Server-rendered SVG, no client JS.
 function HuffinesPlanFigure() {
   return (
-    <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
+    <figure tabIndex={0} className="mt-8 overflow-x-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded-xl border border-border bg-surface p-4 sm:p-6">
 <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 320" role="img">
   <title>{"Don Huffines's 2022 Bitcoin plan against what Texas law did by 2025"}</title>
 <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">THE 2022 PLAN AGAINST THE 2025 STATUTE · SIX PLANKS, WHAT BECAME OF EACH</text>
@@ -115,7 +116,7 @@ function HuffinesPlanFigure() {
 
 function HuffinesSilenceFigure() {
   return (
-    <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
+    <figure tabIndex={0} className="mt-8 overflow-x-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded-xl border border-border bg-surface p-4 sm:p-6">
 <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 300" role="img">
   <title>{"The silence, itemized: the Comptroller's releases in Huffines's first month by topic, none on the reserve"}</title>
 <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">THE SILENCE, ITEMIZED · THE OFFICE’S RELEASES, AUGUST 1 – SEPTEMBER 1, 2026, BY TOPIC</text>
@@ -167,7 +168,7 @@ export default function DonHuffinesBitcoinPage() {
     publisher: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     mainEntityOfPage: pageUrl,
     datePublished: "2026-09-01",
-    dateModified: "2026-12-12",
+    dateModified: "2026-12-16",
     about: aboutGraph([
       { "@type": "Thing", name: "Bitcoin" },
       { "@type": "Person", name: "Don Huffines" },
@@ -227,8 +228,9 @@ export default function DonHuffinesBitcoinPage() {
           <h1 className="mt-3 font-display text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl">
             Don Huffines: The Citadel Candidate Gets the Keys
           </h1>
+          <ElectionReturnsNote />
           <aside className="mt-5 rounded-xl border border-border bg-surface p-4 text-sm leading-relaxed text-muted">
-            <strong>November 3, 2026 general election.</strong> Sarah Eckhardt (D) defeated Don Huffines (R) 5,014,496 (51.30%) to 4,511,185 (46.15%); V. Alonzo Echavarria-Garza (L) received 185,187 (1.89%) and Shehla Faizi (G) 63,817 (0.65%) (100% of polling locations reporting). County canvasses are complete; the statewide canvass that certifies the result runs November 21–December 7, 2026. <a href="https://electionresults.sos.state.tx.us/results.html" className="underline">Texas Secretary of State results</a>.<C n={21} />
+            <strong>November 3, 2026 general election.</strong> Sarah Eckhardt (D) led Don Huffines (R) 5,014,496 (51.30%) to 4,511,185 (46.15%); V. Alonzo Echavarria-Garza (L) received 185,187 (1.89%) and Shehla Faizi (G) 63,817 (0.65%).<C n={21} />
           </aside>
           <p className="mt-5 text-lg leading-relaxed text-muted">
             In January 2022 a long-shot candidate for governor published a
@@ -300,8 +302,7 @@ export default function DonHuffinesBitcoinPage() {
             </li>
             <li>
               On November 3, 2026 Sarah Eckhardt defeated Huffines for the full
-              term beginning January 2027; county canvasses are complete, with
-              statewide certification due by December 7. He remains in office
+              term beginning January 2027. He remains in office
               by appointment pending the handover.<C n={21} />
             </li>
           </ul>
@@ -335,7 +336,7 @@ export default function DonHuffinesBitcoinPage() {
                     <span
                       className="rounded-full border px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider"
                       style={{
-                        color: s.color,
+                        color: "var(--foreground)",
                         borderColor: `color-mix(in srgb, ${s.color} 50%, transparent)`,
                       }}
                     >
@@ -502,8 +503,7 @@ export default function DonHuffinesBitcoinPage() {
             on the reserve, three clocks running. The custody award, overdue
             against its own target, is the near one. On November 3, 2026{" "}
             <Link href="/sarah-eckhardt-bitcoin">Sarah Eckhardt</Link> defeated Huffines
-            for the full term; county canvasses are complete, with final statewide
-            certification due by December 7, 2026. December 31
+            for the full term. December 31
             is the statutory report, due under the sitting comptroller. The political authors of
             the reserve are chronicled in{" "}
             <Link href="/greg-abbott-bitcoin">Greg Abbott and Bitcoin</Link>{" "}

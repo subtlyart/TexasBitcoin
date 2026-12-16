@@ -93,3 +93,26 @@ The `structure` record identifies Fund 1018 in the Comptroller’s Manual of Acc
 ## Build-time link checks
 
 `npm run validate` also confirms that every on-site `href`/`path` in these files maps to a route in `src/app` (or a city hub), and that every `/texas-bitcoin-glossary#term-…` anchor matches a term in `src/lib/glossary.ts`.
+
+## Partner records
+
+`partners.json` may contain an empty `partners` array. No contract is implied.
+Each record requires a unique kebab-case slug, name, category (exchange, sweepstakes,
+crypto-casino, custody, hardware, mining or other), HTTPS url, code (text or null),
+utm (object of utm_medium, utm_campaign, utm_term, utm_content or utm_id strings),
+status (draft, paused or live), disclosure_note, fee_model (flat or referral),
+last_verified (ISO date), allowed_paths and excluded_paths (exact paths), and
+texas_record (text or null). Record the Texas evidence before going live.
+Only activate after the covenant merges and the agreement and destination have been checked.
+Flat acknowledgments carry no link or code. Referral URLs use the code query parameter
+and a fixed utm_source. Confirm those parameters with the partner before activation.
+Commercial page metadata lives in site-index.ts. New inventory requires a policy review
+and an explicit entry in partner-policy.mjs. Exclusions win. Redeploy after pauses.
+Weekly link checks test live destinations. Recheck terms within 90 days or pause the record.
+
+## Gambling bills
+
+`gambling-bills.json` follows the 90R gambling subject index. Copy the bill ID,
+author, filed date, caption, latest action and source_url from each history.
+Use null for an unlisted sponsor or committee. Recheck both chambers before
+updating last_verified on the individual bill and the index.

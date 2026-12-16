@@ -1,3 +1,4 @@
+import { ElectionReturnsNote } from "@/components/election-returns-note";
 import { jsonLd } from "@/lib/json-ld";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -50,7 +51,7 @@ const faqs = [
   },
   {
     q: "What is the state of the 2026 attorney general race?",
-    a: "Middleton won the March 3, 2026 Republican primary with 39.1% and the May 26 runoff over Chip Roy with 55.2%, funded by more than $15 million of his own money by the primary and $5.2 million more in loans by July. On November 3, 2026, at 100% of polling locations reporting, Nathan Johnson defeated Middleton; county canvasses are complete, with statewide certification due by December 7. ReconMR's September poll had Middleton 45, Johnson 44. Neither nominee has taken a position on the crypto-kiosk scams that cost Texans $56.8 million in 2025.",
+    a: "Middleton won the March 3, 2026 Republican primary with 39.1% and the May 26 runoff over Chip Roy with 55.2%, funded by more than $15 million of his own money by the primary and $5.2 million more in loans by July. In the unofficial November 4, 2026 returns, Nathan Johnson led Middleton. ReconMR's September poll had Middleton 45, Johnson 44. Neither nominee has taken a position on the crypto-kiosk scams that cost Texans $56.8 million in 2025.",
   },
 ];
 
@@ -90,7 +91,7 @@ function MiddletonVotesFigure() {
   const y0 = 84;
   const rh = 24;
   return (
-    <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
+    <figure tabIndex={0} className="mt-8 overflow-x-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded-xl border border-border bg-surface p-4 sm:p-6">
       <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 330" role="img">
         <title>{"The votes: nine Bitcoin, mining, and hard-money roll calls from 2021 to 2025, eight yeas and one recorded no on the 2021 blockchain work group"}</title>
         <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">THE VOTES · NINE ROLL CALLS, EIGHT YEAS, ONE NO · 2021 → 2025</text>
@@ -139,7 +140,7 @@ function MiddletonMoneyFigure() {
     { m: 17, l: "45–44", sub: "Sept 17 · ReconMR", ly: 208 },
   ];
   return (
-    <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
+    <figure tabIndex={0} className="mt-8 overflow-x-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded-xl border border-border bg-surface p-4 sm:p-6">
       <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 260" role="img">
         <title>{"The self-funded campaign: announced April 15, 2025 with a $10 million pledge, a $10 million loan by July, about $15 million of his own money by the March 3, 2026 primary, the May 26 runoff win, $5.2 million in new loans by July 2026, and a 45 to 44 poll in September"}</title>
         <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">THE CAMPAIGN · SEVENTEEN MONTHS, MOSTLY HIS OWN MONEY, NO POSITION ON THE ASSET</text>
@@ -182,7 +183,7 @@ export default function MayesMiddletonBitcoinPage() {
     publisher: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     mainEntityOfPage: pageUrl,
     datePublished: "2026-09-25",
-    dateModified: "2026-11-23",
+    dateModified: "2026-12-16",
     about: aboutGraph([
       { "@type": "Thing", name: "Bitcoin" },
       { "@type": "Person", name: "Mayes Middleton" },
@@ -244,8 +245,9 @@ export default function MayesMiddletonBitcoinPage() {
           <h1 className="mt-3 font-display text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl">
             Mayes Middleton: The Votes Without the Words
           </h1>
+          <ElectionReturnsNote />
           <aside className="mt-5 rounded-xl border border-border bg-surface p-4 text-sm leading-relaxed text-muted">
-            <strong>November 3, 2026 general election.</strong> Nathan Johnson (D) defeated Mayes Middleton (R) 5,133,629 (52.38%) to 4,502,442 (45.94%); Tom Oxford (L) received 165,550 (1.69%) (100% of polling locations reporting). County canvasses are complete; the statewide canvass that certifies the result runs November 21–December 7, 2026. <a href="https://electionresults.sos.state.tx.us/results.html" className="underline">Texas Secretary of State results</a>.<C n={38} />
+            <strong>November 3, 2026 general election.</strong> Nathan Johnson (D) led Mayes Middleton (R) 5,133,629 (52.38%) to 4,502,442 (45.94%); Tom Oxford (L) received 165,550 (1.69%).<C n={38} />
           </aside>
           <p className="mt-5 text-lg leading-relaxed text-muted">
             The November 3, 2026 result makes Nathan Johnson the next lawyer who decides whether
@@ -358,7 +360,7 @@ export default function MayesMiddletonBitcoinPage() {
                     <span
                       className="rounded-full border px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider"
                       style={{
-                        color: s.color,
+                        color: "var(--foreground)",
                         borderColor: `color-mix(in srgb, ${s.color} 50%, transparent)`,
                       }}
                     >
