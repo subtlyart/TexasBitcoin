@@ -98,7 +98,7 @@ function MiningRankFigure() {
 
 function MiningCurtailFigure() {
   return (
-    <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
+    <figure tabIndex={0} className="mt-8 overflow-x-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded-xl border border-border bg-surface p-4 sm:p-6">
 <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 300" role="img">
   <title>{"Mine cheap, curtail high: how a Texas mine responds to a grid price spike"}</title>
 <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">MINE CHEAP, CURTAIL HIGH · A HOT TEXAS DAY, SCHEMATICALLY</text>
@@ -147,7 +147,7 @@ function MiningAiTurnFigure() {
 
 function MiningQueueFigure() {
   return (
-    <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
+    <figure tabIndex={0} className="mt-8 overflow-x-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded-xl border border-border bg-surface p-4 sm:p-6">
 <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 260" role="img">
   <title>{"ERCOT interconnection queue, early 2026 versus August 2026, against the mapped sites"}</title>
 <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">THE QUEUE · WHAT THE AUGUST 2026 AUDIT IS SORTING</text>

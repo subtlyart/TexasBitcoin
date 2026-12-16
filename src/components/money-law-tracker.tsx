@@ -18,10 +18,10 @@ export interface ReserveStatusRow {
 }
 
 const CATEGORY_COLORS: Record<MoneyLawCategory, string> = {
-  Statute: "var(--accent)",
-  "Reserve Custody": "#6f9e6a",
+  Statute: "var(--accent-soft)",
+  "Reserve Custody": "var(--positive)",
   "Regulatory Guidance": "var(--star)",
-  "Case Law": "#a0554b",
+  "Case Law": "var(--negative)",
 };
 
 type Filter = MoneyLawCategory | "All";
@@ -106,7 +106,7 @@ export function MoneyLawTracker({
                       target="_blank"
                       rel="noopener noreferrer"
                       title={s.label}
-                      aria-label={`Source: ${s.label}`}
+                      aria-label={`[${i + 1}] Source: ${s.label}`}
                       className="px-px text-[0.7em] text-accent-soft no-underline hover:text-accent"
                     >
                       [{i + 1}]
