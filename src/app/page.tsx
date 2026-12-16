@@ -101,7 +101,7 @@ export default function Home() {
       </section>
 
       <section className="relative isolate overflow-hidden bg-surface">
-        <Image src={grid} loading="lazy" alt="Transmission towers on the Texas grid" sizes="(min-width: 768px) 50vw, 100vw"
+        <Image src={grid} loading="lazy" alt="Transmission lines above a Texas substation introduce the history of mining in Texas" sizes="(min-width: 768px) 50vw, 100vw"
           className="aspect-[2/1] w-full object-cover md:absolute md:inset-y-0 md:right-0 md:-z-10 md:h-full md:w-1/2" />
         <div className="mx-auto max-w-6xl px-5 py-10 md:py-20">
           <p className={kickerClass}>Cornerstone</p>

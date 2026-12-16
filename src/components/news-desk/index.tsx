@@ -11,9 +11,9 @@ import law from "./art/law-960x600.webp";
 import payments from "./art/payments-960x600.webp";
 
 const coverage = [
-  { title: "Grid", href: "/bitcoin-mining-map-texas", image: grid },
-  { title: "Law", href: "/texas-bitcoin-law-timeline", image: law },
-  { title: "Payments", href: "/start-here#merchant-settlement", image: payments },
+  { title: "Grid", href: "/bitcoin-mining-map-texas", image: grid, alt: "Transmission tower above a fenced substation for the Texas mining map" },
+  { title: "Law", href: "/texas-bitcoin-law-timeline", image: law, alt: "Star and balconies inside the Texas Capitol rotunda for the law timeline" },
+  { title: "Payments", href: "/start-here#merchant-settlement", image: payments, alt: "Countertop terminal with a Lightning bolt for the Bitcoin payments guide" },
 ];
 const dateFormat = new Intl.DateTimeFormat("en-US", {
   month: "short", day: "numeric", year: "numeric", timeZone: "UTC",
@@ -41,7 +41,7 @@ export function NewsDesk() {
         <p className="mt-4 max-w-lg text-lg leading-relaxed md:max-w-[48%]">
           An independent record of Bitcoin in Texas. We source every claim. Nobody here sells you anything. No exchange, no custody, no referral fees.
         </p>
-        <Image src={skyline} alt="Dallas skyline in a gold engraving" className="mt-3 aspect-[3/1] w-full object-cover object-[center_22%] md:absolute md:inset-y-0 md:right-0 md:-z-10 md:mt-0 md:h-full md:w-[49%] md:object-left md:[mask-image:linear-gradient(to_right,transparent,black_38%)]" sizes="(min-width: 1152px) 545px, (min-width: 768px) 49vw, calc(100vw - 40px)" loading="eager" fetchPriority="high" />
+        <Image src={skyline} alt="Reunion Tower and the Dallas skyline introduce the Texas Bitcoin record" className="mt-3 aspect-[3/1] w-full object-cover object-[center_22%] md:absolute md:inset-y-0 md:right-0 md:-z-10 md:mt-0 md:h-full md:w-[49%] md:object-left md:[mask-image:linear-gradient(to_right,transparent,black_38%)]" sizes="(min-width: 1152px) 545px, (min-width: 768px) 49vw, calc(100vw - 40px)" loading="eager" fetchPriority="high" />
         <nav aria-label="Texas Bitcoin references" className="mt-5 flex gap-2 sm:gap-3 md:mt-7">
           {shortcuts.map(({label, href, Icon}, i) => (
             <Link key={href} href={href} className={"flex min-h-11 items-center justify-center gap-2 rounded-lg border px-2 text-xs font-medium max-sm:grow max-sm:flex-col max-sm:gap-1 max-sm:py-2 sm:px-4 sm:text-sm md:max-lg:px-2 " +
@@ -81,7 +81,7 @@ export function NewsDesk() {
         <div className="grid grid-cols-3 gap-2 sm:gap-4">
           {coverage.map(item => (
             <Link key={item.title} href={item.href} className="group">
-              <Image src={item.image} loading="lazy" aria-hidden="true" alt="" sizes="(min-width: 1152px) 360px, 32vw" className="aspect-[8/5] w-full object-cover"/>
+              <Image src={item.image} loading="lazy" alt={item.alt} sizes="(min-width: 1152px) 360px, 32vw" className="aspect-[8/5] w-full object-cover"/>
               <h3 className="mt-2 font-display text-xl italic group-hover:underline sm:text-2xl">{item.title}</h3>
             </Link>
           ))}

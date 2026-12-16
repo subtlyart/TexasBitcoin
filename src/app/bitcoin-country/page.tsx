@@ -51,7 +51,7 @@ export default function BitcoinCountry() {
           <p id="short-answer" className="text-lg leading-relaxed">{answer}</p>
           <p className="mt-4 text-sm text-muted">By TexasBitcoin · <time dateTime="2026-12-12">December 12, 2026</time></p>
         </div>
-        <Image src={grid} alt="" className="w-full object-cover max-md:aspect-[3/1]" unoptimized />
+        <Image src={grid} alt="A fenced substation and transmission tower introduce three Texas stories about power costs" className="w-full object-cover max-md:aspect-[3/1]" unoptimized />
       </header>
       <div className="grid items-start gap-8 lg:grid-cols-[17rem_1fr]">
         <nav aria-label="Story timeline" className="lg:sticky lg:top-24">
