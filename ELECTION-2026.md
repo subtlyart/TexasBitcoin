@@ -53,7 +53,9 @@ lib files drop the first name or the hyphen. Use these exact paths:
 | Senate District 5 | Charles Schwertner (incumbent) | (opponent per Ballotpedia source 20) | schwertner | SB 21 author. |
 | Senate District 18 | Lois Kolkhorst (incumbent) | Erica Gillum | kolkhorst | The large-load brake. |
 | House District 98 (open) | Armin Mizani | Cate Brennan | capriglione | Capriglione's seat; he leaves in January regardless. |
-| Not on the ballot | — | — | angela-paxton (SD-8, 2028), tan-parker (SD-12, 2028), ted-cruz (2030), abbott, patrick | Confirm no edit needed; the Paxton page already states she is not up. |
+| Governor | Greg Abbott (incumbent) | Gina Hinojosa | greg-abbott | **Correction (Dec 16):** this row previously listed Abbott as not on the ballot. AP called the race for Hinojosa; Abbott conceded. Unofficial until the SOS canvass. |
+| Lieutenant Governor | Dan Patrick (incumbent) | Vikki Goodwin | dan-patrick, bills-2027 | **Correction (Dec 16):** this row previously listed Patrick as not on the ballot. AP called the race for Goodwin (~52–46). Unofficial until the SOS canvass. Presiding officer over the Senate for 2027 Bitcoin bills; see `LEGE-2027-GAMBLING.md`. |
+| Not on the ballot | — | — | angela-paxton (SD-8, 2028), tan-parker (SD-12, 2028), ted-cruz (2030) | Confirm no edit needed; the Paxton page already states she is not up. |
 
 ## Per-page edits
 

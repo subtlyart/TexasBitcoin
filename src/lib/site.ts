@@ -20,5 +20,4 @@ export const nav = [
   { label: "Mining & Grid", href: "/bitcoin-mining-ercot" },
   { label: "History", href: "/history-of-bitcoin-in-texas" },
   { label: "Events", href: "/events" },
-  { label: "Start here", href: "/start-here" },
 ];
