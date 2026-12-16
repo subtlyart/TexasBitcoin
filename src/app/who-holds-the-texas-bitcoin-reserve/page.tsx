@@ -510,7 +510,7 @@ export default function CustodyPage() {
                   <span
                     className="rounded-full border px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider"
                     style={{
-                      color: e.done ? "var(--accent)" : "#6f9e6a",
+                      color: e.done ? "var(--accent-soft)" : "var(--foreground)",
                       borderColor: e.done
                         ? "color-mix(in srgb, var(--accent) 45%, transparent)"
                         : "color-mix(in srgb, #6f9e6a 55%, transparent)",
