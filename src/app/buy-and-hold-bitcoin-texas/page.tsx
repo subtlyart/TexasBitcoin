@@ -200,7 +200,7 @@ export default function BuyAndHoldPage() {
           />
           <p className="mt-3 text-sm text-muted-2">
             Research and reference. Not financial, investment, legal, or tax
-            advice. Nothing here is for sale.
+            advice. We disclose any referral fee beside the link. <Link href="/disclosure" className="underline">Funding policy</Link>.
           </p>
         </header>
         <ReserveStatus />

@@ -68,7 +68,7 @@ export default function AboutPage() {
         <h2>Independence &amp; disclosure</h2>
         <p>
           Editors choose the questions, sources and conclusions. Listings are free.
-          We take no referral fees. Read the <a href="/disclaimer">underwriting and disclosure policy</a>
+          We may earn flat underwriting fees and disclosed referral fees. Payment buys no editorial rights. Read the <a href="/disclaimer">underwriting and disclosure policy</a>
           {" "}or browse the <a href="/sources">primary record and docket index</a> to inspect the evidence.
         </p>
 

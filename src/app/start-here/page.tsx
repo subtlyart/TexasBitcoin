@@ -113,7 +113,7 @@ const faqs = [
   },
   {
     q: "Do I need to buy anything to get started?",
-    a: "No. Nothing on TexasBitcoin asks you to buy, deposit, or sign up for anything. You can start by reading the history, finding a local meetup, and asking questions in person. We don't sell Bitcoin, custody it, or take referral fees — this is a reference publication, not a store.",
+    a: "No. Reading the records and finding a local meetup are free. We may earn a fee if you use a labeled referral link or code. We do not sell or hold bitcoin for you.",
   },
   {
     q: "Is any of this financial advice?",
