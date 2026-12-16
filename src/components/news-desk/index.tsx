@@ -5,7 +5,6 @@ import updates from "@/data/editorial-updates.json";
 import { Map, Landmark, BookOpen } from "lucide-react";
 import { Newsletter } from "../newsletter";
 import { ReserveStatus } from "../reserve-status";
-import { LoneStar } from "../lone-star";
 import skyline from "./art/dallas.webp";
 import grid from "./art/grid.webp";
 import law from "./art/law.webp";
@@ -35,13 +34,13 @@ export function NewsDesk() {
   return (
     <div className="mx-auto max-w-6xl px-5">
       <section aria-labelledby="desk-heading" className="relative isolate mt-5 overflow-hidden border-b border-border pb-5 sm:mt-8 md:py-10 lg:py-14">
-        <p className="flex items-center gap-2 text-[.68rem] font-semibold uppercase tracking-[.17em] text-star">
-          <LoneStar className="size-4" /> Independent research &amp; reference
-        </p>
         <h1 id="desk-heading" className="mt-5 font-display font-semibold tracking-tight">
           <span className="block text-[clamp(2.5rem,6.6vw,4.9rem)] leading-none">Bitcoin in Texas</span>{" "}
           <span className="block text-[clamp(1.25rem,2.8vw,2.25rem)] font-normal italic tracking-normal text-star">Mining, law &amp; the state reserve</span>
         </h1>
+        <p className="mt-4 max-w-lg text-lg leading-relaxed md:max-w-[48%]">
+          An independent record of Bitcoin in Texas. We source every claim. Nobody here sells you anything. No exchange, no custody, no referral fees.
+        </p>
         <Image src={skyline} alt="Dallas skyline in a gold engraving" className="mt-3 aspect-[3/1] w-full object-cover object-[center_22%] md:absolute md:inset-y-0 md:right-0 md:-z-10 md:mt-0 md:h-full md:w-[49%] md:object-left md:[mask-image:linear-gradient(to_right,transparent,black_38%)]" sizes="(min-width: 1152px) 545px, (min-width: 768px) 49vw, calc(100vw - 40px)" loading="eager" fetchPriority="high" />
         <nav aria-label="Texas Bitcoin references" className="mt-5 flex gap-2 sm:gap-3 md:mt-7">
           {shortcuts.map(({label, href, Icon}, i) => (
