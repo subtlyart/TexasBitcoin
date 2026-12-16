@@ -1,5 +1,6 @@
 export const site = {
   name: "TexasBitcoin",
+  blurb: "An independent, sourced record of Bitcoin in Texas. No exchange, no custody, no referral fees.",
   domain: "texasbitcoin.com",
   url: "https://texasbitcoin.com",
   // Brand logo (dynamic image route) — referenced by Organization/publisher JSON-LD.

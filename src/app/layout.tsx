@@ -66,7 +66,7 @@ export default function RootLayout({
         "@id": `${site.url}/#organization`,
         name: site.name,
         url: site.url,
-        description: site.description,
+        description: site.blurb,
         logo: {
           "@type": "ImageObject",
           url: site.logo,
@@ -87,7 +87,7 @@ export default function RootLayout({
         "@id": `${site.url}/#website`,
         url: site.url,
         name: site.name,
-        description: site.description,
+        description: site.blurb,
         publisher: { "@id": `${site.url}/#organization` },
         inLanguage: "en-US",
       },

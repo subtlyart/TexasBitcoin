@@ -51,7 +51,7 @@ export default function Home() {
     "@id": `${site.url}/#webpage`,
     url: site.url,
     name: "Bitcoin in Texas Mining, law & the state reserve",
-    description: site.description,
+    description: site.blurb,
     isPartOf: { "@id": `${site.url}/#website` },
     about: { "@id": `${site.url}/#organization` },
     inLanguage: "en-US",
@@ -91,7 +91,7 @@ export default function Home() {
                   <Icon className="h-4 w-4 text-accent" strokeWidth={1.5} />
                   <p className={`mt-3 ${kickerClass}`}>{l.kicker}</p>
                   <h3 className="mt-2 font-display text-xl font-semibold">{l.title}</h3>
-                  <p className="mt-2 text-sm leading-7 text-muted">{l.body}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-muted">{l.body}</p>
                 </div>
               </li>
             );
