@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   description: "Start with Texas Bitcoin history, then follow the mining map, state laws and reserve ledger. Find a local meetup or look up a term.",
   alternates: { canonical: pageUrl, languages: { "en-US": pageUrl, "es-US": `${site.url}/es/empieza-aqui` } },
   openGraph: {
-    images: cardImages("start-here"),
+    images: cardImages("start-here", "Bitcoin in Texas | Start Here"),
     type: "website",
     title: "Bitcoin in Texas | Start Here",
     description: "Start with Texas Bitcoin history, then follow the mining map, state laws and reserve ledger. Find a local meetup or look up a term.",

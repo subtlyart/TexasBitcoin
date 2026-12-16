@@ -31,6 +31,6 @@ export const cards: Record<string, { title: string; kicker: string; stat?: strin
   }])),
 };
 
-export function cardImages(key: string) {
-  return [{ url: "/reference-card/" + key, ...socialCardSize, alt: cards[key].title }];
+export function cardImages(key: string, alt = cards[key].title) {
+  return [{ url: "/reference-card/" + key, ...socialCardSize, alt }];
 }

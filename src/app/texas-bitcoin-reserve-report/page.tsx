@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     "The first Texas Strategic Bitcoin Reserve report under SB 21 § 403.708: filing deadline, holdings date and the evidence for the later IBIT purchases.",
   alternates: { canonical: pageUrl },
   openGraph: {
-    images: cardImages("texas-bitcoin-reserve-report"),
+    images: cardImages("texas-bitcoin-reserve-report", "The First Texas Bitcoin Reserve Report (Due December 31, 2026)"),
     type: "article",
     title: "The First Texas Bitcoin Reserve Report (Due December 31, 2026)",
     description:

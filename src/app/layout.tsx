@@ -44,7 +44,7 @@ export const metadata: Metadata = {
     type: "website",
     siteName: site.name,
     title: homeTitle,
-    description: site.description,
+    description: "Read the statutes, map Bitcoin mines on ERCOT and follow the reported purchases behind the Texas Strategic Bitcoin Reserve.",
     url: site.url,
     locale: "en_US",
   },
@@ -78,7 +78,8 @@ export default function RootLayout({
           "Bitcoin mining",
           "ERCOT",
           "Texas cryptocurrency regulation",
-          "Stablecoins",
+          "Texas Senate Bill 21",
+          "ERCOT demand response",
         ],
       },
       {

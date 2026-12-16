@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   description: "Compare Texas Bitcoin mines by operator, county and reported capacity. Trace AI conversions from Rockdale to West Texas and download the site records.",
   alternates: { canonical: `${site.url}/bitcoin-mining-map-texas` },
   openGraph: {
-    images: cardImages("bitcoin-mining-map-texas"),
+    images: cardImages("bitcoin-mining-map-texas", "Texas Bitcoin Mining Map | MW & AI Conversions"),
     type: "article",
     title: "Texas Bitcoin Mining Map | MW & AI Conversions",
     description: "Compare Texas Bitcoin mines by operator, county and reported capacity. Trace AI conversions from Rockdale to West Texas and download the site records.",

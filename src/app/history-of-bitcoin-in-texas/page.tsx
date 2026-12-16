@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   description: "Trace Bitcoin in Texas from the 2014 banking memo through the Rockdale mining boom to the 2025 reserve law, with sources for each chapter.",
   alternates: { canonical: `${site.url}/history-of-bitcoin-in-texas` },
   openGraph: {
-    images: cardImages("history-of-bitcoin-in-texas"),
+    images: cardImages("history-of-bitcoin-in-texas", "History of Bitcoin in Texas | Mines & State Law"),
     type: "article",
     title: "History of Bitcoin in Texas | Mines & State Law",
     description: "Trace Bitcoin in Texas from the 2014 banking memo through the Rockdale mining boom to the 2025 reserve law, with sources for each chapter.",

@@ -43,7 +43,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
       title: `${d.name} Crypto Cases`,
       description,
       url,
-      images: ogImages(`${d.name} — Crypto & § 1960 Cases`, { kicker: "Case Tracker" }),
+      images: ogImages(`${d.name} Crypto Cases`, { kicker: "Case Tracker" }),
     },
   };
 }

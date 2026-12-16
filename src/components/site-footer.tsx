@@ -17,7 +17,7 @@ export function SiteFooter() {
               </span>
             </div>
             <p className="mt-3 text-sm leading-relaxed text-muted">
-              {site.description}
+              An independent, sourced record of Bitcoin in Texas. No exchange, no custody, no referral fees.
             </p>
           </div>
           <div className="flex gap-12 text-sm">
