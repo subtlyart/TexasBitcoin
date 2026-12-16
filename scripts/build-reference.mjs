@@ -492,7 +492,7 @@ if (!Number.isFinite(homepageModified) || homepageModified < Date.parse(expected
   throw new Error("Homepage sitemap lastmod must cover the newest editorial update");
 }
 const homepage = parse(await read(artifacts.get("index.html")));
-const visibleUpdates = homepage.querySelectorAll("#latest-updates h2 a");
+const visibleUpdates = homepage.querySelectorAll("#latest-updates h3 a");
 if (visibleUpdates.length !== 3 || visibleUpdates.some((link, i) =>
   link.getAttribute("href") !== expectedUpdates[i]?.href || link.text !== expectedUpdates[i]?.title)) {
   throw new Error("Homepage must lead with the three newest editorial updates in date order");

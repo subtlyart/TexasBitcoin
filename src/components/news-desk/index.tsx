@@ -57,7 +57,7 @@ export function NewsDesk() {
         <h2 id="latest-heading" className="border-b border-star/60 pb-3 font-display text-3xl font-semibold">Latest updates</h2>
         {latest.map(update => (
           <article key={update.date + update.href} className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-t border-border py-4">
-            <h2 className="font-display text-2xl font-semibold"><Link href={update.href} className="hover:underline">{update.title}</Link></h2>
+            <h3 className="font-display text-2xl font-semibold"><Link href={update.href} className="hover:underline">{update.title}</Link></h3>
             <UpdateDate date={update.date} />
             <p className="w-full text-sm text-muted">{update.summary}</p>
           </article>
@@ -81,8 +81,8 @@ export function NewsDesk() {
         <div className="grid grid-cols-3 gap-2 sm:gap-4">
           {coverage.map(item => (
             <Link key={item.title} href={item.href} className="group">
-              <Image src={item.image} alt="" sizes="(min-width: 1152px) 360px, 32vw" className="aspect-[8/5] w-full object-cover"/>
-              <span className="mt-2 block font-display text-xl italic group-hover:underline sm:text-2xl">{item.title}</span>
+              <Image src={item.image} loading="lazy" aria-hidden="true" alt="" sizes="(min-width: 1152px) 360px, 32vw" className="aspect-[8/5] w-full object-cover"/>
+              <h3 className="mt-2 font-display text-xl italic group-hover:underline sm:text-2xl">{item.title}</h3>
             </Link>
           ))}
         </div>
