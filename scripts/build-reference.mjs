@@ -1,4 +1,5 @@
 // Read the HTML readers receive, so citation lists and feed dates have one editor.
+import { eligible } from "../src/lib/partner-policy.mjs";
 import { mkdir, readdir, readFile, writeFile, access, copyFile } from "node:fs/promises";
 import htmlParser from "next/dist/compiled/node-html-parser/index.js";
 
@@ -53,7 +54,6 @@ const referencePublished = new Map(Object.entries({
   "/bitcoin-mining-calculator-texas": "2026-10-31T15:41:37-05:00",
 }));
 const texasToday = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Chicago", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
-import { eligible } from "../src/lib/partner-policy.mjs";
 const partners = JSON.parse(await read("src/data/partners.json")).partners;
 const ledger = JSON.parse(await read("src/data/reserve-ledger.json"));
 const eventData = JSON.parse(await read("src/data/events.json"));
@@ -110,6 +110,11 @@ for (const [file, location] of artifacts) {
     if (svg.getAttribute("role") === "img" && !svg.querySelector("title")?.text.trim()) errors.push(path + " unnamed graphic");
   }
   for (const img of doc.querySelectorAll("img")) if (!img.hasAttribute("alt")) errors.push(path + " image missing alt");
+  for (const module of doc.querySelectorAll("[data-partner]")) {
+    if (!index.some(entry => entry.href === path && entry.commercial) ||
+        !module.querySelector('[data-disclosure] a[href="/disclosure"]') ||
+        !partners.some(p => eligible(p, path))) errors.push(path + " unauthorized commercial module");
+  }
   for (const a of doc.querySelectorAll("a[href]")) {
     const u = new URL(a.getAttribute("href"), origin + path);
     if (u.origin === origin) {

@@ -13,6 +13,7 @@
 // Runs weekly in .github/workflows/link-check.yml, not on every PR, so a
 // third-party outage never blocks a merge.
 
+import { destination } from "../src/lib/partner-policy.mjs";
 import { readFileSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
@@ -35,7 +36,6 @@ function walk(v, where) {
   else if (v && typeof v === "object") Object.values(v).forEach((x) => walk(x, where));
 }
 
-import { destination } from "../src/lib/partner-policy.mjs";
 const live = new Set();
 const dataDir = join(root, "src/data");
 for (const f of readdirSync(dataDir).filter((f) => f.endsWith(".json"))) {

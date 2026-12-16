@@ -6,6 +6,7 @@
 // Errors name the file, the entry, and the field, so an editor can fix a
 // typo in seconds. Exit code 1 on any error.
 
+import { destination, inventory } from "../src/lib/partner-policy.mjs";
 import { readFileSync, existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
@@ -29,7 +30,6 @@ const isHttpsUrl = (v) => {
 };
 const nonEmpty = (v) => typeof v === "string" && v.trim().length > 0;
 
-import { destination, inventory } from "../src/lib/partner-policy.mjs";
 
 const SCHEMAS = [
   {
@@ -330,7 +330,7 @@ for (const schema of SCHEMAS) {
         checkProvenance(value, file + "." + key);
       }
     }
-    if (!isIsoDate(data.last_verified)) errors.push(`${file}: top-level last_verified must be YYYY-MM-DD`);
+    if (!isIsoDate(data.last_verified) || data.last_verified > today) errors.push(`${file}: top-level last_verified must be YYYY-MM-DD and cannot be in the future`);
   }
   const rows = schema.pick ? schema.pick(data) : get(data, schema.list);
   if (!Array.isArray(rows) || (!schema.allowEmpty && rows.length === 0)) {
