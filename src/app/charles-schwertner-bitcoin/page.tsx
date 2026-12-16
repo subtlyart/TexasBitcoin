@@ -1,3 +1,4 @@
+import { ElectionReturnsNote } from "@/components/election-returns-note";
 import { jsonLd } from "@/lib/json-ld";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -225,12 +226,9 @@ export default function CharlesSchwertnerBitcoinPage() {
           <h1 className="mt-3 font-display text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl">
             Charles Schwertner: The Surgeon Who Wrote the Reserve
           </h1>
-          <p className="mt-3 text-sm text-muted">
-            Election figures use the <a className="underline" href="https://electionresults.sos.state.tx.us/results.html">November 4 returns</a>.
-            See the <a className="underline" href="https://www.sos.texas.gov/elections/research-election-data">Secretary of State’s official results archive</a> for the canvass.
-          </p>
+          <ElectionReturnsNote />
           <aside className="mt-5 rounded-xl border border-border bg-surface p-4 text-sm leading-relaxed text-muted">
-            <strong>November 3, 2026 general election.</strong> Charles Schwertner (R) defeated Paul Thomasson (D) 197,912 (53.30%) to 173,380 (46.70%) in Senate District 5 (100% of polling locations reporting). <a href="https://electionresults.sos.state.tx.us/results.html" className="underline">Texas Secretary of State results</a>.<C n={25} />
+            <strong>November 3, 2026 general election.</strong> Charles Schwertner (R) led Paul Thomasson (D) 197,912 (53.30%) to 173,380 (46.70%) in Senate District 5.<C n={25} />
           </aside>
           <p className="mt-5 text-lg leading-relaxed text-muted">
             Every other page in this cluster leans on one sentence: Abbott

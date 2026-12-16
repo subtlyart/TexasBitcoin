@@ -1,3 +1,4 @@
+import { ElectionReturnsNote } from "@/components/election-returns-note";
 import { jsonLd } from "@/lib/json-ld";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -230,12 +231,9 @@ export default function TexasAttorneyGeneralBitcoinPage() {
           <h1 className="mt-3 font-display text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl">
             The Texas Attorney General and Bitcoin: One Suit, No Opinions
           </h1>
-          <p className="mt-3 text-sm text-muted">
-            Election figures use the <a className="underline" href="https://electionresults.sos.state.tx.us/results.html">November 4 returns</a>.
-            See the <a className="underline" href="https://www.sos.texas.gov/elections/research-election-data">Secretary of State’s official results archive</a> for the canvass.
-          </p>
+          <ElectionReturnsNote />
           <aside className="mt-5 rounded-xl border border-border bg-surface p-4 text-sm leading-relaxed text-muted">
-            <strong>November 3, 2026 general election.</strong> Nathan Johnson (D) defeated Mayes Middleton (R) 5,133,629 (52.38%) to 4,502,442 (45.94%); Tom Oxford (L) received 165,550 (1.69%) (100% of polling locations reporting). <a href="https://electionresults.sos.state.tx.us/results.html" className="underline">Texas Secretary of State results</a>.<C n={33} />
+            <strong>November 3, 2026 general election.</strong> Nathan Johnson (D) led Mayes Middleton (R) 5,133,629 (52.38%) to 4,502,442 (45.94%); Tom Oxford (L) received 165,550 (1.69%).<C n={33} />
           </aside>
           <p className="mt-5 text-lg leading-relaxed text-muted">
             Every other institution on this site has a position on the

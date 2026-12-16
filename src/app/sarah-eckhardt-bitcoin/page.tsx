@@ -1,3 +1,4 @@
+import { ElectionReturnsNote } from "@/components/election-returns-note";
 import { jsonLd } from "@/lib/json-ld";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -46,7 +47,7 @@ const faqs = [
   },
   {
     q: "Did Sarah Eckhardt win the 2026 Texas comptroller election?",
-    a: "Yes. On November 3, 2026, at 100% of polling locations reporting, Sarah Eckhardt (D) defeated Don Huffines (R) 5,014,496 (51.30%) to 4,511,185 (46.15%); The Texan called the race election night. Huffines remains the appointed comptroller until the January 2027 term.",
+    a: "Yes. In the unofficial November 4, 2026 returns, Sarah Eckhardt (D) led Don Huffines (R) 5,014,496 (51.30%) to 4,511,185 (46.15%); The Texan called the race election night. Huffines remains the appointed comptroller until the January 2027 term.",
   },
   {
     q: "Will Sarah Eckhardt control the Texas Bitcoin reserve?",
@@ -192,7 +193,7 @@ function EckhardtReturnsFigure() {
         viewBox="0 0 810 250"
         role="img"
       >
-        <title>{"November 3, 2026 Secretary of State returns for Texas comptroller at 100 percent of polling locations reporting"}</title>
+        <title>{"Unofficial November 4, 2026 returns for Texas comptroller"}</title>
         <text
           x="28"
           y="30"
@@ -282,7 +283,7 @@ function EckhardtReturnsFigure() {
           textAnchor="middle"
           fill="var(--muted-2)"
         >
-          Texas Secretary of State, 100% of polling locations reporting.
+          Texas Secretary of State, unofficial returns, November 4, 2026.
         </text>
         <text
           x="405"
@@ -296,7 +297,7 @@ function EckhardtReturnsFigure() {
         </text>
       </svg>
       <figcaption className="mt-3 text-xs leading-relaxed text-muted-2">
-        November 4 returns. The names and
+        Unofficial November 4 returns. The names and
         totals are the Secretary of State&apos;s table. The percentages are
         computed from those four numbers. Huffines remains in office by
         appointment until January 2027.
@@ -386,15 +387,12 @@ export default function SarahEckhardtBitcoinPage() {
           <h1 className="mt-3 font-display text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl">
             Sarah Eckhardt and Bitcoin: The Senator Who Voted for the Reserve
           </h1>
-          <p className="mt-3 text-sm text-muted">
-            Election figures use the <a className="underline" href="https://electionresults.sos.state.tx.us/results.html">November 4 returns</a>.
-            See the <a className="underline" href="https://www.sos.texas.gov/elections/research-election-data">Secretary of State’s official results archive</a> for the canvass.
-          </p>
+          <ElectionReturnsNote />
           <aside className="mt-5 rounded-xl border border-border bg-surface p-4 text-sm leading-relaxed text-muted">
             <strong>November 3, 2026 general election.</strong>{" "}
-            Sarah Eckhardt (D) defeated Don Huffines (R) 5,014,496 (51.30%) to 4,511,185
+            Sarah Eckhardt (D) led Don Huffines (R) 5,014,496 (51.30%) to 4,511,185
             (46.15%); V. Alonzo Echavarria-Garza (L) received 185,187 (1.89%) and
-            Shehla Faizi (G) 63,817 (0.65%) (100% of polling locations reporting).{" "}
+            Shehla Faizi (G) 63,817 (0.65%) in unofficial returns.{" "}
             <a
               href="https://electionresults.sos.state.tx.us/results.html"
               className="underline"
@@ -459,8 +457,7 @@ export default function SarahEckhardtBitcoinPage() {
               assets.&rdquo;<C n={6} />
             </li>
             <li>
-              November 3, 2026 Secretary of State returns at 100% of
-              polling locations reporting: Eckhardt 5,014,496 (51.30%), Huffines
+              Unofficial November 4, 2026 returns from the Secretary of State: Eckhardt 5,014,496 (51.30%), Huffines
               4,511,185 (46.15%).<C n={7} />
             </li>
             <li>

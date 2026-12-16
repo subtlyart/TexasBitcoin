@@ -1,3 +1,4 @@
+import { ElectionReturnsNote } from "@/components/election-returns-note";
 import { jsonLd } from "@/lib/json-ld";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -258,10 +259,7 @@ export default function GlennHegarBitcoinPage() {
           <h1 className="mt-3 font-display text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl">
             Glenn Hegar: The Comptroller Who Could Already Buy It
           </h1>
-          <p className="mt-3 text-sm text-muted">
-            Election figures use the <a className="underline" href="https://electionresults.sos.state.tx.us/results.html">November 4 returns</a>.
-            See the <a className="underline" href="https://www.sos.texas.gov/elections/research-election-data">Secretary of State’s official results archive</a> for the canvass.
-          </p>
+          <ElectionReturnsNote />
           <p className="mt-5 text-lg leading-relaxed text-muted">
             Senate Bill 21 is addressed to one office, and for ten and a
             half years that office was Glenn Hegar&apos;s. He ran the

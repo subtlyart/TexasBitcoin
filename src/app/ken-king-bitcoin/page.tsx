@@ -1,3 +1,4 @@
+import { ElectionReturnsNote } from "@/components/election-returns-note";
 import { jsonLd } from "@/lib/json-ld";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -265,12 +266,9 @@ export default function KenKingBitcoinPage() {
           <h1 className="mt-3 font-display text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl">
             Ken King: The Chairman Who Rewrote the Load Law
           </h1>
-          <p className="mt-3 text-sm text-muted">
-            Election figures use the <a className="underline" href="https://electionresults.sos.state.tx.us/results.html">November 4 returns</a>.
-            See the <a className="underline" href="https://www.sos.texas.gov/elections/research-election-data">Secretary of State’s official results archive</a> for the canvass.
-          </p>
+          <ElectionReturnsNote />
           <aside className="mt-5 rounded-xl border border-border bg-surface p-4 text-sm leading-relaxed text-muted">
-            <strong>November 3, 2026 general election.</strong> Ken King (R) defeated Heather Wallace (D) 36,488 (78.05%) to 10,259 (21.95%) in House District 88 (100% of polling locations reporting). <a href="https://electionresults.sos.state.tx.us/results.html" className="underline">Texas Secretary of State results</a>.<C n={38} />
+            <strong>November 3, 2026 general election.</strong> Ken King (R) led Heather Wallace (D) 36,488 (78.05%) to 10,259 (21.95%) in House District 88.<C n={38} />
           </aside>
           <p className="mt-5 text-lg leading-relaxed text-muted">
             There are two Kings in the Texas Legislature and the large-load

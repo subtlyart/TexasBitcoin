@@ -1,3 +1,4 @@
+import { ElectionReturnsNote } from "@/components/election-returns-note";
 import { jsonLd } from "@/lib/json-ld";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -50,7 +51,7 @@ const faqs = [
   },
   {
     q: "Who manages the Texas Bitcoin Reserve after Hancock?",
-    a: "Don Huffines, sworn in as Texas Comptroller on August 1, 2026 after Governor Abbott appointed him to Hancock's unexpired term. Under Senate Bill 21, custody of the reserve and the comptroller's seat on its advisory committee pass with the office. Huffines inherited the $10 million ETF position with the custodian still unnamed. Sarah Eckhardt (D) defeated him on November 3, 2026 for the full term beginning January 2027. Source: Texas Secretary of State election results (100% of polling locations reporting).",
+    a: "Don Huffines, sworn in as Texas Comptroller on August 1, 2026 after Governor Abbott appointed him to Hancock's unexpired term. Under Senate Bill 21, custody of the reserve and the comptroller's seat on its advisory committee pass with the office. Huffines inherited the $10 million ETF position with the custodian still unnamed. Sarah Eckhardt (D) defeated him on November 3, 2026 for the full term beginning January 2027. Source: Texas Secretary of State unofficial returns, November 4, 2026.",
   },
 ];
 
@@ -226,10 +227,7 @@ export default function KellyHancockBitcoinPage() {
           <h1 className="mt-3 font-display text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl">
             Kelly Hancock: The Man Who Bought Texas Its Bitcoin
           </h1>
-          <p className="mt-3 text-sm text-muted">
-            Election figures use the <a className="underline" href="https://electionresults.sos.state.tx.us/results.html">November 4 returns</a>.
-            See the <a className="underline" href="https://www.sos.texas.gov/elections/research-election-data">Secretary of State’s official results archive</a> for the canvass.
-          </p>
+          <ElectionReturnsNote />
           <p className="mt-5 text-lg leading-relaxed text-muted">
             Governor Abbott signed the reserve. Lieutenant Governor Patrick
             prioritized it.{" "}
