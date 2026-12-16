@@ -169,7 +169,7 @@ export default function TexasAttorneyGeneralBitcoinPage() {
     publisher: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     mainEntityOfPage: pageUrl,
     datePublished: "2026-09-25",
-    dateModified: "2026-11-23",
+    dateModified: "2026-12-16",
     about: aboutGraph([
       { "@type": "Thing", name: "Bitcoin" },
       { "@type": "GovernmentOrganization", name: "Office of the Attorney General of Texas" },
@@ -230,8 +230,12 @@ export default function TexasAttorneyGeneralBitcoinPage() {
           <h1 className="mt-3 font-display text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl">
             The Texas Attorney General and Bitcoin: One Suit, No Opinions
           </h1>
+          <p className="mt-3 text-sm text-muted">
+            Election figures use the <a className="underline" href="https://electionresults.sos.state.tx.us/results.html">November 4 returns</a>.
+            See the <a className="underline" href="https://www.sos.texas.gov/elections/research-election-data">Secretary of State’s official results archive</a> for the canvass.
+          </p>
           <aside className="mt-5 rounded-xl border border-border bg-surface p-4 text-sm leading-relaxed text-muted">
-            <strong>November 3, 2026 general election.</strong> Nathan Johnson (D) defeated Mayes Middleton (R) 5,133,629 (52.38%) to 4,502,442 (45.94%); Tom Oxford (L) received 165,550 (1.69%) (100% of polling locations reporting). County canvasses are complete; the statewide canvass that certifies the result runs November 21–December 7, 2026. <a href="https://electionresults.sos.state.tx.us/results.html" className="underline">Texas Secretary of State results</a>.<C n={33} />
+            <strong>November 3, 2026 general election.</strong> Nathan Johnson (D) defeated Mayes Middleton (R) 5,133,629 (52.38%) to 4,502,442 (45.94%); Tom Oxford (L) received 165,550 (1.69%) (100% of polling locations reporting). <a href="https://electionresults.sos.state.tx.us/results.html" className="underline">Texas Secretary of State results</a>.<C n={33} />
           </aside>
           <p className="mt-5 text-lg leading-relaxed text-muted">
             Every other institution on this site has a position on the
@@ -616,7 +620,7 @@ export default function TexasAttorneyGeneralBitcoinPage() {
             one records case pending since June 2025, one coalition letter
             signed, no opinion, no enforcement action, and an occupant
             leaving for a U.S. Senate race.<C n={5} /><C n={15} />
-            <C n={16} /><C n={29} /> On November 3, 2026 Nathan Johnson defeated Mayes Middleton (statewide certification due by December 7);
+            <C n={16} /><C n={29} /> On November 3, 2026 Nathan Johnson defeated Mayes Middleton;
             Paxton remains in office pending the January 2027 handover. Both
             candidates voted for the reserve, and neither stated a position
             on the kiosks, the SEC suit, or the miners&apos; data.<C n={31} /><C n={32} /><C n={33} /> They are on{" "}

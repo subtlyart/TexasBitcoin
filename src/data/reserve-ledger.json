@@ -1,13 +1,13 @@
 {
   "_doc": "Texas Strategic Bitcoin Reserve living ledger, rendered at the top of /texas-strategic-bitcoin-reserve. Schema in src/data/README.md; checked by `npm run validate`, outbound links by `npm run check-links`. When the custody contract is awarded, see the 5-line recipe in README.md.",
-  "last_verified": "2026-11-23",
+  "last_verified": "2026-12-16",
   "comptroller": {
     "name": "Don Huffines",
     "since": "2026-08-01",
-    "note": "Appointed after Kelly Hancock resigned effective July 31, 2026. Sarah Eckhardt led the November 3, 2026 comptroller race in unofficial returns; statewide canvass not yet certified.",
+    "note": "Appointed after Kelly Hancock resigned effective July 31, 2026. Sarah Eckhardt led the November 3, 2026 comptroller race in unofficial returns.",
     "source_url": "https://comptroller.texas.gov/about/media-center/news/20260801-don-huffines-sworn-in-as-texas-comptroller-refuses-salary-calls-for-property-tax-relief-1785512488796",
     "source_label": "Texas Comptroller, Don Huffines sworn in (August 1, 2026)",
-    "last_verified": "2026-11-23"
+    "last_verified": "2026-12-16"
   },
   "committee": {
     "note": "SB 21 gives the comptroller a seat; the other four were named May 28, 2026.",

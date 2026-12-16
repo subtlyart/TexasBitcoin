@@ -44,7 +44,7 @@ const faqs = [
   },
   {
     q: "Who legally controls the Texas Strategic Bitcoin Reserve?",
-    a: "The Texas Comptroller of Public Accounts manages the reserve as a dedicated fund (Fund 1018) held outside the state treasury, advised by a five-member committee the Comptroller sits on and appoints. Since August 1, 2026 that Comptroller is Don Huffines, appointed after Kelly Hancock resigned — but he holds the office only to the unexpired term. On November 3, 2026, at 100% of polling locations reporting, Sarah Eckhardt (D) defeated him 51.30% to 46.15% for the full term beginning January 2027, so custody of the reserve, the open procurement, and the committee chairmanship all change hands in January 2027; county canvasses are complete, with final statewide certification due by December 7, 2026. The custody procurement runs through the Comptroller on behalf of the Texas Treasury Safekeeping Trust Company, the state's investment arm.",
+    a: "The Texas Comptroller of Public Accounts manages the reserve as a dedicated fund (Fund 1018) held outside the state treasury, advised by a five-member committee the Comptroller sits on and appoints. Since August 1, 2026 that Comptroller is Don Huffines, appointed after Kelly Hancock resigned — but he holds the office only to the unexpired term. On November 3, 2026, at 100% of polling locations reporting, Sarah Eckhardt (D) defeated him 51.30% to 46.15% for the full term beginning January 2027, so custody of the reserve, the open procurement, and the committee chairmanship all change hands in January 2027. The custody procurement runs through the Comptroller on behalf of the Texas Treasury Safekeeping Trust Company, the state's investment arm.",
   },
   {
     q: "How will the public see what the reserve holds?",
@@ -379,12 +379,14 @@ export default function CustodyPage() {
           <h1 className="mt-3 font-display text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl">
             Who holds the Texas Bitcoin reserve?
           </h1>
+          <p className="mt-3 text-sm text-muted">
+            Election figures use the <a className="underline" href="https://electionresults.sos.state.tx.us/results.html">November 4 returns</a>.
+            See the <a className="underline" href="https://www.sos.texas.gov/elections/research-election-data">Secretary of State’s official results archive</a> for the canvass.
+          </p>
           <p className="mt-4 text-sm leading-relaxed text-muted-2">
             <strong>November 3, 2026 general election.</strong>{" "}
             <Link href="/sarah-eckhardt-bitcoin">Sarah Eckhardt</Link> (D) defeated Don Huffines (R) for comptroller 5,014,496
-            (51.30%) to 4,511,185 (46.15%), at 100% of polling locations reporting.
-            County canvasses are complete; the statewide canvass that certifies
-            the result runs November 21–December 7, 2026. With it the office — and
+            (51.30%) to 4,511,185 (46.15%), at 100% of polling locations reporting. The office — and
             custody of the reserve, the open procurement, and the advisory
             committee chairmanship — changes hands in January 2027.{" "}
             <a

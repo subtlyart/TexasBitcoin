@@ -174,7 +174,7 @@ export default function GiovanniCapriglioneBitcoinPage() {
     publisher: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     mainEntityOfPage: pageUrl,
     datePublished: "2026-09-13",
-    dateModified: "2026-11-23",
+    dateModified: "2026-12-16",
     about: aboutGraph([
       { "@type": "Thing", name: "Bitcoin" },
       { "@type": "Person", name: "Giovanni Capriglione" },
@@ -237,8 +237,12 @@ export default function GiovanniCapriglioneBitcoinPage() {
           <h1 className="mt-3 font-display text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl">
             Giovanni Capriglione: The Chairman Who Carried the Reserve
           </h1>
+          <p className="mt-3 text-sm text-muted">
+            Election figures use the <a className="underline" href="https://electionresults.sos.state.tx.us/results.html">November 4 returns</a>.
+            See the <a className="underline" href="https://www.sos.texas.gov/elections/research-election-data">Secretary of State’s official results archive</a> for the canvass.
+          </p>
           <aside className="mt-5 rounded-xl border border-border bg-surface p-4 text-sm leading-relaxed text-muted">
-            <strong>November 3, 2026 general election.</strong> Armin Mizani (R) defeated Cate Brennan (D) 51,794 (59.92%) to 34,645 (40.08%) in House District 98 (100% of polling locations reporting). County canvasses are complete; the statewide canvass that certifies the result runs November 21–December 7, 2026. <a href="https://electionresults.sos.state.tx.us/results.html" className="underline">Texas Secretary of State results</a>.<C n={31} />
+            <strong>November 3, 2026 general election.</strong> Armin Mizani (R) defeated Cate Brennan (D) 51,794 (59.92%) to 34,645 (40.08%) in House District 98 (100% of polling locations reporting). <a href="https://electionresults.sos.state.tx.us/results.html" className="underline">Texas Secretary of State results</a>.<C n={31} />
           </aside>
           <p className="mt-5 text-lg leading-relaxed text-muted">
             The Senate page of this cluster ends on one sentence: Schwertner

@@ -188,7 +188,7 @@ export default function LoisKolkhorstBitcoinPage() {
     publisher: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     mainEntityOfPage: pageUrl,
     datePublished: "2026-09-13",
-    dateModified: "2026-11-23",
+    dateModified: "2026-12-16",
     about: aboutGraph([
       { "@type": "Thing", name: "Bitcoin" },
       { "@type": "Person", name: "Lois Kolkhorst" },
@@ -250,8 +250,12 @@ export default function LoisKolkhorstBitcoinPage() {
           <h1 className="mt-3 font-display text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl">
             Lois Kolkhorst: The Senator Who Wrote the Brake
           </h1>
+          <p className="mt-3 text-sm text-muted">
+            Election figures use the <a className="underline" href="https://electionresults.sos.state.tx.us/results.html">November 4 returns</a>.
+            See the <a className="underline" href="https://www.sos.texas.gov/elections/research-election-data">Secretary of State’s official results archive</a> for the canvass.
+          </p>
           <aside className="mt-5 rounded-xl border border-border bg-surface p-4 text-sm leading-relaxed text-muted">
-            <strong>November 3, 2026 general election.</strong> Lois Kolkhorst (R) defeated Erica Gillum (D) 196,125 (54.30%) to 165,093 (45.70%) in Senate District 18 (100% of polling locations reporting). County canvasses are complete; the statewide canvass that certifies the result runs November 21–December 7, 2026. <a href="https://electionresults.sos.state.tx.us/results.html" className="underline">Texas Secretary of State results</a>.<C n={26} />
+            <strong>November 3, 2026 general election.</strong> Lois Kolkhorst (R) defeated Erica Gillum (D) 196,125 (54.30%) to 165,093 (45.70%) in Senate District 18 (100% of polling locations reporting). <a href="https://electionresults.sos.state.tx.us/results.html" className="underline">Texas Secretary of State results</a>.<C n={26} />
           </aside>
           <p className="mt-5 text-lg leading-relaxed text-muted">
             Every other page in this cluster is someone who moved the asset

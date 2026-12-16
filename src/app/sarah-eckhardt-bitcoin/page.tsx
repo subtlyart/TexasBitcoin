@@ -19,7 +19,7 @@ const PAGE_TITLE = "Sarah Eckhardt and Bitcoin: The Senator Who Voted for the Re
 export const metadata: Metadata = {
   title: PAGE_TITLE,
   description:
-    "Sarah Eckhardt's Bitcoin record, sourced: the Texas senator from District 14 who voted yea on Senate Bill 21 (March 6, 2025) creating the Texas Strategic Bitcoin Reserve, then told the Star-Telegram that state funds should go to traditional infrastructure rather than high-risk speculative assets. On November 3, 2026 she defeated Comptroller Don Huffines to become comptroller-elect; county canvasses are complete, with statewide certification due by December 7.",
+    "Sarah Eckhardt's Bitcoin record, sourced: the Texas senator from District 14 who voted yea on Senate Bill 21 (March 6, 2025) creating the Texas Strategic Bitcoin Reserve, then told the Star-Telegram that state funds should go to traditional infrastructure rather than high-risk speculative assets. On November 3, 2026 she defeated Comptroller Don Huffines to become comptroller-elect.",
   alternates: { canonical: pageUrl },
   openGraph: {
     images: ogImages(PAGE_TITLE, { kicker: "People" }),
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
 const faqs = [
   {
     q: "Who is Sarah Eckhardt?",
-    a: "Sarah Eckhardt is the Democratic Texas senator from District 14, sworn in July 31, 2020. She is from Austin. She was a Travis County attorney, commissioner, and county judge before the Senate. On November 3, 2026 she defeated Comptroller Don Huffines for the term beginning January 2027, making her comptroller-elect; the result awaits statewide certification, due by December 7.",
+    a: "Sarah Eckhardt is the Democratic Texas senator from District 14, sworn in July 31, 2020. She is from Austin. She was a Travis County attorney, commissioner, and county judge before the Senate. On November 3, 2026 she defeated Comptroller Don Huffines for the term beginning January 2027, making her comptroller-elect.",
   },
   {
     q: "Did Sarah Eckhardt vote for the Texas Bitcoin reserve?",
@@ -46,7 +46,7 @@ const faqs = [
   },
   {
     q: "Did Sarah Eckhardt win the 2026 Texas comptroller election?",
-    a: "Yes. On November 3, 2026, at 100% of polling locations reporting, Sarah Eckhardt (D) defeated Don Huffines (R) 5,014,496 (51.30%) to 4,511,185 (46.15%); The Texan called the race election night. County canvasses are complete; the statewide canvass that certifies the result runs November 21–December 7, 2026. Huffines remains the appointed comptroller until the January 2027 term.",
+    a: "Yes. On November 3, 2026, at 100% of polling locations reporting, Sarah Eckhardt (D) defeated Don Huffines (R) 5,014,496 (51.30%) to 4,511,185 (46.15%); The Texan called the race election night. Huffines remains the appointed comptroller until the January 2027 term.",
   },
   {
     q: "Will Sarah Eckhardt control the Texas Bitcoin reserve?",
@@ -192,7 +192,7 @@ function EckhardtReturnsFigure() {
         viewBox="0 0 810 250"
         role="img"
       >
-        <title>{"November 3, 2026 Secretary of State returns for Texas comptroller at 100 percent of polling locations reporting; county canvasses complete, statewide certification pending"}</title>
+        <title>{"November 3, 2026 Secretary of State returns for Texas comptroller at 100 percent of polling locations reporting"}</title>
         <text
           x="28"
           y="30"
@@ -282,8 +282,7 @@ function EckhardtReturnsFigure() {
           textAnchor="middle"
           fill="var(--muted-2)"
         >
-          Texas Secretary of State, 100% of polling locations reporting. County
-          canvasses complete; statewide certification due by December 7, 2026.
+          Texas Secretary of State, 100% of polling locations reporting.
         </text>
         <text
           x="405"
@@ -297,7 +296,7 @@ function EckhardtReturnsFigure() {
         </text>
       </svg>
       <figcaption className="mt-3 text-xs leading-relaxed text-muted-2">
-        County-canvassed returns, pending the statewide canvass. The names and
+        November 4 returns. The names and
         totals are the Secretary of State&apos;s table. The percentages are
         computed from those four numbers. Huffines remains in office by
         appointment until January 2027.
@@ -327,7 +326,7 @@ export default function SarahEckhardtBitcoinPage() {
     },
     mainEntityOfPage: pageUrl,
     datePublished: "2026-11-22",
-    dateModified: "2026-11-23",
+    dateModified: "2026-12-16",
     about: aboutGraph([
       { "@type": "Thing", name: "Bitcoin" },
       { "@type": "Person", name: "Sarah Eckhardt" },
@@ -387,12 +386,15 @@ export default function SarahEckhardtBitcoinPage() {
           <h1 className="mt-3 font-display text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl">
             Sarah Eckhardt and Bitcoin: The Senator Who Voted for the Reserve
           </h1>
+          <p className="mt-3 text-sm text-muted">
+            Election figures use the <a className="underline" href="https://electionresults.sos.state.tx.us/results.html">November 4 returns</a>.
+            See the <a className="underline" href="https://www.sos.texas.gov/elections/research-election-data">Secretary of State’s official results archive</a> for the canvass.
+          </p>
           <aside className="mt-5 rounded-xl border border-border bg-surface p-4 text-sm leading-relaxed text-muted">
             <strong>November 3, 2026 general election.</strong>{" "}
             Sarah Eckhardt (D) defeated Don Huffines (R) 5,014,496 (51.30%) to 4,511,185
             (46.15%); V. Alonzo Echavarria-Garza (L) received 185,187 (1.89%) and
-            Shehla Faizi (G) 63,817 (0.65%) (100% of polling locations reporting).
-            County canvasses are complete; the statewide canvass that certifies the result runs November 21–December 7, 2026.{" "}
+            Shehla Faizi (G) 63,817 (0.65%) (100% of polling locations reporting).{" "}
             <a
               href="https://electionresults.sos.state.tx.us/results.html"
               className="underline"
@@ -426,8 +428,7 @@ export default function SarahEckhardtBitcoinPage() {
             Bitcoin Reserve. In February 2026 she told the Star-Telegram that
             state funds should go to traditional infrastructure rather than
             high-risk speculative assets. On November 3, 2026 she defeated
-            Comptroller Don Huffines 5,014,496 to 4,511,185; county canvasses are
-            complete, with statewide certification due by December 7.
+            Comptroller Don Huffines 5,014,496 to 4,511,185.
           </p>
         </div>
 
@@ -460,7 +461,7 @@ export default function SarahEckhardtBitcoinPage() {
             <li>
               November 3, 2026 Secretary of State returns at 100% of
               polling locations reporting: Eckhardt 5,014,496 (51.30%), Huffines
-              4,511,185 (46.15%). County canvasses complete; statewide certification due by December 7.<C n={7} />
+              4,511,185 (46.15%).<C n={7} />
             </li>
             <li>
               The Texan called the race election night and wrote that Eckhardt
@@ -530,7 +531,7 @@ export default function SarahEckhardtBitcoinPage() {
             about 1.3 million before that oath.<C n={4} />
             <C n={5} /> On November 3, 2026 she defeated{" "}
             <Link href="/don-huffines-bitcoin">Don Huffines</Link> for the
-            full term beginning January 2027 (certification due by December 7). The office that would then hold
+            full term beginning January 2027. The office that would then hold
             the reserve is on{" "}
             <Link href="/texas-comptroller-bitcoin">
               the Texas Comptroller and Bitcoin
@@ -621,9 +622,7 @@ export default function SarahEckhardtBitcoinPage() {
             The matching counterweight the other way: she did not vote no.
           </p>
           <p>
-            What she has not done is take the oath. County canvasses are
-            complete, but the statewide canvass that certifies the result is
-            still pending. The Texan called the race on election night and
+            What she has not done is take the oath. The Texan called the race on election night and
             wrote that she will be sworn in in January 2027.<C n={8} /> Until
             that day,{" "}
             <Link href="/don-huffines-bitcoin">Don Huffines</Link> remains
@@ -638,9 +637,7 @@ export default function SarahEckhardtBitcoinPage() {
             Two sourced acts and a win at the polls. The vote is in the
             Journal. The sentence is in the voter guide. The totals are on
             the Secretary of State&apos;s table, 100% of polling locations
-            reporting; county canvasses complete, statewide certification
-            pending.<C n={7} /> The next entry is the oath, the certifying
-            canvass, or the first word she speaks as comptroller about the reserve. Until then she
+            reporting.<C n={7} /> The next entry is the oath or the first word she speaks as comptroller about the reserve. Until then she
             is the senator who voted for the fund she may soon have to
             manage — and the candidate who told voters not to treat that
             kind of asset as the place for state money.

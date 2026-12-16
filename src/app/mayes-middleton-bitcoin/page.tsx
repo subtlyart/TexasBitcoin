@@ -50,7 +50,7 @@ const faqs = [
   },
   {
     q: "What is the state of the 2026 attorney general race?",
-    a: "Middleton won the March 3, 2026 Republican primary with 39.1% and the May 26 runoff over Chip Roy with 55.2%, funded by more than $15 million of his own money by the primary and $5.2 million more in loans by July. On November 3, 2026, at 100% of polling locations reporting, Nathan Johnson defeated Middleton; county canvasses are complete, with statewide certification due by December 7. ReconMR's September poll had Middleton 45, Johnson 44. Neither nominee has taken a position on the crypto-kiosk scams that cost Texans $56.8 million in 2025.",
+    a: "Middleton won the March 3, 2026 Republican primary with 39.1% and the May 26 runoff over Chip Roy with 55.2%, funded by more than $15 million of his own money by the primary and $5.2 million more in loans by July. On November 3, 2026, at 100% of polling locations reporting, Nathan Johnson defeated Middleton. ReconMR's September poll had Middleton 45, Johnson 44. Neither nominee has taken a position on the crypto-kiosk scams that cost Texans $56.8 million in 2025.",
   },
 ];
 
@@ -182,7 +182,7 @@ export default function MayesMiddletonBitcoinPage() {
     publisher: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     mainEntityOfPage: pageUrl,
     datePublished: "2026-09-25",
-    dateModified: "2026-11-23",
+    dateModified: "2026-12-16",
     about: aboutGraph([
       { "@type": "Thing", name: "Bitcoin" },
       { "@type": "Person", name: "Mayes Middleton" },
@@ -244,8 +244,12 @@ export default function MayesMiddletonBitcoinPage() {
           <h1 className="mt-3 font-display text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl">
             Mayes Middleton: The Votes Without the Words
           </h1>
+          <p className="mt-3 text-sm text-muted">
+            Election figures use the <a className="underline" href="https://electionresults.sos.state.tx.us/results.html">November 4 returns</a>.
+            See the <a className="underline" href="https://www.sos.texas.gov/elections/research-election-data">Secretary of State’s official results archive</a> for the canvass.
+          </p>
           <aside className="mt-5 rounded-xl border border-border bg-surface p-4 text-sm leading-relaxed text-muted">
-            <strong>November 3, 2026 general election.</strong> Nathan Johnson (D) defeated Mayes Middleton (R) 5,133,629 (52.38%) to 4,502,442 (45.94%); Tom Oxford (L) received 165,550 (1.69%) (100% of polling locations reporting). County canvasses are complete; the statewide canvass that certifies the result runs November 21–December 7, 2026. <a href="https://electionresults.sos.state.tx.us/results.html" className="underline">Texas Secretary of State results</a>.<C n={38} />
+            <strong>November 3, 2026 general election.</strong> Nathan Johnson (D) defeated Mayes Middleton (R) 5,133,629 (52.38%) to 4,502,442 (45.94%); Tom Oxford (L) received 165,550 (1.69%) (100% of polling locations reporting). <a href="https://electionresults.sos.state.tx.us/results.html" className="underline">Texas Secretary of State results</a>.<C n={38} />
           </aside>
           <p className="mt-5 text-lg leading-relaxed text-muted">
             The November 3, 2026 result makes Nathan Johnson the next lawyer who decides whether

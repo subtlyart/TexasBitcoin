@@ -196,7 +196,7 @@ export default function GlennHegarBitcoinPage() {
     publisher: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     mainEntityOfPage: pageUrl,
     datePublished: "2026-09-24",
-    dateModified: "2026-11-23",
+    dateModified: "2026-12-16",
     about: aboutGraph([
       { "@type": "Thing", name: "Bitcoin" },
       { "@type": "Person", name: "Glenn Hegar" },
@@ -258,6 +258,10 @@ export default function GlennHegarBitcoinPage() {
           <h1 className="mt-3 font-display text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl">
             Glenn Hegar: The Comptroller Who Could Already Buy It
           </h1>
+          <p className="mt-3 text-sm text-muted">
+            Election figures use the <a className="underline" href="https://electionresults.sos.state.tx.us/results.html">November 4 returns</a>.
+            See the <a className="underline" href="https://www.sos.texas.gov/elections/research-election-data">Secretary of State’s official results archive</a> for the canvass.
+          </p>
           <p className="mt-5 text-lg leading-relaxed text-muted">
             Senate Bill 21 is addressed to one office, and for ten and a
             half years that office was Glenn Hegar&apos;s. He ran the
@@ -591,7 +595,7 @@ export default function GlennHegarBitcoinPage() {
             As of September 2026: Chancellor of the Texas A&amp;M University
             System since July 1, 2025, on no ballot, with no public position
             on the reserve since he left it.<C n={23} /> The office he ran is
-            Don Huffines&apos;s until the January 2027 term begins; on November 3, 2026 Sarah Eckhardt defeated him for that term, with statewide certification due by December 7.<C n={30} /> The fund he opened holds the state&apos;s first bitcoin;
+            Don Huffines&apos;s until the January 2027 term begins; on November 3, 2026 Sarah Eckhardt defeated him for that term.<C n={30} /> The fund he opened holds the state&apos;s first bitcoin;
             the vault he opened holds other people&apos;s gold. The
             comptroller who bought is on{" "}
             <Link href="/kelly-hancock-bitcoin">Kelly Hancock and Bitcoin</Link>

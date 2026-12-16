@@ -14,7 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // to ignore the field). Bump a page's date here when its content materially
   // changes; the case tracker inherits its dataset's generation date.
   // Bump this Texas calendar date for substantive homepage edits outside Latest updates.
-  const homepageRevision = [watchUpdated, "2026-12-12"].sort().at(-1)!;
+  const homepageRevision = [watchUpdated, "2026-12-16"].sort().at(-1)!;
   const homepageLastMod = editorialUpdates.reduce(
     (latest, update) => update.date > latest ? update.date : latest,
     homepageRevision,
@@ -44,24 +44,24 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/ted-cruz-bitcoin", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-09-01" },
     { path: "/greg-abbott-bitcoin", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-09-01" },
     { path: "/dan-patrick-bitcoin", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-11-30" },
-    { path: "/kelly-hancock-bitcoin", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-11-30" },
-    { path: "/don-huffines-bitcoin", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-12-12" },
-    { path: "/sarah-eckhardt-bitcoin", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-11-23" },
+    { path: "/kelly-hancock-bitcoin", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-12-16" },
+    { path: "/don-huffines-bitcoin", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-12-16" },
+    { path: "/sarah-eckhardt-bitcoin", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-12-16" },
     { path: "/jimmy-song-bitcoin", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-09-11" },
     { path: "/lee-bratcher-bitcoin", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-09-11" },
     { path: "/parker-lewis-bitcoin", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-09-11" },
     { path: "/karin-kusano-bitcoin", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-10-04" },
-    { path: "/charles-schwertner-bitcoin", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-11-23" },
-    { path: "/giovanni-capriglione-bitcoin", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-11-23" },
-    { path: "/lois-kolkhorst-bitcoin", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-11-23" },
+    { path: "/charles-schwertner-bitcoin", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-12-16" },
+    { path: "/giovanni-capriglione-bitcoin", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-12-16" },
+    { path: "/lois-kolkhorst-bitcoin", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-12-16" },
     { path: "/tan-parker-bitcoin", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-09-13" },
-    { path: "/nathan-johnson-bitcoin", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-11-23" },
+    { path: "/nathan-johnson-bitcoin", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-12-16" },
     { path: "/phil-king-bitcoin", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-09-13" },
     { path: "/angela-paxton-bitcoin", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-09-24" },
-    { path: "/ken-king-bitcoin", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-11-23" },
-    { path: "/glenn-hegar-bitcoin", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-11-23" },
-    { path: "/mayes-middleton-bitcoin", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-11-23" },
-    { path: "/texas-attorney-general-bitcoin", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-11-23" },
+    { path: "/ken-king-bitcoin", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-12-16" },
+    { path: "/glenn-hegar-bitcoin", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-12-16" },
+    { path: "/mayes-middleton-bitcoin", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-12-16" },
+    { path: "/texas-attorney-general-bitcoin", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-12-16" },
     { path: "/texas-state-securities-board-bitcoin", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-09-30" },
     { path: "/texas-public-utility-commission-bitcoin", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-09-30" },
     { path: "/texas-department-of-banking-bitcoin", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-10-26" },
@@ -112,7 +112,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/bitcoin-energy-engineering-texas", priority: 0.7, changeFrequency: "monthly" as const, lastMod: "2026-10-21" },
     { path: "/texas-bitcoin-bills-2027", priority: 0.7, changeFrequency: "weekly" as const, lastMod: "2026-11-15" },
     { path: "/texas-crypto-archive", priority: 0.5, changeFrequency: "monthly" as const, lastMod: "2026-09-01" },
-    { path: "/about", priority: 0.5, changeFrequency: "yearly" as const, lastMod: "2026-12-06" },
+    { path: "/about", priority: 0.5, changeFrequency: "yearly" as const, lastMod: "2026-12-16" },
     { path: "/disclaimer", priority: 0.3, changeFrequency: "yearly" as const, lastMod: "2026-12-06" },
   ];
 
