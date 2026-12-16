@@ -191,7 +191,6 @@ export default function StartHerePage() {
                 <li key={href} className="min-w-0">
                   <Link
                     href={href}
-                    aria-labelledby={id}
                     className="group grid h-full grid-cols-[auto_minmax(0,1fr)_auto] items-start gap-3 rounded-xl border border-border bg-surface p-4 transition-colors hover:bg-surface-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent md:grid-cols-[minmax(0,1fr)_auto] md:gap-y-3 md:p-5"
                   >
                     <Icon aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-accent md:col-span-2 md:mt-0" strokeWidth={1.5} />

@@ -13,7 +13,7 @@ import { GlossaryProse } from "@/components/glossary-prose";
 import { ReadingRail } from "@/components/reading-rail";
 import { MobileReadingBar } from "@/components/mobile-reading-bar";
 
-const articleUpdated = [watchUpdated, "2026-12-02"].sort().at(-1)!;
+const articleUpdated = [watchUpdated, "2026-12-16"].sort().at(-1)!;
 const answer = "Holding bitcoin alone pays no interest. Its dollar value changes with the market. A holder who controls the signing keys can authorize a transfer. With an interest account, repayment depends on the provider and the agreement. Buying a fixed dollar amount over time changes how much bitcoin each purchase acquires.";
 const pageUrl = `${site.url}/buy-and-hold-bitcoin-texas`;
 const UPDATED = formatIsoDate(articleUpdated);

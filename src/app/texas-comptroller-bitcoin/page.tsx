@@ -21,7 +21,7 @@ import { GlossaryProse } from "@/components/glossary-prose";
 import { ReadingRail } from "@/components/reading-rail";
 import { MobileReadingBar } from "@/components/mobile-reading-bar";
 
-const articleUpdated = [watchUpdated, "2026-12-02"].sort().at(-1)!;
+const articleUpdated = [watchUpdated, "2026-12-16"].sort().at(-1)!;
 const answer = "The Texas Comptroller administers the Strategic Bitcoin Reserve under Senate Bill 21. The office chairs the advisory committee and can contract with a qualified custodian. The first biennial report is due December 31, 2026. Its holdings snapshot covers August 31, 2025, before the two reported purchases of bitcoin trust shares.";
 const pageUrl = `${site.url}/texas-comptroller-bitcoin`;
 
@@ -609,7 +609,7 @@ export default function TexasComptrollerBitcoinPage() {
             five, a custody solicitation closed since July with no
             award, a legal-tender clause for gold in force, the{" "}
             <Link href="/texas-bitcoin-reserve-report">first biennial report</Link>{" "}
-            due in six weeks, and the November 3, 2026 election of Sarah Eckhardt over the appointed comptroller Don Huffines for the January 2027 term.<C n={9} /><C n={10} /><C n={11} /><C n={22} /><C n={33} />
+            due December 31, 2026, and the November 3, 2026 election of Sarah Eckhardt over the appointed comptroller Don Huffines for the January 2027 term.<C n={9} /><C n={10} /><C n={11} /><C n={22} /><C n={33} />
             The 90th Legislature convenes January 12, 2027 with the
             office&apos;s first report on its desk and the question the
             appropriation left open – whether $10 million was the seed or
