@@ -77,7 +77,7 @@ function C({ n }: { n: number }) {
 // sourced facts on this page (Sept 2026). Server-rendered SVG, no client JS.
 function HancockThreeMovesFigure() {
   return (
-    <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
+    <figure tabIndex={0} className="mt-8 overflow-x-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded-xl border border-border bg-surface p-4 sm:p-6">
 <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 260" role="img">
   <title>{"Kelly Hancock's three moves: the first purchase, the build to $10 million, the committee and RFP"}</title>
 <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">THREE MOVES IN TWELVE MONTHS · WHAT THE ACTING COMPTROLLER ACTUALLY DID</text>
@@ -115,7 +115,7 @@ function HancockThreeMovesFigure() {
 
 function HancockHandoffFigure() {
   return (
-    <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
+    <figure tabIndex={0} className="mt-8 overflow-x-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded-xl border border-border bg-surface p-4 sm:p-6">
 <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 280" role="img">
   <title>{"The handoff of August 1, 2026: what transferred in structure and what did not in substance"}</title>
 <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">THE HANDOFF · AUGUST 1, 2026 · STRUCTURE TRANSFERRED, SUBSTANCE STILL IN PROCUREMENT</text>
@@ -335,7 +335,7 @@ export default function KellyHancockBitcoinPage() {
                     <span
                       className="rounded-full border px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider"
                       style={{
-                        color: s.color,
+                        color: "var(--foreground)",
                         borderColor: `color-mix(in srgb, ${s.color} 50%, transparent)`,
                       }}
                     >

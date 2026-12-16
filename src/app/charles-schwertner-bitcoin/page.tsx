@@ -77,7 +77,7 @@ function C({ n }: { n: number }) {
 // sourced facts on this page (Sept 2026). Server-rendered SVG, no client JS.
 function SchwertnerVotesFigure() {
   return (
-    <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
+    <figure tabIndex={0} className="mt-8 overflow-x-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded-xl border border-border bg-surface p-4 sm:p-6">
 <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 280" role="img">
   <title>{"The vote ledger for SB 21: committee 10 to 0, Senate 25 to 5, House committee 8 to 4, House 101 to 42"}</title>
 <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">THE VOTE LEDGER · SB 21 AT EVERY STOP, YES AGAINST NO</text>
@@ -119,7 +119,7 @@ function SchwertnerVotesFigure() {
 
 function SchwertnerBothSidesFigure() {
   return (
-    <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
+    <figure tabIndex={0} className="mt-8 overflow-x-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded-xl border border-border bg-surface p-4 sm:p-6">
 <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 300" role="img">
   <title>{"Bullish on the coin, tough on the load: Schwertner's reserve bills beside his grid bills"}</title>
 <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">BULLISH ON THE COIN, TOUGH ON THE LOAD · THE SAME AUTHOR, BOTH SIDES OF THE METER</text>
@@ -332,7 +332,7 @@ export default function CharlesSchwertnerBitcoinPage() {
                     <span
                       className="rounded-full border px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider"
                       style={{
-                        color: s.color,
+                        color: "var(--foreground)",
                         borderColor: `color-mix(in srgb, ${s.color} 50%, transparent)`,
                       }}
                     >

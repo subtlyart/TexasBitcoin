@@ -102,7 +102,7 @@ function KenKingAmendmentFigure() {
   const y0 = 92;
   const rh = 46;
   return (
-    <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
+    <figure tabIndex={0} className="mt-8 overflow-x-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded-xl border border-border bg-surface p-4 sm:p-6">
       <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 330" role="img">
         <title>{"What the House amendment changed in SB 6: the kill switch narrowed to customers with backup generation, the fast-track struck, co-location decisions moved from ERCOT to the PUC, customers held harmless; adopted 136 to 3 on May 26, 2025"}</title>
         <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">SENATE BILL 6 · WHAT THE HOUSE AMENDMENT CHANGED · MAY 26, 2025</text>
@@ -161,7 +161,7 @@ function KenKingLedgerFigure() {
     </g>
   );
   return (
-    <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
+    <figure tabIndex={0} className="mt-8 overflow-x-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded-xl border border-border bg-surface p-4 sm:p-6">
       <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 300" role="img">
         <title>{"The chairman's ledger: eight yea votes on every Bitcoin bill that reached the House floor, one large-load law carried, zero digital-asset bills authored beside five grid and wildfire bills"}</title>
         <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">THE CHAIRMAN&apos;S LEDGER · VOTED, CARRIED, WROTE</text>
@@ -380,7 +380,7 @@ export default function KenKingBitcoinPage() {
                     <span
                       className="rounded-full border px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider"
                       style={{
-                        color: s.color,
+                        color: "var(--foreground)",
                         borderColor: `color-mix(in srgb, ${s.color} 50%, transparent)`,
                       }}
                     >

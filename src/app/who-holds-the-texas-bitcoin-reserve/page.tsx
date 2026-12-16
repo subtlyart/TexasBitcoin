@@ -72,7 +72,7 @@ function C({ n }: { n: number }) {
 // dates the page cites (Sept 2026). Server-rendered SVG, no client JS.
 function CustodyChainFigure() {
   return (
-    <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
+    <figure tabIndex={0} className="mt-8 overflow-x-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded-xl border border-border bg-surface p-4 sm:p-6">
 <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 330" role="img">
   <title>{"The chain of custody: how many links stand between Texas and its Bitcoin, now and after the contract"}</title>
 <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">THE CHAIN OF CUSTODY · HOW MANY HANDS STAND BETWEEN TEXAS AND ITS BITCOIN</text>
@@ -122,7 +122,7 @@ function CustodyChainFigure() {
 
 function CustodyMandateFigure() {
   return (
-    <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
+    <figure tabIndex={0} className="mt-8 overflow-x-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded-xl border border-border bg-surface p-4 sm:p-6">
 <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 300" role="img">
   <title>{"The custodian's mandate: six duties from the RFP scope"}</title>
 <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">THE MANDATE · WHAT THE WINNING FIRM IS ON THE HOOK FOR, FROM THE RFP SCOPE</text>
@@ -171,7 +171,7 @@ function CustodyMandateFigure() {
 
 function CustodyWindowFigure() {
   return (
-    <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
+    <figure tabIndex={0} className="mt-8 overflow-x-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded-xl border border-border bg-surface p-4 sm:p-6">
 <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 260" role="img">
   <title>{"The procurement window, day by day: posted May 7, closed July 10, late-August target, and the September 19 checkpoint"}</title>
 <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">THE WINDOW, DAY BY DAY · RFP 908-26-1778WS AGAINST ITS OWN CALENDAR</text>
@@ -231,7 +231,7 @@ function CustodyWindowFigure() {
 
 function CustodyWatchersFigure() {
   return (
-    <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
+    <figure tabIndex={0} className="mt-8 overflow-x-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded-xl border border-border bg-surface p-4 sm:p-6">
 <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 320" role="img">
   <title>{"Who decides and who watches: the Comptroller, the advisory committee, and the statute"}</title>
 <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">WHO DECIDES, WHO WATCHES · THE SIGNATURE, THE BENCH, AND THE STATUTE</text>
@@ -265,7 +265,7 @@ function CustodyWatchersFigure() {
 
 function CustodyTradeFigure() {
   return (
-    <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
+    <figure tabIndex={0} className="mt-8 overflow-x-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded-xl border border-border bg-surface p-4 sm:p-6">
 <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 300" role="img">
   <title>{"The trade: what Texas gives up and takes on by moving from an ETF to direct custody"}</title>
 <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">THE TRADE · WHAT CHANGES HANDS WHEN A CLAIM BECOMES THE KEYS</text>

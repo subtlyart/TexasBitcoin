@@ -91,7 +91,7 @@ function MiddletonVotesFigure() {
   const y0 = 84;
   const rh = 24;
   return (
-    <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
+    <figure tabIndex={0} className="mt-8 overflow-x-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded-xl border border-border bg-surface p-4 sm:p-6">
       <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 330" role="img">
         <title>{"The votes: nine Bitcoin, mining, and hard-money roll calls from 2021 to 2025, eight yeas and one recorded no on the 2021 blockchain work group"}</title>
         <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">THE VOTES · NINE ROLL CALLS, EIGHT YEAS, ONE NO · 2021 → 2025</text>
@@ -140,7 +140,7 @@ function MiddletonMoneyFigure() {
     { m: 17, l: "45–44", sub: "Sept 17 · ReconMR", ly: 208 },
   ];
   return (
-    <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
+    <figure tabIndex={0} className="mt-8 overflow-x-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded-xl border border-border bg-surface p-4 sm:p-6">
       <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 260" role="img">
         <title>{"The self-funded campaign: announced April 15, 2025 with a $10 million pledge, a $10 million loan by July, about $15 million of his own money by the March 3, 2026 primary, the May 26 runoff win, $5.2 million in new loans by July 2026, and a 45 to 44 poll in September"}</title>
         <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">THE CAMPAIGN · SEVENTEEN MONTHS, MOSTLY HIS OWN MONEY, NO POSITION ON THE ASSET</text>
@@ -360,7 +360,7 @@ export default function MayesMiddletonBitcoinPage() {
                     <span
                       className="rounded-full border px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider"
                       style={{
-                        color: s.color,
+                        color: "var(--foreground)",
                         borderColor: `color-mix(in srgb, ${s.color} 50%, transparent)`,
                       }}
                     >

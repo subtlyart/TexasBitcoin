@@ -77,7 +77,7 @@ function C({ n }: { n: number }) {
 // sourced facts on this page (Sept 2026). Server-rendered SVG, no client JS.
 function HuffinesPlanFigure() {
   return (
-    <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
+    <figure tabIndex={0} className="mt-8 overflow-x-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded-xl border border-border bg-surface p-4 sm:p-6">
 <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 320" role="img">
   <title>{"Don Huffines's 2022 Bitcoin plan against what Texas law did by 2025"}</title>
 <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">THE 2022 PLAN AGAINST THE 2025 STATUTE · SIX PLANKS, WHAT BECAME OF EACH</text>
@@ -116,7 +116,7 @@ function HuffinesPlanFigure() {
 
 function HuffinesSilenceFigure() {
   return (
-    <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
+    <figure tabIndex={0} className="mt-8 overflow-x-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded-xl border border-border bg-surface p-4 sm:p-6">
 <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 300" role="img">
   <title>{"The silence, itemized: the Comptroller's releases in Huffines's first month by topic, none on the reserve"}</title>
 <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">THE SILENCE, ITEMIZED · THE OFFICE’S RELEASES, AUGUST 1 – SEPTEMBER 1, 2026, BY TOPIC</text>
@@ -336,7 +336,7 @@ export default function DonHuffinesBitcoinPage() {
                     <span
                       className="rounded-full border px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider"
                       style={{
-                        color: s.color,
+                        color: "var(--foreground)",
                         borderColor: `color-mix(in srgb, ${s.color} 50%, transparent)`,
                       }}
                     >

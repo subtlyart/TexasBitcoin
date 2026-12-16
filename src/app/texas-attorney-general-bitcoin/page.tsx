@@ -101,7 +101,7 @@ function AgDocketFigure() {
     </g>
   );
   return (
-    <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
+    <figure tabIndex={0} className="mt-8 overflow-x-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded-xl border border-border bg-surface p-4 sm:p-6">
       <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 300" role="img">
         <title>{"The docket board: four matters the office acted in - the SEC suit, the bankruptcy objections as counsel, the miners' records ruling, one coalition letter - beside six it sat out, including every kiosk suit and any opinion on the asset"}</title>
         <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">THE DOCKET · WHAT THE OFFICE DID, AND WHAT IT SAT OUT · 2015 → 2026</text>
@@ -132,7 +132,7 @@ function AgLedgerFigure() {
     { big: "1", l: "affirmative AG suit", sub: "v. SEC · stayed", c: "var(--accent)" },
   ];
   return (
-    <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
+    <figure tabIndex={0} className="mt-8 overflow-x-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded-xl border border-border bg-surface p-4 sm:p-6">
       <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 250" role="img">
         <title>{"The consumer ledger: $56.8 million lost to kiosk scams by about 1,200 Texans in 2025, more than a billion to all crypto fraud; zero Attorney General kiosk suits, enforcement actions, or opinions; more than seventy Securities Board orders; one affirmative suit, against the SEC, stayed"}</title>
         <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">THE CONSUMER LEDGER · THE LOSSES, AND THE OFFICE&apos;S RESPONSE</text>
@@ -346,7 +346,7 @@ export default function TexasAttorneyGeneralBitcoinPage() {
                     <span
                       className="rounded-full border px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider"
                       style={{
-                        color: s.color,
+                        color: "var(--foreground)",
                         borderColor: `color-mix(in srgb, ${s.color} 50%, transparent)`,
                       }}
                     >

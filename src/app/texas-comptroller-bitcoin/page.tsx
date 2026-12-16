@@ -95,7 +95,7 @@ function ComptrollerDutiesFigure() {
     { s: "§ 403.708", t: "Report", d: "Biennial, on the website and to the Legislature", st: "Due December 31, 2026", c: "#8a7fb5" },
   ];
   return (
-    <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
+    <figure tabIndex={0} className="mt-8 overflow-x-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded-xl border border-border bg-surface p-4 sm:p-6">
       <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 250" role="img">
         <title>{"The Comptroller's four Bitcoin duties under SB 21 and their status in November 2026: custody held as an ETF placeholder; the custody contract unawarded after the RFP closed July 10; the advisory committee complete since May 28, 2026; the first biennial report due December 31, 2026."}</title>
         <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">THE DESK · WHAT SB 21 MAKES THE COMPTROLLER DO, AND WHERE EACH DUTY STANDS</text>
@@ -133,7 +133,7 @@ function ComptrollerTwoReservesFigure() {
     ["Next", "Gold-backed currency live May 1, 2027", "Report due Dec. 31, 2026; coin in the state's name"],
   ];
   return (
-    <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
+    <figure tabIndex={0} className="mt-8 overflow-x-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded-xl border border-border bg-surface p-4 sm:p-6">
       <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 300" role="img">
         <title>{"The two hard-asset reserves the Comptroller runs, compared: the Bullion Depository (HB 483 and HB 1056, a private vault at Leander, no state gold, currency due May 2027) and the Strategic Bitcoin Reserve (SB 21, Fund 1018 outside the treasury, reported ETF purchase cost about $10 million, custodian unawarded, report due December 31, 2026)."}</title>
         <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">TWO RESERVES, ONE DESK · THE DEPOSITORY AND THE BITCOIN RESERVE</text>
@@ -372,7 +372,7 @@ export default function TexasComptrollerBitcoinPage() {
                     <span
                       className="rounded-full border px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider"
                       style={{
-                        color: s.color,
+                        color: "var(--foreground)",
                         borderColor: `color-mix(in srgb, ${s.color} 50%, transparent)`,
                       }}
                     >

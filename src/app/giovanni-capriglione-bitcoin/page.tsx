@@ -88,7 +88,7 @@ function CapriglioneStatutesFigure() {
     { x: 680, tx: 770, anchor: "end", up: false, bill: "HB 1598", what: "the first reserve bill, filed", when: "Dec 12, 2024", color: "var(--accent)" },
   ];
   return (
-    <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
+    <figure tabIndex={0} className="mt-8 overflow-x-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded-xl border border-border bg-surface p-4 sm:p-6">
       <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 250" role="img">
         <title>{"Ten years of Capriglione statutes on a timeline: the Bullion Depository in 2015, the blockchain work group and UCC definition in 2021, the flared-gas exemption and commingling ban in 2023, HB 1598 filed December 2024, and SB 21 carried in 2025"}</title>
         <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">THE STATUTES UNDERNEATH · TEN YEARS OF ONE REPRESENTATIVE&apos;S HARD-MONEY BILLS</text>
@@ -138,7 +138,7 @@ function CapriglioneTwoDesignsFigure() {
     { k: "Fate", a: "no hearing in his committee", b: "8–4 out of his committee; 101–42; signed" },
   ];
   return (
-    <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
+    <figure tabIndex={0} className="mt-8 overflow-x-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded-xl border border-border bg-surface p-4 sm:p-6">
       <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 310" role="img">
         <title>{"Two reserve designs side by side: Capriglione's HB 1598 against Schwertner's SB 21 on location, hold period, donations, eligibility, money, and fate"}</title>
         <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">TWO DESIGNS · THE BILL HE FILED AGAINST THE BILL HE CARRIED</text>
@@ -356,7 +356,7 @@ export default function GiovanniCapriglioneBitcoinPage() {
                     <span
                       className="rounded-full border px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider"
                       style={{
-                        color: s.color,
+                        color: "var(--foreground)",
                         borderColor: `color-mix(in srgb, ${s.color} 50%, transparent)`,
                       }}
                     >

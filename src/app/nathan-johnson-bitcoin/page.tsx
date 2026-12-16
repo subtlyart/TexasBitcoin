@@ -83,7 +83,7 @@ function JohnsonRegistryFigure() {
     { when: "June 20, 2025", title: "SB 6 (King, Schwertner)", lines: ["every large load over 75 MW", "interconnection standards", "emergency curtailment authority", "the registry, with teeth, for all loads"], color: "var(--accent)" },
   ];
   return (
-    <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
+    <figure tabIndex={0} className="mt-8 overflow-x-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded-xl border border-border bg-surface p-4 sm:p-6">
       <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 290" role="img">
         <title>{"The registry as built, in three steps: SB 1929 in 2023, the Public Utility Commission rule in November 2024, and SB 6 in 2025 extending the model to all large loads"}</title>
         <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">THE REGISTRY, AS BUILT · FROM HIS STATUTE TO THE RULE TO THE LARGE-LOAD LAW</text>
@@ -125,7 +125,7 @@ function JohnsonClauseFigure() {
   ];
   const yeas = "Alvarado · Bettencourt · Birdwell · Blanco · Campbell · Cook · Eckhardt · Flores · Hagenbuch · A. Hinojosa · J. Hinojosa · Huffman · Hughes · Johnson · King · Kolkhorst · Menéndez · Middleton · Parker · Paxton · Perry · Schwertner · Sparks · West · Zaffirini";
   return (
-    <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
+    <figure tabIndex={0} className="mt-8 overflow-x-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded-xl border border-border bg-surface p-4 sm:p-6">
       <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 330" role="img">
         <title>{"The donation clause's five stops in 2025, dead three times, and the March 6 Senate roll call: 25 yeas including Johnson, 5 nays including Hancock"}</title>
         <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">THE CLAUSE AND THE ROLL CALL · WHAT HE CUT, AND HOW HE VOTED</text>
@@ -345,7 +345,7 @@ export default function NathanJohnsonBitcoinPage() {
                     <span
                       className="rounded-full border px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider"
                       style={{
-                        color: s.color,
+                        color: "var(--foreground)",
                         borderColor: `color-mix(in srgb, ${s.color} 50%, transparent)`,
                       }}
                     >

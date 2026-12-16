@@ -101,7 +101,7 @@ function KolkhorstThreePartsFigure() {
     },
   ];
   return (
-    <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
+    <figure tabIndex={0} className="mt-8 overflow-x-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded-xl border border-border bg-surface p-4 sm:p-6">
       <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 300" role="img">
         <title>{"SB 1751 in three parts and what became of each: registration became law twice under other authors, the 10 percent demand-response cap died, the abatement ban died"}</title>
         <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">THREE PARTS, THREE FATES · SB 1751 (2023) AND WHAT THE LEGISLATURE DID WITH EACH</text>
@@ -138,7 +138,7 @@ function KolkhorstVotesFigure() {
     { label: "House State Affairs", date: "Apr 24 → May 29, 2023", yes: 0, no: 0, note: "no hearing" },
   ];
   return (
-    <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
+    <figure tabIndex={0} className="mt-8 overflow-x-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded-xl border border-border bg-surface p-4 sm:p-6">
       <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 230" role="img">
         <title>{"The vote ledger for SB 1751: committee 11 to 0, Senate 31 to 0, House State Affairs no hearing"}</title>
         <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">THE VOTE LEDGER · SB 1751 AT EVERY STOP, THEN THE STOP THAT NEVER CAME</text>
@@ -359,7 +359,7 @@ export default function LoisKolkhorstBitcoinPage() {
                     <span
                       className="rounded-full border px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider"
                       style={{
-                        color: s.color,
+                        color: "var(--foreground)",
                         borderColor: `color-mix(in srgb, ${s.color} 50%, transparent)`,
                       }}
                     >
