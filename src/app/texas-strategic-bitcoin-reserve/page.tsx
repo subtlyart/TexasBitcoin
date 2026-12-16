@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   description: "Track Texas’s reported $10 million in IBIT purchases, estimated gains or losses, custody records and the December 31, 2026 reporting deadline.",
   alternates: { canonical: pageUrl },
   openGraph: {
-    images: cardImages("texas-strategic-bitcoin-reserve"),
+    images: cardImages("texas-strategic-bitcoin-reserve", "Texas Strategic Bitcoin Reserve | IBIT Ledger"),
     type: "article",
     title: "Texas Strategic Bitcoin Reserve | IBIT Ledger",
     description: "Track Texas’s reported $10 million in IBIT purchases, estimated gains or losses, custody records and the December 31, 2026 reporting deadline.",

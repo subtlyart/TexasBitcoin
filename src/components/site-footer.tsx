@@ -17,7 +17,7 @@ export function SiteFooter() {
               </span>
             </div>
             <p className="mt-3 text-sm leading-relaxed text-muted">
-              {site.description}
+              {site.blurb}
             </p>
           </div>
           <div className="flex gap-12 text-sm">
@@ -61,7 +61,7 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="mt-10 border-t border-border pt-6 text-xs leading-relaxed text-muted-2">
+        <div className="mt-10 border-t border-border pt-6 text-xs/relaxed text-muted">
           <p>
             <strong className="text-muted">Independent research and reference.</strong>{" "}
             TexasBitcoin.com does not provide financial, investment, legal,

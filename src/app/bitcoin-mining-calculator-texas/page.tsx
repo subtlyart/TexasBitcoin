@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     "A sourced Bitcoin mining profitability calculator built for Texas power rates. Enter a miner's hashrate, watts, and your $/kWh; get BTC mined per day, net profit, profit per watt, break-even electricity price, and hardware payback — with the ERCOT caveats the hashprice calculators leave out.",
   alternates: { canonical: pageUrl },
   openGraph: {
-    images: ogImages("Bitcoin Mining Calculator — built for Texas power rates", { kicker: "The grid" }),
+    images: ogImages("Bitcoin Mining Calculator (Texas) — Profitability with ERCOT Power Rates", { kicker: "The grid" }),
     type: "website",
     title: "Bitcoin Mining Calculator (Texas) — Profitability with ERCOT Power Rates",
     description:

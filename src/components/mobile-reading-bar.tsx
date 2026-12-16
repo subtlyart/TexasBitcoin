@@ -47,24 +47,13 @@ export function MobileReadingBar() {
   if (headings !== null && headings.length === 0) return null;
 
   return (
-    <div className="no-print mb-8 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border bg-surface px-3.5 py-2.5 text-xs xl:hidden">
+    <div className="no-print relative mb-8 rounded-lg border border-border bg-surface px-3.5 py-2.5 text-xs xl:hidden">
       <details className="group w-full">
-        <summary className="flex cursor-pointer list-none items-center justify-between gap-2 font-medium text-foreground">
+        <summary className="flex min-h-8 w-fit max-w-[calc(100%-4rem)] cursor-pointer list-none items-center justify-between gap-2 font-medium text-foreground">
           <span className="flex items-center gap-1.5">
             <ChevronDown className="h-3.5 w-3.5 text-muted transition-transform group-open:rotate-180" />
             On this page{headings ? ` (${headings.length})` : ""}
           </span>
-          <button
-            type="button"
-            onClick={(e) => {
-              e.preventDefault();
-              window.print();
-            }}
-            className="inline-flex items-center gap-1 rounded border border-border bg-surface-2 px-2 py-1 text-[11px] text-muted transition-colors hover:text-foreground"
-          >
-            <Printer className="h-3 w-3" />
-            PDF
-          </button>
         </summary>
         <ul className="mt-2.5 space-y-1.5 border-t border-border pt-2.5">
           {(headings ?? []).map((h) => (
@@ -82,6 +71,14 @@ export function MobileReadingBar() {
           ))}
         </ul>
       </details>
+      <button
+        type="button"
+        onClick={() => window.print()}
+        className="absolute right-3.5 top-2.5 inline-flex min-h-8 items-center gap-1 rounded border border-border bg-surface-2 px-2 py-1 text-[11px] text-muted transition-colors hover:text-foreground"
+      >
+        <Printer className="h-3 w-3" />
+        PDF
+      </button>
     </div>
   );
 }

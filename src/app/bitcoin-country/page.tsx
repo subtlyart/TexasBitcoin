@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import grid from "@/components/news-desk/art/grid.webp";
+import grid from "@/components/news-desk/art/grid-960x600.webp";
 import { citations } from "@/lib/citation";
 import { jsonLd } from "@/lib/json-ld";
 import { cardImages } from "@/lib/reference-cards";
@@ -51,7 +51,7 @@ export default function BitcoinCountry() {
           <p id="short-answer" className="text-lg leading-relaxed">{answer}</p>
           <p className="mt-4 text-sm text-muted">By TexasBitcoin · <time dateTime="2026-12-12">December 12, 2026</time></p>
         </div>
-        <Image src={grid} alt="" className="w-full object-cover max-md:aspect-[3/1]" unoptimized />
+        <Image src={grid} width={grid.width} height={grid.height} placeholder="blur" blurDataURL={grid.blurDataURL} alt="A fenced substation and transmission tower introduce three Texas stories about power costs" className="w-full object-cover max-md:aspect-[3/1]" loading="lazy" sizes="(min-width: 768px) 390px, 100vw" />
       </header>
       <div className="grid items-start gap-8 lg:grid-cols-[17rem_1fr]">
         <nav aria-label="Story timeline" className="lg:sticky lg:top-24">

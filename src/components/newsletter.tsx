@@ -14,14 +14,14 @@ export function Newsletter() {
     <section id="newsletter" aria-labelledby="updates-title" className="my-6 scroll-mt-24 rounded-xl border border-border bg-surface p-6">
       <h2 id="updates-title" className="font-display text-2xl font-semibold">Reserve &amp; grid updates</h2>
       <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted">
-        Follow new filings, custody notices and changes to the mining map.{" "}
-        {signup ? "Sign up on the mailing list page." : <>Send a subscription request to {address} from the address you want to use. The email link opens a draft.</>}
+        New filings, custody notices, and changes to the mining map. No schedule, no promos.
       </p>
       <div className="mt-4 flex flex-wrap gap-x-6 gap-y-3 text-sm font-medium text-accent-soft">
         <a className="inline-flex items-center gap-2 hover:underline" data-action={signup ? "newsletter_hosted_click" : "newsletter_email_click"} href={signup || request}>
           <Mail size={16} />{signup ? "Sign up for email updates" : "Request email updates"}
         </a>
         <a className="inline-flex items-center gap-2 hover:underline" href="/rss.xml"><Rss size={16} />Follow all updates via RSS</a>
+        <a className="text-muted underline underline-offset-4 focus-visible:outline-2" href={`mailto:${address}`}>Or just email us.</a>
       </div>
     </section>
   );

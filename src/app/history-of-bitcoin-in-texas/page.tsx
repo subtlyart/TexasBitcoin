@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   description: "Trace Bitcoin in Texas from the 2014 banking memo through the Rockdale mining boom to the 2025 reserve law, with sources for each chapter.",
   alternates: { canonical: `${site.url}/history-of-bitcoin-in-texas` },
   openGraph: {
-    images: cardImages("history-of-bitcoin-in-texas"),
+    images: cardImages("history-of-bitcoin-in-texas", "History of Bitcoin in Texas | Mines & State Law"),
     type: "article",
     title: "History of Bitcoin in Texas | Mines & State Law",
     description: "Trace Bitcoin in Texas from the 2014 banking memo through the Rockdale mining boom to the 2025 reserve law, with sources for each chapter.",
@@ -92,7 +92,7 @@ function C({ n }: { n: number }) {
 // chapters cite (Sept 2026). Server-rendered SVG, site tokens, no client JS.
 function HistoryStackFigure() {
   return (
-    <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
+    <figure tabIndex={0} className="mt-8 overflow-x-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded-xl border border-border bg-surface p-4 sm:p-6">
 <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 490" role="img">
   <title>{"The Texas Bitcoin stack: base, law, energy, money future"}</title>
 <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">THE STACK · HOW TEXAS BECAME THE CENTER OF GRAVITY, LAYER BY LAYER</text>
@@ -147,7 +147,7 @@ function HistoryStackFigure() {
 
 function HistorySeamFigure() {
   return (
-    <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
+    <figure tabIndex={0} className="mt-8 overflow-x-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded-xl border border-border bg-surface p-4 sm:p-6">
 <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 330" role="img">
   <title>{"Supervisory Memorandum 1037: what sits outside and inside the Texas Money Services Act"}</title>
 <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">THE SEAM · SUPERVISORY MEMORANDUM 1037, APRIL 3, 2014</text>
@@ -189,7 +189,7 @@ function HistorySeamFigure() {
 
 function HistoryMegawattsFigure() {
   return (
-    <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
+    <figure tabIndex={0} className="mt-8 overflow-x-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded-xl border border-border bg-surface p-4 sm:p-6">
 <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 400" role="img">
   <title>{"Texas mining capacity by year online, the thirteen mapped sites"}</title>
 <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">THE MIGRATION IN MEGAWATTS · NEW CAPACITY BY YEAR ONLINE, THE 13 MAPPED SITES</text>
@@ -274,7 +274,7 @@ function HistoryMegawattsFigure() {
 
 function HistoryCurtailmentFigure() {
   return (
-    <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
+    <figure tabIndex={0} className="mt-8 overflow-x-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded-xl border border-border bg-surface p-4 sm:p-6">
 <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 250" role="img">
   <title>{"Riot Rockdale, August 2023: power credits versus bitcoin mined"}</title>
 <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">AUGUST 2023 AT ROCKDALE · WHAT THE LARGEST MINE IN NORTH AMERICA EARNED, AND FROM WHOM</text>
@@ -297,7 +297,7 @@ function HistoryCurtailmentFigure() {
 
 function HistoryTwoDirectionsFigure() {
   return (
-    <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
+    <figure tabIndex={0} className="mt-8 overflow-x-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded-xl border border-border bg-surface p-4 sm:p-6">
 <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 300" role="img">
   <title>{"June 2025: the Bitcoin reserve and the gold-backed currency, side by side"}</title>
 <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">TWO DIRECTIONS, ONE JUNE · HARD MONEY IN TWO FLAVORS, SIGNED TWO DAYS APART</text>

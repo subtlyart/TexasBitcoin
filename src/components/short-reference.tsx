@@ -55,7 +55,7 @@ export function ShortReference({ record, children }: { record: Reference; childr
       <section className="my-8 rounded-xl border border-border bg-surface p-6">
         <h2 className="text-xs font-semibold uppercase tracking-widest text-accent-soft">Key facts</h2>
         <ul className="mt-4 list-disc space-y-3 pl-5 text-sm leading-relaxed">
-          {facts.map(f => <li key={f.text}>{f.text} <a className="text-accent-soft" href={"#source-" + f.source}>[{f.source}]</a></li>)}
+          {facts.map(f => <li key={f.text}>{f.text} <a className="text-accent-soft underline underline-offset-2" href={"#source-" + f.source}>[{f.source}]</a></li>)}
         </ul>
       </section>
       <GlossaryProse className="prose-tx">

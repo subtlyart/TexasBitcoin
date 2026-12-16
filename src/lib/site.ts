@@ -1,12 +1,13 @@
 export const site = {
   name: "TexasBitcoin",
+  blurb: "An independent, sourced record of Bitcoin in Texas. No exchange, no custody, no referral fees.",
   domain: "texasbitcoin.com",
   url: "https://texasbitcoin.com",
   // Brand logo (dynamic image route) — referenced by Organization/publisher JSON-LD.
   logo: "https://texasbitcoin.com/logo",
   tagline: "Where Bitcoin meets the physical world — and the financial future.",
   description:
-    "Follow Bitcoin in Texas from the ERCOT grid to the Capitol. Explore the mining map, state law timeline and Texas Strategic Bitcoin Reserve ledger.",
+    "Sourced record of Bitcoin in Texas: the $10M state reserve, ERCOT mining loads, and the statutes behind both. No exchange, no referral fees.",
   // Editorial positioning — used across trust-layer pages.
   positioning:
     "A research and reference publication. Not financial, investment, legal, or tax advice. We do not custody, transmit, or facilitate transactions in any digital asset.",

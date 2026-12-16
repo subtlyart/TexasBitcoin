@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     "The engineer's view of Bitcoin mining in Texas: an ASIC converts ~100% of its electricity to heat, flare-gas miners like Giga Energy burn methane that would otherwise vent, and miners act as a buyer of last resort for stranded power. The sourced physics, not the noise.",
   alternates: { canonical: pageUrl },
   openGraph: {
-    images: ogImages("Bitcoin as a Thermodynamic Battery: The Engineering of Texas Mining", {
+    images: ogImages("Bitcoin as a Thermodynamic Battery", {
       kicker: "The grid",
     }),
     type: "article",

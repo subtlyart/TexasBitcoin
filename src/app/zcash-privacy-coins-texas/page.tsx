@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     "Bitwise filed to list a spot Zcash ETF on the Texas Stock Exchange in Dallas on November 17, 2026 — seven years after a Texas bill that critics said would have banned privacy coins. What Zcash and Monero are, how their privacy works and fails, the 2026 Orchard flaw, and why Texas Bitcoiners should understand them.",
   alternates: { canonical: pageUrl },
   openGraph: {
-    images: cardImages("zcash-privacy-coins-texas"),
+    images: cardImages("zcash-privacy-coins-texas", "Privacy Comes to Wall Street, and Maybe to Dallas: Zcash, Monero and Texas"),
     type: "article",
     title: "Privacy Comes to Wall Street, and Maybe to Dallas: Zcash, Monero and Texas",
     description:

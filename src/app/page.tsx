@@ -1,17 +1,14 @@
-import { cities } from "@/lib/cities";
-import { meetups } from "@/lib/events";
 import { jsonLd } from "@/lib/json-ld";
 import Link from "next/link";
 import { ArrowRight, Zap, Scale, Layers, Cpu } from "lucide-react";
+import Image from "next/image";
+import prairie from "@/components/news-desk/art/prairie-1760x880.webp";
 import { LoneStar } from "@/components/lone-star";
+import grid from "@/components/news-desk/art/grid-960x600.webp";
 import { NewsDesk } from "@/components/news-desk";
 import { SeamMark } from "@/components/seam-mark";
 import { site } from "@/lib/site";
 
-/* Shared card and label treatments. Surfaces come from theme tokens so
-   light mode stays cream instead of the dark #131210 fill. */
-const cardClass =
-  "group rounded-2xl border border-foreground/[0.06] border-l-2 border-l-accent bg-card p-7 transition-colors duration-300 hover:border-accent/40 hover:border-l-accent hover:bg-card-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background";
 const kickerClass = "text-xs font-semibold uppercase tracking-widest text-muted";
 const focusRing =
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background";
@@ -56,7 +53,7 @@ export default function Home() {
     "@id": `${site.url}/#webpage`,
     url: site.url,
     name: "Bitcoin in Texas Mining, law & the state reserve",
-    description: site.description,
+    description: site.blurb,
     isPartOf: { "@id": `${site.url}/#website` },
     about: { "@id": `${site.url}/#organization` },
     inLanguage: "en-US",
@@ -68,34 +65,48 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: jsonLd(webPageJsonLd) }}
       />
       <NewsDesk />
-      <section className="border-b border-border bg-surface">
+      <figure className="bg-background">
+        <Image
+          src={prairie} width={prairie.width} height={prairie.height}
+          placeholder="blur" blurDataURL={prairie.blurDataURL}
+          alt="A West Texas fence line runs toward grain silos and a water tower in Bitcoin Country"
+          loading="lazy" sizes="100vw"
+          className="aspect-[2/1] w-full object-cover object-right sm:aspect-[3/1] lg:aspect-[4/1]"
+        />
+        <div className="mx-auto mt-8 flex max-w-xs items-center gap-4 px-5 text-star" aria-hidden="true">
+          <span className="h-px flex-1 bg-star/60" />
+          <LoneStar className="size-5" />
+          <span className="h-px flex-1 bg-star/60" />
+        </div>
+        <blockquote cite="/bitcoin-country#short-answer" className="mx-auto mt-5 max-w-3xl px-5 text-center font-display text-3xl italic leading-tight text-balance sm:text-5xl">
+          “Three Texas stories turn on who pays for the power.”
+        </blockquote>
+        <figcaption className="mt-4 pb-10 text-center text-sm">
+          <Link href="/bitcoin-country#short-answer" className={`text-accent-soft underline underline-offset-4 ${focusRing}`}>
+            Bitcoin Country
+          </Link>
+        </figcaption>
+      </figure>
+      <section id="one-stack" className="scroll-mt-20 border-b border-border bg-surface">
         <div className="mx-auto max-w-6xl px-5 py-20">
         <div className="max-w-2xl">
           <h2 className="font-display text-3xl font-semibold tracking-tight sm:text-4xl">
             One stack, anchored in Texas
           </h2>
           <p className="mt-4 text-muted">
-            We don&apos;t flatten this into &ldquo;crypto.&rdquo; We walk it like a
-            fence line, post by post: from money you hold yourself, to the mines
-            China lost and Texas took, to the statutes in Austin, to payments
-            that still settle on Bitcoin. <SeamMark to="/texas-bitcoin-law-timeline" step={0} />
+            Start with the money, then follow the grid, the statutes and the payments. <SeamMark to="/texas-bitcoin-law-timeline" step={0} />
           </p>
         </div>
-        {/* One fence line runs through every number so 01–04 read as a sequence. */}
-        <ol className="relative mt-12 space-y-4">
-          <span
-            aria-hidden
-            className="absolute bottom-10 left-[1.3rem] top-8 w-px bg-accent/40"
-          />
+        <ol className="mt-6 divide-y divide-border">
           {layers.map((l, i) => {
             const Icon = l.icon;
             return (
               <li
                 key={l.title}
-                className={`${cardClass} relative flex gap-5`}
+                className="relative flex gap-5 py-4"
               >
                 <div className="relative z-10 flex w-11 shrink-0 flex-col items-center pt-0.5">
-                  <span className="bg-card px-0.5 font-display text-3xl font-semibold tabular-nums leading-none tracking-[0.12em] text-foreground/85">
+                  <span className="px-0.5 font-display text-3xl font-semibold tabular-nums leading-none tracking-[0.12em] text-foreground/85">
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   <span className="mt-3 h-1.5 w-1.5 rotate-45 bg-accent" aria-hidden />
@@ -104,7 +115,7 @@ export default function Home() {
                   <Icon className="h-4 w-4 text-accent" strokeWidth={1.5} />
                   <p className={`mt-3 ${kickerClass}`}>{l.kicker}</p>
                   <h3 className="mt-2 font-display text-xl font-semibold">{l.title}</h3>
-                  <p className="mt-2 text-sm leading-7 text-muted">{l.body}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-muted">{l.body}</p>
                 </div>
               </li>
             );
@@ -113,236 +124,52 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Cornerstone feature */}
-      <section className="bg-background">
-        <div className="mx-auto max-w-6xl px-5 py-10">
-        <Link
-          href="/history-of-bitcoin-in-texas"
-          className={`${cardClass} relative block overflow-hidden sm:p-12`}
-        >
-          <LoneStar className="pointer-events-none absolute -bottom-12 -right-10 h-64 w-64 text-accent/[0.06] transition-transform duration-500 group-hover:rotate-12" />
-          <p className={kickerClass}>
-            Cornerstone · The definitive account
-          </p>
-          <h2 className="mt-4 max-w-2xl font-display text-3xl font-semibold leading-tight tracking-tight transition-colors group-hover:text-accent-soft sm:text-4xl">
-            The History of Bitcoin in Texas
+      <section className="relative isolate overflow-hidden bg-surface">
+        <Image src={grid} width={grid.width} height={grid.height} placeholder="blur" blurDataURL={grid.blurDataURL} loading="lazy" alt="Transmission lines above a Texas substation introduce the history of mining in Texas" sizes="(min-width: 768px) 50vw, 100vw"
+          className="aspect-[2/1] w-full object-cover md:absolute md:inset-y-0 md:right-0 md:-z-10 md:h-full md:w-1/2" />
+        <div className="mx-auto max-w-6xl px-5 py-10 md:py-20">
+          <p className={kickerClass}>Cornerstone</p>
+          <h2 className="mt-3 font-display text-4xl font-semibold leading-tight md:w-1/2 md:pr-8 md:text-6xl">
+            <Link href="/history-of-bitcoin-in-texas" className={`hover:text-accent-soft ${focusRing}`}>The History of Bitcoin in Texas</Link>
           </h2>
-          <p className="mt-4 max-w-2xl leading-7 text-muted">
-            How a 2014 banking memo, a Chinese mining ban, an old aluminum
-            smelter, and a 2025 state reserve made Texas the center of gravity
-            for hard money — told end to end, with every claim sourced.
-          </p>
-          <span className="mt-6 inline-flex items-center gap-2 font-medium text-accent-soft">
-            Read the cornerstone
-            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-          </span>
-        </Link>
         </div>
       </section>
-
-      {/* Features */}
-      <section aria-label="Featured articles" className="border-y border-border bg-surface">
-        <div className="mx-auto max-w-6xl px-5 py-10">
-        <div className="grid gap-5 sm:grid-cols-2">
-          {/* Musk / energy feature */}
-          <Link
-            href="/elon-musk-bitcoin-energy"
-            className={`${cardClass} flex flex-col justify-between`}
-          >
-            <div>
-              <p className={kickerClass}>
-                Feature · Energy &amp; the grid
-              </p>
-              <h2 className="mt-2 font-display text-xl font-semibold leading-snug tracking-tight transition-colors group-hover:text-accent-soft">
-                Elon Musk, Tesla &amp; the Bitcoin Energy Question
-              </h2>
-              <p className="mt-2 text-sm leading-relaxed text-muted">
-                The man who called Bitcoin mining a fossil-fuel problem in 2021
-                built the biggest new load in tech. From Tesla&apos;s $1.5B
-                treasury bet to xAI&apos;s gigawatts — and how it lands on the
-                Texas grid. Sourced to the SEC filings.
-              </p>
-            </div>
-            <span className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-accent-soft">
-              Read the feature
-              <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
-            </span>
-          </Link>
-
-          {/* Ulbricht / origins feature */}
-          <Link
-            href="/ross-ulbricht-silk-road-bitcoin"
-            className={`${cardClass} flex flex-col justify-between`}
-          >
-            <div>
-              <p className={kickerClass}>
-                Feature · Origins &amp; the base layer
-              </p>
-              <h2 className="mt-2 font-display text-xl font-semibold leading-snug tracking-tight transition-colors group-hover:text-accent-soft">
-                Ross Ulbricht, Silk Road &amp; the seized Bitcoin
-              </h2>
-              <p className="mt-2 text-sm leading-relaxed text-muted">
-                An Austin physics kid built the marketplace that gave Bitcoin
-                something to do — and it cost him two life sentences. The sourced
-                ledger of the seized coins, the January 2025 pardon, and the
-                September 2026 speech in Dallas.
-              </p>
-            </div>
-            <span className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-accent-soft">
-              Read the feature
-              <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
-            </span>
-          </Link>
-        </div>
-        </div>
-      </section>
-
-      {/* Stories & the law */}
-      <section className="bg-background">
-        <div className="mx-auto max-w-6xl px-5 py-10">
-        <div className="grid gap-4 sm:grid-cols-3">
-          <Link
-            href="/rockdale-texas-bitcoin"
-            className={cardClass}
-          >
-            <p className={kickerClass}>
-              Story · Milam County
-            </p>
-            <h3 className="mt-2 font-display text-xl font-semibold leading-snug transition-colors group-hover:text-accent-soft">
-              The Rockdale Story
-            </h3>
-            <p className="mt-2 text-sm leading-relaxed text-muted">
-              A dying aluminum town, an idle smelter&apos;s wires, and the 700
-              MW flagship that gave Rockdale its second industrial life.
-            </p>
-            <span className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-accent-soft">
-              Read the story
-              <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
-            </span>
-          </Link>
-          <Link
-            href="/doctor-bitcoin"
-            className={cardClass}
-          >
-            <p className={kickerClass}>
-              Voices of Texas Bitcoin · No. 1
-            </p>
-            <h3 className="mt-2 font-display text-xl font-semibold leading-snug transition-colors group-hover:text-accent-soft">
-              Doctor Bitcoin
-            </h3>
-            <p className="mt-2 text-sm leading-relaxed text-muted">
-              Mark Hopkins and the federal line Texas never drew — the case
-              that taught every P2P trader where that line runs.
-            </p>
-            <span className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-accent-soft">
-              Read the profile
-              <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
-            </span>
-          </Link>
-          <Link
-            href="/texas-bitcoin-law-timeline"
-            className={`${cardClass} flex flex-col`}
-          >
-            <p className={kickerClass}>
-              Interactive · Texas law
-            </p>
-            <h3 className="mt-2 font-display text-xl font-semibold leading-snug transition-colors group-hover:text-accent-soft">
-              The Texas Bitcoin Law Timeline
-            </h3>
-            <p className="mt-2 text-sm leading-relaxed text-muted">
-              Every law, memo, and failed bill from the 2014 &ldquo;not
-              money&rdquo; memo to the 2025 Strategic Bitcoin Reserve.
-            </p>
-            <span className="mt-5 inline-flex w-fit items-center gap-2 rounded-md border border-accent/30 bg-accent/10 px-3 py-1.5 text-sm font-medium text-accent-soft transition-colors group-hover:border-accent/50">
-              Scroll the timeline
-              <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
-            </span>
-          </Link>
-        </div>
-        </div>
-      </section>
-
-      {/* Events teaser */}
-      <section className="border-y border-border bg-surface">
-        <div className="mx-auto max-w-6xl px-5 py-10">
-        <Link
-          href="/events"
-          className={`${cardClass} flex flex-col justify-between gap-4 sm:flex-row sm:items-center`}
-        >
-          <div>
-            <p className={kickerClass}>
-              Community
-            </p>
-            <h2 className="mt-3 font-display text-2xl font-semibold tracking-tight transition-colors group-hover:text-accent-soft sm:text-3xl">
-              Bitcoin meetups and conferences across Texas
-            </h2>
-            <p className="mt-2 max-w-xl text-muted">
-              Explore {cities.length} Texas regional hubs, find {meetups.length} verified recurring groups, and check conference dates with the organizers.
-            </p>
-          </div>
-          <span className="inline-flex shrink-0 items-center gap-2 font-medium text-accent-soft">
-            Browse events
-            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-          </span>
-        </Link>
-        </div>
-      </section>
-
-      {/* Reference desk — quiet links to the deeper record */}
-      <section className="bg-background">
-        <div className="mx-auto max-w-6xl px-5 py-10">
-        <div className="rounded-2xl border border-foreground/[0.06] border-l-2 border-l-accent bg-card p-7 text-sm leading-7 text-muted">
-          <p className={kickerClass}>
-            The reference desk
-          </p>
-          <p className="mt-3 leading-7">
-            Straight to the record:{" "}
-            <Link
-              href="/what-texas-law-says-about-bitcoin"
-              className={`text-foreground underline decoration-accent/30 underline-offset-4 hover:text-accent-soft ${focusRing} rounded-sm`}
-            >
-              what Texas law actually says about Bitcoin
+      <div className="mx-auto max-w-6xl px-5 py-10">
+        <section className="grid gap-6 sm:grid-cols-2">
+          {[
+            ["/elon-musk-bitcoin-energy", "Energy & the grid", "Elon Musk, Tesla & the Bitcoin Energy Question"],
+            ["/ross-ulbricht-silk-road-bitcoin", "Origins", "Ross Ulbricht, Silk Road & the seized Bitcoin"],
+          ].map(([href, label, title]) => (
+            <Link key={href} href={href} className={`group border-t border-star/60 py-4 ${focusRing}`}>
+              <p className={kickerClass}>{label}</p>
+              <h2 className="mt-2 font-display text-2xl font-semibold group-hover:text-accent-soft">{title}</h2>
             </Link>
-            , the{" "}
-            <Link
-              href="/texas-strategic-bitcoin-reserve"
-              className={`text-foreground underline decoration-accent/30 underline-offset-4 hover:text-accent-soft ${focusRing} rounded-sm`}
-            >
-              Texas Strategic Bitcoin Reserve
-            </Link>
-            , and the{" "}
-            <Link
-              href="/texas-bitcoin-case-tracker"
-              className={`text-foreground underline decoration-accent/30 underline-offset-4 hover:text-accent-soft ${focusRing} rounded-sm`}
-            >
-              federal cases against Texans who cashed in and out of bitcoin without a license
-            </Link>
-            .
-          </p>
-        </div>
-        </div>
-      </section>
-
-      <section aria-labelledby="home-signoff-title" className="border-t border-border bg-surface">
-        <div className="mx-auto max-w-6xl px-5 py-8 sm:py-12 lg:py-14">
-          <div className="rounded-xl border border-border bg-background px-4 py-8 text-center sm:px-8 sm:py-11">
-            <div aria-hidden="true" className="mx-auto flex w-full max-w-48 items-center gap-3 sm:max-w-56">
-              <span className="h-px flex-1 bg-border" />
-              <span className="grid size-10 shrink-0 place-items-center rounded-lg border border-border bg-surface text-accent sm:size-12">
-                <LoneStar className="size-5 sm:size-6" />
-              </span>
-              <span className="h-px flex-1 bg-border" />
-            </div>
-            <h2 id="home-signoff-title" className="mt-4 font-display text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
-              This is <span className="text-accent">Bitcoin country</span>.
-            </h2>
-            <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-muted">
-              Y&apos;all come back now. We keep the record fresh, sourced, and
-              plain as day.
-            </p>
-          </div>
-        </div>
-      </section>
+          ))}
+        </section>
+        <section className="mt-8">
+          <h2 className="border-b border-star/60 pb-3 font-display text-3xl font-semibold">The reference desk</h2>
+          <ul className="divide-y divide-border">
+            {[
+              ["/rockdale-texas-bitcoin", "The Rockdale Story"],
+              ["/doctor-bitcoin", "Doctor Bitcoin"],
+              ["/texas-bitcoin-law-timeline", "The Texas Bitcoin Law Timeline"],
+              ["/what-texas-law-says-about-bitcoin", "What Texas law says about Bitcoin"],
+              ["/texas-strategic-bitcoin-reserve", "Texas Strategic Bitcoin Reserve"],
+              ["/texas-bitcoin-case-tracker", "Texas Bitcoin Case Tracker"],
+              ["/events", "Bitcoin meetups and conferences across Texas"],
+            ].map(([href, title]) => (
+              <li key={href}>
+                <h3>
+                  <Link href={href} className={`flex items-center justify-between gap-3 py-3 hover:text-accent-soft ${focusRing}`}>
+                    {title}<ArrowRight aria-hidden="true" size={16} className="shrink-0 text-star" />
+                  </Link>
+                </h3>
+              </li>
+            ))}
+          </ul>
+        </section>
+        <p className="mt-8 border-t border-star/60 pt-5 font-display text-2xl">Y&apos;all come back now.</p>
+      </div>
     </>
   );
 }

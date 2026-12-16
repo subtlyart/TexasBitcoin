@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   description: "Follow Texas Bitcoin law from Banking Memo 1037 to SB 21. Read the bills, agency guidance and statutes behind the mining rules and state reserve.",
   alternates: { canonical: `${site.url}/texas-bitcoin-law-timeline` },
   openGraph: {
-    images: cardImages("texas-bitcoin-law-timeline"),
+    images: cardImages("texas-bitcoin-law-timeline", "Texas Bitcoin Law Timeline | Bills & Statutes"),
     type: "article",
     title: "Texas Bitcoin Law Timeline | Bills & Statutes",
     description: "Follow Texas Bitcoin law from Banking Memo 1037 to SB 21. Read the bills, agency guidance and statutes behind the mining rules and state reserve.",
