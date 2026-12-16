@@ -63,7 +63,7 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: jsonLd(webPageJsonLd) }}
       />
       <NewsDesk />
-      <section className="border-b border-border bg-surface">
+      <section id="one-stack" className="scroll-mt-20 border-b border-border bg-surface">
         <div className="mx-auto max-w-6xl px-5 py-20">
         <div className="max-w-2xl">
           <h2 className="font-display text-3xl font-semibold tracking-tight sm:text-4xl">

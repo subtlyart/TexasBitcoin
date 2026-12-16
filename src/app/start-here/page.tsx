@@ -7,10 +7,7 @@ import {
   ArrowRight,
   Users,
   Compass,
-  Cpu,
   Zap,
-  Scale,
-  Layers,
 } from "lucide-react";
 import { site } from "@/lib/site";
 import { cardImages } from "@/lib/reference-cards";
@@ -53,43 +50,6 @@ const readingPaths = [
     body: "Recurring groups, with the organizer’s own page for the next night. Pull up a chair.",
     href: "/events",
     id: "path-meetups",
-  },
-];
-
-// The 60-second version — the site's layered thesis, in plain language, one
-// sentence each, every line a door deeper in.
-const layers = [
-  {
-    icon: Cpu,
-    kicker: "The money",
-    plain:
-      "Bitcoin is money you can hold yourself, secured by electricity and math instead of a bank — and in Texas, that electricity is the whole story.",
-    href: "/history-of-bitcoin-in-texas",
-    anchor: "how it started in Texas",
-  },
-  {
-    icon: Zap,
-    kicker: "The grid",
-    plain:
-      "Cheap, deregulated Texas power pulled the world's biggest Bitcoin mines here after China banned them — and those mines now help keep the grid steady.",
-    href: "/bitcoin-mining-map-texas",
-    anchor: "see the Texas mining map",
-  },
-  {
-    icon: Scale,
-    kicker: "The statutes",
-    plain:
-      "In 2025 the Legislature funded a Strategic Bitcoin Reserve. A separate law recognized a gold-backed digital currency. Those are different instruments, and both are statute now.",
-    href: "/texas-bitcoin-law-timeline",
-    anchor: "open the Texas law timeline",
-  },
-  {
-    icon: Layers,
-    kicker: "The payments",
-    plain:
-      "Newer tools like the Lightning Network let Bitcoin settle payments instantly and cheaply — the part of the story still being built.",
-    href: "/texas-bitcoin-resources",
-    anchor: "the tools worth knowing",
   },
 ];
 
@@ -237,49 +197,12 @@ export default function StartHerePage() {
           <Link href="/texas-strategic-bitcoin-reserve#reserve-ledger">Texas reserve ledger</Link>
           <Link href="/texas-bitcoin-glossary">Bitcoin glossary</Link>
         </nav></div>
-      <section id="grid-and-law" className="mx-auto max-w-6xl scroll-mt-24 px-5 pt-14">
-        <div className="flex items-center gap-2 text-accent">
-          <Layers className="h-5 w-5" strokeWidth={1.5} />
-          <h2 className="font-display text-2xl font-semibold tracking-tight text-foreground">
-            Bitcoin in Texas at a glance
-          </h2>
-        </div>
-        <p className="mt-2 max-w-2xl text-sm text-muted">
-          Four parts, and you can start at any post. Hold any line to go
-          deeper, or keep the{" "}
-          <Link
-            href="/texas-bitcoin-glossary"
-            className="underline decoration-accent/40 underline-offset-2 transition-colors hover:text-accent-soft"
-          >
-            plain-English glossary
-          </Link>{" "}
-          open as you read.
-        </p>
-        <div className="mt-7 space-y-px overflow-hidden rounded-2xl border border-border bg-border">
-          {layers.map((l) => {
-            const Icon = l.icon;
-            return (
-              <div key={l.kicker} className="bg-surface p-6 sm:flex sm:gap-5">
-                <div className="flex items-center gap-2 text-accent sm:w-44 sm:shrink-0">
-                  <Icon className="h-5 w-5" strokeWidth={1.5} />
-                  <span className="text-xs font-semibold uppercase tracking-[0.18em]">
-                    {l.kicker}
-                  </span>
-                </div>
-                <p className="mt-3 text-sm leading-relaxed text-muted sm:mt-0">
-                  {l.plain}{" "}
-                  <Link
-                    href={l.href}
-                    className="font-medium text-accent-soft underline decoration-accent/40 underline-offset-2 hover:decoration-accent"
-                  >
-                    {l.anchor} &rarr;
-                  </Link>
-                </p>
-              </div>
-            );
-          })}
-        </div>
-      </section>
+      <nav id="grid-and-law" aria-label="Grid and law" className="mx-auto flex max-w-6xl scroll-mt-24 flex-wrap gap-5 px-5 pt-8 text-sm text-accent-soft underline underline-offset-4">
+        <Link href="/#one-stack">One stack, anchored in Texas</Link>
+        <Link href="/bitcoin-mining-map-texas">Mining map</Link>
+        <Link href="/texas-bitcoin-law-timeline">Law timeline</Link>
+        <Link href="/texas-bitcoin-resources">Bitcoin resources</Link>
+      </nav>
 
       {/* Find your people */}
       <section className="mx-auto max-w-6xl px-5 pt-14">
