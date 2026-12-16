@@ -65,14 +65,17 @@ export function NewsDesk() {
       </section>
       <Newsletter />
       <Link href="/research" className="mt-7 inline-block text-accent-soft underline underline-offset-4">Explore the Texas Bitcoin Research Library →</Link>
-      <Link href="/texas-bitcoin-by-the-numbers-2026" className="group block border-b border-border py-6">
-        <span className="block text-xs uppercase tracking-widest text-accent-soft">2026 annual report · PDF and data</span>
-        <span className="font-display text-3xl font-semibold group-hover:underline">Texas Bitcoin by the Numbers →</span>
-      </Link>
-      <Link href="/bitcoin-country" className="group flex flex-wrap items-baseline justify-between gap-3 border-b border-border py-6">
-        <span className="font-display text-3xl font-semibold group-hover:underline">Bitcoin Country →</span>
-        <span className="text-sm text-muted">Three stories from Fort Worth, Rockdale and Dickens County</span>
-      </Link>
+      <section aria-label="Special editions" className="my-8 grid gap-5 sm:grid-cols-2">
+        {[
+          ["/texas-bitcoin-by-the-numbers-2026", "Texas Bitcoin by the Numbers", "2026 annual report · PDF and data"],
+          ["/bitcoin-country", "Bitcoin Country", "Three stories from Fort Worth, Rockdale and Dickens County"],
+        ].map(([href, title, summary]) => (
+          <Link key={href} href={href} className="group rounded-2xl border border-foreground/[0.06] border-l-2 border-l-accent bg-card p-7 hover:bg-card-hover focus-visible:ring-2 focus-visible:ring-accent">
+            <h2 className="font-display text-3xl font-semibold group-hover:underline">{title}</h2>
+            <p className="mt-3 text-sm leading-relaxed text-muted">{summary}</p>
+          </Link>
+        ))}
+      </section>
       <section id="coverage" aria-labelledby="coverage-heading" className="scroll-mt-20 py-8">
         <h2 id="coverage-heading" className="mb-4 font-display text-3xl font-semibold">Explore the coverage</h2>
         <div className="grid grid-cols-3 gap-2 sm:gap-4">
