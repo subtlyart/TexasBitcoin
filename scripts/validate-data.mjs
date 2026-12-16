@@ -33,6 +33,18 @@ import { destination, inventory } from "../src/lib/partner-policy.mjs";
 
 const SCHEMAS = [
   {
+    file: "src/data/gambling-bills.json", list: "bills", key: "bill",
+    required: ["bill", "author", "status", "filed", "caption", "source_url", "last_verified"],
+    dates: ["filed", "last_verified"], urls: ["source_url"],
+    check: rows => rows.flatMap(b => [
+      ...(!/^[HS](B|JR)[1-9]\d*$/.test(b.bill) ||
+        b.source_url !== "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=" + b.bill
+        ? [b.bill + ": check bill history URL"] : []),
+      ...(["sponsor", "committee"].filter(key => b[key] !== null && !nonEmpty(b[key])).map(key => b.bill + ": missing " + key)),
+      ...(b.filed > b.last_verified ? [b.bill + ": verification predates filing"] : []),
+    ]),
+  },
+  {
     file: "src/data/partners.json", list: "partners", key: "slug", allowEmpty: true,
     required: ["slug", "name", "category", "url", "status", "disclosure_note", "fee_model", "last_verified"],
     slugs: ["slug"], dates: ["last_verified"], urls: ["url"],

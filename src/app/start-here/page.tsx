@@ -324,6 +324,11 @@ export default function StartHerePage() {
         </div>
       </section>
 
+      <p className="mt-8 text-muted">
+        Compare <Link className="underline" href="/where-to-buy-bitcoin-texas">fees on a $100 bitcoin purchase</Link> or
+        check <Link className="underline" href="/texas-online-casino">Texas law on online gambling</Link>.
+      </p>
+
       {/* FAQ */}
       <section className="mx-auto max-w-6xl px-5 pt-14">
         <h2 className="font-display text-2xl font-semibold tracking-tight text-foreground">

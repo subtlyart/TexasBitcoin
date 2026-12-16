@@ -128,5 +128,8 @@ export const siteIndex: SiteIndexEntry[] = [
   { title: "About & Editorial Standards", href: "/about", wing: "Reference" },
   { title: "How TexasBitcoin earns money", href: "/disclosure", wing: "Reference" },
   { title: "Underwriting and referrals", href: "/partners", wing: "Reference" },
+  { title: "Online gambling in Texas", href: "/texas-online-casino", wing: "Law & policy", commercial: true },
+  { title: "Texas gambling bills in 2027", href: "/texas-gambling-bills-2027", wing: "Law & policy" },
+  { title: "Where to buy bitcoin in Texas", href: "/where-to-buy-bitcoin-texas", wing: "Reference", commercial: true },
   { title: "Disclaimer", href: "/disclaimer", wing: "Reference" },
 ];

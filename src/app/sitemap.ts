@@ -115,6 +115,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/about", priority: 0.5, changeFrequency: "yearly" as const, lastMod: "2026-12-16" },
     { path: "/disclosure", priority: 0.5, changeFrequency: "yearly" as const, lastMod: "2026-12-16" },
     { path: "/partners", priority: 0.5, changeFrequency: "monthly" as const, lastMod: "2026-12-16" },
+    { path: "/texas-online-casino", priority: 0.5, changeFrequency: "monthly" as const, lastMod: "2026-12-16" },
+    { path: "/texas-gambling-bills-2027", priority: 0.5, changeFrequency: "monthly" as const, lastMod: "2026-12-16" },
+    { path: "/where-to-buy-bitcoin-texas", priority: 0.5, changeFrequency: "monthly" as const, lastMod: "2026-12-16" },
     { path: "/disclaimer", priority: 0.3, changeFrequency: "yearly" as const, lastMod: "2026-12-16" },
   ];
 

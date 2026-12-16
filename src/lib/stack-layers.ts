@@ -91,6 +91,7 @@ const HREF_LAYER: Record<string, StackLayer> = {
   "/hut-8-bitcoin": "grid",
   "/doctor-bitcoin": "law",
   "/doctor-bitcoin-interviews": "base",
+  "/where-to-buy-bitcoin-texas": "base",
   "/buy-and-hold-bitcoin-texas": "base",
 };
 

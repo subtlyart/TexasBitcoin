@@ -109,3 +109,10 @@ and a fixed utm_source. Confirm those parameters with the partner before activat
 Commercial page metadata lives in site-index.ts. New inventory requires a policy review
 and an explicit entry in partner-policy.mjs. Exclusions win. Redeploy after pauses.
 Weekly link checks test live destinations. Recheck terms within 90 days or pause the record.
+
+## Gambling bills
+
+`gambling-bills.json` follows the 90R gambling subject index. Copy the bill ID,
+author, filed date, caption, latest action and source_url from each history.
+Use null for an unlisted sponsor or committee. Recheck both chambers before
+updating last_verified on the individual bill and the index.

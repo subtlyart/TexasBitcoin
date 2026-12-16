@@ -1,6 +1,6 @@
 {
   "_doc": "The 'Primary sources & related reference' block at the foot of key long-form pages, rendered by components/stack-layer-bar. Keyed by page path. Primary sources are the most load-bearing records for that page (already cited in it); related links are on-site. Schema in src/data/README.md.",
-  "last_verified": "2026-11-30",
+  "last_verified": "2026-12-16",
   "pages": [
     {
       "path": "/texas-strategic-bitcoin-reserve",
@@ -333,6 +333,84 @@
         }
       ],
       "last_verified": "2026-12-05"
+    },
+    {
+      "path": "/texas-online-casino",
+      "sources": [
+        {
+          "label": "Texas Penal Code, Chapter 47",
+          "source_url": "https://tcss.legis.texas.gov/resources/PE/htm/PE.47.htm",
+          "last_verified": "2026-12-16"
+        },
+        {
+          "label": "Texas Constitution, Article III",
+          "source_url": "https://tcss.legis.texas.gov/resources/CN/htm/CN.3.htm",
+          "last_verified": "2026-12-16"
+        },
+        {
+          "label": "HJR 134 history",
+          "source_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=HJR134",
+          "last_verified": "2026-12-16"
+        }
+      ],
+      "related": [
+        {
+          "href": "/texas-gambling-bills-2027",
+          "label": "Gambling bills"
+        },
+        {
+          "href": "/texas-bitcoin-law-timeline",
+          "label": "Money law timeline"
+        }
+      ],
+      "last_verified": "2026-12-16"
+    },
+    {
+      "path": "/texas-gambling-bills-2027",
+      "sources": [
+        {
+          "label": "90th Legislature gambling index",
+          "source_url": "https://capitol.texas.gov/Reports/Report.aspx?LegSess=90R&ID=subject&Code=S1232",
+          "last_verified": "2026-12-16"
+        },
+        {
+          "label": "HJR 134 history",
+          "source_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=HJR134",
+          "last_verified": "2026-12-16"
+        }
+      ],
+      "related": [
+        {
+          "href": "/texas-online-casino",
+          "label": "Online gambling law"
+        },
+        {
+          "href": "/texas-bitcoin-bills-2027",
+          "label": "Bitcoin bills"
+        }
+      ],
+      "last_verified": "2026-12-16"
+    },
+    {
+      "path": "/where-to-buy-bitcoin-texas",
+      "sources": [
+        {
+          "label": "Texas Department of Banking, Memo 1037",
+          "source_url": "https://dob.texas.gov/sites/default/files/files/consumer-information/sm1037.pdf",
+          "last_verified": "2026-12-16"
+        }
+      ],
+      "related": [
+        {
+          "href": "/buy-and-hold-bitcoin-texas",
+          "label": "Buying and holding"
+        },
+        {
+          "href": "/bitcoin-taxes-texas",
+          "label": "Keeping receipts"
+        }
+      ],
+      "last_verified": "2026-12-16"
     }
   ]
 }
