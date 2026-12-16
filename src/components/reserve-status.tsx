@@ -19,7 +19,7 @@ const signed = new Intl.NumberFormat("en-US", {
 const paperChange = [valuation.low_usd, valuation.high_usd]
   .map(value => signed.format(value - deployedUsd)).join(" to ");
 
-export function ReserveStatus() {
+export function ReserveStatus({ hero = false }: { hero?: boolean }) {
   const figures = [
     ["Appropriated", compact(ledger.funds.appropriated_usd), ledger.funds.source_url],
     ["Reported cost", "≈" + compact(deployedUsd), quote.deployment_url],
@@ -34,32 +34,46 @@ export function ReserveStatus() {
         </h2>
         <p className="text-xs text-muted">IBIT close · <a className={link} href={quote.source_url}>${quote.close_usd.toFixed(2)}</a> · {formatIsoDate(quote.as_of)}</p>
       </div>
-      <dl className="my-4 grid grid-cols-2 gap-y-4 border-y border-border py-4 md:grid-cols-4">
-        {figures.map(([label, value, href], i) => (
-          <div key={label} className="even:border-l even:pl-3 md:not-first:border-l md:not-first:pl-5">
-            <dt className="text-xs text-muted">{label}</dt>
-            <dd className={"mt-1 font-display text-lg font-semibold sm:text-2xl lg:text-3xl " + (i === 2 ? "text-accent-soft" : "")}>
-              <a className="hover:underline" href={href}>{value}</a>
-            </dd>
-          </div>
-        ))}
-      </dl>
-      <figure className="mb-4">
-        <figcaption className="text-sm">
-          Estimated paper gain or loss <strong className="whitespace-nowrap text-accent-soft">{paperChange}</strong>
-        </figcaption>
-        <div aria-hidden="true" className="mt-2 grid grid-cols-[auto_1fr] items-center gap-x-3 gap-y-1 text-xs text-muted">
-          Cost
-          <div className="h-2 bg-surface-2"><div className="h-full bg-muted" style={{ width: width(deployedUsd) }} /></div>
-          Value
-          <div className="flex h-2 bg-surface-2">
-            <div className="bg-accent" style={{ width: width(valuation.low_usd) }} />
-            <div className="bg-accent-soft" style={{ width: width(valuation.high_usd - valuation.low_usd) }} />
-          </div>
-        </div>
-      </figure>
-      <p className="text-sm leading-relaxed text-muted">
-        The end segment spans the estimated range. This assumes Texas kept its <Link className={link} href="/texas-bitcoin-glossary#term-etf-placeholder">ETF placeholder</Link> shares.{" "}
+      {hero ? (
+        <figure className="my-4">
+          <Link href={reserve + "#market-value"} className="inline-block font-display text-6xl font-semibold text-accent-soft hover:underline focus-visible:outline-2 sm:text-[4rem]">
+            {changeRange.split(" to ")[0]}
+          </Link>
+          <figcaption className="mt-1 text-sm text-muted">
+            Estimated change vs. cost, {formatIsoDate(quote.as_of)} close · low end
+          </figcaption>
+        </figure>
+      ) : (
+        <>
+          <dl className="my-4 grid grid-cols-2 gap-y-4 border-y border-border py-4 md:grid-cols-4">
+            {figures.map(([label, value, href], i) => (
+              <div key={label} className="even:border-l even:pl-3 md:not-first:border-l md:not-first:pl-5">
+                <dt className="text-xs text-muted">{label}</dt>
+                <dd className={"mt-1 font-display text-lg font-semibold sm:text-2xl lg:text-3xl " + (i === 2 ? "text-accent-soft" : "")}>
+                  <a className="hover:underline" href={href}>{value}</a>
+                </dd>
+              </div>
+            ))}
+          </dl>
+          <figure className="mb-4">
+            <figcaption className="text-sm">
+              Estimated paper gain or loss <strong className="whitespace-nowrap text-accent-soft">{paperChange}</strong>
+            </figcaption>
+            <div aria-hidden="true" className="mt-2 grid grid-cols-[auto_1fr] items-center gap-x-3 gap-y-1 text-xs text-muted">
+              Cost
+              <div className="h-2 bg-surface-2"><div className="h-full bg-muted" style={{ width: width(deployedUsd) }} /></div>
+              Value
+              <div className="flex h-2 bg-surface-2">
+                <div className="bg-accent" style={{ width: width(valuation.low_usd) }} />
+                <div className="bg-accent-soft" style={{ width: width(valuation.high_usd - valuation.low_usd) }} />
+              </div>
+            </div>
+          </figure>
+        </>
+      )}
+      <p className={hero ? "text-xs leading-relaxed text-muted" : "text-sm leading-relaxed text-muted"}>
+        {hero ? `Estimated range: ${changeRange}. ` : "The end segment spans the estimated range. "}
+        This assumes Texas kept its <Link className={link} href="/texas-bitcoin-glossary#term-etf-placeholder">ETF placeholder</Link> shares.{" "}
         <Link className={link} href={reserve + "#market-value"}>See the calculation</Link>
       </p>
       <p className="mt-2 text-sm leading-relaxed text-muted">
@@ -79,6 +93,7 @@ export function ReserveStatus() {
         <details className="text-muted">
           <summary className="cursor-pointer text-xs hover:text-foreground">Sources · Price verified {formatIsoDate(quote.last_verified)}</summary>
           <ul className="mt-3 space-y-2">
+            {hero && <li><a className={link} href={ledger.funds.source_url}>Appropriation · {usd(ledger.funds.appropriated_usd)}</a></li>}
             <li><a className={link} href={ledger.structure.source_url}>{ledger.structure.title}</a> · {ledger.structure.summary}</li>
             <li><a className={link} href={quote.deployment_url}>Comptroller RFP §1.2</a> · <a className={link} href={quote.history_url}>Nasdaq trading ranges</a></li>
             {ledger.funds.tranches.map(t => <li key={t.date}>{formatIsoDate(t.date)} · about {usd(t.amount_usd)} · <a className={link} href={t.source_url}>{t.source_label}</a></li>)}

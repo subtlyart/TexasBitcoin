@@ -28,7 +28,7 @@ export function ReserveLedger() {
     >
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h2 id="reserve-ledger-title" className="font-display text-xl font-semibold tracking-tight">
-          Reserve ledger
+          Texas Strategic Bitcoin Reserve ledger
         </h2>
         <p className="text-xs text-muted-2">Updated {formatIsoDate(watchUpdated)}</p>
       </div>
