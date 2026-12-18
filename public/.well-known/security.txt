@@ -1,0 +1,5 @@
+# Security contact for texasbitcoin.com (RFC 9116)
+Contact: mailto:editorial@texasbitcoin.com
+Expires: 2027-12-18T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://texasbitcoin.com/.well-known/security.txt
