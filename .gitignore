@@ -38,3 +38,6 @@ next-env.d.ts
 /public/llms.txt
 
 /public/generated-search-index.json
+
+# build-time content audit report (npm run audit)
+/build-reports/

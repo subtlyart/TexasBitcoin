@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://texasbitcoin.com/schemas/reserve-snapshot.schema.json",
+  "title": "ReserveSnapshot",
+  "description": "One reserve position (a cryptocurrency or an ETF placeholder) at one date. Derived at audit time from src/data/reserve-ledger.json; never hand-typed. Dates are YYYY-MM-DD in Texas.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["asset_or_etf", "as_of_date", "filing_date", "reported_cost_usd", "mark_price_usd", "holdings_cutoff_date", "source_url", "reconciliation_note"],
+  "properties": {
+    "asset_or_etf": { "type": "string", "minLength": 1, "description": "The held instrument, e.g. the IBIT placeholder or bitcoin held directly." },
+    "as_of_date": { "type": "string", "format": "date", "description": "Date of the mark price." },
+    "filing_date": { "type": ["string", "null"], "format": "date", "description": "Date of the official § 403.708 filing; null until it is published." },
+    "reported_cost_usd": { "type": "number", "minimum": 0, "description": "Reported acquisition cost: the sum of the ledger's reported purchase tranches." },
+    "mark_price_usd": { "type": "number", "exclusiveMinimum": 0, "description": "Closing price per unit on as_of_date." },
+    "holdings_cutoff_date": { "type": "string", "format": "date", "description": "Statutory measuring date for holdings (last day of the preceding state fiscal biennium)." },
+    "source_url": { "type": "string", "pattern": "^https://", "description": "Primary record for the cutoff: the official filing once published, otherwise the statute." },
+    "reconciliation_note": { "type": ["string", "null"], "minLength": 1, "description": "Required whenever the cutoff falls outside the purchase/appropriation window; explains how the two dates should be read together." },
+    "mark_source_url": { "type": "string", "pattern": "^https://" },
+    "appropriation_date": { "type": ["string", "null"], "format": "date" },
+    "acquisitions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["date", "amount_usd", "source_url"],
+        "properties": {
+          "date": { "type": "string", "format": "date" },
+          "amount_usd": { "type": "number", "minimum": 0 },
+          "source_url": { "type": "string", "pattern": "^https://" }
+        }
+      }
+    }
+  }
+}

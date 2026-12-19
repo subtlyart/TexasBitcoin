@@ -1,0 +1,37 @@
+{
+  "_doc": "Declared groupings of DOJ press releases that describe one court proceeding, so a forfeiture is counted once. Schema of the derived records: schemas/enforcement-record.schema.json. Cross-posted releases (same title and district, dates no more than a day apart) are grouped automatically by `npm run audit-content`; list a group here only when the releases are worded differently and the linkage is stated in src/lib/forfeiture-reviews.ts or the releases themselves. Every other release is its own proceeding.",
+  "proceedings": [
+    {
+      "proceeding_key": "revil-vasinskyi-sentencing",
+      "doj_urls": [
+        "https://www.justice.gov/usao-ndtx/pr/sodinokibirevil-affiliate-sentenced-role-700m-ransomware-scheme",
+        "https://www.justice.gov/archives/opa/pr/sodinokibirevil-affiliate-sentenced-role-700m-ransomware-scheme"
+      ],
+      "basis": "forfeiture-reviews: the national release repeats the district release on Vasinskyi."
+    },
+    {
+      "proceeding_key": "operation-dark-gold-indictment",
+      "doj_urls": [
+        "https://www.justice.gov/usao-sd/pr/darknet-fentanyl-dealer-indicted-nationwide-undercover-operation-targeting-darknet",
+        "https://www.justice.gov/archives/opa/pr/darknet-fentanyl-dealer-indicted-nationwide-undercover-operation-targeting-darknet-vendors"
+      ],
+      "basis": "forfeiture-reviews: the national release repeats the district announcement."
+    },
+    {
+      "proceeding_key": "raccoon-infostealer-sokolovsky",
+      "doj_urls": [
+        "https://www.justice.gov/usao-wdtx/pr/ukrainian-national-pleads-guilty-raccoon-infostealer-cybercrime",
+        "https://www.justice.gov/usao-wdtx/pr/ukrainian-national-sentenced-federal-prison-raccoon-infostealer-cybercrime-case"
+      ],
+      "basis": "forfeiture-reviews: plea and sentencing releases for Sokolovsky recount the same $23,975 plea amount."
+    },
+    {
+      "proceeding_key": "brownsville-aguilar-laundering",
+      "doj_urls": [
+        "https://www.justice.gov/usao-sdtx/pr/cartel-money-laundering-cell-arrested",
+        "https://www.justice.gov/usao-sdtx/pr/brownsville-man-ordered-prison-money-laundering-conspiracy"
+      ],
+      "basis": "forfeiture-reviews: the arrest release sought the $1,893,170 judgment later ordered at Oscar Aguilar's sentencing."
+    }
+  ]
+}

@@ -36,6 +36,9 @@ jobs:
       - name: Security audit
         run: npm audit --audit-level=high
 
+      - name: Unit and fixture tests
+        run: npm test
+
       - name: Verify source data, types, lint and production output
         run: npm run verify
 

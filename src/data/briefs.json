@@ -1,0 +1,36 @@
+{
+  "_doc": "Texas Bitcoin Brief on the homepage (src/components/news-desk/brief.tsx). Each item needs an ISO as_of (the date of the reported claim) and an https source_url; `npm run audit-content` checks both.",
+  "as_of": "2026-12-12",
+  "items": [
+    {
+      "label": "Reserve · Dec 9",
+      "as_of": "2026-12-09",
+      "title": "Texas’ $10 million investment falls by about half",
+      "text": "The Texas Tribune reports a drop in market value. The size of any realized loss depends on whether the state sold shares and at what price.",
+      "source": "Texas Tribune",
+      "source_url": "https://www.texastribune.org/2026/12/09/texas-bitcoin-fund-loss-hacking-artificial-intelligence/",
+      "guide": "Check the reserve ledger",
+      "href": "/texas-strategic-bitcoin-reserve#reserve-ledger"
+    },
+    {
+      "label": "Grid · Dec 9",
+      "as_of": "2026-12-09",
+      "title": "Grid uncertainty affects over 6 GW of mining plans",
+      "text": "CryptoSlate puts more than six gigawatts of proposed expansion in question. That figure measures plans for future capacity, separate from power in use today.",
+      "source": "CryptoSlate",
+      "source_url": "https://cryptoslate.com/bitcoin-miners-have-more-than-6-gw-of-expansion-plans-caught-in-texas-grid-uncertainty/",
+      "guide": "Compare site capacity",
+      "href": "/bitcoin-mining-map-texas#site-capacity"
+    },
+    {
+      "label": "Calendar · Apr 1–4, 2027",
+      "as_of": "2026-12-12",
+      "title": "BitBlockBoom heads to Fort Worth",
+      "text": "Organizers list four days for the Bitcoin conference. Check the ticket page for admission details and the local guide for recurring meetups.",
+      "source": "BitBlockBoom",
+      "source_url": "https://www.bitblockboom.com/ticket",
+      "guide": "Find DFW meetups",
+      "href": "/events/dallas-fort-worth"
+    }
+  ]
+}

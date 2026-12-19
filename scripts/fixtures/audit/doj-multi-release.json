@@ -1,0 +1,29 @@
+{
+  "_doc": "Fixture: synthetic DOJ releases (example.invalid ids, justice.gov-shaped URLs that do not exist). A cross-posted sentencing, a declared plea/sentencing pair, a same-title release from another district, and two single releases.",
+  "generated_at": "2026-11-29T05:16:32Z",
+  "cases": [
+    { "id": "a-district", "title": "Affiliate Sentenced for Role in Ransomware Scheme", "date": "2024-05-01", "district": "Northern District of Texas", "forfeiture_usd": 6100000, "themes": ["ransomware", "cryptocurrency"], "doj_url": "https://www.justice.gov/usao-ndtx/pr/fixture-affiliate-sentenced" },
+    { "id": "a-national", "title": "Affiliate sentenced for role in ransomware scheme", "date": "2024-05-02", "district": "Northern District of Texas", "forfeiture_usd": 6100000, "themes": ["cryptocurrency", "money_laundering"], "doj_url": "https://www.justice.gov/archives/opa/pr/fixture-affiliate-sentenced" },
+    { "id": "b-plea", "title": "National Pleads Guilty to Infostealer Scheme", "date": "2024-10-07", "district": "Western District of Texas", "forfeiture_usd": 23975, "themes": ["malware"], "doj_url": "https://www.justice.gov/usao-wdtx/pr/fixture-pleads-guilty" },
+    { "id": "b-sentence", "title": "National Sentenced in Infostealer Case", "date": "2024-12-18", "district": "Western District of Texas", "forfeiture_usd": 23975, "themes": ["malware", "plea_agreement"], "doj_url": "https://www.justice.gov/usao-wdtx/pr/fixture-sentenced" },
+    { "id": "c-south", "title": "Affiliate Sentenced for Role in Ransomware Scheme", "date": "2025-03-01", "district": "Southern District of Texas", "forfeiture_usd": 0, "themes": ["ransomware"], "doj_url": "https://www.justice.gov/usao-sdtx/pr/fixture-affiliate-sentenced-houston" },
+    { "id": "d-single", "title": "Dealer Ordered to Forfeit Proceeds", "date": "2021-07-08", "district": "Northern District of Texas", "forfeiture_usd": 50000, "themes": ["darknet"], "doj_url": "https://www.justice.gov/usao-ndtx/pr/fixture-dealer-forfeit" },
+    { "id": "e-excluded", "title": "Unrelated Tax Case", "date": "2020-01-01", "district": "Western District of Texas", "forfeiture_usd": 1219357.42, "themes": ["tax"], "doj_url": "https://www.justice.gov/usao-wdtx/pr/fixture-excluded" }
+  ],
+  "declared": [
+    { "proceeding_key": "infostealer-fixture", "doj_urls": ["https://www.justice.gov/usao-wdtx/pr/fixture-pleads-guilty", "https://www.justice.gov/usao-wdtx/pr/fixture-sentenced"] }
+  ],
+  "excluded": ["https://www.justice.gov/usao-wdtx/pr/fixture-excluded"],
+  "reviewed_correct": {
+    "https://www.justice.gov/usao-ndtx/pr/fixture-affiliate-sentenced": 6100000,
+    "https://www.justice.gov/archives/opa/pr/fixture-affiliate-sentenced": 0,
+    "https://www.justice.gov/usao-wdtx/pr/fixture-pleads-guilty": 0,
+    "https://www.justice.gov/usao-wdtx/pr/fixture-sentenced": 0,
+    "https://www.justice.gov/usao-ndtx/pr/fixture-dealer-forfeit": 50000
+  },
+  "reviewed_double_counted": {
+    "https://www.justice.gov/usao-ndtx/pr/fixture-affiliate-sentenced": 6100000,
+    "https://www.justice.gov/archives/opa/pr/fixture-affiliate-sentenced": 6100000,
+    "https://www.justice.gov/usao-ndtx/pr/fixture-dealer-forfeit": 50000
+  }
+}

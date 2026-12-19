@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://texasbitcoin.com/schemas/grid-capacity-claim.schema.json",
+  "title": "GridCapacityClaim",
+  "description": "One capacity figure as a source states it. Status: energized = online, developed or delivered; contracted = under a binding lease or offtake but not yet delivered; proposed = announced, approved, planned or under construction without a binding contract. Claims at one site must not overlap within the same status. Statuses are never added together.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "site_or_region", "claimed_gw", "status", "counterparty", "as_of_date", "source_url"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "site_or_region": { "type": "string", "minLength": 1 },
+    "site_id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "description": "Matching id in src/lib/mining-sites.ts, when the claim belongs to a mapped site." },
+    "claimed_gw": { "type": "number", "exclusiveMinimum": 0 },
+    "capacity_basis": { "enum": ["gross_power", "it_load", "unspecified"], "description": "Gross electrical power and critical IT load are different measures and are summed separately." },
+    "status": { "enum": ["proposed", "contracted", "energized"] },
+    "counterparty": { "type": ["string", "null"], "minLength": 1, "description": "Tenant, offtaker or seller named by the source; null when the source names none." },
+    "as_of_date": { "type": "string", "format": "date", "description": "Period end or publication date of the cited source." },
+    "source_url": { "type": "string", "pattern": "^https://" },
+    "note": { "type": "string" }
+  }
+}

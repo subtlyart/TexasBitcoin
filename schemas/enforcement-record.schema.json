@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://texasbitcoin.com/schemas/enforcement-record.schema.json",
+  "title": "EnforcementRecord",
+  "description": "One court proceeding assembled from one or more DOJ press releases. Cross-posted and repeated releases share a proceeding so a forfeiture order is counted once. Derived at audit time from src/data/texas-cases.json, src/lib/forfeiture-reviews.ts and src/data/enforcement-proceedings.json.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["proceeding_key", "doj_release_ids", "federal_district", "tags", "forfeiture_usd_reviewed", "dataset_generated_at"],
+  "properties": {
+    "proceeding_key": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "doj_release_ids": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "minLength": 1 } },
+    "doj_urls": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "pattern": "^https://www\\.justice\\.gov/" } },
+    "federal_district": { "enum": ["Northern District of Texas", "Southern District of Texas", "Eastern District of Texas", "Western District of Texas"] },
+    "tags": { "type": "array", "uniqueItems": true, "items": { "type": "string", "minLength": 1 } },
+    "forfeiture_usd_reviewed": { "type": "number", "minimum": 0, "description": "Editorially reviewed forfeiture for the proceeding, counted once." },
+    "dataset_generated_at": { "type": "string", "format": "date-time" },
+    "grouping": { "enum": ["single", "declared", "cross-post"], "description": "single: one release; declared: grouped in enforcement-proceedings.json; cross-post: same title, district and date within a day." }
+  }
+}
