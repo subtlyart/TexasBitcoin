@@ -2,12 +2,15 @@
   "_doc": "Declared groupings of DOJ press releases that describe one court proceeding, so a forfeiture is counted once. Schema of the derived records: schemas/enforcement-record.schema.json. Cross-posted releases (same title and district, dates no more than a day apart) are grouped automatically by `npm run audit-content`; list a group here only when the releases are worded differently and the linkage is stated in src/lib/forfeiture-reviews.ts or the releases themselves. Every other release is its own proceeding.",
   "proceedings": [
     {
-      "proceeding_key": "revil-vasinskyi-sentencing",
+      "proceeding_key": "revil-kaseya-vasinskyi",
       "doj_urls": [
+        "https://www.justice.gov/usao-ndtx/pr/ukrainian-arrested-and-charged-ransomware-attack-kaseya",
+        "https://www.justice.gov/archives/opa/pr/ukrainian-arrested-and-charged-ransomware-attack-kaseya",
+        "https://www.justice.gov/archives/opa/pr/sodinokibirevil-ransomware-defendant-extradited-united-states-and-arraigned-texas",
         "https://www.justice.gov/usao-ndtx/pr/sodinokibirevil-affiliate-sentenced-role-700m-ransomware-scheme",
         "https://www.justice.gov/archives/opa/pr/sodinokibirevil-affiliate-sentenced-role-700m-ransomware-scheme"
       ],
-      "basis": "forfeiture-reviews: the national release repeats the district release on Vasinskyi."
+      "basis": "Northern District of Texas case against Yaroslav Vasinskyi, from the November 2021 Kaseya charges through the March 2022 extradition and arraignment to the May 2024 sentencing; texas-cases-detail.json names him in all five releases, and forfeiture-reviews says the national sentencing release repeats the district one. The 2021 releases also name Yevgeniy Polyanin; no release for Polyanin is tracked separately."
     },
     {
       "proceeding_key": "operation-dark-gold-indictment",
