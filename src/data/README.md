@@ -12,6 +12,9 @@ entry and the field.
 | `events.json` | `/events`, city hubs, flyers, `/start-here` counts | `meetups[].name`, `conferences[].name` |
 | `related-reference.json` | "Primary sources & related reference" block on key long-form pages | `pages[].path` |
 | `texas-cases*.json` | Case tracker. **Generated upstream** by `project1960`; do not hand-edit | – |
+| `enforcement-proceedings.json` | Declared release→proceeding groupings for the content audit | `proceedings[].proceeding_key` |
+| `grid-capacity-claims.json` | Capacity claims by status (`proposed` · `contracted` · `energized`) | `claims[].id` |
+| `briefs.json` | Texas Bitcoin Brief on the homepage | `items[].source_url` |
 
 Each file also has a top-level `last_verified` (YYYY-MM-DD).
 
@@ -116,3 +119,30 @@ Weekly link checks test live destinations. Recheck terms within 90 days or pause
 author, filed date, caption, latest action and source_url from each history.
 Use null for an unlisted sponsor or committee. Recheck both chambers before
 updating last_verified on the individual bill and the index.
+
+## Content audit (`npm run audit-content`)
+
+`scripts/audit_content.ts` runs after `validate` in `prebuild` and checks the
+data against the contracts in `schemas/`. Errors fail the build; warnings are
+documented conditions. The full report goes to `build-reports/content-audit.json`.
+
+- **ReserveSnapshot** is derived from `reserve-ledger.json`. If
+  `reporting.snapshot_date` is earlier than a purchase (or a recorded
+  `funds.appropriation_date`), the audit fails unless `reporting.reconciliation_note`
+  explains how to read the two dates. The mark price must postdate every purchase,
+  and a published filing cannot predate the cutoff it reports.
+- **EnforcementRecord** groups DOJ releases into proceedings. Cross-posted
+  releases (same title and district, dates no more than a day apart) merge
+  automatically; declare other groupings in `enforcement-proceedings.json` with
+  the basis for each. The audit emits raw release counts and deduplicated
+  proceeding counts, and fails if two releases of one proceeding both carry a
+  reviewed amount in `src/lib/forfeiture-reviews.ts`.
+- **GridCapacityClaim** rows are reported as proposed, contracted and energized,
+  each split into gross power, IT load and unspecified. The buckets are never
+  added together. Every `source_url` must already be cited in `src/lib` or
+  `src/data`, and a site the map lists as announced cannot carry contracted or
+  energized capacity.
+- **Briefs and update cards** each need an ISO date (`as_of`, or `date` on update
+  cards) and an https `source_url`.
+
+`npm test` runs the fixture tests in `scripts/*.test.*`.

@@ -3,43 +3,50 @@
     "title": "Why Texas’s first Bitcoin report could show zero after $10 million in purchases",
     "date": "2026-12-13",
     "href": "/texas-bitcoin-reserve-report#filing-watch",
-    "summary": "The December 31 report measures holdings on August 31, 2025, before both reported purchases. Here’s where to look for evidence of later trades."
+    "summary": "The December 31 report measures holdings on August 31, 2025, before both reported purchases. Here’s where to look for evidence of later trades.",
+    "source_url": "https://capitol.texas.gov/tlodocs/89R/billtext/html/SB00021F.htm"
   },
   {
     "title": "What the drop in Texas’s Bitcoin reserve means",
     "date": "2026-12-12",
     "href": "/texas-strategic-bitcoin-reserve#market-value",
-    "summary": "The state put $10 million into IBIT. See how the December 11 close translates into an estimated paper loss and why the first report covers an earlier date."
+    "summary": "The state put $10 million into IBIT. See how the December 11 close translates into an estimated paper loss and why the first report covers an earlier date.",
+    "source_url": "https://www.ishares.com/us/products/333011/ishares-bitcoin-trust-etf"
   },
   {
     "title": "Corsicana’s AI lease is binding",
     "date": "2026-12-12",
     "href": "/bitcoin-mining-map-texas#site-capacity",
-    "summary": "Riot’s filing names Anthropic. Compare contracted computing capacity with developed power at Corsicana, Rockdale and other Texas sites."
+    "summary": "Riot’s filing names Anthropic. Compare contracted computing capacity with developed power at Corsicana, Rockdale and other Texas sites.",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1167419/000110465926122417/riot-20260930x10q.htm"
   },
   {
     "title": "Can a Texas business accept Bitcoin?",
     "date": "2026-12-12",
     "href": "/accepting-bitcoin-texas",
-    "summary": "Follow a print shop’s sale from the customer’s payment to the merchant’s dollar records, with links to state and federal guidance."
+    "summary": "Follow a print shop’s sale from the customer’s payment to the merchant’s dollar records, with links to state and federal guidance.",
+    "source_url": "https://dob.texas.gov/sites/default/files/files/consumer-information/sm1037.pdf"
   },
   {
     "title": "Do you need a license for Bitcoin in Texas?",
     "date": "2026-12-05",
     "href": "/bitcoin-money-transmission-texas",
-    "summary": "A new guide compares Texas licensing and federal FinCEN registration for activities from selling your own bitcoin to operating a kiosk."
+    "summary": "A new guide compares Texas licensing and federal FinCEN registration for activities from selling your own bitcoin to operating a kiosk.",
+    "source_url": "https://dob.texas.gov/sites/default/files/files/consumer-information/sm1037.pdf"
   },
   {
     "title": "Proposed Dallas Zcash listing",
     "date": "2026-11-30",
     "href": "/zcash-privacy-coins-texas",
     "summary": "A proposed listing brings privacy coins into the Texas exchange debate.",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/0002152975/000119312526465692/ck0002152975-20261117.htm",
     "artwork": "dallas"
   },
   {
     "title": "Enforcement ledger updated",
     "date": "2026-11-29",
     "href": "/texas-crypto-enforcement-report",
-    "summary": "The ledger now covers DOJ announcements through November 24, 2026."
+    "summary": "The ledger now covers DOJ announcements through November 24, 2026.",
+    "source_url": "https://www.justice.gov/usao-ndtx/pr/us-attorney-northern-district-texas-announces-contribution-protecting-americans-fraud"
   }
 ]

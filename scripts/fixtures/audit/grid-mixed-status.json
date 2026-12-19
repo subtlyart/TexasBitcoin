@@ -1,0 +1,13 @@
+{
+  "_doc": "Fixture: synthetic capacity claims across all three statuses and both bases, plus a mapped site that is only announced.",
+  "sites": [
+    { "id": "fixture-mine", "status": "hybrid", "mw": 400 },
+    { "id": "fixture-campus", "status": "announced", "mw": 2000 }
+  ],
+  "claims": [
+    { "id": "mine-developed", "site_id": "fixture-mine", "site_or_region": "Fixture Mine", "claimed_gw": 0.4, "capacity_basis": "gross_power", "status": "energized", "counterparty": null, "as_of_date": "2026-09-30", "source_url": "https://example.invalid/10q" },
+    { "id": "mine-it-lease", "site_id": "fixture-mine", "site_or_region": "Fixture Mine", "claimed_gw": 0.91, "capacity_basis": "it_load", "status": "contracted", "counterparty": "Fixture Tenant", "as_of_date": "2026-11-04", "source_url": "https://example.invalid/10q" },
+    { "id": "campus-proposed", "site_id": "fixture-campus", "site_or_region": "Fixture Campus", "claimed_gw": 2.0, "capacity_basis": "gross_power", "status": "proposed", "counterparty": "Fixture Seller", "as_of_date": "2026-07-09", "source_url": "https://example.invalid/8k" },
+    { "id": "region-pipeline", "site_or_region": "West Texas", "claimed_gw": 0.179, "status": "proposed", "counterparty": null, "as_of_date": "2026-09-30", "source_url": "https://example.invalid/6k" }
+  ]
+}
