@@ -32,9 +32,10 @@
       "proceeding_key": "brownsville-aguilar-laundering",
       "doj_urls": [
         "https://www.justice.gov/usao-sdtx/pr/cartel-money-laundering-cell-arrested",
+        "https://www.justice.gov/usao-sdtx/pr/brownsville-man-pleads-guilty-money-laundering-conspiracy",
         "https://www.justice.gov/usao-sdtx/pr/brownsville-man-ordered-prison-money-laundering-conspiracy"
       ],
-      "basis": "forfeiture-reviews: the arrest release sought the $1,893,170 judgment later ordered at Oscar Aguilar's sentencing."
+      "basis": "forfeiture-reviews: the arrest release sought the $1,893,170 judgment later ordered at Oscar Aguilar's sentencing. texas-cases-detail.json: the plea and sentencing releases name Aguilar and co-defendant Francisco Jesus Arambul-Cortez on the same international money laundering conspiracy charge, with the same prosecutors and Judge Andrew S. Hanen; the sentencing record marks the charge pleaded guilty, sentenced. No release gives a case number."
     }
   ]
 }
