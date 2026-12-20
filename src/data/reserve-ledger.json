@@ -1,6 +1,6 @@
 {
   "_doc": "Texas Strategic Bitcoin Reserve living ledger, rendered at the top of /texas-strategic-bitcoin-reserve. Schema in src/data/README.md; checked by `npm run validate`, outbound links by `npm run check-links`. When the custody contract is awarded, see the 5-line recipe in README.md.",
-  "last_verified": "2026-12-16",
+  "last_verified": "2026-12-20",
   "comptroller": {
     "name": "Don Huffines",
     "since": "2026-08-01",
@@ -169,7 +169,7 @@
     "summary": "The holdings and estimated value are measured on the last day of the preceding fiscal biennium. The report also covers changes by cryptocurrency and actions taken to administer the reserve.",
     "source_url": "https://capitol.texas.gov/tlodocs/89R/billtext/html/SB00021F.htm",
     "source_label": "SB 21 (89R) enrolled text, § 403.708",
-    "last_verified": "2026-12-13",
+    "last_verified": "2026-12-20",
     "snapshot_date": "2025-08-31",
     "reconciliation_note": "The § 403.708 holdings cutoff, August 31, 2025, precedes both reported IBIT purchases on November 20 and December 15, 2025. Holdings on the cutoff can read zero; the purchases belong to the report's changes and actions clauses, each with its own date."
   },
