@@ -186,7 +186,7 @@ test("repository data passes the audit with the reserve mismatch acknowledged", 
   assert.equal(e.reviewed_forfeiture_usd_release_sum, e.reviewed_forfeiture_usd_proceeding_sum);
   assert.ok(e.proceeding_count < e.tracked_release_count, "known cross-posts collapse");
   assert.ok(e.pipeline_forfeiture_usd_proceeding_sum < e.pipeline_forfeiture_usd_release_sum);
-  for (const [key, releases] of [["revil-kaseya-vasinskyi", 5], ["operation-dark-gold-indictment", 2], ["raccoon-infostealer-sokolovsky", 2], ["brownsville-aguilar-laundering", 2]] as const) {
+  for (const [key, releases] of [["revil-kaseya-vasinskyi", 5], ["operation-dark-gold-indictment", 2], ["raccoon-infostealer-sokolovsky", 2], ["brownsville-aguilar-laundering", 3]] as const) {
     assert.equal(report.enforcement.records.find((r) => r.proceeding_key === key)?.doj_release_ids.length, releases, key);
   }
 
