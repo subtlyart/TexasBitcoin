@@ -70,9 +70,12 @@
       }
     ],
     "source_url": "https://capitol.texas.gov/tlodocs/89R/billtext/pdf/SB00001F.pdf#page=1008",
-    "last_verified": "2026-12-12",
+    "last_verified": "2026-12-20",
     "appropriation_source_label": "Texas Legislature, enrolled SB 1 appropriation",
-    "appropriation_note": "A $21 million Senate rider was trimmed to $10 million."
+    "appropriation_note": "A $21 million Senate rider was trimmed to $10 million.",
+    "appropriation_date": "2025-09-01",
+    "appropriation_date_note": "SB 1 § 18.38 (enrolled text, page 1008) appropriates $10,000,000 for fiscal year 2026, which began September 1, 2025; Texas Legislature Online records SB 1 as signed June 22, 2025 and effective September 1, 2025.",
+    "appropriation_history_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=SB1"
   },
   "stages": [
     {
@@ -171,7 +174,7 @@
     "source_label": "SB 21 (89R) enrolled text, § 403.708",
     "last_verified": "2026-12-20",
     "snapshot_date": "2025-08-31",
-    "reconciliation_note": "The § 403.708 holdings cutoff, August 31, 2025, precedes both reported IBIT purchases on November 20 and December 15, 2025. Holdings on the cutoff can read zero; the purchases belong to the report's changes and actions clauses, each with its own date."
+    "reconciliation_note": "The § 403.708 holdings cutoff, August 31, 2025, precedes the $10 million appropriation, available from September 1, 2025, and both reported IBIT purchases on November 20 and December 15, 2025. Holdings on the cutoff can read zero; the purchases belong to the report's changes and actions clauses, each with its own date."
   },
   "structure": {
     "title": "Fund 1018",
