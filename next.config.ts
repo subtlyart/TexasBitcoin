@@ -53,6 +53,8 @@ const nextConfig: NextConfig = {
     return [
       { source: "/disclosures", destination: "/disclaimer", permanent: true },
       { source: "/history", destination: "/history-of-bitcoin-in-texas", permanent: true },
+      // RFC 9116 § 3: the legacy root location may redirect to /.well-known/.
+      { source: "/security.txt", destination: "/.well-known/security.txt", permanent: true },
       ...["", "/flyer"].map((suffix) => ({
         source: `/events/dfw${suffix}`, destination: `/events/dallas-fort-worth${suffix}`, permanent: true,
       })),
