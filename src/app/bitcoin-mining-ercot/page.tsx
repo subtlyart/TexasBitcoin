@@ -8,6 +8,7 @@ import { cardImages } from "@/lib/reference-cards";
 import { ReadingRail } from "@/components/reading-rail";
 import { MobileReadingBar } from "@/components/mobile-reading-bar";
 import { CurtailmentExplorer } from "@/components/curtailment-explorer";
+import { GridFeeSimulator } from "@/components/grid-fee-simulator";
 import { gridScenarios, constant } from "@/lib/grid-scenarios";
 import { GlossaryProse } from "@/components/glossary-prose";
 
@@ -28,7 +29,7 @@ export const metadata: Metadata = {
   },
 };
 
-const LAST_VERIFIED = "December 12, 2026";
+const LAST_VERIFIED = "December 22, 2026";
 
 const sources = [
   { id: 1, label: "Husch Blackwell — Integrating Bitcoin Miners into ERCOT: the Large Flexible Load Task Force, first meeting April 14, 2022", url: "https://www.huschblackwell.com/newsandinsights/integrating-bitcoin-miners-into-ercot-critical-issues-come-into-focus-for-large-flexible-load-task-force" },
@@ -57,6 +58,12 @@ const sources = [
   { id: 24, label: "Texas Legislature, HB 591 as enrolled, Tax Code §201.061", url: "https://capitol.texas.gov/tlodocs/88R/billtext/html/HB00591F.htm" },
   { id: 25, label: "Riot, third quarter 2026 Form 10-Q, data center leases and power credits", url: "https://www.sec.gov/Archives/edgar/data/1167419/000110465926122417/riot-20260930x10q.htm" },
   { id: 26, label: "Galaxy, third quarter 2026 Form 10-Q, Helios", url: "https://www.sec.gov/Archives/edgar/data/1859392/000185939226000112/glxy-20260930.htm" },
+  { id: 27, label: "Public Utility Commission of Texas — Project No. 58000, order adopting amendments to 16 TAC § 25.192 and § 25.193 and new § 25.252 (December 17, 2026, PDF, part 1 of 3): preamble and responses to comments", url: "https://interchange.puc.texas.gov/Documents/58000_89_1711275.PDF" },
+  { id: 28, label: "Public Utility Commission of Texas — Project No. 58000, same order (PDF, part 2 of 3): adopted text of § 25.192 and § 25.193, from page 174 of 207", url: "https://interchange.puc.texas.gov/Documents/58000_89_1711276.PDF" },
+  { id: 29, label: "Public Utility Commission of Texas — Project No. 58000, same order (PDF, part 3 of 3): § 25.252 tariff terms and the five commissioners' signatures", url: "https://interchange.puc.texas.gov/Documents/58000_89_1711277.PDF" },
+  { id: 30, label: "Public Utility Commission of Texas — Project No. 58000 docket, all filings", url: "https://interchange.puc.texas.gov/search/filings/?ControlNumber=58000" },
+  { id: 31, label: "Public Utility Commission of Texas — Project No. 58481, order adopting 16 TAC § 25.194 (September 2026, PDF, part 3 of 3): the 75 MW applicability test and the definition of contracted peak demand, pages 224 to 226 of 270", url: "https://interchange.puc.texas.gov/Documents/58481_218_1684656.PDF" },
+  { id: 32, label: "The Center Square via Newsline Local — Texas approves data center grid cost rules in 5-0 vote (December 17, 2026)", url: "https://www.newslinelocal.com/2026/12/17/texas-approves-data-center-grid-cost-rules-in-5-0-vote/" },
 ];
 
 const faqs = [
@@ -74,7 +81,7 @@ const faqs = [
   },
   {
     q: "What is 4CP and why do miners care?",
-    a: "Four Coincident Peak: ERCOT allocates transmission costs to large consumers based on their usage during the single highest 15-minute demand interval in each of June, July, August, and September. A miner that powers down during those four peaks avoids a year of transmission charges — one more reason mining load reliably disappears exactly when the Texas grid is most stressed.",
+    a: "Four Coincident Peak: ERCOT allocates transmission costs to large consumers based on their usage during the single highest 15-minute demand interval in each of June, July, August, and September. A miner that powers down during those four peaks avoids a year of transmission charges — one more reason mining load reliably disappears exactly when the Texas grid is most stressed. On December 17, 2026 the Public Utility Commission adopted a replacement, 12CP, which uses the highest 30-minute interval of every month; 4CP billing continues until new rates are approved.",
   },
   {
     q: "Can ERCOT turn off Bitcoin mines?",
@@ -86,7 +93,7 @@ const faqs = [
   },
   {
     q: "Who pays for the transmission built for large loads?",
-    a: "That is the live dispute. ERCOT's market monitor warns that flexible loads \"can shift a disproportionate share of transmission costs onto other consumers\", in part because transmission charges follow usage at the four summer peaks (4CP) that curtailing mines avoid. Senate Bill 6 (2025) added new transmission fees and interconnection standards for large loads, and Governor Abbott's June 10, 2026 directive told the PUC and ERCOT to shield Texans from data-center infrastructure costs.",
+    a: "That is the live dispute. ERCOT's market monitor warns that flexible loads \"can shift a disproportionate share of transmission costs onto other consumers\", in part because transmission charges follow usage at the four summer peaks (4CP) that curtailing mines avoid. Senate Bill 6 (2025) added new transmission fees and interconnection standards for large loads, and Governor Abbott's June 10, 2026 directive told the PUC and ERCOT to shield Texans from data-center infrastructure costs. The PUC's December 17, 2026 order in Project No. 58000 answers part of it: covered new and expanded interconnections of 75 megawatts or more owe a minimum billing demand for at least 15 years, whether or not they curtail.",
   },
   {
     q: "Did Texas try to limit Bitcoin miners' grid payments?",
@@ -114,7 +121,7 @@ export default function ErcotMiningPage() {
     publisher: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     mainEntityOfPage: pageUrl,
     datePublished: "2026-08-30",
-    dateModified: "2026-12-12",
+    dateModified: "2026-12-22",
   };
 
   const faqJsonLd = {
@@ -264,6 +271,19 @@ export default function ErcotMiningPage() {
           />
         </section>
 
+        <section id="grid-fee-simulator" className="mt-12 scroll-mt-24" aria-labelledby="gf-title">
+          <h2 id="gf-title" className="font-display text-2xl font-semibold tracking-tight">
+            What does skipping the peak save under 12CP?
+          </h2>
+          <p className="mb-5 mt-2 max-w-2xl text-sm leading-relaxed text-muted">
+            Under 4CP, a mine that switched off at four summer peaks could
+            shrink a year of transmission charges. The rule adopted December
+            17, 2026 gives new large sites a minimum bill that skipping peaks
+            cannot lower.<C n={28} /> Set a site and compare.
+          </p>
+          <GridFeeSimulator />
+        </section>
+
         <GlossaryProse className="prose-tx mt-12">
           <h2 id="power-handoff">What changes when an AI tenant takes over?</h2>
           <p>Start with three figures. How much power can the site draw? How much has a tenant contracted to use for computing? How much load can the operator switch off? At Helios in West Texas, Galaxy reported using about 200 megawatts of gross capacity for 133 megawatts of computing capacity. Those two numbers describe the same project. Adding them would double count it.<C n={26} /></p>
@@ -336,6 +356,31 @@ export default function ErcotMiningPage() {
             it cost-shifting; the market calls it the incentive working. Both
             descriptions are true, which is why 4CP reform is a perennial
             regulatory conversation.
+          </p>
+          <h3 id="12cp">What replaces it: 12CP and a minimum bill</h3>
+          <p>
+            On December 17, 2026 the Public Utility Commission voted 5–0 to
+            end 4CP.<C n={32} /><C n={29} /> Its order in{" "}
+            <a href="https://interchange.puc.texas.gov/search/filings/?ControlNumber=58000">Project No. 58000</a>{" "}
+            spreads the measurement across the year: the highest 30-minute
+            interval of each month, October through September.<C n={28} />
+            <C n={30} /> A customer seeking a new interconnection of 75
+            megawatts or more, and not yet energized when the interconnection
+            rule took effect, also gets a minimum billing demand for at least
+            15 years.<C n={28} /><C n={31} /> It is the greatest of three
+            numbers: 85% of contracted peak, the site&apos;s own highest
+            demand in the year, or its 12CP demand.<C n={28} /> The proposal
+            had asked for 100% of contracted peak for 20 years.<C n={27} />
+            <C n={28} />
+          </p>
+          <p>
+            Expansions follow a separate formula: 12CP demand plus 85% of
+            contracted peak, limited to the total interconnection capacity but
+            never below 12CP demand. The switch takes time. Investor-owned
+            utilities must apply for 12CP rates by June 1, 2027. ERCOT&apos;s
+            first 12CP report is due December 1, 2027, and wholesale billing
+            follows a later commission order.<C n={28} />{" "}
+            <a href="#grid-fee-simulator">Compare the two bills</a>.
           </p>
 
           <h2>How big is mining load on the Texas grid?</h2>

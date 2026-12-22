@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://texasbitcoin.com/schemas/brief.schema.json",
+  "title": "BriefFile",
+  "description": "src/data/briefs.json: the Texas Bitcoin Brief on the homepage. Validated by scripts/audit_content.ts.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["_doc", "as_of", "items"],
+  "properties": {
+    "_doc": { "type": "string" },
+    "as_of": { "type": "string", "format": "date", "description": "Edition date." },
+    "items": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["label", "as_of_date", "title", "text", "source", "source_url", "guide", "href"],
+        "properties": {
+          "label": { "type": "string", "minLength": 1 },
+          "as_of_date": { "type": "string", "format": "date", "description": "Date the item's facts were true at the source." },
+          "title": { "type": "string", "minLength": 1 },
+          "text": { "type": "string", "minLength": 1 },
+          "source": { "type": "string", "minLength": 1 },
+          "source_url": { "type": "string", "pattern": "^https://" },
+          "guide": { "type": "string", "minLength": 1 },
+          "href": { "type": "string", "pattern": "^/" }
+        }
+      }
+    }
+  }
+}

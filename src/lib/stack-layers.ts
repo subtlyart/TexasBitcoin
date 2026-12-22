@@ -27,6 +27,7 @@ export const STACK_LAYERS: Record<
     trackers: [
       { href: "/bitcoin-mining-map-texas", label: "Mining map" },
       { href: "/bitcoin-mining-ercot#curtailment-explorer", label: "Curtailment explorer" },
+      { href: "/bitcoin-mining-ercot#grid-fee-simulator", label: "Grid-fee simulator" },
       { href: "/bitcoin-mining-calculator-texas", label: "Mining calculator" },
     ],
   },
