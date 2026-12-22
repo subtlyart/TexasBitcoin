@@ -14,19 +14,19 @@
 // The thesis is the list: seventeen months to write the mining registry
 // SB 1929 required, a lawsuit against the Attorney General to keep it
 // secret, and then, in 2026, a request to the Legislature for mandatory
-// registration of every data center and an audit that sweeps in every
-// crypto site over 25 megawatts. The honest counterweight is the
+// registration of every data center and a community-impact review
+// that takes in every proposed crypto site of 25 megawatts or more. The honest counterweight is the
 // commission's own staff report naming crypto mines as loads that avoid
 // transmission costs "without commensurate system cost reductions," the
-// interconnection rule still unadopted in September 2026, and the queue
+// fifteen months it took to adopt the SB 6 interconnection rule, and the queue
 // that grew seven-fold while the rules were written.
 //
-// Verified September 25, 2026. Re-verify when the 58481 interconnection
-// rule is adopted, when the 12CP decision issues (December 2026), when
-// PUC v. Paxton produces a ruling, and after the Batch Zero audit filing
-// (ERCOT targets December 10, 2026).
+// Verified December 22, 2026. Re-verify when the 58482 demand-management
+// rule (§ 25.521) is adopted, when the commission adopts the standard
+// interconnection agreement, when either PUC v. Paxton suit produces a
+// ruling, and at the 12CP dates (June 1 and December 1, 2027).
 
-export const PUC_LAST_VERIFIED = "September 25, 2026";
+export const PUC_LAST_VERIFIED = "December 22, 2026";
 
 export interface PucSource {
   id: number;
@@ -68,11 +68,22 @@ export const pucSources: PucSource[] = [
   { id: 29, label: "Office of the Governor - Directive letter to Chairman Gleeson and CEO Vegas (June 10, 2026, PDF): data centers to pay \"all of their electric infrastructure costs\" and interconnections to \"result in reduced residential electrical bills\"", url: "https://gov.texas.gov/uploads/files/press/Thomas_Gleeson_Pablo_Vegas_Data_Centers_Directive_Letter_to_PUC_ERCOT_FINAL.pdf" },
   { id: 30, label: "Office of the Governor - Directive letter to Gleeson and Vegas (August 3, 2026, PDF): \"approximately 474 gigawatts ... more than five times Texas' record peak\"; \"comprehensive verification and audit of all data centers advancing through ERCOT's interconnection process before any additional data centers are approved\"", url: "https://gov.texas.gov/uploads/files/press/Thomas_Gleeson_Pablo_Vegas_Data_Centers_Directive_Letter_to_PUCT_ERCOT_August_2026_.pdf" },
   { id: 31, label: "Texas Tribune - Texas grid regulators ask lawmakers for more control over data centers (July 29, 2026): the July 17 joint memo - emergency communication, mandatory registration of data centers and large loads; Gleeson - \"Texas should welcome responsible economic development, but it must do so in a manner that prioritizes affordability, reliability, and the interests of the residents who depend on the grid\"", url: "https://www.texastribune.org/2026/07/29/texas-ercot-puct-power-grid-data-centers/" },
-  { id: 32, label: "Utility Dive - ERCOT, Texas PUC launch data center audit (August 21, 2026): Project 59142 good-cause request granted August 20; roughly 250 to 300 projects; crypto facilities of 25 MW or more included; Gleeson - \"more certainty and confidence in the Batch Zero process\"", url: "https://www.utilitydive.com/news/ercot-texas-puc-data-center-audit/828472/" },
+  { id: 32, label: "Utility Dive - ERCOT, Texas PUC launch data center audit (August 21, 2026): Project 59142 good-cause request granted August 20; roughly 250 to 300 projects; a separate community-impact review covers data centers and crypto facilities of 25 MW and above; Gleeson - \"more certainty and confidence in the Batch Zero process\"", url: "https://www.utilitydive.com/news/ercot-texas-puc-data-center-audit/828472/" },
   { id: 33, label: "Utility Dive - Texas PUC approves ride-through rules for data centers (July 13, 2026): NOGRR282, unanimous; 28 large-load trips of 100 MW or more since 2023; the Texas Blockchain Council opposed battery mitigation at \"more than $1.6 million per MW\"", url: "https://www.utilitydive.com/news/texas-puc-approves-ride-through-rules-data-centers/825051/" },
   { id: 34, label: "Texas Tribune - Texas approves first 765-kV transmission lines despite opposition (August 28, 2026): the Permian Basin plan's Oncor lines, unanimous; Hjaltman - \"They're about your land\"; the 43-lawmaker amicus", url: "https://www.texastribune.org/2026/08/28/transmission-lines-texas-energy/" },
   { id: 35, label: "Utility Dive - ERCOT's large-load queue jumped almost 300% last year (January 6, 2026): 63 GW at the end of 2024 to 233 GW; Kristi Hobbs - \"We have outgrown the process\"", url: "https://www.utilitydive.com/news/ercots-large-load-queue-jumped-almost-300-last-year-official/808820/" },
   { id: 36, label: "Texas Monthly - Texas crypto miners and the grid (February 28, 2024): Commissioner Jimmy Glotfelty's grass-fire analogy - the newspaper \"called us heroes – without mentioning it was our fireworks that started the fire in the first place\"; Riot's $71.2 million in 2023 credits", url: "https://www.texasmonthly.com/news-politics/texas-crypto-miners-lawsuit/" },
+  { id: 37, label: "Public Utility Commission of Texas - Project 58481, order adopting 16 TAC § 25.194, large-load interconnection standards (September 18, 2026, PDF, part 1 of 3)", url: "https://interchange.puc.texas.gov/Documents/58481_218_1684654.PDF" },
+  { id: 38, label: "Public Utility Commission of Texas - Project 58481, same order (PDF, part 3 of 3): the adopted text - 75 MW, a $100,000 study fee, $50,000 per MW, 20% withheld on withdrawal", url: "https://interchange.puc.texas.gov/Documents/58481_218_1684656.PDF" },
+  { id: 39, label: "Public Utility Commission of Texas - Project 58481 docket: Item 219, Texas Register receipt, § 25.194 effective October 8, 2026", url: "https://interchange.puc.texas.gov/search/filings/?ControlNumber=58481" },
+  { id: 40, label: "Public Utility Commission of Texas - Project 58000, order adopting 12CP and the large-load minimum billing demand (December 17, 2026, PDF, part 2 of 3): § 25.192 and § 25.193 as adopted", url: "https://interchange.puc.texas.gov/Documents/58000_89_1711276.PDF" },
+  { id: 41, label: "Public Utility Commission of Texas - Project 58000, Texas Register receipt (December 17, 2026, PDF): effective January 6, 2027", url: "https://interchange.puc.texas.gov/Documents/58000_90_1711369.PDF" },
+  { id: 42, label: "The Center Square via Newsline Local - Texas approves data center grid cost rules in 5-0 vote (December 17, 2026)", url: "https://www.newslinelocal.com/2026/12/17/texas-approves-data-center-grid-cost-rules-in-5-0-vote/" },
+  { id: 43, label: "ERCOT - Batch Zero Eligibility Verification and Audit Report (December 10, 2026, PDF): 344 loads and 180,072 MW qualified, 18 loads and 11,237 MW disqualified; the 25 MW community-impact request \"was not part of the Batch Zero Verification\"", url: "https://www.ercot.com/files/docs/2026/12/10/Batch_Zero_Verification_and_Audit_Report_2026-12-10-.pdf" },
+  { id: 44, label: "ERCOT - Data Center State and Community Impact Report (December 10, 2026, PDF, part 2 of 2): its definition of a data center includes virtual-currency mining facilities", url: "https://interchange.puc.texas.gov/Documents/59142_101_1708813.PDF" },
+  { id: 45, label: "ERCOT - Market notice M-E121826-01 (December 18, 2026): approvals to energize resume for base loads that passed verification; the standard interconnection agreement is not yet adopted", url: "https://www.ercot.com/services/comm/mkt_notices/M-E121826-01" },
+  { id: 46, label: "Texas Tribune - Texas agency sues to stop release of data center records that it says could aid terrorists (October 6, 2026): the county and water-planning region of each surveyed data center and crypto mine", url: "https://www.texastribune.org/2026/10/06/texas-data-center-lawsuit-paxton-water/" },
+  { id: 47, label: "Public Utility Commission of Texas - Project 58482 docket, large-load demand management service: § 25.521 proposed July 30, 2026; comments due September 4; no adoption order filed as of December 22, 2026", url: "https://interchange.puc.texas.gov/search/filings/?ControlNumber=58482" },
 ];
 
 export type PucTimelineKind = "agency" | "mines" | "list" | "load" | "watch";
@@ -148,7 +159,7 @@ export const pucTimeline: PucEvent[] = [
     dateLabel: "March 2026",
     title: "Two rules adopted, one proposed, and a staff report that names the mines",
     detail:
-      "The forecasting rule, § 25.370, takes effect March 1. The co-location rule, § 25.205, is adopted March 26: no net-metering arrangement behind an existing plant without commission approval after ERCOT's 120-day study and a 60-day decision. The interconnection standards, § 25.194, are proposed March 12 - $50,000 per megawatt in security, $100,000 to $300,000 study fees, 80% forfeiture on withdrawal - and remain unadopted in September. And staff's draft 4CP report names \"crypto mines and certain types of data centers\" as loads that avoid transmission costs \"without commensurate system cost reductions.\" ERCOT counts 410 gigawatts in the queue on April 9, 87% of it data centers.",
+      "The forecasting rule, § 25.370, takes effect March 1. The co-location rule, § 25.205, is adopted March 26: no net-metering arrangement behind an existing plant without commission approval after ERCOT's 120-day study and a 60-day decision. The interconnection standards, § 25.194, are proposed March 12 - $50,000 per megawatt in security, $100,000 to $300,000 study fees, 80% forfeiture on withdrawal - and will not be adopted until September. And staff's draft 4CP report names \"crypto mines and certain types of data centers\" as loads that avoid transmission costs \"without commensurate system cost reductions.\" ERCOT counts 410 gigawatts in the queue on April 9, 87% of it data centers.",
     kind: "load",
     sourceIds: [20, 22, 21, 24],
   },
@@ -166,8 +177,35 @@ export const pucTimeline: PucEvent[] = [
     dateLabel: "August 2026",
     title: "The audit, the ride-through rule, the 765-kV vote",
     detail:
-      "On August 3 the Governor cites \"approximately 474 gigawatts ... more than five times Texas' record peak\" and orders an audit of every data center in the queue before any more are approved. On August 20 the commission grants ERCOT's request to pause Batch Zero classification; the audit covers 250 to 300 projects and every crypto facility of 25 megawatts or more. In July it had adopted, unanimously, a ride-through rule requiring large computational loads to stay connected through grid disturbances - 28 trips of 100 megawatts or more since 2023 - over the Blockchain Council's objection to battery costs. On August 28 it approves the first 765-kV lines of the Permian plan, unanimously, over 43 legislators' amicus and Ken King's letter. Hjaltman, to the landowners: \"They're about your land.\"",
+      "On August 3 the Governor cites \"approximately 474 gigawatts ... more than five times Texas' record peak\" and orders an audit of every data center in the queue before any more are approved. On August 20 the commission grants ERCOT's request to pause Batch Zero classification; the audit covers 250 to 300 projects of 75 megawatts or more, and a separate community-impact review takes in proposed data centers and crypto facilities of 25 megawatts and above. In July it had adopted, unanimously, a ride-through rule requiring large computational loads to stay connected through grid disturbances - 28 trips of 100 megawatts or more since 2023 - over the Blockchain Council's objection to battery costs. On August 28 it approves the first 765-kV lines of the Permian plan, unanimously, over 43 legislators' amicus and Ken King's letter. Hjaltman, to the landowners: \"They're about your land.\"",
     kind: "watch",
     sourceIds: [30, 32, 33, 34],
+  },
+  {
+    date: "2026-09-18",
+    dateLabel: "September 18, 2026",
+    title: "The interconnection rule, adopted",
+    detail:
+      "Fifteen months after SB 6, the commission adopts § 25.194, effective October 8. It covers loads not yet energized that seek a new connection of 75 megawatts or more, or an expansion that crosses or adds that much. A flat $100,000 study fee and $50,000 per megawatt in security come before the study. The proposal's 80% forfeiture on withdrawal is gone: a customer that withdraws in time loses 20%, and one that lets the signing deadline pass loses all of it.",
+    kind: "load",
+    sourceIds: [37, 38, 39, 21],
+  },
+  {
+    date: "2026-10-05",
+    dateLabel: "October 5, 2026",
+    title: "A second suit to keep records closed",
+    detail:
+      "The commission sues the Attorney General again, this time over its 2026 energy and water survey of data centers and crypto mines. A McLennan County resident and four journalists had asked for the responses, and the Attorney General's office ruled twice that the commission had not made its case. The suit seeks to withhold two fields: the county each facility sits in and its regional water planning area.",
+    kind: "list",
+    sourceIds: [46],
+  },
+  {
+    date: "2026-12-17",
+    dateLabel: "December 10 → 18, 2026",
+    title: "The audit clears 344 loads, and 4CP ends",
+    detail:
+      "ERCOT files the audit on December 10: 344 loads totaling 180,072 megawatts qualify for Batch Zero, 110 of them already running and outside the audit, and 18 totaling 11,237 megawatts are disqualified. On December 17 the commission votes 5-0 to replace 4CP with twelve monthly peaks. New sites of 75 megawatts or more get a minimum bill for at least 15 years, set by the greatest of 85% of contracted peak, their own highest demand, or their 12CP demand. On December 18 ERCOT says it will resume approving loads to energize.",
+    kind: "load",
+    sourceIds: [43, 40, 42, 45],
   },
 ];

@@ -19,14 +19,14 @@ const pageUrl = `${site.url}/texas-public-utility-commission-bitcoin`;
 export const metadata: Metadata = {
   title: "The Public Utility Commission and Bitcoin: The List It Keeps",
   description:
-    "The Public Utility Commission of Texas and Bitcoin, 2021–2026, sourced: the post-Uri five-seat commission; ERCOT's March 2022 interim process and December 2022 curtailment program for the mines; Gleeson registered 'on' at the 2023 SB 1751 and SB 1929 hearing; seventeen months to adopt the mining registry, 16 TAC § 25.114, on November 21, 2024; the Attorney General's May 2025 order to release the registrations and the commission's June 27, 2025 suit to keep them secret; SB 6's five projects - forecasting and co-location rules adopted, interconnection standards still proposed, 12CP replacing 4CP with a December 2026 decision; staff naming crypto mines as loads that avoid transmission costs; Batch Zero, the Governor's 474-gigawatt letter, and the August 2026 audit sweeping in every crypto site over 25 MW.",
+    "The Public Utility Commission of Texas and Bitcoin, 2021–2026, sourced: the post-Uri five-seat commission; ERCOT's March 2022 interim process and December 2022 curtailment program for the mines; Gleeson registered 'on' at the 2023 SB 1751 and SB 1929 hearing; seventeen months to adopt the mining registry, 16 TAC § 25.114, on November 21, 2024; the Attorney General's May 2025 order to release the registrations and the commission's June 27, 2025 suit to keep them secret; SB 6's five projects - forecasting, co-location and interconnection rules adopted, 12CP adopted December 17, 2026 to replace 4CP, demand management still proposed; staff naming crypto mines as loads that avoid transmission costs; Batch Zero, the Governor's 474-gigawatt letter, the audit that cleared 344 loads, and a second records suit in October 2026.",
   alternates: { canonical: pageUrl },
   openGraph: {
     images: ogImages("The Public Utility Commission and Bitcoin: The List It Keeps"),
     type: "article",
     title: "The Public Utility Commission and Bitcoin: The List It Keeps",
     description:
-      "The regulator took seventeen months to write the mining registry, sued to keep it secret, then asked the Legislature to register every data center and audited every mine over 25 megawatts. The commission's record with the load. Sourced.",
+      "The regulator took seventeen months to write the mining registry, sued to keep it secret, then asked the Legislature to register every data center and ended the peak-dodging transmission charge the mines had mastered. The commission's record with the load. Sourced.",
     url: pageUrl,
   },
 };
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
 const faqs = [
   {
     q: "What is the Public Utility Commission of Texas, and how is it different from ERCOT?",
-    a: "The commission is the state regulator: five members appointed by the governor - three until SB 2154 in 2021 - who write rules under the Public Utility Regulatory Act, approve ERCOT's protocols, and answer to the Legislature and the Governor. Thomas Gleeson, its executive director from December 2020, has chaired it since January 2024. ERCOT is the grid operator the commission oversees: it runs the market, the interconnection queue, and the curtailment programs. In the Bitcoin record ERCOT moved first, in 2022; the commission's own actions are the 2024 registration rule, the 2025 records suit, and the SB 6 rules of 2026.",
+    a: "The commission is the state regulator: five members appointed by the governor - three until SB 2154 in 2021 - who write rules under the Public Utility Regulatory Act, approve ERCOT's protocols, and answer to the Legislature and the Governor. Thomas Gleeson, its executive director from December 2020, has chaired it since January 2024. ERCOT is the grid operator the commission oversees: it runs the market, the interconnection queue, and the curtailment programs. In the Bitcoin record ERCOT moved first, in 2022; the commission's own actions are the 2024 registration rule, the 2025 and 2026 records suits, and the SB 6 rules of 2026.",
   },
   {
     q: "What is the Texas Bitcoin mining registry?",
@@ -43,15 +43,15 @@ const faqs = [
   },
   {
     q: "Why did the commission sue the Attorney General?",
-    a: "To keep the registry secret. Reporters requested the SB 1929 registrations; the commission refused under the critical-infrastructure exception; on May 15, 2025 the Attorney General's office ruled the commission had not shown the data revealed particular vulnerabilities and ordered it released. On June 27, 2025 the commission sued, arguing that 'in the wrong hands, this information could be used by terrorists to plan attacks on Texas's energy grid.' It had spent about $13,000 on the case by November 2025. No ruling has been reported.",
+    a: "To keep the registry secret. Reporters requested the SB 1929 registrations; the commission refused under the critical-infrastructure exception; on May 15, 2025 the Attorney General's office ruled the commission had not shown the data revealed particular vulnerabilities and ordered it released. On June 27, 2025 the commission sued, arguing that 'in the wrong hands, this information could be used by terrorists to plan attacks on Texas's energy grid.' It had spent about $13,000 on the case by November 2025. No ruling has been reported. On October 5, 2026 it filed a second suit, to withhold the county and water-planning region of the data centers and crypto mines that answered its energy and water survey.",
   },
   {
     q: "What has the commission done under SB 6?",
-    a: "Mapped the 2025 large-load law into five projects. Adopted: the forecasting rule (§ 25.370, effective March 1, 2026) and the co-location rule (§ 25.205, March 26, 2026 - ERCOT studies 120 days, the commission decides in 60; the first case, an AI data center at a Hutto wind farm, was approved in July with full curtailment within 30 minutes on ERCOT's direction). Proposed and pending: the interconnection standards (§ 25.194, published March 12, 2026 - $50,000 per megawatt in security, $100,000 to $300,000 study fees) and the demand-management service. The 4CP transmission-cost review became a proposal to move to twelve coincident peaks, published July 9, 2026, with a decision targeted for December. It also approved ERCOT's Batch Zero process on June 18, 2026 and the ride-through rule in July.",
+    a: "Mapped the 2025 large-load law into five projects. Adopted: the forecasting rule (§ 25.370, effective March 1, 2026) and the co-location rule (§ 25.205, March 26, 2026 - ERCOT studies 120 days, the commission decides in 60; the first case, an AI data center at a Hutto wind farm, was approved in July with full curtailment within 30 minutes on ERCOT's direction). Also adopted: the interconnection standards (§ 25.194, September 18, 2026, effective October 8 - a $100,000 study fee and $50,000 per megawatt in security for new loads of 75 megawatts or more) and, on December 17, 2026, the end of 4CP. Twelve monthly peaks replace the four summer ones, and new large sites owe a minimum bill for at least 15 years. Still pending: the demand-management service (§ 25.521, proposed July 30, 2026). It also approved ERCOT's Batch Zero process on June 18, 2026 and the ride-through rule in July.",
   },
   {
     q: "Does the commission think Bitcoin mines help or hurt the grid?",
-    a: "It has said both things in different documents. ERCOT's report on Winter Storm Elliott recorded the mines cutting 91.5% of their load at the peak, and Chairman Gleeson has said 'the megawatt we don't use is just as important as the megawatt that we generate' and that 'a Bitcoin miner is different from a hyperscaler.' The commission's own staff report of March 2026 named 'crypto mines and certain types of data centers' as loads that avoid transmission costs 'without commensurate system cost reductions,' which is the basis of the 12CP proposal. Commissioner Glotfelty in 2024 compared the miners' grid-hero story to teenagers praised for fighting a fire their fireworks started.",
+    a: "It has said both things in different documents. ERCOT's report on Winter Storm Elliott recorded the mines cutting 91.5% of their load at the peak, and Chairman Gleeson has said 'the megawatt we don't use is just as important as the megawatt that we generate' and that 'a Bitcoin miner is different from a hyperscaler.' The commission's own staff report of March 2026 named 'crypto mines and certain types of data centers' as loads that avoid transmission costs 'without commensurate system cost reductions,' the concern behind the 12CP rule adopted in December 2026. Commissioner Glotfelty in 2024 compared the miners' grid-hero story to teenagers praised for fighting a fire their fireworks started.",
   },
 ];
 
@@ -75,16 +75,16 @@ function C({ n }: { n: number }) {
 
 // people-figs:start
 // Two figures - the SB 6 rule board, and the queue the rules chased -
-// drawn from the dated, sourced facts on this page (Sept 2026).
+// drawn from the dated, sourced facts on this page (Dec 2026).
 // Server-rendered SVG, no client JS.
 function PucRuleBoardFigure() {
   const rows = [
     { p: "58480", rule: "§ 25.370 · large-load forecasting", status: "adopted · effective Mar 1, 2026", ok: true },
     { p: "58479", rule: "§ 25.205 · co-location and net metering", status: "adopted Mar 26, 2026 · first case July 23", ok: true },
-    { p: "58481", rule: "§ 25.194 · interconnection standards", status: "proposed Mar 12, 2026 · pending", ok: false },
-    { p: "58482", rule: "demand-management reliability service", status: "scoped Jan 2026 · pending", ok: false },
-    { p: "58484 → 58000", rule: "4CP review → 12CP proposal", status: "published July 9, 2026 · decision Dec 2026", ok: false },
-    { p: "NPRR1325", rule: "ERCOT Batch Zero study process", status: "approved June 18, 2026 · paused for audit Aug 20", ok: true },
+    { p: "58481", rule: "§ 25.194 · interconnection standards", status: "adopted Sept 18, 2026 · effective Oct 8", ok: true },
+    { p: "58482", rule: "§ 25.521 · demand-management service", status: "proposed July 30, 2026 · pending", ok: false },
+    { p: "58484 → 58000", rule: "12CP replaces 4CP · minimum bill", status: "adopted Dec 17, 2026 · effective Jan 6, 2027", ok: true },
+    { p: "NPRR1325", rule: "ERCOT Batch Zero study process", status: "approved June 18, 2026 · audit filed Dec 10", ok: true },
     { p: "NOGRR282", rule: "ride-through for large computational loads", status: "adopted July 2026 · unanimous", ok: true },
     { p: "56962", rule: "§ 25.114 · mining-facility registration (SB 1929)", status: "adopted Nov 21, 2024 · list withheld", ok: true },
   ];
@@ -93,8 +93,8 @@ function PucRuleBoardFigure() {
   return (
     <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
       <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 300" role="img">
-        <title>{"The rule board: the commission's SB 6 projects and the 2024 mining registry - forecasting and co-location adopted, interconnection and demand management pending, the 12CP proposal due December 2026, Batch Zero approved then paused, ride-through adopted"}</title>
-        <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">THE RULE BOARD · WHAT THE COMMISSION HAS WRITTEN FOR THE LOAD · SEPTEMBER 2026</text>
+        <title>{"The rule board: the commission's SB 6 projects and the 2024 mining registry - forecasting, co-location, interconnection and 12CP adopted, demand management pending, Batch Zero approved then audited, ride-through adopted"}</title>
+        <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">THE RULE BOARD · WHAT THE COMMISSION HAS WRITTEN FOR THE LOAD · DECEMBER 2026</text>
         <text x="28" y="62" fontSize="9.5" fontWeight="600" letterSpacing="1.5" fill="var(--muted-2)">PROJECT</text>
         <text x="150" y="62" fontSize="9.5" fontWeight="600" letterSpacing="1.5" fill="var(--muted-2)">RULE</text>
         <text x="782" y="62" fontSize="9.5" fontWeight="600" letterSpacing="1.5" textAnchor="end" fill="var(--muted-2)">STATUS</text>
@@ -111,11 +111,11 @@ function PucRuleBoardFigure() {
             </g>
           );
         })}
-        <text x="28" y="282" fontSize="10" fill="var(--muted)">SB 6 gave the commission until December 31, 2026 for the 4CP review. The interconnection standards, the rule the industry files under, are the one still open.</text>
-        <text x="405" y="296" fontSize="10" textAnchor="middle" fill="var(--muted-2)">PUCT staff deck Oct 17, 2025 · Interchange 58481, 58000 · ERCOT June 18, 2026 · Utility Dive July 2026 · Texas Tribune Nov 25, 2024</text>
+        <text x="28" y="282" fontSize="10" fill="var(--muted)">SB 6 gave the commission until December 31, 2026 for the 4CP review. It adopted 12CP two weeks early. The demand-management service is the one rule still open.</text>
+        <text x="405" y="296" fontSize="10" textAnchor="middle" fill="var(--muted-2)">PUCT staff deck Oct 17, 2025 · Interchange 58481, 58482, 58000 · ERCOT June 18 and Dec 10, 2026 · Utility Dive July 2026 · Texas Tribune Nov 25, 2024</text>
       </svg>
       <figcaption className="mt-3 text-xs leading-relaxed text-muted-2">
-        The rule board. Green is adopted; amber is proposed or pending. The commission has finished the rules that tell ERCOT what to count and who may plug in behind a plant, approved the grid operator&apos;s batching, and imposed ride-through – and has not yet adopted the interconnection standards that every load in the queue is waiting on, or decided how the cost of the wires will be split.
+        The rule board. Green is adopted; amber is proposed or pending. The commission has now settled what ERCOT counts, who may plug in behind a plant, what a new load posts to connect, and how the cost of the wires is split. What it has not finished is the service that would pay large loads to cut demand.
       </figcaption>
     </figure>
   );
@@ -186,7 +186,7 @@ export default function TexasPublicUtilityCommissionBitcoinPage() {
     publisher: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     mainEntityOfPage: pageUrl,
     datePublished: "2026-09-25",
-    dateModified: "2026-09-25",
+    dateModified: "2026-12-22",
     about: aboutGraph([
       { "@type": "Thing", name: "Bitcoin mining" },
       { "@type": "GovernmentOrganization", name: "Public Utility Commission of Texas" },
@@ -284,12 +284,11 @@ export default function TexasPublicUtilityCommissionBitcoinPage() {
             record is the mining registry – 16 TAC § 25.114, adopted
             November 21, 2024 under SB 1929 – the June 27, 2025 lawsuit
             against the Attorney General to keep those registrations
-            secret, and the 2026 rules under SB 6: forecasting and
-            co-location adopted, interconnection standards still proposed,
-            a 12CP replacement for the 4CP transmission charge due in
-            December, Batch Zero approved in June and paused in August for
-            an audit that includes every crypto facility over 25
-            megawatts.
+            secret, and the 2026 rules under SB 6. Forecasting, co-location
+            and interconnection standards are adopted. On December 17,
+            2026 it replaced the 4CP transmission charge with 12CP and a
+            minimum bill for new large loads. A demand-management service
+            is still pending, and so are two records suits.
           </p>
         </div>
 
@@ -317,9 +316,14 @@ export default function TexasPublicUtilityCommissionBitcoinPage() {
             </li>
             <li>
               Under SB 6 the commission adopted the forecasting rule
-              (effective March 1, 2026) and the co-location rule (March 26,
-              2026); the interconnection standards proposed March 12, 2026
-              remain pending.<C n={20} /><C n={22} /><C n={21} />
+              (effective March 1, 2026), the co-location rule (March 26, 2026)
+              and the interconnection standards (September 18, 2026).
+              <C n={20} /><C n={22} /><C n={37} />
+            </li>
+            <li>
+              On December 17, 2026 it voted 5–0 to replace 4CP with 12CP,
+              effective January 6, 2027, though bills change only after
+              later rate filings.<C n={42} /><C n={41} /><C n={40} />
             </li>
             <li>
               Commission staff&apos;s March 2026 report named &ldquo;crypto
@@ -329,9 +333,9 @@ export default function TexasPublicUtilityCommissionBitcoinPage() {
             </li>
             <li>
               On August 20, 2026 the commission paused Batch Zero for an
-              audit of 250 to 300 projects, including crypto facilities of
-              25 MW or more, after the Governor cited a 474-gigawatt
-              queue.<C n={30} /><C n={32} />
+              audit after the Governor cited a 474-gigawatt queue. The
+              December 10 report qualified 344 loads and disqualified
+              18.<C n={30} /><C n={32} /><C n={43} />
             </li>
           </ul>
         </div>
@@ -512,12 +516,20 @@ export default function TexasPublicUtilityCommissionBitcoinPage() {
             comment at all.<C n={16} /> By November it had spent about $13,000 of the
             $56,000 in outside counsel it paid that year fighting three
             records rulings, and the case was still pending; no ruling has
-            been reported since.<C n={17} /> Two things sit beside the suit.
+            been reported since.<C n={17} /> On October 5, 2026 it sued the
+            Attorney General again. Its 2026 energy and water survey had
+            gone to data centers and crypto mines, a McLennan County
+            resident and four journalists asked for the answers, and the
+            Attorney General&apos;s office ruled twice against
+            withholding them. The commission wants two fields kept
+            closed: each facility&apos;s county and its regional water
+            planning area.<C n={46} /> Two things sit beside the suits.
             In July 2026 the same commission asked the Legislature for
             mandatory registration of every data center and large load –
-            more of the data it is litigating to keep – and in August its
-            audit swept in every crypto facility of 25 megawatts or more,
-            a third of the registry&apos;s threshold.<C n={31} /><C n={32} />
+            more of the data it is litigating to keep – and that fall it
+            and ERCOT sent a community-impact request to proposed data
+            centers of 25 megawatts or more, crypto mines included, a third of the
+            registry&apos;s threshold.<C n={31} /><C n={43} /><C n={44} />
             The office it sued, and the ruling it is fighting, are on{" "}
             <Link href="/texas-attorney-general-bitcoin">
               the Texas Attorney General and Bitcoin
@@ -529,8 +541,7 @@ export default function TexasPublicUtilityCommissionBitcoinPage() {
 
           <h2>What has it written under SB 6?</h2>
           <p>
-            Two rules, two proposals, and a replacement for the charge the
-            mines learned to dodge. The large-load law of June 20, 2025 set
+            Three rules, one proposal, and a replacement for the charge the mines learned to dodge. The large-load law of June 20, 2025 set
             a 75-megawatt threshold the commission may lower, a $100,000
             minimum study fee, site control, disclosure of backup
             generation, mandatory curtailment for loads interconnecting
@@ -553,10 +564,17 @@ export default function TexasPublicUtilityCommissionBitcoinPage() {
             authorized, no compensation.<C n={22} /><C n={23} /> The
             interconnection standards, § 25.194, were proposed March 12 –
             $50,000 per megawatt in security, study fees of $100,000 to
-            $300,000, an 80% forfeiture on withdrawal – and had not been
-            adopted in September; the demand-management service, which by
-            its terms excludes loads already selling flexibility, is
-            pending too.<C n={21} /><C n={22} /> The 4CP review became
+            $300,000, an 80% forfeiture on withdrawal – and adopted September 18 in a
+            softer form, effective October 8.<C n={21} /><C n={37} />
+            <C n={39} /> The study fee is a flat $100,000, though ERCOT may
+            add its own. Security stays at $50,000 per megawatt. A
+            customer that withdraws in time loses 20% of it, and one that
+            misses the deadline to sign loses all of it. The rule reaches
+            loads not yet energized that seek a new connection of 75
+            megawatts or more, or an expansion that crosses or adds that
+            much.<C n={38} /> The demand-management service, § 25.521, was
+            proposed July 30; comments closed September 4 and no order has
+            been filed.<C n={47} /> The 4CP review became
             something larger. Staff&apos;s March draft named &ldquo;crypto
             mines and certain types of data centers&rdquo; as flexible
             loads that cut consumption at the four summer peaks
@@ -565,8 +583,20 @@ export default function TexasPublicUtilityCommissionBitcoinPage() {
             twelve coincident peaks on thirty-minute intervals, a minimum
             billing demand, ERCOT access to large-load meters – modeled to
             move three points of transmission cost off residential
-            customers, with a decision targeted for December.<C n={24} />
-            <C n={25} /> The chairman&apos;s formulation, in June:
+            customers.<C n={24} /><C n={25} /> The commission adopted it
+            December 17 on a 5–0 vote, with a lighter floor.
+            <C n={42} /><C n={40} /> The proposal billed new large loads on
+            at least 100% of contracted peak for 20 years. The rule bills
+            a new site on the greatest of 85% of contracted peak, its own
+            highest demand in the year, or its 12CP demand, for at least
+            15 years; expansions have their own formula. For those sites,
+            skipping the peaks no longer shrinks the bill. 4CP billing
+            continues until new rates are approved, and ERCOT&apos;s first
+            12CP report is due December 1, 2027.<C n={40} />{" "}
+            <Link href="/bitcoin-mining-ercot#grid-fee-simulator">
+              Compare the two bills
+            </Link>
+            . The chairman&apos;s formulation, in June:
             &ldquo;A Bitcoin miner is different from a hyperscaler, is
             different from a steel mill or a chemical plant.&rdquo;
             &ldquo;The megawatt we don&apos;t use is just as important as the
@@ -606,10 +636,17 @@ export default function TexasPublicUtilityCommissionBitcoinPage() {
             advancing through ERCOT&apos;s interconnection process before
             any additional data centers are approved.&rdquo;<C n={30} /> On
             August 20 the commission granted ERCOT&apos;s request to pause
-            Batch Zero&apos;s classification; the audit covers 250 to 300
-            projects and, by ERCOT&apos;s notice, every crypto facility of 25
-            megawatts or more, with a filing targeted for December
-            10.<C n={32} /> In between, the commission adopted unanimously a
+            Batch Zero&apos;s classification; the audit covered loads of 75 megawatts or more, with a separate
+            community-impact review of data centers and crypto facilities
+            of 25 megawatts and above that had not yet
+            energized.<C n={32} /><C n={44} /> ERCOT filed both reports
+            December 10. Of 362 loads, 344 qualified, at 180,072
+            megawatts; 110 of those were already running and were not
+            audited. Eighteen, at 11,237 megawatts, were disqualified,
+            and pending complaints could still change the
+            count.<C n={43} /><C n={44} /> On December 18 ERCOT said it
+            would resume approving loads to energize.<C n={45} /> In
+            between, the commission adopted unanimously a
             ride-through rule requiring large computational loads to stay
             connected through voltage and frequency disturbances – 28 trips
             of 100 megawatts or more since 2023 – over the Blockchain
@@ -633,26 +670,26 @@ export default function TexasPublicUtilityCommissionBitcoinPage() {
             durable framework arrived only with a statute in 2025 and a
             batching process in 2026, by which time the operator&apos;s own
             vice president said it had outgrown the process.<C n={6} />
-            <C n={5} /><C n={35} /> The registry took seventeen months; the
-            interconnection standards, proposed in March, are the rule the
-            industry files under and the one still open.<C n={12} />
-            <C n={21} /> Second, the loophole, in staff&apos;s words: the
+            <C n={5} /><C n={35} /> The registry took seventeen months; the interconnection
+            standards, the rule the industry files under, came fifteen
+            months after the statute, when the queue had passed 470
+            gigawatts.<C n={12} /><C n={37} /><C n={30} /> Second, the loophole, in staff&apos;s words: the
             four-coincident-peak charge let &ldquo;crypto mines and certain
             types of data centers&rdquo; shed load at the peaks and avoid
             transmission costs &ldquo;without commensurate system cost
-            reductions,&rdquo; and the commission is only now, under
-            statutory deadline and gubernatorial letter, replacing it – a
-            decade after the mines arrived and a year and a half after
+            reductions,&rdquo; and the commission replaced it only in December 2026, two weeks
+            before a statutory deadline and nearly three years after
             Commissioner Glotfelty likened their grid-hero reputation to
             teenagers praised for putting out a grass fire their fireworks
-            had started.<C n={24} /><C n={36} /> Third, secrecy. An agency
+            had started.<C n={24} /><C n={40} /><C n={36} /> Third, secrecy. An agency
             that wants the Legislature to make every data center register,
-            and that is auditing every mine over 25 megawatts, is in court
-            to keep the public from seeing which mines over 75 registered,
-            on a terrorism theory the Attorney General found unproven; the
+            and that has asked every proposed mine of 25 megawatts or more
+            about its power, water and ownership, is in court to keep the
+            public from seeing which mines over 75 registered and which
+            counties the surveyed ones sit in, on a terrorism theory the Attorney General found unproven; the
             two positions can be reconciled – the agency wants the data,
             not the public to have it – but the reconciliation is the
-            point.<C n={16} /><C n={31} /> What cuts the other way is real.
+            point.<C n={16} /><C n={31} /><C n={43} /><C n={46} /> What cuts the other way is real.
             The mines did cut 91.5% at Elliott&apos;s peak; the ride-through
             rule and the co-location conditions put the reliability risk on
             the load, as the chairman says, &ldquo;on the private company,
@@ -667,22 +704,24 @@ export default function TexasPublicUtilityCommissionBitcoinPage() {
             said the mines should or should not be in Texas, only that it
             needs to know where they are and that they should pay their
             share of the wires – and that both of those positions were
-            reached late and are still being written into rule. The
-            question the commission has not answered, and the one its
-            audit will force, is whether a miner that sells its
-            flexibility is a benefit the grid should pay for or a cost it
-            should recover, and its staff and its chairman have now said
-            both.
+            reached late. The 12CP order settles the second for new large
+            sites: they pay for the capacity they reserve, whether or not
+            they switch off. The question still open is whether the grid
+            should pay a miner for its flexibility, and that is the
+            demand-management rule the commission has yet to adopt.
           </p>
 
           <h2>Where does the commission stand today?</h2>
           <p>
-            As of September 2026: two SB 6 rules adopted and two pending,
-            a 12CP decision due in December, Batch Zero paused for an audit
-            due December 10, a records suit against the Attorney General
-            with no ruling, a registry whose count it has not disclosed,
-            and a chairman with a term to 2029.<C n={21} /><C n={25} />
-            <C n={32} /><C n={17} /><C n={3} /> The 90th Legislature convenes
+            As of December 22, 2026: the forecasting, co-location,
+            interconnection and 12CP rules adopted, the demand-management
+            service pending, and the standard interconnection agreement
+            not yet adopted; the Batch Zero audit filed and approvals to
+            energize resuming; two records suits against the Attorney
+            General with no reported ruling; a registry whose count it has
+            not disclosed; and a chairman with a term to 2029.
+            <C n={37} /><C n={40} /><C n={47} /><C n={45} /><C n={43} />
+            <C n={17} /><C n={46} /><C n={3} /> The 90th Legislature convenes
             January 12, 2027 with the commission&apos;s own request for
             data-center registration on its desk and the House chairman
             who will hear it on{" "}
@@ -722,7 +761,7 @@ export default function TexasPublicUtilityCommissionBitcoinPage() {
         <section className="mt-14 border-t border-border pt-8">
           <h2 className="font-display text-xl font-semibold">Sources</h2>
           <p className="mt-2 text-sm text-muted">
-            Primary record first: the commission&apos;s proposed rules,
+            Primary record first: the commission&apos;s proposed and adopted rules,
             project filings, and staff deck; ERCOT&apos;s market notices,
             reports, and releases; the Governor&apos;s directive letters;
             the Legislature&apos;s bill analyses and witness lists; Riot&apos;s
