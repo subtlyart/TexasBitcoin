@@ -63,7 +63,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/mayes-middleton-bitcoin", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-12-16" },
     { path: "/texas-attorney-general-bitcoin", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-12-16" },
     { path: "/texas-state-securities-board-bitcoin", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-09-30" },
-    { path: "/texas-public-utility-commission-bitcoin", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-09-30" },
+    { path: "/texas-public-utility-commission-bitcoin", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-12-22" },
     { path: "/texas-department-of-banking-bitcoin", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-10-26" },
     { path: "/texas-comptroller-bitcoin", priority: 0.8, changeFrequency: "monthly" as const, lastMod: [watchUpdated, "2026-12-16"].sort().at(-1)! },
     { path: "/ercot-bitcoin", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-09-30" },
