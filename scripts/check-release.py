@@ -7,8 +7,16 @@ import re
 from datetime import datetime
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.request import urlopen
+from urllib.request import Request, urlopen
 from xml.etree import ElementTree
+
+# Cloudflare's Browser Integrity Check answers urllib's default agent with 403 (error 1010).
+USER_AGENT = "texasbitcoin-release-check/1.0 (+https://texasbitcoin.com)"
+
+
+def fetch(url):
+    return urlopen(Request(url, headers={"User-Agent": USER_AGENT}), timeout=15)
+
 
 ORIGIN = "https://texasbitcoin.com"
 ARTICLE = "/texas-comptroller-bitcoin"
@@ -128,7 +136,7 @@ def check_emblems(read):
 
 def check_exports(base, read):
     def rows(path):
-        with urlopen(base + path, timeout=15) as response:
+        with fetch(base + path) as response:
             if response.headers.get_content_type() != "text/csv" or response.headers.get_content_disposition() != "attachment":
                 raise ValueError(f"Invalid CSV download headers at {path}")
             return list(csv.DictReader(io.StringIO(response.read().decode("utf-8-sig"), newline=""), strict=True))
@@ -156,7 +164,7 @@ def check_exports(base, read):
 
 def check(base, revision):
     def read(path):
-        with urlopen(base + path, timeout=15) as response:
+        with fetch(base + path) as response:
             return response.read().decode("utf-8")
 
     check_exports(base, read)
