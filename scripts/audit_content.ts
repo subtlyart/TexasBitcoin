@@ -69,6 +69,22 @@ function typeOf(v: unknown): string {
   return typeof v;
 }
 
+const KEYWORDS = new Set([
+  "$schema", "$id", "title", "description", "type", "enum", "required", "properties", "additionalProperties",
+  "items", "minItems", "uniqueItems", "minLength", "minimum", "exclusiveMinimum", "pattern", "format",
+]);
+const FORMATS = new Set(["date", "date-time"]);
+
+/** A keyword this validator does not enforce (nullable, a typo) must stop the build, not pass unseen. */
+export function assertEnforceable(schema: JsonSchema, name: string, path = "$"): void {
+  for (const key of Object.keys(schema)) {
+    if (!KEYWORDS.has(key)) throw new Error(`schema_enforcement_failed: ${name} ${path} uses unsupported keyword "${key}"`);
+  }
+  if (schema.format && !FORMATS.has(schema.format)) throw new Error(`schema_enforcement_failed: ${name} ${path} uses unsupported format "${schema.format}"`);
+  for (const [key, sub] of Object.entries(schema.properties ?? {})) assertEnforceable(sub, name, `${path}.${key}`);
+  if (schema.items) assertEnforceable(schema.items, name, `${path}[]`);
+}
+
 export function validate(schema: JsonSchema, value: unknown, path = "$"): string[] {
   const errs: string[] = [];
   if (schema.type) {
@@ -437,16 +453,21 @@ export function auditGrid(
   return out;
 }
 
-// ── Briefs and update cards: explicit as_of + source link ──────────────────
-export interface BriefFile { as_of?: string; items: { title: string; as_of?: string; source_url?: string }[] }
+// ── Briefs and update cards: strict schema, explicit dates + source link ──────────────────
+export interface BriefFile { as_of?: string; items: { title: string; as_of_date?: string; source_url?: string }[] }
 export interface UpdateCard { title: string; date?: string; source_url?: string }
 
-export function auditCards(brief: BriefFile, updates: UpdateCard[]): Finding[] {
+export function auditCards(brief: BriefFile, updates: UpdateCard[], schema: JsonSchema | null = null): Finding[] {
   const out: Finding[] = [];
+  if (schema) {
+    const errs = validate(schema, brief);
+    // Report the contract failure alone: the checks below assume the shape holds.
+    if (errs.length) return errs.map((e) => finding("schema_enforcement_failed", "error", "src/data/briefs.json", e));
+  }
   if (!isIsoDate(brief.as_of)) out.push(finding("cards.as_of", "error", "brief", "brief edition needs an ISO as_of"));
   for (const item of brief.items) {
-    if (!isIsoDate(item.as_of)) out.push(finding("cards.as_of", "error", `brief: ${item.title}`, "missing ISO as_of"));
-    else if (isIsoDate(brief.as_of) && item.as_of > brief.as_of) out.push(finding("cards.as_of", "error", `brief: ${item.title}`, `as_of ${item.as_of} is after the ${brief.as_of} edition`));
+    if (!isIsoDate(item.as_of_date)) out.push(finding("cards.as_of", "error", `brief: ${item.title}`, "missing ISO as_of_date"));
+    else if (isIsoDate(brief.as_of) && item.as_of_date > brief.as_of) out.push(finding("cards.as_of", "error", `brief: ${item.title}`, `as_of_date ${item.as_of_date} is after the ${brief.as_of} edition`));
     if (!isHttps(item.source_url)) out.push(finding("cards.source", "error", `brief: ${item.title}`, "missing https source_url"));
   }
   for (const card of updates) {
@@ -457,7 +478,14 @@ export function auditCards(brief: BriefFile, updates: UpdateCard[]): Finding[] {
 }
 
 // ── Runner ─────────────────────────────────────────────────────────────────
-const readJson = <T>(root: string, file: string): T => JSON.parse(readFileSync(join(root, file), "utf8")) as T;
+export function parseJson<T>(text: string, file: string): T {
+  try {
+    return JSON.parse(text) as T;
+  } catch (e) {
+    throw new Error(`schema_enforcement_failed: ${file} is not valid JSON: ${(e as Error).message}`, { cause: e });
+  }
+}
+const readJson = <T>(root: string, file: string): T => parseJson<T>(readFileSync(join(root, file), "utf8"), file);
 
 function citedCorpus(root: string): string {
   const parts: string[] = [];
@@ -471,7 +499,11 @@ function citedCorpus(root: string): string {
 }
 
 export function runAudit(root: string) {
-  const schema = (name: string) => readJson<JsonSchema>(root, `schemas/${name}.schema.json`);
+  const schema = (name: string) => {
+    const s = readJson<JsonSchema>(root, `schemas/${name}.schema.json`);
+    assertEnforceable(s, name);
+    return s;
+  };
 
   const ledger = readJson<LedgerLike>(root, "src/data/reserve-ledger.json");
   const snapshot = snapshotFromLedger(ledger);
@@ -493,6 +525,7 @@ export function runAudit(root: string) {
   const cardFindings = auditCards(
     readJson<BriefFile>(root, "src/data/briefs.json"),
     readJson<UpdateCard[]>(root, "src/data/editorial-updates.json"),
+    schema("brief"),
   );
 
   const findings = [...reserveFindings, ...enforcement.findings, ...gridFindings, ...cardFindings];

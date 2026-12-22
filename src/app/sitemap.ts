@@ -14,7 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // to ignore the field). Bump a page's date here when its content materially
   // changes; the case tracker inherits its dataset's generation date.
   // Bump this Texas calendar date for substantive homepage edits outside Latest updates.
-  const homepageRevision = [watchUpdated, "2026-12-16"].sort().at(-1)!;
+  const homepageRevision = [watchUpdated, "2026-12-22"].sort().at(-1)!;
   const homepageLastMod = editorialUpdates.reduce(
     (latest, update) => update.date > latest ? update.date : latest,
     homepageRevision,
@@ -96,7 +96,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/es/empieza-aqui", priority: 0.6, changeFrequency: "monthly" as const, lastMod: "2026-12-06" },
     { path: "/texas-bitcoin-resources", priority: 0.7, changeFrequency: "monthly" as const, lastMod: "2026-12-16" },
     // Direct-link only: indexed but never linked from the shell nav.
-    { path: "/bitcoin-mining-ercot", priority: 0.7, changeFrequency: "monthly" as const, lastMod: "2026-12-12" },
+    { path: "/bitcoin-mining-ercot", priority: 0.7, changeFrequency: "monthly" as const, lastMod: "2026-12-22" },
     { path: "/bitcoin-mining-calculator-texas", priority: 0.7, changeFrequency: "monthly" as const, lastMod: "2026-10-31" },
     { path: "/rented-hashrate-cloud-mining", priority: 0.7, changeFrequency: "monthly" as const, lastMod: "2026-10-05" },
     { path: "/bitcoin-estate-planning-texas", priority: 0.7, changeFrequency: "monthly" as const, lastMod: "2026-12-12" },

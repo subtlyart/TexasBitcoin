@@ -40,6 +40,7 @@ try {
     ["/bitcoin-mining-map-texas", "#site-capacity"],
     ["/bitcoin-mining-map-texas", "#site-agreements"],
     ["/bitcoin-mining-ercot", "#grid-dispatch"],
+    ["/bitcoin-mining-ercot", "#grid-fee-simulator"],
   ]) {
     const response = await page.goto(new URL(path, process.argv[2] || "http://localhost:3000").href);
     assert.equal(response.status(), 200, path);

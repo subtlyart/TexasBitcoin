@@ -14,7 +14,7 @@ entry and the field.
 | `texas-cases*.json` | Case tracker. **Generated upstream** by `project1960`; do not hand-edit | – |
 | `enforcement-proceedings.json` | Declared release→proceeding groupings for the content audit | `proceedings[].proceeding_key` |
 | `grid-capacity-claims.json` | Capacity claims by status (`proposed` · `contracted` · `energized`) | `claims[].id` |
-| `briefs.json` | Texas Bitcoin Brief on the homepage | `items[].source_url` |
+| `briefs.json` | Texas Bitcoin Brief on the homepage (strict contract: `schemas/brief.schema.json`) | `items[].source_url` |
 
 Each file also has a top-level `last_verified` (YYYY-MM-DD).
 

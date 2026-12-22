@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
-  auditCards, auditGrid, auditReserve, buildEnforcementRecords, runAudit,
+  assertEnforceable, auditCards, auditGrid, auditReserve, buildEnforcementRecords, parseJson, runAudit,
   snapshotFromLedger, summarizeGrid, validate,
   type CaseRelease, type DeclaredProceeding, type GridCapacityClaim, type JsonSchema,
 } from "./audit_content.ts";
@@ -161,10 +161,10 @@ test("grid claims reject unknown statuses and uncited sources", () => {
 test("every brief and update card needs an as_of date and a source link", () => {
   const findings = auditCards(
     { as_of: "2026-12-12", items: [
-      { title: "ok", as_of: "2026-12-09", source_url: "https://example.invalid/a" },
+      { title: "ok", as_of_date: "2026-12-09", source_url: "https://example.invalid/a" },
       { title: "undated", source_url: "https://example.invalid/b" },
-      { title: "future", as_of: "2026-12-13", source_url: "https://example.invalid/c" },
-      { title: "unsourced", as_of: "2026-12-09", source_url: "http://example.invalid/d" },
+      { title: "future", as_of_date: "2026-12-13", source_url: "https://example.invalid/c" },
+      { title: "unsourced", as_of_date: "2026-12-09", source_url: "http://example.invalid/d" },
     ] },
     [{ title: "card", date: "2026-12-12" }],
   );
@@ -174,6 +174,32 @@ test("every brief and update card needs an as_of date and a source link", () => 
     "brief: unsourced|cards.source",
     "update: card|cards.source",
   ]);
+});
+
+test("the Project 58000 brief item passes the strict schema with an explicit as_of_date", () => {
+  type Brief = Parameters<typeof auditCards>[0];
+  const brief = json<Brief>("src/data/briefs.json");
+  const strict = schema("brief");
+  assert.deepEqual(validate(strict, brief), []);
+  const i = brief.items.findIndex((x) => x.source_url === "https://interchange.puc.texas.gov/search/filings/?ControlNumber=58000");
+  assert.equal(brief.items[i]?.as_of_date, "2026-12-17");
+
+  const broken = (change: (item: Record<string, unknown>) => void) => {
+    const copy = structuredClone(brief);
+    change(copy.items[i] as unknown as Record<string, unknown>);
+    return auditCards(copy, [], strict).map((f) => `${f.check}|${f.severity}|${f.message}`);
+  };
+  const at = `schema_enforcement_failed|error|$.items[${i}]`;
+  assert.deepEqual(broken((x) => { delete x.as_of_date; }), [`${at}: missing "as_of_date"`]);
+  assert.deepEqual(broken((x) => { x.as_of_date = null; }), [`${at}.as_of_date: expected string, got null`]);
+  assert.deepEqual(broken((x) => { x.as_of_date = "2026-02-30"; }), [`${at}.as_of_date: not a real YYYY-MM-DD date`]);
+  assert.deepEqual(broken((x) => { x.as_of = "2026-12-17"; }), [`${at}: unexpected field "as_of"`]);
+});
+
+test("unenforceable schemas and bad JSON fail loudly", () => {
+  assert.throws(() => assertEnforceable({ properties: { a: { type: "string", nullable: true } } } as JsonSchema, "x"), /schema_enforcement_failed: x \$\.a uses unsupported keyword "nullable"/);
+  assert.throws(() => assertEnforceable({ type: "string", format: "uri" }, "x"), /unsupported format "uri"/);
+  assert.throws(() => parseJson("{", "briefs.json"), /schema_enforcement_failed: briefs\.json is not valid JSON/);
 });
 
 // ── The repository's own data ──────────────────────────────────────────────

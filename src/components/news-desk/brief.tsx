@@ -12,7 +12,7 @@ export function BitcoinBrief() {
         <h2 id="brief-heading" className="font-display text-3xl font-semibold">Texas Bitcoin Brief</h2>
         <time dateTime={brief.as_of} className="text-sm text-muted">{editionDate}</time>
       </div>
-      <div className="grid gap-6 pt-5 md:grid-cols-3">
+      <div className="grid gap-6 pt-5 sm:grid-cols-2 xl:grid-cols-4">
         {brief.items.map(item => (
           <article key={item.source_url} className="flex flex-col gap-2">
             <p className="text-xs font-semibold uppercase tracking-wider text-accent">{item.label}</p>
