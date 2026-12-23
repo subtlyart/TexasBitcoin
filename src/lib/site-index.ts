@@ -50,6 +50,7 @@ export const siteIndex: SiteIndexEntry[] = [
 
   // The grid
   { title: "Bitcoin Mining & ERCOT", href: "/bitcoin-mining-ercot", wing: "The grid", keywords: "demand response grid" },
+  { title: "Texas Large-Load Grid Fees (PUCT 58000)", href: "/puct-58000-large-load-grid-fees", wing: "The grid", keywords: "4CP 12CP 85% minimum billing demand transmission LLMBD 75 MW 25.252" },
   { title: "Texas Bitcoin Mining Map", href: "/bitcoin-mining-map-texas", wing: "The grid" },
   { title: "Texas Bitcoin Mining Calculator", href: "/bitcoin-mining-calculator-texas", wing: "The grid" },
   { title: "Texas Bitcoin Miners & the AI Pivot", href: "/texas-bitcoin-miners-ai-pivot", wing: "The grid", keywords: "hpc" },

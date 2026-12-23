@@ -5,6 +5,7 @@ import {
   computeGridFees, FLOOR_SHARE, PLACEHOLDER_RATE, TERM_PAYMENTS, THRESHOLD_MW,
   type BindingTest, type GridFeeInputs,
 } from "@/lib/grid-fees";
+import { compact, GridFeeFields, num, readFields, usd, type FieldSpec } from "@/components/grid-fee-fields";
 
 const ORDER = "https://interchange.puc.texas.gov/Documents/58000_89_1711276.PDF";
 const DOCKET = "https://interchange.puc.texas.gov/search/filings/?ControlNumber=58000";
@@ -12,11 +13,7 @@ const DOCKET = "https://interchange.puc.texas.gov/search/filings/?ControlNumber=
 const OLD = "#c96a00";
 const NEW = "#3a80d8";
 
-const usd = (v: number, digits = 0) => v.toLocaleString("en-US", { style: "currency", currency: "USD", minimumFractionDigits: digits, maximumFractionDigits: digits });
-const compact = (v: number) => v.toLocaleString("en-US", { style: "currency", currency: "USD", notation: "compact", maximumFractionDigits: 2 });
-const num = (v: number, digits = 1) => v.toLocaleString("en-US", { maximumFractionDigits: digits });
-
-const FIELDS: { key: keyof GridFeeInputs; label: string; unit: string; min: number; max: number; step: number; help: string }[] = [
+const FIELDS: FieldSpec<keyof GridFeeInputs>[] = [
   { key: "contractedMw", label: "Contracted peak", unit: "MW", min: 0, max: 5000, step: 5, help: `The minimum applies to new sites of ${THRESHOLD_MW} MW or more.` },
   { key: "utilizationPct", label: "Average utilization", unit: "%", min: 0, max: 100, step: 1, help: "Average load as a share of contracted peak." },
   { key: "curtailmentPct", label: "Peaks curtailed", unit: "%", min: 0, max: 100, step: 1, help: "Share of billed peaks the site switches off through: four a year under 4CP, twelve under 12CP." },
@@ -41,11 +38,7 @@ export function GridFeeSimulator() {
   });
   const [hover, setHover] = useState<number | null>(null);
 
-  // An empty box counts as its minimum; out-of-range entries are clamped to the range shown.
-  const inputs = Object.fromEntries(FIELDS.map((f) => {
-    const v = text[f.key].trim() === "" ? f.min : Number(text[f.key]);
-    return [f.key, Math.min(f.max, Math.max(f.min, Number.isFinite(v) ? v : f.min))];
-  })) as unknown as GridFeeInputs;
+  const inputs: GridFeeInputs = readFields(FIELDS, text);
 
   const at = (curtailmentPct: number) => computeGridFees({ ...inputs, curtailmentPct });
   const r = computeGridFees(inputs);
@@ -67,20 +60,7 @@ export function GridFeeSimulator() {
 
   return (
     <figure className="rounded-2xl border border-border bg-surface p-5 sm:p-6" aria-label="4CP and 12CP grid-fee simulator">
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {FIELDS.map((f) => (
-          <div key={f.key}>
-            <label htmlFor={`gf-${f.key}`} className="text-sm font-medium">{f.label}</label>
-            <div className="mt-1 flex items-center rounded-lg border border-border bg-background focus-within:border-accent">
-              <input id={`gf-${f.key}`} type="number" inputMode="decimal" min={f.min} max={f.max} step={f.step}
-                value={text[f.key]} onChange={(e) => setText((p) => ({ ...p, [f.key]: e.target.value }))}
-                aria-describedby={`gf-${f.key}-help`} className="w-full min-w-0 bg-transparent px-3 py-2 text-sm outline-none" />
-              <span className="shrink-0 pr-3 text-xs text-muted-2">{f.unit}</span>
-            </div>
-            <p id={`gf-${f.key}-help`} className="mt-1 text-xs leading-snug text-muted-2">{f.help}</p>
-          </div>
-        ))}
-      </div>
+      <GridFeeFields prefix="gf" fields={FIELDS} text={text} onChange={(key, value) => setText((p) => ({ ...p, [key]: value }))} />
 
       <div className="mt-6 grid gap-4 sm:grid-cols-2" aria-live="polite">
         {[

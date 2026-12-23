@@ -15,6 +15,7 @@ export const cards: Record<string, { title: string; kicker: string; stat?: strin
   "kristi-hobbs-ercot": { title: "Kristi Hobbs on Bitcoin mines and the Texas grid", kicker: "Voices" },
   events: { title: "Texas Bitcoin Events — Meetups & Conferences", kicker: "Texas community" },
   "bitcoin-mining-ercot": { title: "Bitcoin Mining and ERCOT: How the Texas Grid Treats Miners", kicker: "The grid", stat: "54B kWh LFL · SB 6" },
+  "puct-58000-large-load-grid-fees": { title: "How Texas Will Bill Large Loads for the Grid", kicker: "The grid", stat: "12CP · 85% minimum" },
   "buy-and-hold-bitcoin-texas": { title: "Buy and Hold Bitcoin in Texas", kicker: "Reference", stat: "The coin, not the pitch" },
   "ercot-bitcoin": { title: "ERCOT and Bitcoin: The Load It Counts as a Resource", kicker: "The grid" },
   "start-here": { title: "Start Here — New to Bitcoin in Texas?", kicker: "Getting started" },
