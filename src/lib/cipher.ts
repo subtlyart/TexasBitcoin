@@ -7,8 +7,8 @@
 // site was finished, learned that the contract was worth more resold
 // than mined, and then, in fourteen months from September 2025, leased
 // every new megawatt it had in West Texas to Fluidstack, Google, Amazon,
-// and an unnamed AI lab, borrowed six billion dollars to build the
-// buildings, and dropped the word "Mining" from its name. Its Texas
+// and an unnamed AI lab, borrowed more than six billion dollars to build
+// the buildings, and dropped the word "Mining" from its name. Its Texas
 // record is the widest of any company in the wing: eleven sites from the
 // Permian to the Brazos, 3.2 gigawatts conditionally classed by ERCOT in
 // September 2026, the founder of the Texas Blockchain Council on its
@@ -19,11 +19,10 @@
 // 15%, and communities in Riesel and Colorado City that learned of the
 // sites from the paper or the water outage.
 //
-// Verified September 30, 2026. Re-verify at the Q3 2026 results
-// (November), when the Barber Lake data halls deliver (Q4 2026 to Q1
-// 2027), when the Odessa power contract expires (July 2027), and when
-// ERCOT allocates capacity to the Batch Zero studied loads. The Batch Zero
-// status alone was re-checked December 23, 2026.
+// Verified December 23, 2026, on the Q3 2026 results. Re-verify at the
+// 2026 annual results (early 2027), when the last Barber Lake data hall
+// delivers (Q1 2027), when the Odessa power contract expires (July 2027),
+// and when ERCOT allocates capacity to the Batch Zero studied loads.
 
 export const CIPHER_LAST_VERIFIED = "December 23, 2026";
 
@@ -90,10 +89,14 @@ export const cipherSources: CipherSource[] = [
   { id: 51, label: "Blockspace - Bitcoin hashrate drops 8% as U.S. miners curtail during Winter Storm Fern (January 2026): the industry-wide curtailment across ERCOT; no company figures", url: "https://blockspace.media/insight/bitcoin-hashrate-drops-8-as-us-miners-curtail-during-winter-storm-fern/" },
   { id: 52, label: "GlobeNewswire - Cipher Digital achieves key milestones across Texas portfolio (December 17, 2026): final base-load classifications for Colchis and Stingray; a provisional controllable-load designation across 2.2 GW of studied-load sites", url: "https://www.globenewswire.com/news-release/2026/12/17/3423643/0/en/cipher-digital-achieves-key-milestones-across-texas-portfolio.html" },
   { id: 53, label: "ERCOT - Batch Zero Eligibility Verification and Audit Report (December 10, 2026, PDF): 344 loads and 180,072 MW qualified, 18 loads and 11,237 MW disqualified", url: "https://www.ercot.com/files/docs/2026/12/10/Batch_Zero_Verification_and_Audit_Report_2026-12-10-.pdf" },
+  { id: 54, label: "GlobeNewswire - Cipher Digital third quarter 2026 business update (November 2, 2026): revenue $26.7 million, $5.9 million of it the first HPC rent; net income $31.6 million; a nine-month net loss of $350.2 million; bitcoin at $25.9 million against $125.4 million at year-end; Horizon, 70 MW, acquired", url: "https://www.globenewswire.com/news-release/2026/11/02/3393000/0/en/cipher-digital-provides-third-quarter-2026-business-update.html" },
+  { id: 55, label: "SEC - Cipher Digital third quarter 2026 presentation (November 2, 2026): about 11.6 EH/s and 296 bitcoin mined at Odessa; about 4.3 GW of grid capacity across eleven sites and up to 2.5 GW of potential on-site generation", url: "https://www.sec.gov/Archives/edgar/data/0001819989/000181998926000047/cipherdigital_businessup.htm" },
+  { id: 56, label: "AOL - Cipher Digital third quarter 2026 earnings call transcript (November 2, 2026): $16.6 billion contracted; total debt about $6.7 billion; $359 million of Barber Lake change orders absorbed; $13 million per IT megawatt; the first 51 MW at Barber Lake ready for service; a $127 million warrant gain", url: "https://www.aol.com/articles/cipher-digital-cifr-q3-2026-165822000.html" },
+  { id: 57, label: "Terrain Labs - Cipher Digital issues $850 million of convertible notes, partly to add equity to its Barber Lake data center (October 2026): zero coupon, due 2032; $165.9 million of 2030 notes exchanged for 40.7 million shares", url: "https://terrainlabs.ai/s/cifr-cipher-digital-new-debt-trr8" },
 ];
 
 // The Texas portfolio, for the sites figure: megawatts by site and what
-// each is doing, as of September 2026. Gross MW where the company
+// each is doing, as of December 2026. Gross MW where the company
 // reports gross; "conditional" marks the unleased sites in ERCOT's Batch Zero.
 export interface CipherSite {
   name: string;
@@ -105,8 +108,8 @@ export interface CipherSite {
 
 export const cipherSites: CipherSite[] = [
   { name: "Odessa", county: "Ector", mw: 207, use: "mining", note: "Luminant PPA to July 2027 · conversion \"interest\"" },
-  { name: "Black Pearl", county: "Winkler", mw: 300, use: "ai", note: "AWS · 15 yr · ~$5.5B · rent from Aug 2026" },
-  { name: "Barber Lake", county: "Mitchell", mw: 300, use: "ai", note: "Fluidstack + AI lab · 20 yr · >$9B · Google backstop" },
+  { name: "Black Pearl", county: "Winkler", mw: 300, use: "ai", note: "AWS · 15 yr · ~$5.5B · first rent Q3 2026" },
+  { name: "Barber Lake", county: "Mitchell", mw: 300, use: "ai", note: "Fluidstack + AI lab · 20 yr · ~$9.1B · Google backstop" },
   { name: "Stingray", county: "Andrews", mw: 100, use: "ai", note: "AWS · final base load · rent 2027" },
   { name: "Colchis", county: "Tom Green", mw: 1000, use: "conditional", note: "final base load · AEP Red Creek · 2028" },
   { name: "Apollo", county: "near San Antonio", mw: 900, use: "conditional", note: "studied load · option" },
@@ -208,6 +211,15 @@ export const cipherTimeline: CipherEvent[] = [
       "ERCOT's conditional Batch Zero designations arrive in the second week of September: base load for Colchis's 1 gigawatt and Stingray's 100 megawatts, studied load for Apollo, McLennan, Mikeska, and a second Stingray phase - 3.2 gigawatts in all, on top of the 807 operating at Barber Lake, Black Pearl, and Odessa. The shares rise 14%. The same week Cipher, Fluidstack, and Anthropic put $10 million into a fund to fix Colorado City's water system after a July pump failure; Bratcher briefs Tom Green County's commissioners on Colchis, 300 acres with options to 600 and a $17 million AEP interconnection fee, promising \"you won't be able to hear this data center from the property line\" and asking for no abatement. On September 25 the Barber Lake lease is extended to twenty years with a binding follow-on from an unnamed AI lab, taking the site's contracted revenue past $9 billion.",
     kind: "watch",
     sourceIds: [43, 45, 46, 44, 47, 48, 49],
+  },
+  {
+    date: "2026-11-02",
+    dateLabel: "October → November 2026",
+    title: "The first rent, and the bill for Barber Lake",
+    detail:
+      "In October Cipher sells $850 million of zero-coupon convertible notes, partly to pay for $359 million of Barber Lake design changes it took on in exchange for the twenty-year lease, and swaps $165.9 million of older notes for 40.7 million shares. On November 2 it reports the third quarter: $26.7 million of revenue, $5.9 million of it the first AI rent, and net income of $31.6 million that a $127 million paper gain on warrants produced. Contracted rent is $16.6 billion and debt about $6.7 billion. Page says the first 51 megawatts at Barber Lake are ready.",
+    kind: "hyperscaler",
+    sourceIds: [57, 54, 56],
   },
   {
     date: "2026-12-17",

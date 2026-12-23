@@ -19,7 +19,7 @@ const pageUrl = `${site.url}/cipher-mining-bitcoin`;
 export const metadata: Metadata = {
   title: "Cipher: The Miner That Dropped the Word",
   description:
-    "Cipher Mining, now Cipher Digital, and Texas, 2021–2026, sourced from its SEC filings and the county record: the Bitfury spin-out that listed with its parent holding 83%, built Odessa on a 2.7-cent Luminant contract it was sued over before the site was finished, and earned more in its first year by not running the mine than by running it. Then fourteen months that remade it: Barber Lake to Fluidstack with Google's backstop, Black Pearl to Amazon for $5.5 billion, Stingray to Amazon again, a twenty-year lease past $9 billion, $6 billion of debt, the Texas Blockchain Council's founder hired, the word Mining dropped from the name, 3.2 gigawatts in ERCOT's Batch Zero, 1.1 of them final - beside an $822 million loss, a hashrate cut in half, a Waco-area commissioner on its transparency, and a town whose water the company is now paying to fix.",
+    "Cipher Mining, now Cipher Digital, and Texas, 2021–2026, sourced from its SEC filings and the county record: the Bitfury spin-out that listed with its parent holding 83%, built Odessa on a 2.7-cent Luminant contract it was sued over before the site was finished, and earned more in its first year by not running the mine than by running it. Then fourteen months that remade it: Barber Lake to Fluidstack with Google's backstop, Black Pearl to Amazon for $5.5 billion, Stingray to Amazon again, a twenty-year lease past $9 billion, $6.7 billion of debt, the Texas Blockchain Council's founder hired, the word Mining dropped from the name, 3.2 gigawatts in ERCOT's Batch Zero, 1.1 of them final - beside an $822 million loss, a hashrate cut in half, a Waco-area commissioner on its transparency, and a town whose water the company is now paying to fix.",
   alternates: { canonical: pageUrl },
   openGraph: {
     images: ogImages("Cipher: The Miner That Dropped the Word"),
@@ -39,7 +39,7 @@ const faqs = [
   },
   {
     q: "What does Cipher own in Texas?",
-    a: "As of September 2026, eleven sites and about 5.3 gigawatts of pipeline, all but one in Texas. Operating: Odessa (207 MW, Ector County, still mining), Black Pearl (300 MW, Winkler County, leased to AWS), and Barber Lake (300 MW, Mitchell County, leased to Fluidstack and an AI lab). Under construction or in ERCOT's Batch Zero: Stingray near Andrews (100 MW, AWS), Colchis in Tom Green County (1 GW), Apollo near San Antonio (900 MW), McLennan at Riesel (500 MW), Mikeska (500 MW), a second Stingray phase (200 MW), plus Reveille at Cotulla and Milsing in East Texas. Ulysses, 200 MW, is in Ohio.",
+    a: "As of November 2026, eleven sites and about 4.3 gigawatts of grid capacity, all but one site in Texas, plus up to 2.5 gigawatts of possible on-site gas generation. Mining: Odessa (207 MW, Ector County). Leased and being delivered in phases: Black Pearl (300 MW, Winkler County, AWS), Barber Lake (300 MW, Mitchell County, Fluidstack and an AI lab), and Stingray near Andrews (100 MW, AWS). In ERCOT's Batch Zero: Colchis in Tom Green County (1 GW), Apollo near San Antonio (900 MW), McLennan at Riesel (500 MW), Mikeska (500 MW), and a second Stingray phase (200 MW). Smaller: Reveille at Cotulla and Horizon, 70 MW each. Ulysses, 200 MW, is in Ohio.",
   },
   {
     q: "What was the Odessa power contract fight?",
@@ -47,7 +47,7 @@ const faqs = [
   },
   {
     q: "Who are Cipher's AI tenants?",
-    a: "Fluidstack, at Barber Lake, on a lease signed September 25, 2025 and expanded November 20, with Google backstopping $1.73 billion of Fluidstack's obligations and holding warrants for about 5.4% of Cipher; the lease was extended to twenty years on September 25, 2026 with a follow-on from an unnamed 'leading AI lab,' taking the site past $9 billion. Amazon Web Services, at Black Pearl for fifteen years and about $5.5 billion from November 2025, and at Stingray near Andrews from a lease disclosed in June 2026 with an Amazon.com guarantee. The company counted about $11.4 billion of contracted revenue in August 2026.",
+    a: "Fluidstack, at Barber Lake, on a lease signed September 25, 2025 and expanded November 20, with Google backstopping $1.73 billion of Fluidstack's obligations and holding warrants for about 5.4% of Cipher; the lease was extended to twenty years on September 25, 2026 with a follow-on from an unnamed 'leading AI lab,' taking the site past $9 billion. Amazon Web Services, at Black Pearl for fifteen years and about $5.5 billion from November 2025, and at Stingray near Andrews from a lease disclosed in June 2026 with an Amazon.com guarantee. The company counted about $16.6 billion of contracted revenue in November 2026.",
   },
   {
     q: "What is Cipher's record with the Texas grid and the state?",
@@ -55,7 +55,7 @@ const faqs = [
   },
   {
     q: "Is Cipher profitable?",
-    a: "No. Net losses of $72.2 million in 2021, $39.1 million in 2022, $25.8 million in 2023, $44.6 million in 2024, $822.2 million in 2025, and $381.8 million in the first half of 2026. Revenue peaked at $223.9 million in 2025 and fell to $24.8 million in the second quarter of 2026 as the mines were shut for conversion and before most rent began. Total debt was $6.0 billion at June 30, 2026, against about $11.4 billion of contracted lease revenue. Page's compensation was $17.3 million for 2024 and $15.0 million for 2025. Bitfury's affiliates sold down from 83% to 15.1%.",
+    a: "No. Net losses of $72.2 million in 2021, $39.1 million in 2022, $25.8 million in 2023, $44.6 million in 2024, $822.2 million in 2025, and $350.2 million in the first nine months of 2026. The third quarter of 2026 showed net income of $31.6 million, but a $127 million paper gain on warrants produced it; adjusted EBITDA was negative $10 million. Revenue peaked at $223.9 million in 2025 and was $26.7 million in that quarter, $5.9 million of it the first rent. Total debt was about $6.7 billion after an October 2026 note sale, against about $16.6 billion of contracted lease revenue. Page's compensation was $17.3 million for 2024 and $15.0 million for 2025. Bitfury's affiliates sold down from 83% to 15.1%.",
   },
 ];
 
@@ -112,10 +112,10 @@ function CipherSitesFigure() {
           <rect x="380" y="272" width="10" height="10" fill="#8a7fb5" fillOpacity="0.8" />
           <text x="395" y="281" fontSize="9" fill="var(--muted-2)">In ERCOT&apos;s Batch Zero, not yet leased</text>
         </g>
-        <text x="405" y="296" fontSize="10" textAnchor="middle" fill="var(--muted-2)">Cipher 10-K 2025 · Q2 2026 presentation · Stingray offering materials · ERCOT designations as reported Dec 2026 · gross MW</text>
+        <text x="405" y="296" fontSize="10" textAnchor="middle" fill="var(--muted-2)">Cipher 10-K 2025 · Q3 2026 presentation · Stingray offering materials · ERCOT designations as reported Dec 2026 · gross MW</text>
       </svg>
       <figcaption className="mt-3 text-xs leading-relaxed text-muted-2">
-        The portfolio. Amber is the one mine left; green is what has been leased to Amazon, Fluidstack, and an AI lab; purple is unleased and in ERCOT&apos;s Batch Zero – Colchis with a final base-load classification, the rest still to be studied for capacity. Reveille at Cotulla, Milsing in East Texas, and a second Stingray phase are omitted for want of a stated megawatt figure or a designation. The 807 operating megawatts are less than a fifth of the 5.3 gigawatts the company now counts as its portfolio.
+        The portfolio. Amber is the one mine left; green is what has been leased to Amazon, Fluidstack, and an AI lab; purple is unleased and in ERCOT&apos;s Batch Zero – Colchis with a final base-load classification, the rest still to be studied for capacity. Left out for size or timing: Reveille and Horizon at 70 megawatts each, a second Stingray phase at 200, and Ulysses in Ohio at 200. The 907 megawatts mining or leased are about a fifth of the 4.3 gigawatts of grid capacity the company counts.
       </figcaption>
     </figure>
   );
@@ -128,7 +128,7 @@ function CipherNumbersFigure() {
     { y: "2023", rev: 126.8, ni: -25.8, eh: 7.4, debt: null },
     { y: "2024", rev: 151.3, ni: -44.6, eh: 13.5, debt: null },
     { y: "2025", rev: 223.9, ni: -822.2, eh: 23.6, debt: 2.71 },
-    { y: "H1 2026", rev: 59.7, ni: -381.8, eh: 11.6, debt: 6.0 },
+    { y: "9M 2026", rev: 86.4, ni: -350.2, eh: 11.6, debt: 6.7 },
   ];
   const x0 = 90;
   const bw = 88;
@@ -138,8 +138,8 @@ function CipherNumbersFigure() {
   return (
     <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
       <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 312" role="img">
-        <title>{"Cipher's numbers by year: revenue of 3 million in 2022, 127 million in 2023, 151 million in 2024, 224 million in 2025, and 60 million in the first half of 2026; net losses of 72, 39, 26, 45, 822, and 382 million; hashrate 5.2 to 23.6 exahash, then 11.6; total debt 2.7 billion at the end of 2025 and 6.0 billion in June 2026"}</title>
-        <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">THE NUMBERS · REVENUE ABOVE, NET LOSS BELOW, $ MILLIONS · 2021 → MID-2026</text>
+        <title>{"Cipher's numbers by year: revenue of 3 million in 2022, 127 million in 2023, 151 million in 2024, 224 million in 2025, and 86 million in the first nine months of 2026; net losses of 72, 39, 26, 45, 822, and 350 million; hashrate 5.2 to 23.6 exahash, then 11.6; total debt 2.7 billion at the end of 2025 and 6.7 billion in November 2026"}</title>
+        <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">THE NUMBERS · REVENUE ABOVE, NET LOSS BELOW, $ MILLIONS · 2021 → SEPT 2026</text>
         <line x1={x0 - 14} y1={zeroY} x2={x0 + 6 * (bw + gap)} y2={zeroY} stroke="var(--muted-2)" strokeWidth="1.25" />
         <text x={x0 - 18} y={zeroY + 4} fontSize="9" textAnchor="end" fill="var(--muted-2)">$0</text>
         {years.map((d, i) => {
@@ -158,10 +158,10 @@ function CipherNumbersFigure() {
             </g>
           );
         })}
-        <text x="405" y="309" fontSize="10" textAnchor="middle" fill="var(--muted-2)">Cipher annual and quarterly business updates 2023–2026 · Form 10-K 2025 · Form 10-Q Q2 2026 · 2025 loss includes fair-value marks on warrants and derivatives</text>
+        <text x="405" y="309" fontSize="10" textAnchor="middle" fill="var(--muted-2)">Cipher annual and quarterly business updates 2023–2026 · Form 10-K 2025 · Q3 2026 release and call · 2026 debt as of Nov 2 · losses include fair-value marks</text>
       </svg>
       <figcaption className="mt-3 text-xs leading-relaxed text-muted-2">
-        The numbers. Five years of losses that were small while the company mined and became large the year it stopped, a hashrate that peaked at 23.6 exahash and was cut in half by the conversions, and six billion dollars of debt taken on in nine months to build what the tenants will pay $11.4 billion to occupy. The 2026 bars are two quarters, before most of the rent.
+        The numbers. Five years of losses that were small while the company mined and became large the year it stopped, a hashrate that peaked at 23.6 exahash and was cut in half by the conversions, and $6.7 billion of debt to build what the tenants will pay $16.6 billion to occupy. The 2026 bars are nine months, with only the first $5.9 million of rent in them.
       </figcaption>
     </figure>
   );
@@ -280,8 +280,8 @@ export default function CipherMiningBitcoinPage() {
             West Texas sites to AI tenants: Barber Lake to Fluidstack with
             Google&apos;s backstop and an AI lab for more than $9 billion
             over twenty years, and Black Pearl and Stingray to Amazon Web
-            Services. It renamed itself in February 2026, carries $6
-            billion of debt against $11.4 billion of contracted rent, and
+            Services. It renamed itself in February 2026, carries $6.7 billion
+            of debt against $16.6 billion of contracted rent, and
             has 3.2 gigawatts more in ERCOT&apos;s Batch Zero, 1.1 of them
             with final base-load status since December 2026. Odessa is
             its last mine and is up for conversion.
@@ -326,11 +326,18 @@ export default function CipherMiningBitcoinPage() {
               2026.<C n={25} /><C n={27} />
             </li>
             <li>
-              Cipher lost $822.2 million in 2025 and $381.8 million in the
-              first half of 2026, and carried $6.0 billion of debt at June
-              30, 2026; ERCOT conditionally classed 3.2 gigawatts of its
-              projects in September 2026.<C n={29} /><C n={38} />
-              <C n={41} /><C n={43} />
+              Cipher lost $822.2 million in 2025 and $350.2 million in the
+              first nine months of 2026, and carried about $6.7 billion of
+              debt in November 2026.<C n={29} /><C n={54} /><C n={56} />
+            </li>
+            <li>
+              Its first AI rent, $5.9 million from Black Pearl, arrived in
+              the third quarter of 2026.<C n={54} />
+            </li>
+            <li>
+              ERCOT conditionally classed 3.2 gigawatts of its projects in
+              September 2026; Cipher said 1.1 became final in
+              December.<C n={43} /><C n={52} />
             </li>
           </ul>
         </div>
@@ -446,7 +453,9 @@ export default function CipherMiningBitcoinPage() {
             adjustment.<C n={22} /><C n={31} /> In August 2026 Page told
             analysts he was &ldquo;encouraged by the level of interest
             we&apos;re seeing in conversion of Odessa to an HPC
-            site.&rdquo;<C n={40} /> The last mine is for lease.
+            site.&rdquo;<C n={40} /> It mined about 296 bitcoin in the third
+            quarter, and in November the company was still in talks
+            over converting it.<C n={55} /><C n={56} /> The last mine is for lease.
           </p>
 
           <h2>How did a miner become Amazon&apos;s landlord?</h2>
@@ -485,8 +494,8 @@ export default function CipherMiningBitcoinPage() {
             <C n={35} /><C n={36} /> On September 25, 2026 the Barber Lake
             term was extended to twenty years with a binding follow-on from
             an unnamed &ldquo;leading AI lab,&rdquo; and the one site&apos;s
-            contracted revenue passed $9 billion.<C n={49} /> The company
-            counts about $11.4 billion in all.<C n={39} />
+            contracted revenue passed $9 billion.<C n={49} /> The
+            company counts about $16.6 billion in all.<C n={56} />
           </p>
           <p>
             The buildings were paid for with debt: $1.3 billion of
@@ -494,8 +503,25 @@ export default function CipherMiningBitcoinPage() {
             February 2026 to finish Black Pearl, $810 million of 6% notes
             in June for Stingray, $6.0 billion of principal by June 30,
             2026.<C n={20} /><C n={26} /><C n={36} /><C n={41} /> The
-            first Black Pearl capacity was delivered to Amazon in August
-            2026, two months early, and the rent began.<C n={38} />
+            twenty-year Barber Lake lease had a price of its own. The
+            tenant&apos;s design changes would have been the tenant&apos;s
+            to pay; Cipher took on $359 million of them in exchange for
+            the longer term, and its cost at the site rose from $10.4
+            million to $13 million per megawatt of computing
+            load.<C n={56} /> In October it sold $850 million of
+            zero-coupon converts due 2032, partly to cover that, and
+            swapped $165.9 million of older notes for 40.7 million new
+            shares. Debt now stands at about $6.7
+            billion.<C n={57} /><C n={56} />
+          </p>
+          <p>
+            The rent has started, slowly. Black Pearl&apos;s first capacity
+            went to Amazon in August 2026, two months early; by November it
+            was 18 megawatts of computing load, and the quarter&apos;s rent
+            was $5.9 million.<C n={38} /><C n={56} /><C n={54} /> On
+            November 2 Page said the first 51 megawatts at Barber Lake had
+            just been declared ready. The last hall there is due in the
+            first quarter of 2027.<C n={56} />
           </p>
           <CipherSitesFigure />
 
@@ -529,7 +555,7 @@ export default function CipherMiningBitcoinPage() {
             megawatts, studied load for Apollo&apos;s 900 near San Antonio,
             McLennan&apos;s and Mikeska&apos;s 500 each, and a second
             Stingray phase - 3.2 gigawatts conditionally classed, on top of
-            807 operating.<C n={43} /><C n={45} /><C n={46} /> Bratcher
+            the 807 at Odessa, Black Pearl, and Barber Lake.<C n={43} /><C n={45} /><C n={46} /> Bratcher
             briefed Tom Green County&apos;s commissioners on September 22:
             300 acres owned with options to 600, a $17 million fee paid
             toward AEP&apos;s Red Creek 345-kilovolt substation, no
@@ -550,14 +576,16 @@ export default function CipherMiningBitcoinPage() {
           <h2>The honest counterweight: the ledger, the parent, and the neighbors</h2>
           <p>
             Three things. First, the ledger. Cipher has never had a
-            profitable year. It lost $822.2 million in 2025 and $381.8
-            million in the first half of 2026, its fourth-quarter revenue
+            profitable year. It lost $822.2 million in 2025 and $350.2
+            million in the first nine months of 2026, and its one
+            profitable quarter this year came from a $127 million paper
+            gain on warrants; its fourth-quarter revenue
             missed estimates by a quarter and sent the stock down with 19%
             of the float sold short, its hashrate was cut in half by the
-            conversions, its bitcoin holdings fell from 1,433 to 646 in six
-            months, and it owes $6 billion on buildings whose rent has
-            mostly not yet begun.<C n={29} /><C n={30} /><C n={38} />
-            <C n={41} /> Its chief executive was paid $17.3 million for
+            conversions, its bitcoin holdings fell from
+            $125.4 million to $25.9 million in nine months, and it owes
+            $6.7 billion on buildings whose rent has mostly not yet
+            begun.<C n={29} /><C n={30} /><C n={54} /><C n={56} /> Its chief executive was paid $17.3 million for
             2024 and $15.0 million for 2025 at a company that reported 49
             employees for the pay-ratio calculation and a median employee
             at $608,805.<C n={18} /><C n={32} /> Second, the parent.
@@ -601,16 +629,14 @@ export default function CipherMiningBitcoinPage() {
 
           <h2>Where does Cipher stand today?</h2>
           <p>
-            As of September 30, 2026: 807 megawatts operating at Odessa,
-            Black Pearl, and Barber Lake; 3.2 gigawatts then conditionally
-            classed in Batch Zero, 1.1 of them made final by December
-            17; $11.4 billion of
-            contracted rent against $6.0 billion of debt; about 11.6
-            exahash at one mine whose power contract ends in July 2027;
-            646 bitcoin; a twenty-year lease signed five days ago; and the
-            founder of the Texas Blockchain Council briefing county
-            commissioners on its behalf.<C n={46} /><C n={43} />
-            <C n={39} /><C n={41} /><C n={49} /><C n={47} />
+            As of December 23, 2026, on its November results and December
+            announcement: one mine, Odessa, at about 11.6 exahash on a
+            power contract that runs to July 2027; three leased campuses,
+            700 megawatts, still being delivered in phases; $16.6 billion
+            of contracted rent against $6.7 billion of debt; 1.1 gigawatts
+            with final base-load status and 2.2 waiting on ERCOT&apos;s
+            study; and no lease announced yet for Colchis, the largest
+            site it has.<C n={55} /><C n={31} /><C n={56} />
             <C n={52} /> The other
             companies in the wing are on{" "}
             <Link href="/riot-platforms-bitcoin">Riot Platforms and Texas</Link>,{" "}
