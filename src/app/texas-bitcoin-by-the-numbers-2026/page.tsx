@@ -9,7 +9,7 @@ import styles from "./report.module.css";
 const slug = "texas-bitcoin-by-the-numbers-2026";
 const url = site.url + "/" + slug;
 const title = "Texas Bitcoin by the Numbers";
-const description = "The 2026 TexasBitcoin research report covers the state’s IBIT purchases, 13 Texas mining and data center sites and two AI leases. Download the PDF and source data.";
+const description = "Reproduce the 2026 Texas Bitcoin reserve estimate and compare 13 mining and data center sites. Download the annual report and its source data.";
 export const metadata = {
   title: title + " (2026)", description, alternates: { canonical: url },
   openGraph: { title, description, url, type: "article", images: cardImages(slug) },
@@ -31,7 +31,8 @@ const groups = [
 ];
 const org = { "@type": "Organization", name: site.name, url: site.url };
 const schema = {
-  "@context": "https://schema.org", "@type": "Article", headline: title,
+  "@context": "https://schema.org", "@type": "Article",
+  image: site.url + cardImages(slug)[0].url, headline: title,
   description: answer, mainEntityOfPage: url, author: org, publisher: org,
   datePublished: "2026-12-12", dateModified: "2026-12-12", citation: citations(sources),
   encoding: { "@type": "MediaObject", contentUrl: site.url + "/reports/2026/texas-bitcoin-2026.pdf", encodingFormat: "application/pdf" },
@@ -51,6 +52,9 @@ export default function Report() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(schema) }} />
       <nav className={styles.links} aria-label="Report downloads">
         <a download data-action="report_pdf_click" href="/reports/2026/texas-bitcoin-2026.pdf">Download 2026 report (PDF) ↓</a>
+        <a href="#reserve">Reserve calculation</a>
+        <a href="#sites">Site breakdown</a>
+        <a href="#capacity">Capacity definitions</a>
         <a download href="/reports/2026/sites.csv">Site data (CSV)</a>
         <a download href="/reports/2026/reserve.json">Reserve data (JSON)</a>
       </nav>

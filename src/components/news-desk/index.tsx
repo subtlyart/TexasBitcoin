@@ -67,7 +67,13 @@ export function NewsDesk() {
         ))}
       </section>
       <Newsletter />
-      <Link href="/research" className="mt-7 inline-block text-accent-soft underline underline-offset-4">Explore the Texas Bitcoin Research Library →</Link>
+      <nav aria-label="Research tools and reports" className="mt-7 flex flex-wrap gap-x-6 gap-y-3 text-sm text-accent-soft underline-offset-4">
+        <Link className="underline" href="/research">Research library</Link>
+        <Link className="underline" href="/bitcoin-mining-calculator-texas">Texas mining calculator</Link>
+        <Link className="underline" href="/bitcoin-mining-ercot">Mining and ERCOT</Link>
+        <Link className="underline" href="/texas-bitcoin-public-records">Public records</Link>
+        <Link className="underline" href="/texas-crypto-enforcement-report">Crypto enforcement report</Link>
+      </nav>
       <Link href="/texas-bitcoin-by-the-numbers-2026" className="group block border-b border-border py-6">
         <span className="block text-xs uppercase tracking-widest text-accent-soft">2026 annual report · PDF and data</span>
         <span className="font-display text-3xl font-semibold group-hover:underline">Texas Bitcoin by the Numbers →</span>

@@ -29,6 +29,11 @@ const datasets = [
 ];
 
 const shelves = [
+  { id: "tools", title: "Mining and grid tools", items: [
+    ["Texas Bitcoin mining calculator", "/bitcoin-mining-calculator-texas", "Compare four power rates or enter your own costs to find a machine’s break-even rate."],
+    ["Bitcoin mining and ERCOT", "/bitcoin-mining-ercot", "Test when a mine would shut down and how peak demand affects transmission costs."],
+    ["Site capacity records", "/bitcoin-mining-map-texas#site-records", "Check each operator’s reported capacity, project status and source dates."],
+  ] },
   { id: "reserve", title: "Reserve updates", items: [
     ["Reserve valuation", "/texas-strategic-bitcoin-reserve#market-value", "Follow the calculation from purchase prices to estimated market value."],
     ["Who holds the reserve?", "/who-holds-the-texas-bitcoin-reserve", "Check the evidence for fund ownership and direct custody."],
@@ -37,6 +42,7 @@ const shelves = [
   { id: "investigations", title: "Original investigations", items: [
     ["Texas Bitcoin in the public record", "/texas-bitcoin-public-records", "Trace state assets, county job targets, lobbying and Permian gas claims."],
     ["Taxpayer Accountability Tracker", "/texas-bitcoin-public-records#tracker", "Compare Navarro and Milam County tax incentives, hiring targets and verified outcomes."],
+    ["Texas crypto enforcement report", "/texas-crypto-enforcement-report", "Compare DOJ announcements by year and federal district and check the forfeiture calculations."],
     ["Bitcoin Country", "/bitcoin-country", "Three Texas communities and the economics of switching machines on and off."],
     ["Fort Worth’s mining experiment", "/fort-worth-bitcoin", "Compare City Hall’s pilot figures with the longer public records trail."],
     ["The 2021 blackout", "/did-bitcoin-mining-cause-the-2021-blackout", "Examine the timing of the freeze and the arrival of industrial miners."],

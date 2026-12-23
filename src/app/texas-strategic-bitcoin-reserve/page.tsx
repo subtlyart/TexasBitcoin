@@ -616,6 +616,8 @@ export default function ReservePage() {
             — twelve weeks before the first purchase on November 20, 2025.
             <C n={4} /><C n={16} /> The two later purchases fall outside that snapshot.
             The statute separately asks for changes by asset and actions taken to administer the reserve.
+            For the assumptions behind the December 2026 estimate, see the{" "}
+            <Link href="/texas-bitcoin-by-the-numbers-2026#reserve">annual report’s IBIT calculation</Link>.
             See the filing checklist in{" "}
             <Link href="/texas-bitcoin-reserve-report">
               the first Texas Bitcoin reserve report

@@ -15,9 +15,9 @@ import { GlossaryProse } from "@/components/glossary-prose";
 const pageUrl = `${site.url}/bitcoin-mining-ercot`;
 
 export const metadata: Metadata = {
-  title: "Bitcoin Mining and ERCOT: How the Texas Grid Treats Miners",
+  title: "ERCOT and Bitcoin Mining on the Texas Grid",
   description:
-    "How ERCOT actually treats Bitcoin miners — the energy-only market, demand response and ancillary services, 4CP, the Large Flexible Load rules, SB 6's kill switch, and the honest fights over it. The market companion to the Texas mining map.",
+    "When does a Texas Bitcoin mine earn more by switching off? Test power prices, curtailment and transmission fees in two interactive ERCOT examples.",
   alternates: { canonical: pageUrl },
   openGraph: {
     images: cardImages("bitcoin-mining-ercot"),
@@ -115,13 +115,14 @@ export default function ErcotMiningPage() {
   const articleJsonLd = {
     "@context": "https://schema.org",
     "@type": "Article",
+    image: site.url + cardImages("bitcoin-mining-ercot")[0].url,
     citation: citations(sources),
     headline: "Bitcoin mining and ERCOT, in one page",
     author: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     publisher: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     mainEntityOfPage: pageUrl,
     datePublished: "2026-08-30",
-    dateModified: "2026-12-22",
+    dateModified: "2026-12-23",
   };
 
   const faqJsonLd = {
@@ -179,15 +180,15 @@ export default function ErcotMiningPage() {
             Bitcoin mining and ERCOT, in one page
           </h1>
           <p className="mt-5 text-lg leading-relaxed text-muted">
-            ERCOT treats Bitcoin mines as Large Flexible Loads: it pays them to
-            switch off when the grid is tight and, since 2025, can disconnect
-            new ones in an emergency. This page covers the energy-only market
-            that drew them, the programs that pay them, the rules that bind
-            them, and the fights over all of it; the companion is{" "}
-            <Link href="/bitcoin-mining-map-texas">the Texas mining map</Link>.
+            When does it pay a Texas mine to stop mining? Use the{" "}
+            <a className="underline" href="#curtailment-explorer">curtailment explorer</a>{" "}
+            to compare mining revenue with power prices. Then try the{" "}
+            <a className="underline" href="#grid-fee-simulator">grid fee simulator</a>{" "}
+            to see how peak demand changes the transmission bill. For a single machine, use the{" "}
+            <Link className="underline" href="/bitcoin-mining-calculator-texas">Texas Bitcoin mining calculator</Link>.
           </p>
           <p className="mt-4 text-sm text-muted-2">
-            By {site.name} · Published August 30, 2026 · Updated {LAST_VERIFIED}
+            By {site.name} · Published August 30, 2026 · Updated December 23, 2026 · Sources checked {LAST_VERIFIED}
           </p>
         </header>
 

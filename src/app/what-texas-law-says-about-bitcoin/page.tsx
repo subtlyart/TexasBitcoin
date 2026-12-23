@@ -496,7 +496,9 @@ export default function TexasLawPage() {
             <Link href="/texas-bitcoin-case-tracker">
               the Texas Bitcoin case tracker
             </Link>
-            , and the cost of misreading the seam has a face:{" "}
+            . The <Link href="/texas-crypto-enforcement-report">Texas crypto enforcement report</Link>{" "}
+            compares federal districts and explains which forfeitures enter the total.
+            One example of a registration case is{" "}
             <Link href="/doctor-bitcoin">Mark &ldquo;Doctor Bitcoin&rdquo; Hopkins</Link>
             , the Dallas-area P2P educator prosecuted under § 1960 — a
             registration offense, not a fraud.

@@ -1,6 +1,7 @@
 import { jsonLd } from "@/lib/json-ld";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { formatIsoDate } from "@/lib/money-law";
 import { site } from "@/lib/site";
 import { citations } from "@/lib/citation";
 import { cardImages } from "@/lib/reference-cards";
@@ -19,9 +20,9 @@ import { SeamMark } from "@/components/seam-mark";
 import { GlossaryProse } from "@/components/glossary-prose";
 
 export const metadata: Metadata = {
-  title: "Texas Bitcoin Mining Map — Every Major Mine",
+  title: "Texas Bitcoin Mining Map and Site Data",
   description:
-    "The interactive, sourced map of industrial Bitcoin mining in Texas — Riot Rockdale, Corsicana, MARA Granbury, and the West Texas sites now turning to AI.",
+    "Compare Texas Bitcoin mines and AI campuses by county, operator and capacity. Check each site’s sources and download the records as CSV or JSON.",
   alternates: { canonical: `${site.url}/bitcoin-mining-map-texas` },
   openGraph: {
     images: cardImages("bitcoin-mining-map-texas"),
@@ -226,6 +227,7 @@ export default function MiningMapPage() {
   const articleJsonLd = {
     "@context": "https://schema.org",
     "@type": "Article",
+    image: site.url + cardImages("bitcoin-mining-map-texas")[0].url,
     citation: citations(miningSources),
     headline: "The Texas Bitcoin Mining Map",
     author: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
@@ -292,12 +294,13 @@ export default function MiningMapPage() {
             The Texas Bitcoin Mining Map
           </h1>
           <p className="mt-5 text-lg leading-relaxed text-muted">
-            Every major industrial Bitcoin mine in Texas — where it is, how big
-            it is, when it switched on, and what it&apos;s becoming. Drag the
-            timeline and watch the buildout since 2019.
+            Compare {miningSites.length} Texas sites by operator, location and capacity.
+            Use the timeline to see changes since 2019, or jump to the{" "}
+            <a href="#site-capacity" className="underline">capacity comparison</a> and{" "}
+            <a href="#site-records" className="underline">individual site records</a>.
           </p>
           <p className="mt-4 text-sm text-muted-2">
-            By {site.name} · Published July 22, 2026 · Updated December 12, 2026
+            By {site.name} · Published July 22, 2026 · Updated {formatIsoDate(MAP_UPDATED)}
           </p>
           <p className="mt-3 text-sm text-muted">
             Last full source review · {MAP_LAST_VERIFIED} · {miningSites.length} sites.{" "}
@@ -306,7 +309,7 @@ export default function MiningMapPage() {
           </p>
           <CiteLine
             title="The Texas Bitcoin Mining Map"
-            updated="December 12, 2026"
+            updated={formatIsoDate(MAP_UPDATED)}
             url={`${site.url}/bitcoin-mining-map-texas`}
           />
         </header>
@@ -564,11 +567,13 @@ export default function MiningMapPage() {
 
         {/* Server-rendered dataset — readable without JS */}
         <section className="mt-12">
-          <h2 className="font-display text-2xl font-semibold tracking-tight">
-            The dataset
+          <h2 id="site-records" className="scroll-mt-24 font-display text-2xl font-semibold tracking-tight">
+            Texas mining and data center site records
           </h2>
           <p className="mt-2 text-sm text-muted-2">
-            All {miningSites.length} tracked sites, with dates for the last capacity review.
+            Each record gives the date of its last capacity check. Compare the{" "}
+            <Link href="/texas-bitcoin-by-the-numbers-2026#sites" className="underline">2026 annual report snapshot</Link>{" "}
+            or check the <Link href="/texas-bitcoin-public-records#tracker" className="underline">county tax agreements for Rockdale and Corsicana</Link>.
           </p>
           <div className="mt-5 space-y-3">
             {miningSites.map((s) => (

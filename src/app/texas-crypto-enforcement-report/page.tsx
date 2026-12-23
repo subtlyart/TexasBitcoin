@@ -18,15 +18,18 @@ import { GlossaryProse } from "@/components/glossary-prose";
 
 const pageUrl = `${site.url}/texas-crypto-enforcement-report`;
 
+const reportImages = ogImages("The Enforcement Ledger: Texas Money Transmission and Cryptocurrency Announcements", {
+  kicker: "Enforcement",
+  stat: `${r.caseCount} DOJ Releases`,
+});
+
 export const metadata: Metadata = {
-  title: "The Enforcement Ledger: Texas Money Transmission and Cryptocurrency Announcements",
-  description: `Federal money transmission and cryptocurrency announcements by year, district and theme. ${reviewedForfeitureSummary}`,
+  title: "Texas Crypto Enforcement and Forfeitures",
+  description:
+    "Compare federal crypto and money transmission announcements across Texas districts and years. See which DOJ forfeitures count toward the reviewed total.",
   alternates: { canonical: pageUrl },
   openGraph: {
-    images: ogImages("The Enforcement Ledger: Texas Money Transmission and Cryptocurrency Announcements", {
-      kicker: "Enforcement",
-      stat: `${r.caseCount} DOJ Releases`,
-    }),
+    images: reportImages,
     type: "article",
     title: "The Enforcement Ledger: Texas Money Transmission and Cryptocurrency Announcements",
     description:
@@ -343,17 +346,22 @@ function CoverageFigure() {
 // enforcement-figs:end
 
 export default function EnforcementReportPage() {
+  const updated = r.generatedAt > "2026-12-23" ? r.generatedAt : "2026-12-23";
+  const completed = r.years.filter(row => row.year < r.generatedAt.slice(0, 4));
+  const previous = completed.at(-2);
+  const latest = completed.at(-1);
   const headline = `The Enforcement Ledger: ${r.caseCount} Texas Money Transmission and Cryptocurrency Announcements`;
   const articleJsonLd = {
     "@context": "https://schema.org",
     "@type": "Article",
+    image: new URL(reportImages[0].url, site.url).href,
     citation: [site.url + "/texas-bitcoin-case-tracker/dataset.json"],
     headline,
     author: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     publisher: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     mainEntityOfPage: pageUrl,
     datePublished: "2026-08-29",
-    dateModified: r.generatedAt,
+    dateModified: updated,
     // Every figure here is computed from the case-tracker dataset.
     isBasedOn: `${site.url}/texas-bitcoin-case-tracker`,
     about: [
@@ -431,7 +439,7 @@ export default function EnforcementReportPage() {
             links each announcement to its DOJ source. This report groups those releases by date, district and subject.
           </p>
           <p className="mt-4 text-sm text-muted-2">
-            By {site.name} · Published August 29, 2026 · Data refreshed{" "}
+            By {site.name} · Published August 29, 2026 · Updated {formatDate(updated)} · Data refreshed{" "}
             {formatDate(r.generatedAt)}
           </p>
         </header>
@@ -514,6 +522,16 @@ export default function EnforcementReportPage() {
           <h2 className="font-display text-2xl font-semibold tracking-tight">
             DOJ announcements by year
           </h2>
+          {latest && previous && Number(latest.year) === Number(previous.year) + 1 && (
+            <p className="mt-3 text-muted">
+              The tracker recorded {latest.cases} announcements in {latest.year} and {previous.cases} in {previous.year},{" "}
+              {latest.cases === previous.cases
+                ? "the same count in both years."
+                : `a ${latest.cases > previous.cases ? "rise" : "fall"} of ${Math.abs(latest.cases - previous.cases)} releases.`}{" "}
+              This comparison excludes the partial year. A single case can generate
+              separate announcements for charges, a plea and sentencing.<C n={1} />
+            </p>
+          )}
           <CasesPerYearChart />
         </section>
 
