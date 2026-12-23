@@ -70,7 +70,14 @@ const nextConfig: NextConfig = {
     };
   },
   async headers() {
-    return [{ source: "/(.*)", headers: securityHeaders }];
+    return [
+      { source: "/(.*)", headers: securityHeaders },
+      // The PDF is the print edition of the same HTML report.
+      {
+        source: "/reports/2026/texas-bitcoin-2026.pdf",
+        headers: [{ key: "Link", value: '<https://texasbitcoin.com/texas-bitcoin-by-the-numbers-2026>; rel="canonical"' }],
+      },
+    ];
   },
 };
 

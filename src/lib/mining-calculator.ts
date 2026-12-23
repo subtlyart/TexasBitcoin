@@ -15,7 +15,8 @@
 // curtailment credits that dominate a real Texas miner's economics in a spike
 // month (see /bitcoin-mining-ercot). Those are named on the page, not hidden.
 
-export const NETWORK_AS_OF = "October 31, 2026";
+// Mempool price and hashrate series at Unix timestamp 1797897600 (UTC).
+export const NETWORK_AS_OF = "December 22, 2026";
 
 /**
  * Network-wide assumptions. These are the numbers that turn one machine's
@@ -35,8 +36,8 @@ export interface NetworkAssumptions {
 }
 
 export const DEFAULT_NETWORK: NetworkAssumptions = {
-  btcPrice: 77_450,
-  networkHashrateEh: 1_070,
+  btcPrice: 44_990,
+  networkHashrateEh: 790,
   blockSubsidyBtc: 3.125,
   blocksPerDay: 144,
 };
@@ -207,10 +208,11 @@ export interface CalcSource {
 
 export const CALC_SOURCES: CalcSource[] = [
   { id: 1, label: "Bitcoin.org — the protocol's fixed block subsidy and the roughly 10-minute (144 blocks/day) target", url: "https://bitcoin.org/bitcoin.pdf" },
-  { id: 2, label: "mempool.space — live network hashrate, difficulty, block height, and subsidy", url: "https://mempool.space/" },
+  { id: 2, label: "mempool.space — network hashrate series, December 22, 2026 UTC, rounded to the nearest EH/s", url: "https://mempool.space/api/v1/mining/hashrate/1y" },
   { id: 3, label: "Bitmain — Antminer S21 XP / S21 Pro published hashrate and power specifications", url: "https://www.bitmain.com/" },
   { id: 4, label: "Canaan — Avalon A15 series product specifications", url: "https://www.canaan.io/" },
   { id: 5, label: "MicroBT — Whatsminer M66S series specifications", url: "https://www.microbt.com/" },
   { id: 6, label: "U.S. Energy Information Administration — Texas electricity prices by sector (industrial, commercial, residential)", url: "https://www.eia.gov/electricity/state/texas/" },
   { id: 7, label: "TexasBitcoin — Bitcoin Mining and ERCOT: demand response, curtailment credits, and 4CP (why Texas operating economics differ from this baseline)", url: "https://texasbitcoin.com/bitcoin-mining-ercot" },
+  { id: 8, label: "mempool.space — Bitcoin price in USD at 00:00 UTC on December 22, 2026", url: "https://mempool.space/api/v1/historical-price?currency=USD&timestamp=1797897600" },
 ];

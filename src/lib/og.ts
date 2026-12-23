@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { socialCardSize } from "@/lib/graphic-theme";
 
 /**
@@ -16,7 +15,7 @@ import { socialCardSize } from "@/lib/graphic-theme";
 export function ogImages(
   title: string,
   opts: { kicker?: string; stat?: string; variant?: "editorial"; snapshot?: string } = {}
-): NonNullable<NonNullable<Metadata["openGraph"]>["images"]> {
+) {
   const params = new URLSearchParams({ title });
   if (opts.kicker) params.set("kicker", opts.kicker);
   if (opts.stat) params.set("stat", opts.stat);

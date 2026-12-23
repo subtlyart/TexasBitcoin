@@ -10,18 +10,19 @@ import {
   computeMining,
   DEFAULT_NETWORK,
   MINER_PRESETS,
+  NETWORK_AS_OF,
   TEXAS_RATES,
 } from "@/lib/mining-calculator";
 import { GlossaryProse } from "@/components/glossary-prose";
 
 const pageUrl = `${site.url}/bitcoin-mining-calculator-texas`;
 const PUBLISHED = "2026-10-31";
-const LAST_VERIFIED = "October 31, 2026";
+const UPDATED = "2026-12-23";
 
 export const metadata: Metadata = {
-  title: "Bitcoin Mining Calculator (Texas) — Profitability with ERCOT Power Rates",
+  title: "Texas Bitcoin Mining Profit Calculator",
   description:
-    "A sourced Bitcoin mining profitability calculator built for Texas power rates. Enter a miner's hashrate, watts, and your $/kWh; get BTC mined per day, net profit, profit per watt, break-even electricity price, and hardware payback — with the ERCOT caveats the hashprice calculators leave out.",
+    "Compare daily Bitcoin mining costs at four Texas electricity rates. Enter your own power price, hashrate and fees to estimate profit and break-even cost.",
   alternates: { canonical: pageUrl },
   openGraph: {
     images: ogImages("Bitcoin Mining Calculator — built for Texas power rates", { kicker: "The grid" }),
@@ -37,7 +38,7 @@ export const metadata: Metadata = {
 // S21 XP at a typical ERCOT large-load rate, one unit, 98% uptime.
 const examplePreset = MINER_PRESETS.find((m) => m.id === "s21xp")!;
 const exampleRate = 0.045;
-const example = computeMining({
+const exampleInputs = {
   hashrateTh: examplePreset.hashrateTh,
   watts: examplePreset.watts,
   electricityRate: exampleRate,
@@ -46,7 +47,8 @@ const example = computeMining({
   hardwareCostUsd: examplePreset.priceUsd,
   quantity: 1,
   network: DEFAULT_NETWORK,
-});
+};
+const example = computeMining(exampleInputs);
 
 const usd = (n: number, dp = 2) =>
   n.toLocaleString("en-US", { style: "currency", currency: "USD", minimumFractionDigits: dp, maximumFractionDigits: dp });
@@ -75,7 +77,7 @@ const faqs = [
   },
   {
     q: "Is Bitcoin mining profitable in Texas?",
-    a: `At industrial ERCOT power rates, a current-generation machine is profitable today: the worked example on this page — an ${examplePreset.name} at ${cents(exampleRate)}/kWh — nets about ${usd(example.netProfitDay)} per day with a break-even power price near ${cents(example.breakEvenRate)}/kWh. At the residential retail rate, the same machine loses money. The rig matters; the power contract matters more.`,
+    a: `With the ${NETWORK_AS_OF} inputs, one ${examplePreset.name} at ${cents(exampleRate)}/kWh nets about ${usd(example.netProfitDay)} per day after electricity and pool fees. It breaks even near ${cents(example.breakEvenRate)}/kWh before hardware and overhead costs. Enter your own rate and network figures to compare.`,
   },
 ];
 
@@ -100,14 +102,15 @@ export default function MiningCalculatorPage() {
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
     publisher: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     citation: citations(CALC_SOURCES),
-    dateModified: PUBLISHED,
+    datePublished: PUBLISHED,
+    dateModified: UPDATED,
   };
 
   const faqJsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    datePublished: "2026-10-31",
-    dateModified: "2026-10-31",
+    datePublished: PUBLISHED,
+    dateModified: UPDATED,
     citation: appJsonLd.citation,
     mainEntity: faqs.map((f) => ({
       "@type": "Question",
@@ -154,12 +157,12 @@ export default function MiningCalculatorPage() {
             Enter a miner&apos;s hashrate and wattage and your Texas electricity
             rate. Get Bitcoin mined per day, net profit, profit per watt, the
             break-even power price, and hardware payback — modeled straight from
-            network difficulty and the block subsidy, with the{" "}
+            network hashrate and the block subsidy, with the{" "}
             <Link href="/bitcoin-mining-ercot">ERCOT demand-response</Link>{" "}
             caveats the generic hashprice calculators leave out.
           </p>
           <p className="mt-4 text-sm text-muted-2">
-            By {site.name} · Published October 31, 2026 · Network baseline verified {LAST_VERIFIED}
+            By {site.name} · Published October 31, 2026 · Updated December 23, 2026 · Network inputs from {NETWORK_AS_OF}
           </p>
         </header>
 
@@ -171,7 +174,7 @@ export default function MiningCalculatorPage() {
           <p className="mt-3 leading-relaxed">
             Bitcoin mining profitability is a miner&apos;s share of total network
             hashrate times the daily block issuance, valued at the BTC price,
-            minus pool fees and electricity. At a typical ERCOT industrial rate
+            minus pool fees and electricity. In the {NETWORK_AS_OF} example, at a rate
             of {cents(exampleRate)} per kWh, one {examplePreset.name} (
             {examplePreset.hashrateTh} TH/s, {examplePreset.watts.toLocaleString()} W)
             nets about {usd(example.netProfitDay)} per day and breaks even near{" "}
@@ -184,6 +187,36 @@ export default function MiningCalculatorPage() {
         <div className="mt-8">
           <MiningCalculator />
         </div>
+
+        <section aria-labelledby="power-costs" className="mt-10">
+          <h2 id="power-costs" className="font-display text-2xl font-semibold">
+            How much does the same miner earn at four Texas power rates?
+          </h2>
+          <p className="mt-3 text-sm leading-relaxed text-muted">
+            This fixed example uses one {examplePreset.name} at {exampleInputs.uptimePct}% uptime
+            with a {exampleInputs.poolFeePct}% pool fee. The {NETWORK_AS_OF} snapshot uses{" "}
+            {DEFAULT_NETWORK.networkHashrateEh} EH/s<C n={2} /> and {usd(DEFAULT_NETWORK.btcPrice, 0)} per bitcoin<C n={8} />.
+            Each extra cent per kWh adds {usd(example.totalKw * 24 * exampleInputs.uptimePct / 100 * 0.01)} to the daily bill.
+          </p>
+          <table className="mt-4 w-full text-right text-sm tabular-nums">
+            <caption className="pb-2 text-left text-muted">Illustrative rates, before hardware and overhead costs</caption>
+            <thead>
+              <tr><th scope="col" className="text-left">Rate per kWh</th><th scope="col">Power per day</th><th scope="col">Net per day</th></tr>
+            </thead>
+            <tbody>
+              {TEXAS_RATES.map(({ label, rate }) => {
+                const result = computeMining({ ...exampleInputs, electricityRate: rate });
+                return (
+                  <tr key={label} className="border-t border-border">
+                    <th scope="row" className="py-3 text-left font-normal">{label} · {cents(rate)}</th>
+                    <td>{usd(result.powerCostDay)}</td>
+                    <td>{usd(result.netProfitDay)}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </section>
 
         {/* Key facts */}
         <div className="mt-8 rounded-xl border border-border bg-surface p-6">
@@ -229,7 +262,7 @@ export default function MiningCalculatorPage() {
             In one formula: your share of the network, times the daily issuance,
             valued at the price, minus your costs. A machine&apos;s{" "}
             <strong>hashrate share</strong> is its terahashes per second divided
-            by the whole network&apos;s — currently around{" "}
+            by the whole network&apos;s. The {NETWORK_AS_OF} example uses{" "}
             {DEFAULT_NETWORK.networkHashrateEh.toLocaleString()} EH/s.<C n={2} />{" "}
             The network mints a fixed <strong>daily issuance</strong> of the{" "}
             {DEFAULT_NETWORK.blockSubsidyBtc}-BTC block subsidy across about 144
