@@ -8,7 +8,7 @@
 //
 // Keep the date of the last full review separate from targeted site checks.
 
-export const MAP_UPDATED = "2026-12-12";
+export const MAP_UPDATED = "2026-12-23";
 export const MAP_LAST_VERIFIED = "December 12, 2026";
 
 export type SiteStatus = "mining" | "hybrid" | "ai" | "announced" | "historic";
@@ -92,6 +92,8 @@ export const miningSources: MiningSource[] = [
   { id: 34, label: "MARA — Q3 2026, Form 10-Q", url: "https://www.sec.gov/Archives/edgar/data/1507605/000150760526000028/mara-20260930.htm" },
   { id: 35, label: "MARA Holdings, 2025 Form 10-K, Central Texas operations and Granbury inference capabilities", url: "https://www.sec.gov/Archives/edgar/data/1507605/000150760526000007/mara-20251231.htm" },
   { id: 36, label: "CoreWeave, October 30, 2025 stockholder vote and termination of the proposed acquisition", url: "https://investors.coreweave.com/news/news-details/2025/CoreWeave-Comments-on-Core-Scientific-Stockholder-Vote/default.aspx" },
+  { id: 37, label: "ERCOT - Batch Zero Eligibility Verification and Audit Report (December 10, 2026, PDF): 344 loads and 180,072 MW qualified, 18 loads and 11,237 MW disqualified", url: "https://www.ercot.com/files/docs/2026/12/10/Batch_Zero_Verification_and_Audit_Report_2026-12-10-.pdf" },
+  { id: 38, label: "ERCOT - Market notice M-E121826-01 (December 18, 2026): approvals to energize resume for base loads that passed verification; withdrawals and reductions through January 29, 2027", url: "https://www.ercot.com/services/comm/mkt_notices/M-E121826-01" },
 ];
 
 export const miningSites: MiningSite[] = [
@@ -380,7 +382,7 @@ export const siteLaw: Record<string, SiteLaw> = {
   "cipher-barber-lake": largeLoad,
   "mara-matagorda": {
     rule: "Large-load queue audit",
-    note: "Up to 2 GW, not yet energized. The August 2026 audit of ERCOT's interconnection queue is the test this kind of announced campus has to pass before it is a load.",
+    note: "Up to 2 GW, not yet energized. ERCOT filed its audit of the interconnection queue on December 10, 2026; the public report does not name the loads that passed.",
     href: "/ercot-bitcoin",
   },
 };

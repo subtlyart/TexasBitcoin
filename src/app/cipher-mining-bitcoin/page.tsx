@@ -19,7 +19,7 @@ const pageUrl = `${site.url}/cipher-mining-bitcoin`;
 export const metadata: Metadata = {
   title: "Cipher: The Miner That Dropped the Word",
   description:
-    "Cipher Mining, now Cipher Digital, and Texas, 2021–2026, sourced from its SEC filings and the county record: the Bitfury spin-out that listed with its parent holding 83%, built Odessa on a 2.7-cent Luminant contract it was sued over before the site was finished, and earned more in its first year by not running the mine than by running it. Then fourteen months that remade it: Barber Lake to Fluidstack with Google's backstop, Black Pearl to Amazon for $5.5 billion, Stingray to Amazon again, a twenty-year lease past $9 billion, $6 billion of debt, the Texas Blockchain Council's founder hired, the word Mining dropped from the name, 3.2 gigawatts conditionally classed by ERCOT - beside an $822 million loss, a hashrate cut in half, a Waco-area commissioner on its transparency, and a town whose water the company is now paying to fix.",
+    "Cipher Mining, now Cipher Digital, and Texas, 2021–2026, sourced from its SEC filings and the county record: the Bitfury spin-out that listed with its parent holding 83%, built Odessa on a 2.7-cent Luminant contract it was sued over before the site was finished, and earned more in its first year by not running the mine than by running it. Then fourteen months that remade it: Barber Lake to Fluidstack with Google's backstop, Black Pearl to Amazon for $5.5 billion, Stingray to Amazon again, a twenty-year lease past $9 billion, $6 billion of debt, the Texas Blockchain Council's founder hired, the word Mining dropped from the name, 3.2 gigawatts in ERCOT's Batch Zero, 1.1 of them final - beside an $822 million loss, a hashrate cut in half, a Waco-area commissioner on its transparency, and a town whose water the company is now paying to fix.",
   alternates: { canonical: pageUrl },
   openGraph: {
     images: ogImages("Cipher: The Miner That Dropped the Word"),
@@ -39,7 +39,7 @@ const faqs = [
   },
   {
     q: "What does Cipher own in Texas?",
-    a: "As of September 2026, eleven sites and about 5.3 gigawatts of pipeline, all but one in Texas. Operating: Odessa (207 MW, Ector County, still mining), Black Pearl (300 MW, Winkler County, leased to AWS), and Barber Lake (300 MW, Mitchell County, leased to Fluidstack and an AI lab). Under construction or conditionally approved by ERCOT: Stingray near Andrews (100 MW, AWS), Colchis in Tom Green County (1 GW), Apollo near San Antonio (900 MW), McLennan at Riesel (500 MW), Mikeska (500 MW), a second Stingray phase (200 MW), plus Reveille at Cotulla and Milsing in East Texas. Ulysses, 200 MW, is in Ohio.",
+    a: "As of September 2026, eleven sites and about 5.3 gigawatts of pipeline, all but one in Texas. Operating: Odessa (207 MW, Ector County, still mining), Black Pearl (300 MW, Winkler County, leased to AWS), and Barber Lake (300 MW, Mitchell County, leased to Fluidstack and an AI lab). Under construction or in ERCOT's Batch Zero: Stingray near Andrews (100 MW, AWS), Colchis in Tom Green County (1 GW), Apollo near San Antonio (900 MW), McLennan at Riesel (500 MW), Mikeska (500 MW), a second Stingray phase (200 MW), plus Reveille at Cotulla and Milsing in East Texas. Ulysses, 200 MW, is in Ohio.",
   },
   {
     q: "What was the Odessa power contract fight?",
@@ -51,7 +51,7 @@ const faqs = [
   },
   {
     q: "What is Cipher's record with the Texas grid and the state?",
-    a: "It never testified against SB 1751 in 2023 or on SB 6 in 2025; its Texas policy voice arrived in January 2026 when it hired Lee Bratcher, founder of the Texas Blockchain Council, to represent it at ERCOT. In September 2026 ERCOT conditionally classed 3.2 gigawatts of its projects in Batch Zero - Colchis and Stingray as base load, Apollo, McLennan, Mikeska, and a second Stingray phase as studied load - pending the Governor's audit due December 10. It paid a $17 million interconnection fee for AEP's Red Creek substation, asked Tom Green County for no abatement, and joined Fluidstack and Anthropic in a $10 million fund for Colorado City's water system.",
+    a: "It never testified against SB 1751 in 2023 or on SB 6 in 2025; its Texas policy voice arrived in January 2026 when it hired Lee Bratcher, founder of the Texas Blockchain Council, to represent it at ERCOT. In September 2026 ERCOT conditionally classed 3.2 gigawatts of its projects in Batch Zero - Colchis and Stingray as base load, Apollo, McLennan, Mikeska, and a second Stingray phase as studied load. After the Governor's audit was filed, Cipher said on December 17 that Colchis and Stingray, 1.1 gigawatts, are final; the other 2.2 gigawatts still await ERCOT's study. It paid a $17 million interconnection fee for AEP's Red Creek substation, asked Tom Green County for no abatement, and joined Fluidstack and Anthropic in a $10 million fund for Colorado City's water system.",
   },
   {
     q: "Is Cipher profitable?",
@@ -90,8 +90,8 @@ function CipherSitesFigure() {
   return (
     <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
       <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 300" role="img">
-        <title>{"Cipher's Texas sites by megawatts: Odessa 207 still mining; Black Pearl 300, Barber Lake 300, and Stingray 100 leased to AI tenants; Colchis 1,000, Apollo 900, McLennan 500, and Mikeska 500 conditionally classed by ERCOT"}</title>
-        <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">THE PORTFOLIO · TEXAS SITES BY MEGAWATTS AND WHAT EACH IS FOR · SEPTEMBER 2026</text>
+        <title>{"Cipher's Texas sites by megawatts: Odessa 207 still mining; Black Pearl 300, Barber Lake 300, and Stingray 100 leased to AI tenants; Colchis 1,000, Apollo 900, McLennan 500, and Mikeska 500 in ERCOT's Batch Zero"}</title>
+        <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">THE PORTFOLIO · TEXAS SITES BY MEGAWATTS AND WHAT EACH IS FOR · DECEMBER 2026</text>
         {cipherSites.map((s, i) => {
           const y = 52 + i * rowH;
           const w = s.mw * scale;
@@ -110,12 +110,12 @@ function CipherSitesFigure() {
           <rect x="240" y="272" width="10" height="10" fill="#6f9e6a" fillOpacity="0.8" />
           <text x="255" y="281" fontSize="9" fill="var(--muted-2)">Leased to AI tenants</text>
           <rect x="380" y="272" width="10" height="10" fill="#8a7fb5" fillOpacity="0.8" />
-          <text x="395" y="281" fontSize="9" fill="var(--muted-2)">ERCOT conditional (Batch Zero, audit pending)</text>
+          <text x="395" y="281" fontSize="9" fill="var(--muted-2)">In ERCOT&apos;s Batch Zero, not yet leased</text>
         </g>
-        <text x="405" y="296" fontSize="10" textAnchor="middle" fill="var(--muted-2)">Cipher 10-K 2025 · Q2 2026 presentation · Stingray offering materials · ERCOT designations as reported Sept 2026 · gross MW</text>
+        <text x="405" y="296" fontSize="10" textAnchor="middle" fill="var(--muted-2)">Cipher 10-K 2025 · Q2 2026 presentation · Stingray offering materials · ERCOT designations as reported Dec 2026 · gross MW</text>
       </svg>
       <figcaption className="mt-3 text-xs leading-relaxed text-muted-2">
-        The portfolio. Amber is the one mine left; green is what has been leased to Amazon, Fluidstack, and an AI lab; purple is what ERCOT has conditionally classed and the Governor&apos;s audit has yet to confirm. Reveille at Cotulla, Milsing in East Texas, and a second Stingray phase are omitted for want of a stated megawatt figure or a designation. The 807 operating megawatts are less than a fifth of the 5.3 gigawatts the company now counts as its portfolio.
+        The portfolio. Amber is the one mine left; green is what has been leased to Amazon, Fluidstack, and an AI lab; purple is unleased and in ERCOT&apos;s Batch Zero – Colchis with a final base-load classification, the rest still to be studied for capacity. Reveille at Cotulla, Milsing in East Texas, and a second Stingray phase are omitted for want of a stated megawatt figure or a designation. The 807 operating megawatts are less than a fifth of the 5.3 gigawatts the company now counts as its portfolio.
       </figcaption>
     </figure>
   );
@@ -178,7 +178,7 @@ export default function CipherMiningBitcoinPage() {
     publisher: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     mainEntityOfPage: pageUrl,
     datePublished: "2026-09-30",
-    dateModified: "2026-09-30",
+    dateModified: "2026-12-23",
     about: [
       { "@type": "Thing", name: "Bitcoin mining" },
       { "@type": "Corporation", name: "Cipher Digital Inc.", alternateName: "Cipher Mining Inc.", tickerSymbol: "CIFR" },
@@ -282,8 +282,8 @@ export default function CipherMiningBitcoinPage() {
             over twenty years, and Black Pearl and Stingray to Amazon Web
             Services. It renamed itself in February 2026, carries $6
             billion of debt against $11.4 billion of contracted rent, and
-            holds ERCOT&apos;s conditional Batch Zero designation on 3.2
-            gigawatts more, pending the Governor&apos;s audit. Odessa is
+            has 3.2 gigawatts more in ERCOT&apos;s Batch Zero, 1.1 of them
+            with final base-load status since December 2026. Odessa is
             its last mine and is up for conversion.
           </p>
         </div>
@@ -538,8 +538,12 @@ export default function CipherMiningBitcoinPage() {
             line.&rdquo;<C n={47} /><C n={48} /> The substation&apos;s
             construction is in what the local paper called
             &ldquo;regulatory limbo pending Governor Abbott&apos;s
-            large-load audit.&rdquo;<C n={48} /> The audit is due December
-            10.
+            large-load audit.&rdquo;<C n={48} /> ERCOT filed the audit December 10
+            without naming the loads that passed.<C n={53} /> A week later
+            Cipher said Colchis and Stingray had final base-load status,
+            and that its studied-load sites, 2.2 gigawatts, had a
+            provisional designation as controllable load.<C n={52} /> What
+            those sites receive still depends on ERCOT&apos;s study.
           </p>
           <CipherNumbersFigure />
 
@@ -590,21 +594,24 @@ export default function CipherMiningBitcoinPage() {
             company so much as a power-contract company that mined while
             it waited for a better tenant, found three, and dropped the
             word when it no longer described the business - and that the
-            state has yet to decide whether the three gigawatts it has been
-            promised belong on the grid.
+            state has said yes to about a third of the three gigawatts it
+            wants, and has yet to say how much of the rest the grid can
+            carry.
           </p>
 
           <h2>Where does Cipher stand today?</h2>
           <p>
             As of September 30, 2026: 807 megawatts operating at Odessa,
-            Black Pearl, and Barber Lake; 3.2 gigawatts conditionally
-            classed and awaiting the December 10 audit; $11.4 billion of
+            Black Pearl, and Barber Lake; 3.2 gigawatts then conditionally
+            classed in Batch Zero, 1.1 of them made final by December
+            17; $11.4 billion of
             contracted rent against $6.0 billion of debt; about 11.6
             exahash at one mine whose power contract ends in July 2027;
             646 bitcoin; a twenty-year lease signed five days ago; and the
             founder of the Texas Blockchain Council briefing county
             commissioners on its behalf.<C n={46} /><C n={43} />
-            <C n={39} /><C n={41} /><C n={49} /><C n={47} /> The other
+            <C n={39} /><C n={41} /><C n={49} /><C n={47} />
+            <C n={52} /> The other
             companies in the wing are on{" "}
             <Link href="/riot-platforms-bitcoin">Riot Platforms and Texas</Link>,{" "}
             <Link href="/mara-holdings-bitcoin">MARA Holdings and Texas</Link>, and{" "}

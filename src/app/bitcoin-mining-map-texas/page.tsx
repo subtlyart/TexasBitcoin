@@ -56,7 +56,7 @@ const faqs = [
   },
   {
     q: "What is the Texas data-center queue freeze?",
-    a: "On August 4, 2026, Governor Abbott directed the Public Utility Commission and ERCOT to audit every data-center project in the state's interconnection queue, and ERCOT paused its 'Batch Zero' classification of large new loads. Data-center requests had reached roughly 90% of a 474 GW queue. The practical effect is to make already-approved power — including the Bitcoin miners' — more valuable.",
+    a: "On August 4, 2026, Governor Abbott directed the Public Utility Commission and ERCOT to audit every data-center project in the state's interconnection queue, and ERCOT paused its 'Batch Zero' classification of large new loads. Data-center requests had reached roughly 90% of a 474 GW queue. ERCOT filed the audit on December 10: 344 loads totaling about 180 GW qualified and 18 were disqualified, and on December 18 it said approvals to energize would resume. The practical effect is to make already-approved power — including the Bitcoin miners' — more valuable.",
   },
 ];
 
@@ -166,7 +166,7 @@ function MiningQueueFigure() {
 <text x="405.0" y="250" fontSize="10.5" textAnchor="middle" fill="var(--muted-2)">ERCOT queue figures as reported August 2026; Abbott’s audit order, Aug 4, 2026 · bars to scale</text>
 </svg>
       <figcaption className="mt-3 text-xs leading-relaxed text-muted-2">
-        The queue, to scale. ERCOT&apos;s interconnection requests roughly doubled in eight months to about 474 gigawatts, most of it data centers, against a few gigawatts of miner-built capacity already holding approved power. The August 2026 audit is the state sorting the real projects from the speculative ones.
+        The queue, to scale. ERCOT&apos;s interconnection requests roughly doubled in eight months to about 474 gigawatts, most of it data centers, against a few gigawatts of miner-built capacity already holding approved power. The audit ordered in August 2026 was the state sorting the real projects from the speculative ones; 344 loads, about 180 gigawatts, qualified in December.
       </figcaption>
     </figure>
   );
@@ -363,7 +363,9 @@ export default function MiningMapPage() {
             <li>
               By August 2026, ERCOT&apos;s interconnection queue had reached
               about 474 GW — roughly 90% data centers — and the state ordered an
-              audit that paused new large-load classifications.<C n={20} />
+              audit that paused new large-load classifications. The audit, filed
+              December 10, qualified 344 loads and disqualified
+              18.<C n={20} /><C n={37} />
             </li>
           </ul>
         </div>
@@ -481,7 +483,7 @@ export default function MiningMapPage() {
             Zero,&rdquo; the first classification of its largest new loads.
             <C n={20} /> The queue had swelled to roughly 474 gigawatts of
             requests — about 90% of it data centers — a figure no grid can
-            physically build, so the audit is Texas sorting the real projects
+            physically build, so the audit was Texas sorting the real projects
             from the speculative ones. For the sites already on this map, that
             reframes the whole board: an ERCOT-approved interconnection stops
             being paperwork and becomes the moat. As Bernstein put it,
@@ -490,12 +492,20 @@ export default function MiningMapPage() {
             at Rockdale and its approved gigawatt at Corsicana among them, are
             the ones holding it.<C n={20} />
           </p>
+          <p>
+            ERCOT filed the audit on December 10, 2026. It qualified 344
+            loads, about 180 gigawatts, and disqualified 18. Qualifying is
+            not power: 136 of the 344 must still be studied for whatever
+            transmission capacity is available.<C n={37} /> On December 18
+            ERCOT said it would resume approving verified base loads to
+            energize.<C n={38} />
+          </p>
 
           <MiningQueueFigure />
 
 
           <p>
-            What the audit is now screening is a Texas land-grab for
+            What the audit screened is a Texas land-grab for
             miner-built AI capacity. <Link href="/hut-8-bitcoin">Hut 8</Link> has fully contracted its 1-gigawatt{" "}
             <strong>Beacon Point</strong> campus in Nueces County to a single
             unnamed high-grade tenant — NVIDIA designed the halls; the

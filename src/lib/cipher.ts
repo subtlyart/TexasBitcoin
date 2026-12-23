@@ -21,10 +21,11 @@
 //
 // Verified September 30, 2026. Re-verify at the Q3 2026 results
 // (November), when the Barber Lake data halls deliver (Q4 2026 to Q1
-// 2027), when the Odessa power contract expires (July 2027), and after
-// the Batch Zero audit filing (December 10, 2026).
+// 2027), when the Odessa power contract expires (July 2027), and when
+// ERCOT allocates capacity to the Batch Zero studied loads. The Batch Zero
+// status alone was re-checked December 23, 2026.
 
-export const CIPHER_LAST_VERIFIED = "September 30, 2026";
+export const CIPHER_LAST_VERIFIED = "December 23, 2026";
 
 export interface CipherSource {
   id: number;
@@ -87,11 +88,13 @@ export const cipherSources: CipherSource[] = [
   { id: 49, label: "GlobeNewswire - Cipher Digital expands Barber Lake lease term to 20 years, increasing revenue to over $9 billion (September 25, 2026): a Fluidstack amendment and a binding ten-year follow-on with an unnamed \"leading AI lab\"; data halls in the fourth quarter of 2026 and first of 2027", url: "https://www.globenewswire.com/news-release/2026/09/25/3369064/0/en/cipher-digital-expands-barber-lake-lease-term-to-20-years-increasing-revenue-over-9-billion.html" },
   { id: 50, label: "Texas Legislature Online - SB 1751 witness list, Senate Business & Commerce, March 28, 2023: no Cipher witness; Riot and US Bitcoin against; the Texas Blockchain Council on", url: "https://capitol.texas.gov/tlodocs/88R/witlistmtg/html/C5102023032808301.HTM" },
   { id: 51, label: "Blockspace - Bitcoin hashrate drops 8% as U.S. miners curtail during Winter Storm Fern (January 2026): the industry-wide curtailment across ERCOT; no company figures", url: "https://blockspace.media/insight/bitcoin-hashrate-drops-8-as-us-miners-curtail-during-winter-storm-fern/" },
+  { id: 52, label: "GlobeNewswire - Cipher Digital achieves key milestones across Texas portfolio (December 17, 2026): final base-load classifications for Colchis and Stingray; a provisional controllable-load designation across 2.2 GW of studied-load sites", url: "https://www.globenewswire.com/news-release/2026/12/17/3423643/0/en/cipher-digital-achieves-key-milestones-across-texas-portfolio.html" },
+  { id: 53, label: "ERCOT - Batch Zero Eligibility Verification and Audit Report (December 10, 2026, PDF): 344 loads and 180,072 MW qualified, 18 loads and 11,237 MW disqualified", url: "https://www.ercot.com/files/docs/2026/12/10/Batch_Zero_Verification_and_Audit_Report_2026-12-10-.pdf" },
 ];
 
 // The Texas portfolio, for the sites figure: megawatts by site and what
 // each is doing, as of September 2026. Gross MW where the company
-// reports gross; "conditional" is ERCOT's Batch Zero designation.
+// reports gross; "conditional" marks the unleased sites in ERCOT's Batch Zero.
 export interface CipherSite {
   name: string;
   county: string;
@@ -104,11 +107,11 @@ export const cipherSites: CipherSite[] = [
   { name: "Odessa", county: "Ector", mw: 207, use: "mining", note: "Luminant PPA to July 2027 · conversion \"interest\"" },
   { name: "Black Pearl", county: "Winkler", mw: 300, use: "ai", note: "AWS · 15 yr · ~$5.5B · rent from Aug 2026" },
   { name: "Barber Lake", county: "Mitchell", mw: 300, use: "ai", note: "Fluidstack + AI lab · 20 yr · >$9B · Google backstop" },
-  { name: "Stingray", county: "Andrews", mw: 100, use: "ai", note: "AWS · conditional base load · rent 2027" },
-  { name: "Colchis", county: "Tom Green", mw: 1000, use: "conditional", note: "conditional base load · AEP Red Creek · 2028" },
-  { name: "Apollo", county: "near San Antonio", mw: 900, use: "conditional", note: "conditional studied load · option" },
-  { name: "McLennan", county: "Riesel", mw: 500, use: "conditional", note: "conditional studied load" },
-  { name: "Mikeska", county: "West Texas", mw: 500, use: "conditional", note: "conditional studied load" },
+  { name: "Stingray", county: "Andrews", mw: 100, use: "ai", note: "AWS · final base load · rent 2027" },
+  { name: "Colchis", county: "Tom Green", mw: 1000, use: "conditional", note: "final base load · AEP Red Creek · 2028" },
+  { name: "Apollo", county: "near San Antonio", mw: 900, use: "conditional", note: "studied load · option" },
+  { name: "McLennan", county: "Riesel", mw: 500, use: "conditional", note: "studied load" },
+  { name: "Mikeska", county: "West Texas", mw: 500, use: "conditional", note: "studied load" },
 ];
 
 export type CipherTimelineKind = "bitfury" | "odessa" | "hyperscaler" | "texas" | "watch";
@@ -205,5 +208,14 @@ export const cipherTimeline: CipherEvent[] = [
       "ERCOT's conditional Batch Zero designations arrive in the second week of September: base load for Colchis's 1 gigawatt and Stingray's 100 megawatts, studied load for Apollo, McLennan, Mikeska, and a second Stingray phase - 3.2 gigawatts in all, on top of the 807 operating at Barber Lake, Black Pearl, and Odessa. The shares rise 14%. The same week Cipher, Fluidstack, and Anthropic put $10 million into a fund to fix Colorado City's water system after a July pump failure; Bratcher briefs Tom Green County's commissioners on Colchis, 300 acres with options to 600 and a $17 million AEP interconnection fee, promising \"you won't be able to hear this data center from the property line\" and asking for no abatement. On September 25 the Barber Lake lease is extended to twenty years with a binding follow-on from an unnamed AI lab, taking the site's contracted revenue past $9 billion.",
     kind: "watch",
     sourceIds: [43, 45, 46, 44, 47, 48, 49],
+  },
+  {
+    date: "2026-12-17",
+    dateLabel: "December 2026",
+    title: "The audit filed, and two sites made final",
+    detail:
+      "ERCOT files the Batch Zero audit on December 10. On December 17 Cipher says ERCOT has made two classifications final: base load for Colchis's 1 gigawatt, with first power expected in 2028, and for Stingray's 100 megawatts. Its studied-load sites, 2.2 gigawatts, receive a provisional designation as controllable load, but how much capacity they get still depends on ERCOT's study.",
+    kind: "watch",
+    sourceIds: [52, 53],
   },
 ];
