@@ -516,8 +516,9 @@ export default function MiningMapPage() {
             2026 Cipher extended that lease from 10 years to 20 and raised
             contracted revenue at the site from $3.8 billion to over $9
             billion. Data halls are now scheduled from the fourth quarter of
-            2026 through the first quarter of 2027; as of October 26, Cipher
-            has not announced that power has started.<C n={23} /><C n={28} /> MARA signed to acquire a{" "}
+            2026 through the first quarter of 2027. On November 2, Cipher&apos;s
+            chief executive said the first 51 MW of computing load there had
+            just been declared ready for service.<C n={23} /><C n={28} /><C n={39} /> MARA signed to acquire a{" "}
             <strong>Matagorda County</strong> site carrying up to 2 GW of power
             for a campus that will blend high-performance computing with
             flexible Bitcoin mining, paying out as milestones — grid

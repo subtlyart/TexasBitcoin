@@ -94,6 +94,7 @@ export const miningSources: MiningSource[] = [
   { id: 36, label: "CoreWeave, October 30, 2025 stockholder vote and termination of the proposed acquisition", url: "https://investors.coreweave.com/news/news-details/2025/CoreWeave-Comments-on-Core-Scientific-Stockholder-Vote/default.aspx" },
   { id: 37, label: "ERCOT - Batch Zero Eligibility Verification and Audit Report (December 10, 2026, PDF): 344 loads and 180,072 MW qualified, 18 loads and 11,237 MW disqualified", url: "https://www.ercot.com/files/docs/2026/12/10/Batch_Zero_Verification_and_Audit_Report_2026-12-10-.pdf" },
   { id: 38, label: "ERCOT - Market notice M-E121826-01 (December 18, 2026): approvals to energize resume for base loads that passed verification; withdrawals and reductions through January 29, 2027", url: "https://www.ercot.com/services/comm/mkt_notices/M-E121826-01" },
+  { id: 39, label: "AOL - Cipher Digital third quarter 2026 earnings call transcript (November 2, 2026): the ready-for-service notice for the first 51 MW of critical IT load at Barber Lake; the final hall due in the first quarter of 2027", url: "https://www.aol.com/articles/cipher-digital-cifr-q3-2026-165822000.html" },
 ];
 
 export const miningSites: MiningSite[] = [
@@ -292,14 +293,14 @@ export const miningSites: MiningSite[] = [
     lat: 32.41,
     lng: -100.87,
     mw: 300,
-    mwLabel: "300 MW site · phased start projected for Q4 2026",
+    mwLabel: "300 MW site · first 51 MW of computing load ready, per Cipher",
     yearOnline: 2026,
     status: "ai",
     aiNative: true,
     story:
-      "Cipher projected the first phase of the Fluidstack lease for Q4 2026. The November filing describes construction. Delivery needs separate confirmation.",
-    verified: "2026-12-12",
-    sourceIds: [23, 28, 31],
+      "Cipher leased the site to Fluidstack and is delivering it in phases. On November 2, 2026 its chief executive said the first 51 MW of computing load had just been declared ready for service. The last hall is due in the first quarter of 2027.",
+    verified: "2026-12-23",
+    sourceIds: [23, 28, 31, 39],
   },
   {
     id: "mara-matagorda",
