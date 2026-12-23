@@ -183,6 +183,7 @@ test("the Project 58000 brief item passes the strict schema with an explicit as_
   assert.deepEqual(validate(strict, brief), []);
   const i = brief.items.findIndex((x) => x.source_url === "https://interchange.puc.texas.gov/search/filings/?ControlNumber=58000");
   assert.equal(brief.items[i]?.as_of_date, "2026-12-17");
+  assert.equal((brief.items[i] as { href?: string }).href, "/puct-58000-large-load-grid-fees");
 
   const broken = (change: (item: Record<string, unknown>) => void) => {
     const copy = structuredClone(brief);

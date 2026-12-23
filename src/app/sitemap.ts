@@ -96,6 +96,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/es/empieza-aqui", priority: 0.6, changeFrequency: "monthly" as const, lastMod: "2026-12-06" },
     { path: "/texas-bitcoin-resources", priority: 0.7, changeFrequency: "monthly" as const, lastMod: "2026-12-16" },
     { path: "/bitcoin-mining-ercot", priority: 0.7, changeFrequency: "monthly" as const, lastMod: "2026-12-23" },
+    { path: "/puct-58000-large-load-grid-fees", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-12-23" },
     { path: "/bitcoin-mining-calculator-texas", priority: 0.7, changeFrequency: "monthly" as const, lastMod: "2026-12-23" },
     { path: "/rented-hashrate-cloud-mining", priority: 0.7, changeFrequency: "monthly" as const, lastMod: "2026-10-05" },
     { path: "/bitcoin-estate-planning-texas", priority: 0.7, changeFrequency: "monthly" as const, lastMod: "2026-12-12" },

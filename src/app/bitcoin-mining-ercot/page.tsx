@@ -381,7 +381,8 @@ export default function ErcotMiningPage() {
             utilities must apply for 12CP rates by June 1, 2027. ERCOT&apos;s
             first 12CP report is due December 1, 2027, and wholesale billing
             follows a later commission order.<C n={28} />{" "}
-            <a href="#grid-fee-simulator">Compare the two bills</a>.
+            <a href="#grid-fee-simulator">Compare the two bills</a> or read{" "}
+            <Link href="/puct-58000-large-load-grid-fees">the full explainer</Link>.
           </p>
 
           <h2>How big is mining load on the Texas grid?</h2>

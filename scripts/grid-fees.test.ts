@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { computeGridFees, FLOOR_SHARE, type GridFeeInputs } from "../src/lib/grid-fees.ts";
+import { computeGridFees, computeMinimumBill, FLOOR_SHARE, type GridFeeInputs, type MinimumBillInputs } from "../src/lib/grid-fees.ts";
 
 const base: GridFeeInputs = { contractedMw: 100, utilizationPct: 60, curtailmentPct: 0, highestDemandPct: 60, ratePerKwMonth: 5 };
 const run = (o: Partial<GridFeeInputs> = {}) => computeGridFees({ ...base, ...o });
@@ -52,4 +52,50 @@ test("cost per MWh, the 180-payment total, and empty inputs", () => {
   assert.equal(r.floorTermUsd, 76_500_000);
   assert.equal(run({ utilizationPct: 0 }).updated.perMwh, null);
   assert.equal(run({ contractedMw: NaN, ratePerKwMonth: NaN }).updated.annualUsd, 0);
+});
+
+// ── /puct-58000-large-load-grid-fees: peak-interval demand is an input ─────
+const site: MinimumBillInputs = { contractedMw: 100, utilizationPct: 70, ncpPct: 90, coincidentPct: 10, ratePerKwMonth: 5 };
+const bill = (o: Partial<MinimumBillInputs> = {}) => computeMinimumBill({ ...site, ...o });
+
+test("the page's starting example bills its 90 MW peak, not the 85 MW floor or 10 MW at the peaks", () => {
+  const r = bill();
+  assert.equal(r.legacy.billedMw, 10);
+  assert.equal(r.legacy.annualUsd, 600_000);
+  assert.equal(r.updated.billedMw, 90);
+  assert.equal(r.binding, "highest-demand");
+  assert.equal(r.updated.monthlyUsd, 450_000);
+  assert.equal(r.termUsd, 81_000_000); // 180 payments
+  assert.equal(r.securityUsd, 27_000_000); // rate x billing demand x 60
+});
+
+test("the floor binds at or below an 85% peak, whatever the site uses", () => {
+  for (const ncpPct of [70, 84, 85]) {
+    const r = bill({ ncpPct, coincidentPct: 0 });
+    assert.equal(r.updated.billedMw, 85);
+    assert.equal(r.binding, "floor");
+  }
+  assert.equal(bill({ utilizationPct: 0, ncpPct: 0, coincidentPct: 0 }).updated.billedMw, 85);
+});
+
+test("highest demand is raised to average use or peak-interval demand, and says so", () => {
+  assert.equal(bill().ncpRaised, false);
+  const byUse = bill({ utilizationPct: 95, ncpPct: 20 });
+  assert.deepEqual([byUse.ncpRaised, byUse.effectiveNcpPct, byUse.updated.billedMw], [true, 95, 95]);
+  const byPeak = bill({ ncpPct: 80, coincidentPct: 98 });
+  assert.deepEqual([byPeak.ncpRaised, byPeak.updated.billedMw], [true, 98]);
+});
+
+test("below 75 MW there is no minimum, term or security", () => {
+  const r = bill({ contractedMw: 74.9 });
+  assert.equal(r.binding, "no-minimum");
+  assert.equal(r.updated.annualUsd, r.legacy.annualUsd);
+  assert.deepEqual([r.termUsd, r.securityUsd], [null, null]);
+  assert.equal(bill({ contractedMw: 75, ncpPct: 80 }).updated.billedMw, 63.75);
+});
+
+test("both simulators agree on the same site", () => {
+  const a = computeGridFees({ contractedMw: 200, utilizationPct: 80, curtailmentPct: 50, highestDemandPct: 92, ratePerKwMonth: 4 });
+  const b = computeMinimumBill({ contractedMw: 200, utilizationPct: 80, coincidentPct: 40, ncpPct: 92, ratePerKwMonth: 4 });
+  assert.deepEqual([b.legacy, b.updated, b.binding, b.annualMwh], [a.legacy, a.updated, a.binding, a.annualMwh]);
 });

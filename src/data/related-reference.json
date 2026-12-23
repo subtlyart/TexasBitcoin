@@ -155,6 +155,41 @@
       "last_verified": "2026-11-30"
     },
     {
+      "path": "/puct-58000-large-load-grid-fees",
+      "sources": [
+        {
+          "label": "Project No. 58000, Item 89: signed order, part 1 (PDF)",
+          "source_url": "https://interchange.puc.texas.gov/Documents/58000_89_1711275.PDF",
+          "last_verified": "2026-12-23"
+        },
+        {
+          "label": "Project No. 58000, Item 89: adopted rule text, part 2 (PDF)",
+          "source_url": "https://interchange.puc.texas.gov/Documents/58000_89_1711276.PDF",
+          "last_verified": "2026-12-23"
+        },
+        {
+          "label": "Project No. 58000, Item 90: Texas Register receipt (PDF)",
+          "source_url": "https://interchange.puc.texas.gov/Documents/58000_90_1711369.PDF",
+          "last_verified": "2026-12-23"
+        }
+      ],
+      "related": [
+        {
+          "href": "/bitcoin-mining-map-texas#site-capacity",
+          "label": "Site capacity comparison"
+        },
+        {
+          "href": "/texas-public-utility-commission-bitcoin",
+          "label": "The PUC and Bitcoin"
+        },
+        {
+          "href": "/bitcoin-mining-ercot",
+          "label": "Mining and ERCOT"
+        }
+      ],
+      "last_verified": "2026-12-23"
+    },
+    {
       "path": "/did-bitcoin-mining-cause-the-2021-blackout",
       "sources": [
         {
