@@ -10,9 +10,9 @@ import { GlossaryProse } from "@/components/glossary-prose";
 const pageUrl = `${site.url}/hut-8-bitcoin`;
 
 export const metadata: Metadata = {
-  title: "Hut 8: The Half-Owned Mine and the Leased Campus",
+  title: "Hut 8’s King Mountain and Beacon Point Sites",
   description:
-    "Hut 8, headquartered in Miami, manages 280 MW at King Mountain through a joint venture it owns about half of, and has leased 704 MW of IT capacity at Beacon Point in Nueces County. The $19.6 billion figure is a base-term contract value, not cash collected. The halls are not delivered.",
+    "Hut 8 manages a Bitcoin mine at King Mountain. Its Beacon Point leases cover 704 MW of planned AI capacity in Nueces County, Texas.",
   alternates: { canonical: pageUrl },
   openGraph: {
     images: ogImages("Hut 8: The Half-Owned Mine and the Leased Campus"),
