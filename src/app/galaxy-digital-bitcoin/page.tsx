@@ -10,9 +10,9 @@ import { GlossaryProse } from "@/components/glossary-prose";
 const pageUrl = `${site.url}/galaxy-digital-bitcoin`;
 
 export const metadata: Metadata = {
-  title: "Galaxy and Helios: The Distressed Mine That Became the Lease",
+  title: "Galaxy Digital’s Helios Bitcoin Mine in Texas",
   description:
-    "Galaxy bought Argo's Helios facility in Dickens County for $65 million on December 28, 2022, hosted Argo's machines, and on July 6, 2026 delivered 133 MW of critical IT load to CoreWeave. The billion-dollar line is a projection.",
+    "Galaxy Digital bought Argo’s Helios Bitcoin mine in Dickens County, Texas. How did the first phase of its AI data center for CoreWeave take shape?",
   alternates: { canonical: pageUrl },
   openGraph: {
     images: ogImages("Galaxy and Helios: The Distressed Mine That Became the Lease"),

@@ -18,9 +18,9 @@ import { GlossaryProse } from "@/components/glossary-prose";
 const pageUrl = `${site.url}/mara-holdings-bitcoin`;
 
 export const metadata: Metadata = {
-  title: "MARA Holdings: The Mine the Neighbors Could Hear",
+  title: "MARA Holdings and the Granbury Bitcoin Mine",
   description:
-    "MARA Holdings and Texas, 2021–2026, sourced from its filings and the court record: the Florida patent-holding company that pivoted to mining, lent $67 million to build a 300-megawatt site behind a Granbury gas plant, and bought it in January 2024 with the $1.9 million sound wall already in the contract. TIME's forty residents, 72 decibels in a bedroom, the constable's citations and the jury's acquittal, the Hood County resolution the Legislature ignored, the Earthjustice nuisance suit seeking only an injunction, the remand, the town that tried to incorporate around the fans, MARA's suit to stop the vote and the 86-to-52 result, nine more plaintiffs in 2026 - beside 550 megawatts curtailed in Winter Storm Fern, a 53,822-bitcoin treasury sold down by a third, a $1.5 billion gas plant, and a two-gigawatt bet on Matagorda County.",
+    "Why did Granbury residents sue over Bitcoin mining noise? Court records trace the dispute over cooling fans at MARA’s Hood County site in Texas.",
   alternates: { canonical: pageUrl },
   openGraph: {
     images: ogImages("MARA Holdings: The Mine the Neighbors Could Hear"),

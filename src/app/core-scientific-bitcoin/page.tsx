@@ -18,9 +18,9 @@ import { GlossaryProse } from "@/components/glossary-prose";
 const pageUrl = `${site.url}/core-scientific-bitcoin`;
 
 export const metadata: Metadata = {
-  title: "Core Scientific: The Dimmer Switch That Became a Data Center",
+  title: "Core Scientific’s Denton Mine and AI Campus",
   description:
-    "Core Scientific and Texas, 2021–2026, sourced from its filings, the bankruptcy docket, and the City of Denton's record: the Seattle-born miner that moved to Austin, signed a partly redacted power contract with a city utility carrying $140 million of Winter Storm Uri debt, listed at a $4.3 billion valuation, filed for Chapter 11 in Houston eleven months later, and came out with its shareholders holding sixty percent. Then the AI turn: CoreWeave's $8.7 billion of leases, Denton's unanimous vote to convert the mine into a 394-megawatt supercomputer that no longer acts as a dimmer switch for the grid, the $9 billion sale the stockholders refused, a restatement, a $233 million county, a 1.5-gigawatt Pecos, AMD, $4.3 billion of debt - and, in September 2026, the same city's first hearing on a data-center moratorium.",
+    "How did Core Scientific’s Texas Bitcoin mine become an AI campus for CoreWeave? Denton’s city records show what changed for its power utility.",
   alternates: { canonical: pageUrl },
   openGraph: {
     images: ogImages("Core Scientific: The Dimmer Switch That Became a Data Center"),
