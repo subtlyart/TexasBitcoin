@@ -46,7 +46,7 @@ const faqs = [
   },
   {
     q: "How much does ERCOT pay Bitcoin miners?",
-    a: "Less than the headlines say, and ERCOT publishes no total. When Riot reported $31.7 million in credits for August 2023, about $24 million were resale credits under its retail power contract with TXU and about $7 million were ERCOT ancillary-service payments - 'less than one percent of the program, which administered nearly $1 billion,' Riot said. The Independent Market Monitor's 2025 report found crypto mines held more than 64% of the emergency reserve service's capacity, inside a fixed $75 million annual budget, and concluded that 'allowing them to provide ERS essentially pays them to do what they would already do.' ERCOT filed NPRR1337 in May 2026 to exclude price-responsive loads from that service.",
+    a: "Less than the headlines say, and ERCOT publishes no total. When Riot reported $31.7 million in credits for August 2023, about $24 million were resale credits under its retail power contract with TXU and about $7 million were ERCOT ancillary-service payments - 'less than one percent of the program, which administered nearly $1 billion,' Riot said. The Independent Market Monitor's 2025 report found crypto mines held more than 64% of the emergency reserve service's capacity, inside a fixed $75 million annual budget, and concluded that 'allowing them to provide ERS essentially pays them to do what they would already do.' NPRR1337, approved November 5, 2026, does not bar those mines but makes them pass a test to keep the baseline that favored them, starting with the April 2027 term.",
   },
   {
     q: "How much Bitcoin mining is on the ERCOT grid?",
@@ -54,7 +54,7 @@ const faqs = [
   },
   {
     q: "What is Batch Zero?",
-    a: "ERCOT's replacement for studying large loads one at a time. Kristi Hobbs told the board in December 2025 that 'we have outgrown the process,' which had been designed for forty or fifty loads in 2022. Under NPRR1325 and PGRR145, approved by the commission on June 18, 2026, all pending requests are studied together every six months; loads energized before July 10, 2026 are base load, the rest studied. It was the first batch process at any U.S. grid operator. On August 3 the Governor ordered an audit of every data center in the queue before more are approved; the commission granted ERCOT an extension on August 20, and the audit includes a community-impact review of every crypto facility of 25 megawatts or more, with a filing targeted for December 10.",
+    a: "ERCOT's replacement for studying large loads one at a time. Kristi Hobbs told the board in December 2025 that 'we have outgrown the process,' which had been designed for forty or fifty loads in 2022. Under NPRR1325 and PGRR145, approved by the commission on June 18, 2026, all pending requests are studied together every six months; loads energized before July 10, 2026 are base load, the rest studied. It was the first batch process at any U.S. grid operator. On August 3 the Governor ordered an audit of every data center in the queue before more are approved; the commission granted ERCOT an extension on August 20, and the audit was filed December 10: 344 loads totaling 180,072 megawatts qualified and 18 were disqualified. A separate community-impact review covered proposed data centers and crypto facilities of 25 megawatts or more. On December 18 ERCOT said it would resume approving verified base loads to energize.",
   },
 ];
 
@@ -126,12 +126,12 @@ function ErcotReserveFigure() {
     { big: "~60%", l: "self-deployed before instruction", sub: "Sept 6, 2023 · ERCOT deck", c: "#c98a4e" },
     { big: "~$7M", l: "ERCOT's share of Riot's $31.7M", sub: "Aug 2023 · the rest was TXU", c: "#c98a4e" },
     { big: "$12B", l: "the ECRS critique", sub: "IMM Dec 2023 · mines not named", c: "var(--muted-2)" },
-    { big: "NPRR1337", l: "to exclude price-responsive loads", sub: "filed May 26, 2026", c: "var(--accent)" },
+    { big: "NPRR1337", l: "baseline test for reserve loads", sub: "approved Nov 5, 2026", c: "var(--accent)" },
   ];
   return (
     <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
       <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 270" role="img">
-        <title>{"The reserve board: all twelve registered controllable load resources are crypto mines; crypto holds 64 percent of emergency reserve service capacity, up from nine resources to 75, inside a fixed 75 million dollar budget; about 60 percent self-deployed before instruction in September 2023; ERCOT's share of Riot's 31.7 million dollar month was about 7 million; the 12 billion dollar ECRS critique did not name the mines; NPRR1337 would exclude price-responsive loads"}</title>
+        <title>{"The reserve board: all twelve registered controllable load resources are crypto mines; crypto holds 64 percent of emergency reserve service capacity, up from nine resources to 75, inside a fixed 75 million dollar budget; about 60 percent self-deployed before instruction in September 2023; ERCOT's share of Riot's 31.7 million dollar month was about 7 million; the 12 billion dollar ECRS critique did not name the mines; NPRR1337, approved November 5, 2026, adds a baseline test for loads in the reserve"}</title>
         <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">THE RESERVE · THE MINES INSIDE ERCOT&apos;S SERVICES, AND WHAT THE MONITOR SAID</text>
         {tiles.map((t, i) => {
           const col = i % 4;
@@ -148,7 +148,7 @@ function ErcotReserveFigure() {
           );
         })}
         <text x="405" y="246" fontSize="10.5" textAnchor="middle" fill="var(--muted)" fontStyle="italic">&ldquo;allowing them to provide ERS essentially pays them to do what they would already do&rdquo; – Independent Market Monitor, 2025 State of the Market</text>
-        <text x="405" y="264" fontSize="10" textAnchor="middle" fill="var(--muted-2)">Potomac Economics 2025 SOM · ERCOT ERS crypto-mining presentation Jan 7, 2026 · Riot Sept 8, 2023 · IMM board report Dec 11, 2023 · OBM on NPRR1337</text>
+        <text x="405" y="264" fontSize="10" textAnchor="middle" fill="var(--muted-2)">Potomac Economics 2025 SOM · ERCOT ERS crypto-mining presentation Jan 7, 2026 · Riot Sept 8, 2023 · IMM board report Dec 11, 2023 · NPRR1337 PUCT Report</text>
       </svg>
       <figcaption className="mt-3 text-xs leading-relaxed text-muted-2">
         The reserve. Green is the mines&apos; position inside ERCOT&apos;s services; amber is the evidence that the position pays for behavior the price already buys. The two grey tiles are the corrections the record requires – the operator&apos;s money in Riot&apos;s famous month was a fifth of the headline, and the monitor&apos;s twelve-billion-dollar complaint was about how much reserve ERCOT bought, not who sold it.
@@ -168,7 +168,7 @@ export default function ErcotBitcoinPage() {
     publisher: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     mainEntityOfPage: pageUrl,
     datePublished: "2026-09-26",
-    dateModified: "2026-09-26",
+    dateModified: "2026-12-23",
     about: aboutGraph([
       { "@type": "Thing", name: "Bitcoin mining" },
       { "@type": "Organization", name: "Electric Reliability Council of Texas" },
@@ -316,6 +316,15 @@ export default function ErcotBitcoinPage() {
               The commission approved ERCOT&apos;s Batch Zero process on June
               18, 2026 with 438 gigawatts in the queue, 89% data
               centers.<C n={36} />
+            </li>
+            <li>
+              ERCOT&apos;s December 10 audit qualified 344 loads for Batch
+              Zero, 180,072 megawatts, and disqualified 18.<C n={45} />
+            </li>
+            <li>
+              The commission approved NPRR1337 on November 5, 2026. It
+              tests which reserve loads are answering the price, rather
+              than barring them.<C n={43} />
             </li>
           </ul>
         </div>
@@ -532,7 +541,11 @@ export default function ErcotBitcoinPage() {
             Mines participate three ways: as Controllable Load Resources
             bidding into the responsive and non-spinning reserves, as
             price-responsive load that shuts off when the four coincident
-            summer peaks set their transmission bill, and as providers of
+            summer peaks set their transmission bill (a system the
+            commission voted on December 17, 2026 to replace with twelve
+            monthly peaks and, for new large sites, a{" "}
+            <Link href="/bitcoin-mining-ercot#grid-fee-simulator">minimum bill</Link>
+            ),<C n={48} /> and as providers of
             the Emergency Response Service, a fixed-budget program that
             pays customers to stand ready to curtail on ERCOT&apos;s call.
             ERCOT&apos;s own presentation on January 7, 2026 showed the
@@ -551,11 +564,17 @@ export default function ErcotBitcoinPage() {
             service, and a warning that flexible loads &ldquo;can shift a
             disproportionate share of transmission costs onto other
             consumers.&rdquo;<C n={34} /> ERCOT filed NPRR1337 on May 26,
-            2026 to add a baseline test excluding price-responsive loads
-            from the service, and the demand-management service SB 6
+            2026, and the commission approved it November 5. It does not
+            bar price-responsive loads. Many of them had chosen the
+            service&apos;s &ldquo;alternate baseline&rdquo;; now a load must
+            pass a test to use it, and one that fails is measured against
+            a default baseline instead. ERCOT&apos;s stated goal is to cut
+            payments for reductions that would have happened
+            anyway.<C n={43} /><C n={40} /> The test starts with the April 2027
+            term.<C n={44} /> The demand-management service SB 6
             requires must, by ERCOT&apos;s own reading, exclude any
             customer &ldquo;that curtails in response to the wholesale
-            price of electricity.&rdquo;<C n={40} /><C n={39} /> Two
+            price of electricity.&rdquo;<C n={39} /> Two
             corrections the record requires. The monitor&apos;s complaint
             that ERCOT&apos;s contingency reserve service &ldquo;generated
             artificial shortages that produced massive inefficient market
@@ -605,11 +624,19 @@ export default function ErcotBitcoinPage() {
             Governor cited 474 gigawatts and ordered an audit of every data
             center before more are approved; ERCOT missed its August 7
             classification deadline, the commission granted an exception
-            on August 20, and the audit covers 250 to 300 projects with a
-            community-impact review of every crypto facility of 25
-            megawatts or more. Chad Seely: &ldquo;Our goal is to head
-            toward a December 10 filing.&rdquo;<C n={37} /><C n={38} /> The
-            chairman who will hear the results is on{" "}
+            on August 20, and the audit began, beside a separate
+            community-impact review of proposed data centers and crypto
+            facilities of 25 megawatts or more.<C n={37} /><C n={38} />
+            <C n={45} /> It was filed December 10. 344 loads qualified, at
+            180,072 megawatts: 208 as base load and 136 still to be
+            studied for whatever capacity is left. Eighteen were
+            disqualified, most often over site control, equipment orders,
+            customer contracts, or financial security. Another 406
+            projects, 321 gigawatts, sit outside the batch.<C n={45} />
+            <C n={46} /> On December 18 ERCOT said it would resume
+            approving verified base loads to energize, and gave developers
+            until January 29, 2027 to withdraw or shrink.<C n={47} /> The
+            House chairman who will hear the results is on{" "}
             <Link href="/ken-king-bitcoin">Ken King and Bitcoin</Link>.
           </p>
 
@@ -623,8 +650,7 @@ export default function ErcotBitcoinPage() {
             concluded that the service pays them for what the price
             already buys, and that their flexibility shifts transmission
             costs onto everyone else.<C n={7} /><C n={26} /><C n={34} />
-            ERCOT&apos;s response, NPRR1337, came the month before the
-            report. Second, the money, which cuts the other way. The
+            ERCOT&apos;s response, NPRR1337, was filed the month before the report and approved in November.<C n={43} /> Second, the money, which cuts the other way. The
             headline figures – Riot&apos;s $31.7 million month, the
             monitor&apos;s twelve billion – are not ERCOT paying miners: a
             fifth of the first was ERCOT&apos;s and none of the second was
@@ -653,8 +679,10 @@ export default function ErcotBitcoinPage() {
             question its own monitor has put to it – whether a load that
             switches off for the price should also be paid to promise to –
             is the question the Legislature&apos;s demand-management
-            service answers no, and ERCOT&apos;s rule change would answer
-            no, and the mines&apos; business model needs answered yes.
+            service answers no. ERCOT&apos;s rule change answers it more
+            softly: such a load may still sell the promise, but on a
+            stricter measure. The mines&apos; business model needs the
+            answer to be yes.
           </p>
 
           <h2>Which sites are the evidence?</h2>
@@ -678,21 +706,21 @@ export default function ErcotBitcoinPage() {
             </li>
             <li>
               <Link href="/mara-holdings-bitcoin">MARA Matagorda</Link> is
-              the queue the audit is for: up to 2 GW, announced, not yet
-              energized, the sort of campus the August 2026 review exists
-              to test.<C n={37} />
+              the queue the audit was for: up to 2 GW, announced, not yet
+              energized. ERCOT&apos;s public report does not name the
+              loads that passed.<C n={45} />
             </li>
           </ul>
 
           <h2>Where does ERCOT stand today?</h2>
           <p>
-            As of September 2026: a record peak three months old, a queue
-            of 474 gigawatts under audit with a December 10 filing
-            targeted, Batch Zero paused at classification, NPRR1337
-            pending, a demand-management service being designed to exclude
+            As of December 23, 2026: a summer peak record, an audit filed
+            with 344 loads through and 18 out, approvals to energize
+            resuming, a January 29 deadline to withdraw or shrink, a
+            stricter reserve test due in April, a demand-management service being designed to exclude
             the mines, and a chief executive telling Texans the next two
-            or three summers will be harder.<C n={6} /><C n={38} />
-            <C n={40} /><C n={39} /><C n={41} /> The mines that sit inside
+            or three summers will be harder.<C n={6} /><C n={45} />
+            <C n={47} /><C n={44} /><C n={39} /><C n={41} /> The mines that sit inside
             it – about 4,600 megawatts, less than a tenth of what is
             waiting behind them – are on{" "}
             <Link href="/bitcoin-mining-map-texas">the Texas Bitcoin mining map</Link>;

@@ -21,11 +21,11 @@
 // pays them to do what they would already do." ERCOT and the commission
 // are kept distinct throughout.
 //
-// Verified September 26, 2026. Re-verify when ERCOT files the Batch Zero
-// audit results (target December 10, 2026), when NPRR1337 is decided,
-// and after the next winter event.
+// Verified December 23, 2026. Re-verify after the Batch Zero adjustment
+// deadline (January 29, 2027), when the NPRR1337 baseline test begins
+// (April 2027 term), and after the next winter event.
 
-export const ERCOT_LAST_VERIFIED = "September 26, 2026";
+export const ERCOT_LAST_VERIFIED = "December 23, 2026";
 
 export interface ErcotSource {
   id: number;
@@ -75,9 +75,15 @@ export const ercotSources: ErcotSource[] = [
   { id: 37, label: "ERCOT - Market notices M-A080326-01 and M-A080326-02 (August 3 and 20, 2026): the Governor's audit directive; the classification deadline missed; the commission's good-cause exception granted", url: "https://www.ercot.com/services/comm/mkt_notices/M-A080326-02" },
   { id: 38, label: "Utility Dive - ERCOT, Texas PUC launch data center audit (August 21, 2026): a community-impact review of crypto facilities of 25 MW and above; 157 medium data-center and crypto facilities; Seely - \"Our goal is to head toward a December 10 filing\"; the April 9, 2027 study date will slip", url: "https://www.utilitydive.com/news/ercot-texas-puc-data-center-audit/828472/" },
   { id: 39, label: "ERCOT - 89th Legislative Session status deck (July 2026, PDF): the SB 6 assignments - curtailment thresholds, a demand-management service that must exclude any customer \"that curtails in response to the wholesale price of electricity,\" breaker protocols, the net-metering study", url: "https://www.ercot.com/files/docs/2025/09/15/89th-Legislative-Session-PPTX-ERCOT-Status-July-2026.pdf" },
-  { id: 40, label: "OBM - NPRR1337: what ERCOT's proposed ERS changes mean for Bitcoin miners (2026): an alternate-baseline test, filed May 26, 2026, to exclude price-responsive loads from the emergency reserve service", url: "https://obm.io/blog/nprr-1337-what-ercots-proposed-ers-changes-mean-for-bitcoin-miners/" },
+  { id: 40, label: "OBM - NPRR1337: what ERCOT's proposed ERS changes mean for Bitcoin miners (2026): an industry reading of the alternate-baseline test as filed May 26, 2026", url: "https://obm.io/blog/nprr-1337-what-ercots-proposed-ers-changes-mean-for-bitcoin-miners/" },
   { id: 41, label: "Texas Tribune - Texas power grid sets a record; Vegas on what comes next (July 29, 2026): \"The ease at which we got through last week's peaks would not be the way I would characterize the future in two to three years. I think it will be much more difficult\"", url: "https://www.texastribune.org/2026/07/29/texas-ercot-power-grid-record-data-center/" },
   { id: 42, label: "ERCOT - ERCOT announces strategic organizational changes (December 12, 2025): a new Interconnection and Grid Analysis division under Jeff Billo; McKinsey engaged on a queue of \"over 225 gigawatts\"", url: "https://www.ercot.com/news/release/12122025-ercot-announces-strategic" },
+  { id: 43, label: "ERCOT - NPRR1337, PUCT Report (November 5, 2026, DOCX): the approved text and its purpose; loads that fail the alternate-baseline test must use a default baseline", url: "https://www.ercot.com/files/docs/2026/11/09/1337NPRR-24-PUCT-Report-110526.docx" },
+  { id: 44, label: "ERCOT - Emergency Response Service program page (December 2026): the NPRR1337 baseline test applies from the April-May 2027 contract term", url: "https://www.ercot.com/services/programs/load/eils" },
+  { id: 45, label: "ERCOT - Batch Zero Eligibility Verification and Audit Report (December 10, 2026, PDF): 344 loads and 180,072 MW qualified, 18 loads and 11,237 MW disqualified; the 25 MW community-impact request \"was not part of the Batch Zero Verification\"", url: "https://www.ercot.com/files/docs/2026/12/10/Batch_Zero_Verification_and_Audit_Report_2026-12-10-.pdf" },
+  { id: 46, label: "ERCOT - Batch Zero Verification Results and Study Schedule, commission open meeting (December 17, 2026, PDF): 208 base loads, 136 studied loads; 321.2 GW across 406 projects excluded", url: "https://www.ercot.com/files/docs/2026/12/17/ERCOT_Batch_Zero_Verification_PUC_OM_2026-12-17.pdf" },
+  { id: 47, label: "ERCOT - Market notice M-E121826-01 (December 18, 2026): approvals to energize resume for base loads that passed verification; withdrawals and reductions through January 29, 2027", url: "https://www.ercot.com/services/comm/mkt_notices/M-E121826-01" },
+  { id: 48, label: "Public Utility Commission of Texas - Project 58000, order adopting 12CP and the large-load minimum billing demand (December 17, 2026, PDF, part 2 of 3)", url: "https://interchange.puc.texas.gov/Documents/58000_89_1711276.PDF" },
 ];
 
 // Bitcoin mining as an ERCOT load, by year - ERCOT's and the Independent
@@ -182,7 +188,7 @@ export const ercotTimeline: ErcotEvent[] = [
     dateLabel: "April → June 2026",
     title: "The monitor's verdict, and Batch Zero",
     detail:
-      "The market monitor's 2025 report: crypto demand about 4,600 megawatts; \"all 12 registered CLRs are cryptocurrency mines\"; crypto more than 64% of emergency reserve capacity; and \"allowing them to provide ERS essentially pays them to do what they would already do\" - with a recommendation to move them out of it and a warning that flexible loads \"can shift a disproportionate share of transmission costs onto other consumers.\" ERCOT files NPRR1337 on May 26 to exclude price-responsive loads from the reserve. On June 18 the commission approves Batch Zero - every request studied with every other, twice a year, the first such process at any U.S. grid operator - with 438 gigawatts in the queue, 89% of it data centers. Vegas: \"This new process represents a fundamental shift.\"",
+      "The market monitor's 2025 report: crypto demand about 4,600 megawatts; \"all 12 registered CLRs are cryptocurrency mines\"; crypto more than 64% of emergency reserve capacity; and \"allowing them to provide ERS essentially pays them to do what they would already do\" - with a recommendation to move them out of it and a warning that flexible loads \"can shift a disproportionate share of transmission costs onto other consumers.\" ERCOT files NPRR1337 on May 26 to test which loads in the reserve are really answering the price. On June 18 the commission approves Batch Zero - every request studied with every other, twice a year, the first such process at any U.S. grid operator - with 438 gigawatts in the queue, 89% of it data centers. Vegas: \"This new process represents a fundamental shift.\"",
     kind: "queue",
     sourceIds: [34, 40, 36],
   },
@@ -191,8 +197,17 @@ export const ercotTimeline: ErcotEvent[] = [
     dateLabel: "July → September 2026",
     title: "A record peak, an audit, and a December filing",
     detail:
-      "The grid sets its record, 91,089 megawatts, on July 22; Vegas: \"The ease at which we got through last week's peaks would not be the way I would characterize the future in two to three years.\" On August 3 the Governor orders an audit of every data center in the queue before more are approved; ERCOT misses its classification deadline, the commission grants an exception on August 20, and the audit covers 250 to 300 projects with a community-impact review of every crypto facility of 25 megawatts or more. Chad Seely: \"Our goal is to head toward a December 10 filing.\" ERCOT's SB 6 work continues in parallel, including a demand-management service that must exclude any customer \"that curtails in response to the wholesale price of electricity\" - the mines' whole model.",
+      "The grid sets its record, 91,089 megawatts, on July 22; Vegas: \"The ease at which we got through last week's peaks would not be the way I would characterize the future in two to three years.\" On August 3 the Governor orders an audit of every data center in the queue before more are approved; ERCOT misses its classification deadline, the commission grants an exception on August 20, and the audit covers 250 to 300 projects, with a separate community-impact review of proposed data centers and crypto facilities of 25 megawatts or more. Chad Seely: \"Our goal is to head toward a December 10 filing.\" ERCOT's SB 6 work continues in parallel, including a demand-management service that must exclude any customer \"that curtails in response to the wholesale price of electricity\" - the mines' whole model.",
     kind: "watch",
     sourceIds: [6, 41, 37, 38, 39],
+  },
+  {
+    date: "2026-12-17",
+    dateLabel: "November → December 2026",
+    title: "The reserve tightened, the audit filed, the peaks retired",
+    detail:
+      "On November 5 the commission approves NPRR1337. Price-responsive loads are not barred from the emergency reserve; they must pass a test to keep the baseline that favored them, starting with the April 2027 term. On December 10 ERCOT files its audit: 344 loads and 180,072 megawatts qualify for Batch Zero, and 18 loads and 11,237 megawatts do not. On December 17 the commission replaces the four summer peaks with twelve monthly ones. The next day ERCOT says it will resume approving verified base loads to energize.",
+    kind: "watch",
+    sourceIds: [43, 44, 45, 48, 47],
   },
 ];
