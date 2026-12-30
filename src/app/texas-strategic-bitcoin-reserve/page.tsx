@@ -1,5 +1,5 @@
 import { ClaimPlate } from "@/components/reference-plates";
-import { ledger, usd, watchUpdated } from "@/lib/reserve-ledger";
+import { ledger, usd, reserveLedgerLicense, watchUpdated } from "@/lib/reserve-ledger";
 import { formatIsoDate } from "@/lib/money-law";
 import { ReserveStatus, ReserveValue } from "@/components/reserve-status";
 import { jsonLd } from "@/lib/json-ld";
@@ -253,6 +253,7 @@ export default function ReservePage() {
     description: "Appropriation, purchases, estimated market value, custody milestones and reporting dates for the Texas Strategic Bitcoin Reserve.",
     url: pageUrl + "#reserve-ledger",
     creator: articleJsonLd.author,
+    license: reserveLedgerLicense,
     dateModified: watchUpdated,
     distribution: [
       { "@type": "DataDownload", contentUrl: pageUrl + "/ledger.json", encodingFormat: "application/json" },
