@@ -1,5 +1,5 @@
 import { Check, Circle, CircleDot } from "lucide-react";
-import { watchUpdated, ledger, deployedUsd, undeployedUsd, usd } from "@/lib/reserve-ledger";
+import { reserveLedgerLicense, watchUpdated, ledger, deployedUsd, undeployedUsd, usd } from "@/lib/reserve-ledger";
 import { formatIsoDate } from "@/lib/money-law";
 import { EligibilityChecker } from "@/components/eligibility-checker";
 import { reserveMilestones } from "@/lib/reserve-milestones";
@@ -39,6 +39,11 @@ export function ReserveLedger() {
         <a className={src} href="/texas-strategic-bitcoin-reserve/ledger.json" data-action="reserve_json_click" download>Download ledger and sources (JSON)</a>
         {" · "}Cite TexasBitcoin, “Reserve ledger,” {formatIsoDate(watchUpdated)},{" "}
         <a className={src} href="#reserve-ledger">permanent link</a>.
+      </p>
+      <p className="mt-2 text-sm text-muted">
+        TexasBitcoin licenses its original compilation under{" "}
+        <a className={src} href={reserveLedgerLicense} rel="license">CC BY 4.0</a>.
+        {" "}Third-party material is excluded.
       </p>
 
       {/* Funds */}
