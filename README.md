@@ -192,3 +192,23 @@ ELECTION-2026.md               # Nov 3 / Dec 31 same-day update playbook, intern
 GitHub Actions checks each pull request. Vercel deploys production from `main`.
 Use a `preview/` branch (for example, `preview/metro-flyer`) when a change
 needs a hosted preview. Other working branches skip automatic deployments.
+
+Create the preview branch **before** pushing the change. Use a fresh commit
+on that branch so the Vercel Git integration sees a new revision. Copying
+a SHA that was already skipped may leave the branch without a deployment.
+
+**Verify Vercel release** checks each push to main and preview/** against
+GitHub's Vercel deployment records for that exact commit and environment.
+A preview passes on Vercel success, without requiring public access to the
+protected preview. The job summary links to the preview when available.
+
+Production also requires the public /llms.txt revision and the complete
+release checks to match. A missing deployment record fails even when the
+site is healthy. The summary separates those outcomes. The push check
+runs independently of deployment notifications, and successful production
+events recheck the current main revision after redeploys.
+
+For a missing deployment, check the branch name, Vercel Git integration
+and build logs. For a stale release, check the domain alias and cache.
+Once resolved, run Verify Vercel release from Actions on main or rerun
+the latest preview push check. These checks do not initiate deployments.
