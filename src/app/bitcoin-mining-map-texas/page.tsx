@@ -1,3 +1,4 @@
+import { helios } from "@/lib/mine-transitions";
 import { FacilityComparison } from "@/components/facility-comparison";
 import { mining as edition } from "@/lib/datasets";
 import { jsonLd } from "@/lib/json-ld";
@@ -47,7 +48,7 @@ const faqs = [
   },
   {
     q: "Why are Texas Bitcoin mines becoming AI data centers?",
-    a: "Because miners already hold what AI needs most: hundreds of megawatts of grid-approved power. Galaxy's Helios campus signed a 15-year CoreWeave lease and delivered its first 133 MW in July 2026, Core Scientific is converting Denton in a $6.1 billion buildout, and Cipher leased its new Black Pearl site to Amazon.",
+    a: "Because miners already hold what AI needs most: hundreds of megawatts of grid-approved power. Galaxy had the first " + helios.load + " in service at Helios " + helios.service + ". Core Scientific is converting Denton in a $6.1 billion buildout, and Cipher leased its new Black Pearl site to Amazon.",
   },
   {
     q: "Why is so much Bitcoin mining in West Texas?",
@@ -62,6 +63,8 @@ const faqs = [
     a: "On August 4, 2026, Governor Abbott directed the Public Utility Commission and ERCOT to audit every data-center project in the state's interconnection queue, and ERCOT paused its 'Batch Zero' classification of large new loads. Data-center requests had reached roughly 90% of a 474 GW queue. ERCOT filed the audit on December 10: 344 loads totaling about 180 GW qualified and 18 were disqualified, and on December 18 it said approvals to energize would resume. The practical effect is to make already-approved power — including the Bitcoin miners' — more valuable.",
   },
 ];
+
+const mapReferences = [...miningSources, { id: 46, ...helios.filing }];
 
 function C({ n }: { n: number }) {
   return (
@@ -181,7 +184,7 @@ export default function MiningMapPage() {
     "@context": "https://schema.org",
     "@type": "Article",
     image: site.url + cardImages("bitcoin-mining-map-texas")[0].url,
-    citation: citations(miningSources),
+    citation: citations(mapReferences),
     headline: "The Texas Bitcoin Mining Map",
     author: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     publisher: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
@@ -295,9 +298,7 @@ export default function MiningMapPage() {
               Riot reported 400 MW developed for mining at Corsicana. Its lease with Anthropic for 910 MW of future computing capacity took effect November 4, 2026.<C n={29} />
             </li>
             <li>
-              On July 6, 2026, Galaxy delivered the first 133 MW of its former
-              Helios Bitcoin mine to CoreWeave under a 15-year, 526 MW AI
-              lease.<C n={11} />
+              Galaxy put the first {helios.load} at Helios into service for CoreWeave {helios.service}. It announced completion on {helios.announcement}.<C n={46} /><C n={44} />
             </li>
             <li>
               <Link href="/mara-holdings-bitcoin">MARA</Link> bought its
@@ -405,12 +406,12 @@ export default function MiningMapPage() {
           <MiningCurtailFigure />
 
           <h2>Why are Bitcoin mines turning into AI data centers?</h2>
+          <p><Link href="/the-disappearing-bitcoin-mine">Follow the mining machines at Helios, Black Pearl and Rockdale →</Link></p>
           <p>
             Because the scarcest resource in computing is no longer chips —
             it&apos;s connected power, and miners spent a decade accumulating
             it. <Link href="/galaxy-digital-bitcoin">Galaxy</Link> bought the distressed Argo Helios mine in Dickens County
-            for $65 million in December 2022; on July 6, 2026, it delivered the
-            first 133 MW to CoreWeave under a 15-year lease projected to
+            for $65 million in December 2022. The first {helios.load} were in service {helios.service}<C n={46} /> under a 15-year CoreWeave lease projected to
             generate over $1 billion a year at full buildout.<C n={11} />{" "}
             <Link href="/core-scientific-bitcoin">Core Scientific</Link> is
             converting its Denton campus in a $6.1 billion
@@ -575,7 +576,7 @@ export default function MiningMapPage() {
         <section className="mt-14 border-t border-border pt-8">
           <h2 className="font-display text-xl font-semibold">Sources</h2>
           <ol className="mt-4 space-y-2 text-sm text-muted">
-            {miningSources.map((s) => (
+            {mapReferences.map((s) => (
               <li key={s.id} id={`ms${s.id}`} className="flex gap-2">
                 <span className="shrink-0 text-muted-2">[{s.id}]</span>
                 <a

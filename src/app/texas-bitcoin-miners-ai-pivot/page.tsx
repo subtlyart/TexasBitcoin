@@ -1,3 +1,4 @@
+import { helios } from "@/lib/mine-transitions";
 import { jsonLd } from "@/lib/json-ld";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -27,7 +28,7 @@ export const metadata: Metadata = {
   },
 };
 
-const LAST_VERIFIED = "December 12, 2026";
+const LAST_VERIFIED = "December 31, 2026";
 
 const sources = [
   { id: 1, label: "Riot Platforms — Q2 2026 results (August 10, 2026): 20-year, 191 MW data center lease at Rockdale with \"one of the world's leading frontier AI labs\" — $9.1B initial term through June 2048, up to ~$16.1B with extensions; AMD as second tenant (50 MW contracted); 1,587 BTC still mined in Q2", url: "https://www.riotplatforms.com/riot-platforms-reports-second-quarter-2026-financial-results-and-strategic-highlights/" },
@@ -47,6 +48,7 @@ const sources = [
   { id: 15, label: "CNBC — Texas paid Riot $31.7 million to curtail during the August 2023 heat wave: the flexibility value the AI era puts at risk", url: "https://www.cnbc.com/2023/09/06/texas-paid-bitcoin-miner-riot-31point7-million-to-shut-down-in-august.html" },
   { id: 16, label: "Riot Platforms — Q3 2026, Form 10-Q", url: "https://www.sec.gov/Archives/edgar/data/1167419/000110465926122417/riot-20260930x10q.htm" },
   { id: 17, label: "Cipher Digital — Q3 2026, Form 10-Q", url: "https://www.sec.gov/Archives/edgar/data/1819989/000181998926000050/cifr-20260930.htm" },
+  { id: 18, ...helios.filing },
 ];
 
 const faqs = [
@@ -60,7 +62,7 @@ const faqs = [
   },
   {
     q: "Which Texas Bitcoin mines have pivoted to AI?",
-    a: "The roll call spans every major operator: Core Scientific's Denton campus ($6.1B CoreWeave conversion), Galaxy's Helios in Dickens County (15-year, 526 MW CoreWeave lease, first 133 MW live July 2026), Cipher's Black Pearl (leased to Amazon) and purpose-built Barber Lake (~$3B Fluidstack deal, Google backstop), Riot's Rockdale (AMD plus a frontier AI lab) and Corsicana (full-campus LOI), Hut 8's purpose-built Beacon Point ($19.6B contracted), and Bitdeer's Rockdale conversion pipeline.",
+    a: "The roll call spans every major operator: Core Scientific's Denton campus ($6.1B CoreWeave conversion), Galaxy's Helios in Dickens County (15-year, 526 MW CoreWeave lease, first " + helios.load + " in service " + helios.service + "), Cipher's Black Pearl (leased to Amazon) and purpose-built Barber Lake (~$3B Fluidstack deal, Google backstop), Riot's Rockdale (AMD plus a frontier AI lab) and Corsicana (full-campus LOI), Hut 8's purpose-built Beacon Point ($19.6B contracted), and Bitdeer's Rockdale conversion pipeline.",
   },
   {
     q: "Did CoreWeave buy Core Scientific?",
@@ -92,7 +94,7 @@ export default function AiPivotPage() {
     publisher: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     mainEntityOfPage: pageUrl,
     datePublished: "2026-08-30",
-    dateModified: "2026-12-12",
+    dateModified: "2026-12-31",
   };
 
   const faqJsonLd = {
@@ -199,9 +201,7 @@ export default function AiPivotPage() {
               2026, with 50 MW contracted.<C n={1} />
             </li>
             <li>
-              Galaxy delivered its first 133 MW to CoreWeave at the former
-              Helios Bitcoin mine in July 2026, under a 15-year, 526 MW
-              lease.<C n={6} />
+              Galaxy had the first {helios.load} in service for CoreWeave at Helios {helios.service}. It announced completion on {helios.announcement}.<C n={18} /><C n={6} />
             </li>
             <li>
               Core Scientific converted its Denton Bitcoin campus into a
@@ -278,8 +278,7 @@ export default function AiPivotPage() {
             market had started pricing a former Bitcoin miner as a
             data-center platform too valuable to sell.{" "}
             <Link href="/galaxy-digital-bitcoin"><strong>Galaxy Helios</strong></Link> in Dickens County, bought out of
-            Argo&apos;s distress for $65 million in 2022, delivered its
-            first <strong>133 MW to CoreWeave in July 2026</strong> under a
+            Argo&apos;s distress for $65 million in 2022, had its first <strong>{helios.load} in service for CoreWeave {helios.service}</strong><C n={18} /> under a
             15-year, 526 MW lease.<C n={6} /> <strong>Cipher</strong> runs the
             pivot at both speeds: Black Pearl came online mining in 2025 and
             stopped mining in February 2026. Delivery to the computing tenant began that August,<C n={17} /> while{" "}
@@ -332,10 +331,7 @@ export default function AiPivotPage() {
             Texas saw this coming from both directions: SB 6 now requires new
             large loads to accept remote disconnection during emergencies,
             and the August 2026 queue audit exists to sort real gigawatts
-            from speculative ones.<C n={12} /> Nor is the hashrate simply
-            vanishing – Riot mined 1,587 Bitcoin in Q2 2026 even as it signed
-            the AI leases, and mining remains the highest-value use for
-            capacity AI tenants have not claimed.<C n={1} /> But the honest
+            from speculative ones.<C n={12} /> Riot still averaged 13.2 EH/s of mining at Rockdale in Q3 2026.<C n={16} /> <Link href="/the-disappearing-bitcoin-mine">The Disappearing Bitcoin Mine</Link> follows the machines through three Texas projects. But the honest
             reading of the ledger above is that the marginal Texas megawatt
             has a new highest bidder, and the flexibility Texas bought with
             its mining boom is now a diminishing asset – one the 90th

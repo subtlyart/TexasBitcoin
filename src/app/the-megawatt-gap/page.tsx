@@ -89,6 +89,7 @@ export default function MegawattGap() {
       </section>;
     })}
     <section className="border-t border-border py-7">
+      <p className="mb-6"><a className={link} href="/the-disappearing-bitcoin-mine">Where did the mining machines go? Read The Disappearing Bitcoin Mine →</a></p>
       <h2 className="font-display text-2xl font-semibold">Evidence and limits</h2>
       <p className="my-3 text-sm leading-relaxed text-muted">This dated comparison uses the disclosures below. It counts delivered IT megawatts only when the operator reports handover against a matching commitment. Forecasts stay separate. The figures cannot establish current electricity demand or the number of machines running.</p>
       <ol className="divide-y divide-border text-sm">{sources.map((source, i) =>
