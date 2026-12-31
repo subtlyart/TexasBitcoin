@@ -1,5 +1,6 @@
+import { reserve as edition } from "@/lib/datasets";
 import { ClaimPlate } from "@/components/reference-plates";
-import { ledger, usd, reserveLedgerLicense, watchUpdated } from "@/lib/reserve-ledger";
+import { ledger, usd, watchUpdated } from "@/lib/reserve-ledger";
 import { formatIsoDate } from "@/lib/money-law";
 import { ReserveStatus, ReserveValue } from "@/components/reserve-status";
 import { jsonLd } from "@/lib/json-ld";
@@ -249,12 +250,9 @@ export default function ReservePage() {
   const dataset = {
     "@context": "https://schema.org",
     "@type": "Dataset",
-    name: "Reserve ledger",
+    ...edition.schema,
     description: "Appropriation, purchases, estimated market value, custody milestones and reporting dates for the Texas Strategic Bitcoin Reserve.",
-    url: pageUrl + "#reserve-ledger",
-    creator: articleJsonLd.author,
-    license: reserveLedgerLicense,
-    dateModified: watchUpdated,
+    variableMeasured: ["Reported purchase cost (USD)", "Purchase date", "Custody stage"],
     distribution: [
       { "@type": "DataDownload", contentUrl: pageUrl + "/ledger.json", encodingFormat: "application/json" },
       { "@type": "DataDownload", name: "Reported purchases", contentUrl: pageUrl + "/purchases.csv", encodingFormat: "text/csv" },

@@ -1,3 +1,4 @@
+import { mining as edition } from "@/lib/datasets";
 import { jsonLd } from "@/lib/json-ld";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -14,7 +15,7 @@ import {
   miningSites,
   miningSources,
 } from "@/lib/mining-sites";
-import { CiteLine } from "@/components/cite-line";
+import { DatasetCredit } from "@/components/dataset-credit";
 import { MapLoader } from "@/components/map-loader";
 import { SeamMark } from "@/components/seam-mark";
 import { GlossaryProse } from "@/components/glossary-prose";
@@ -202,22 +203,16 @@ export default function MiningMapPage() {
   const datasetJsonLd = {
     "@context": "https://schema.org",
     "@type": "Dataset",
-    name: "Texas Bitcoin Mining Map",
+    ...edition.schema,
     description:
-      "Sourced dataset of major industrial Bitcoin mining facilities in Texas: operator, location, capacity, year online, and current status including AI/HPC conversions.",
-    url: pageUrl,
-    creator: { "@type": "Organization", name: site.name, url: site.url },
-    license: "https://creativecommons.org/licenses/by/4.0/",
-    temporalCoverage: "2019/2026",
-    spatialCoverage: { "@type": "Place", name: "Texas, United States" },
+      "This dataset covers Texas mining sites, proposed projects and AI conversions. Each record lists its operator, location, capacity context, actual or proposed start year and status. Map marker sizes cannot be added to estimate grid demand.",
     variableMeasured: [
       "operator",
       "location",
       "capacity (MW)",
-      "year online",
+      "Actual or proposed start year",
       "status",
     ],
-    dateModified: MAP_UPDATED,
     distribution: [
       { "@type": "DataDownload", contentUrl: pageUrl + "/sites.json", encodingFormat: "application/json" },
       { "@type": "DataDownload", name: "All sites", contentUrl: pageUrl + "/sites.csv", encodingFormat: "text/csv" },
@@ -307,11 +302,7 @@ export default function MiningMapPage() {
             <a className="text-accent-soft underline" href="/bitcoin-mining-map-texas/sites.csv" data-action="map_csv_click" download>Download all sites (CSV)</a>{" · "}
             <a className="text-accent-soft underline" href="/bitcoin-mining-map-texas/sites.json" data-action="map_json_click" download>Download all sites and sources (JSON)</a>
           </p>
-          <CiteLine
-            title="The Texas Bitcoin Mining Map"
-            updated={formatIsoDate(MAP_UPDATED)}
-            url={`${site.url}/bitcoin-mining-map-texas`}
-          />
+          <a className="text-sm text-accent-soft underline" href="#dataset-credit">Cite and reuse the dataset</a>
         </header>
 
         {/* Direct Answer — self-contained, extractable */}
@@ -550,13 +541,8 @@ export default function MiningMapPage() {
           <p>Why does Helios have several capacity figures? <Link href="/bitcoin-country#helios">Read the Dickens County story in Bitcoin Country</Link>.</p>
           <h2>How to cite this map</h2>
           <p>{datasetJsonLd.description}</p>
+          <DatasetCredit {...edition.metadata} review={edition.review} />
           <p>
-            This dataset is free to cite with attribution (CC BY 4.0):{" "}
-            <em>
-              TexasBitcoin, &ldquo;Texas Bitcoin Mining Map,&rdquo;
-              texasbitcoin.com/bitcoin-mining-map-texas, updated{" "}
-              {MAP_UPDATED}.
-            </em>{" "}
             Corrections and additions are welcome — reach us via{" "}
             <Link href="/about">the about page</Link>. Looking for the people
             behind the machines? Start with{" "}

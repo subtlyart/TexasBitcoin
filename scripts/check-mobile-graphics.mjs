@@ -140,6 +140,32 @@ try {
     await page.locator(hash || "h1").first().waitFor({ state: "visible" });
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), href);
   }
+  await page.goto(new URL("/research#data", origin).href);
+  const credits = await page.locator('#data a[href$="#dataset-credit"]').evaluateAll(
+    links => links.map(link => link.href)
+  );
+  assert.equal(new Set(credits).size, 2);
+  for (const href of credits) {
+    await page.goto(href);
+    const panel = page.locator("#dataset-credit");
+    const citation = await panel.locator("[data-citation]").textContent();
+    assert.ok(citation.includes("CC BY 4.0"));
+    assert.ok(await panel.evaluate(el => el.scrollWidth <= el.clientWidth), href);
+    await page.evaluate(() => {
+      Object.defineProperty(navigator, "clipboard", {
+        configurable: true, value: { writeText: async text => { window.copiedText = text; } },
+      });
+    });
+    const copy = panel.getByRole("button", { name: "Copy citation" });
+    await copy.focus();
+    await copy.press("Enter");
+    await panel.getByText("Citation copied.").waitFor();
+    assert.equal(await page.evaluate(() => window.copiedText), citation);
+    await page.evaluate(() => { Object.defineProperty(navigator, "clipboard", { value: undefined }); });
+    await copy.click();
+    await panel.getByText(/copy it manually/).waitFor();
+    assert.equal(await panel.locator("[data-citation]").textContent(), citation);
+  }
 } finally {
   await browser.close();
 }
