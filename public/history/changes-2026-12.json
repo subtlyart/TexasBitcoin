@@ -1,0 +1,210 @@
+[
+  {
+    "id": "mining",
+    "title": "Texas Bitcoin Mining Map",
+    "files": [
+      {
+        "date": "2026-12-12",
+        "path": "/reports/2026/sites.csv",
+        "sha256": "219c70a26baf7d2b047fed8cf40fe51e74cfded28935aab04d5134f11d6b6bf2"
+      },
+      {
+        "date": "2026-12-23",
+        "path": "/history/sites-2026-12-23.csv",
+        "sha256": "ea20f5107649335e0d9741c466f4224bdbfb4c197fbc2a8e883c428cd93ad57f"
+      }
+    ],
+    "changes": [
+      {
+        "category": "Operations",
+        "field": "Capacity context",
+        "before": "300 MW site · phased start projected for Q4 2026",
+        "after": "300 MW site · first 51 MW of computing load ready, per Cipher"
+      },
+      {
+        "category": "Verification",
+        "field": "Site checked",
+        "before": "2026-12-12",
+        "after": "2026-12-23"
+      },
+      {
+        "category": "Operations",
+        "field": "Operator update",
+        "before": "Cipher projected the first phase of the Fluidstack lease for Q4 2026. The November filing describes construction. Delivery needs separate confirmation.",
+        "after": "Cipher leased the site to Fluidstack and is delivering it in phases. On November 2, 2026 its chief executive said the first 51 MW of computing load had just been declared ready for service. The last hall is due in the first quarter of 2027."
+      },
+      {
+        "category": "Sources",
+        "field": "Supporting documents",
+        "before": "https://www.sec.gov/Archives/edgar/data/1819989/000095010325012168/dp234624_8k.htm | https://www.globenewswire.com/news-release/2026/09/25/3369064/0/en/cipher-digital-expands-barber-lake-lease-term-to-20-years-increasing-revenue-over-9-billion.html | https://www.sec.gov/Archives/edgar/data/1819989/000181998926000050/cifr-20260930.htm",
+        "after": "https://www.sec.gov/Archives/edgar/data/1819989/000095010325012168/dp234624_8k.htm | https://www.globenewswire.com/news-release/2026/09/25/3369064/0/en/cipher-digital-expands-barber-lake-lease-term-to-20-years-increasing-revenue-over-9-billion.html | https://www.sec.gov/Archives/edgar/data/1819989/000181998926000050/cifr-20260930.htm | https://www.aol.com/articles/cipher-digital-cifr-q3-2026-165822000.html"
+      }
+    ],
+    "summary": "One of 13 sites changed. At Barber Lake, Cipher reported the first 51 MW of computing load ready for service. The 300 MW site figure stayed the same."
+  },
+  {
+    "id": "reserve",
+    "title": "Texas Strategic Bitcoin Reserve ledger",
+    "files": [
+      {
+        "date": "2026-12-12",
+        "path": "/reports/2026/reserve.json",
+        "sha256": "ca735686905cb1375bbcbee4032d33cdc69862ca88039e35331a65f98b4ae653"
+      },
+      {
+        "date": "2026-12-20",
+        "path": "/history/reserve-2026-12-20.json",
+        "sha256": "ea7851fa152be456798ae24ba75140820bf12cf5d4b4a108b5cb94cc85a1d11e"
+      }
+    ],
+    "changes": [
+      {
+        "category": "Export fields",
+        "field": "Attribution",
+        "before": null,
+        "after": "TexasBitcoin"
+      },
+      {
+        "category": "Export fields",
+        "field": "Citation",
+        "before": null,
+        "after": "TexasBitcoin. “Texas Strategic Bitcoin Reserve ledger.” Dataset updated 2026-12-20. https://texasbitcoin.com/texas-strategic-bitcoin-reserve#reserve-ledger · CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). TexasBitcoin’s original compilation only. Third-party material is excluded."
+      },
+      {
+        "category": "Sources",
+        "field": "Price history",
+        "before": "https://api.nasdaq.com/api/quote/IBIT/historical?assetclass=etf&fromdate=2025-11-20&todate=2026-12-11&limit=266",
+        "after": "https://www.nasdaq.com/market-activity/etf/ibit/historical"
+      },
+      {
+        "category": "Context",
+        "field": "Appropriation date",
+        "before": null,
+        "after": "2025-09-01"
+      },
+      {
+        "category": "Context",
+        "field": "Budget documentation",
+        "before": null,
+        "after": "SB 1 § 18.38 (enrolled text, page 1008) appropriates $10,000,000 for fiscal year 2026, which began September 1, 2025; Texas Legislature Online records SB 1 as signed June 22, 2025 and effective September 1, 2025."
+      },
+      {
+        "category": "Sources",
+        "field": "Appropriation record",
+        "before": null,
+        "after": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=SB1"
+      },
+      {
+        "category": "Verification",
+        "field": "Funding checked",
+        "before": "2026-12-12",
+        "after": "2026-12-20"
+      },
+      {
+        "category": "Export fields",
+        "field": "License",
+        "before": null,
+        "after": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      {
+        "category": "Export fields",
+        "field": "License scope",
+        "before": null,
+        "after": "TexasBitcoin’s original compilation only. Third-party material is excluded."
+      },
+      {
+        "category": "Export fields",
+        "field": "Reported cost in USD",
+        "before": null,
+        "after": 10000000
+      },
+      {
+        "category": "Verification",
+        "field": "Reporting checked",
+        "before": "2026-12-02",
+        "after": "2026-12-20"
+      },
+      {
+        "category": "Context",
+        "field": "Reporting cutoff",
+        "before": null,
+        "after": "The § 403.708 holdings cutoff, August 31, 2025, precedes the $10 million appropriation, available from September 1, 2025, and both reported IBIT purchases on November 20 and December 15, 2025. Holdings on the cutoff can read zero; the purchases belong to the report's changes and actions clauses, each with its own date."
+      },
+      {
+        "category": "Export fields",
+        "field": "Custody milestones",
+        "before": null,
+        "after": [
+          {
+            "id": "enacted",
+            "title": "SB 21 enacted",
+            "date": "2025-06-20",
+            "state": "done",
+            "summary": "Signed and effective immediately.",
+            "source_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=SB21",
+            "source_label": "Texas Legislature Online, SB 21 history",
+            "last_verified": "2026-11-23"
+          },
+          {
+            "id": "etf",
+            "title": "ETF placeholder purchase",
+            "date": "2025-11-20",
+            "state": "done",
+            "summary": "IBIT shares held until a custodian is contracted; $10M by December 2025.",
+            "source_url": "https://www.bondbuyer.com/news/texas-makes-first-purchase-for-states-bitcoin-reserve",
+            "source_label": "The Bond Buyer",
+            "last_verified": "2026-11-23"
+          },
+          {
+            "id": "committee",
+            "title": "Advisory committee seated",
+            "date": "2026-05-28",
+            "state": "done",
+            "summary": "Four members named alongside the comptroller's statutory seat.",
+            "source_url": "https://comptroller.texas.gov/about/media-center/news/20260528-acting-texas-comptroller-kelly-hancock-names-strategic-bitcoin-reserve-advisory-committee-members-1778774749224",
+            "source_label": "Texas Comptroller",
+            "last_verified": "2026-11-23"
+          },
+          {
+            "id": "rfp",
+            "title": "Custody RFP closed",
+            "date": "2026-07-10",
+            "state": "current",
+            "summary": "Bids closed July 10. The awards section listed no award on December 12, 2026.",
+            "source_url": "https://www.txsmartbuy.gov/esbd/908-26-1778WS",
+            "source_label": "Texas SmartBuy ESBD, RFP 908-26-1778WS",
+            "last_verified": "2026-12-12"
+          },
+          {
+            "id": "direct",
+            "title": "Direct custody in the State's name",
+            "state": "upcoming",
+            "summary": "The Trust Company describes selling the shares for cash to buy bitcoin or possibly redeeming them in kind. A transfer still needs its own record.",
+            "source_url": "https://www.txsmartbuy.gov/core/media/media.nl?id=33289148&c=852252&h=0XUFvslJP4lUU2kDF_100-R9KfNMqAtgZz6JadFRCDNIo54Q&_xt=.pdf",
+            "source_label": "Comptroller, Addendum 2, response 1",
+            "last_verified": "2026-12-12"
+          }
+        ]
+      },
+      {
+        "category": "Export fields",
+        "field": "Fund structure",
+        "before": null,
+        "after": {
+          "title": "Fund 1018",
+          "summary": "Special fund outside the state treasury.",
+          "source_url": "https://fmcpa.cpa.state.tx.us/fiscalmoa/fund.jsp?num=1018",
+          "source_label": "Comptroller Manual of Accounts",
+          "last_verified": "2026-12-02"
+        }
+      },
+      {
+        "category": "Export fields",
+        "field": "Edition date",
+        "before": "2026-12-12",
+        "after": "2026-12-20"
+      }
+    ],
+    "summary": "Both reported purchases stayed the same. The later edition documents the appropriation and explains why the holdings cutoff precedes the purchases."
+  }
+]

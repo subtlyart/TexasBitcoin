@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 // Run against a production build with Chrome installed (or set CHROME_PATH).
 import assert from "node:assert/strict";
 import { chromium } from "playwright-core";
@@ -141,6 +142,31 @@ try {
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), href);
   }
   await page.goto(new URL("/research#data", origin).href);
+  const archive = page.locator("#history");
+  assert.equal(await archive.locator("section[id]").count(), 4);
+  const manifest = await page.request.get(new URL("/history/changes-2026-12.json", origin).href);
+  assert.ok(manifest.ok());
+  for (const entry of await manifest.json()) {
+    for (const file of entry.files) {
+      const response = await page.request.get(new URL(file.path, origin).href);
+      assert.ok(response.ok(), file.path);
+      assert.equal(createHash("sha256").update(await response.body()).digest("hex"), file.sha256);
+      const panel = archive.locator("#history-" + entry.id + "-" + file.date);
+      assert.equal(await panel.locator("a[download]").getAttribute("href"), file.path);
+    }
+  }
+  for (const id of ["mining", "reserve"]) {
+    const comparison = archive.locator("#history-" + id);
+    await comparison.getByRole("button", { name: "Verification", exact: true }).click();
+    const fields = comparison.locator("details");
+    assert.equal(await fields.count(), id === "mining" ? 1 : 2);
+    await fields.first().locator("summary").click();
+    assert.ok(await fields.first().locator("div").first().isVisible());
+    await comparison.getByRole("button", { name: "All", exact: true }).click();
+    assert.equal(await fields.count(), id === "mining" ? 4 : 15);
+    await fields.evaluateAll(items => items.forEach(item => { item.open = true; }));
+    assert.ok(await comparison.evaluate(el => el.scrollWidth <= el.clientWidth), id);
+  }
   const credits = await page.locator('#data a[href$="#dataset-credit"]').evaluateAll(
     links => links.map(link => link.href)
   );
