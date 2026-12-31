@@ -1,6 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useSyncExternalStore } from "react";
+import { InfrastructureBriefing, PrintSources } from "./infrastructure-briefing";
+import { briefingPath, readFilters, unfiltered, type Filters } from "@/lib/delivery-calendar";
 import { evidence, facilities, quarters, selectEntries, statuses } from "@/lib/delivery-calendar";
 
 const link = "text-accent-soft underline underline-offset-4 hover:text-foreground";
@@ -11,24 +13,35 @@ const tone = {
   "Awaiting confirmation": "border-accent text-accent-soft",
 };
 
+function subscribe(sync: () => void) {
+  window.addEventListener("popstate", sync);
+  window.addEventListener("briefingchange", sync);
+  return () => {
+    window.removeEventListener("popstate", sync);
+    window.removeEventListener("briefingchange", sync);
+  };
+}
+
 export function DeliveryCalendar() {
-  const [quarter, setQuarter] = useState("");
-  const [site, setSite] = useState("");
-  const [status, setStatus] = useState("");
+  const query = useSyncExternalStore(subscribe, () => location.search, () => "");
+  const filters = readFilters(query);
+  const { quarter, site, status } = filters;
   const entries = selectEntries(quarter, site, status);
-  function reset() {
-    setQuarter("");
-    setSite("");
-    setStatus("");
+  function update(change: Partial<Filters>) {
+    const path = briefingPath({ ...filters, ...change }).split("#")[0];
+    if (path === location.pathname + location.search && !location.hash) return;
+    window.history.pushState(null, "", path);
+    window.dispatchEvent(new Event("briefingchange"));
   }
   return <section className="my-8" aria-labelledby="calendar">
+    <div className="no-print">
     <h2 id="calendar" className="font-display text-2xl font-semibold">Explore by quarter</h2>
     <div className="my-4 grid gap-3 text-sm sm:grid-cols-2 [&_select]:mt-1 [&_select]:block [&_select]:min-h-11 [&_select]:w-full [&_select]:rounded-lg [&_select]:border [&_select]:border-border [&_select]:bg-surface [&_select]:px-2">
-      <label>Project<select value={site} onChange={e => setSite(e.target.value)}>
+      <label>Project<select value={site} onChange={e => update({site: e.target.value})}>
         <option value="">All projects</option>
         {Object.entries(facilities).map(([key, name]) => <option key={key} value={key}>{name}</option>)}
       </select></label>
-      <label>Status<select value={status} onChange={e => setStatus(e.target.value)}>
+      <label>Status<select value={status} onChange={e => update({status: e.target.value})}>
         <option value="">All statuses</option>
         {statuses.map(s => <option key={s}>{s}</option>)}
       </select></label>
@@ -38,7 +51,7 @@ export function DeliveryCalendar() {
         const count = selectEntries(q, site, status).length;
         return <div className="contents" key={q}>
           {i % 4 === 0 && <strong className="pr-1 text-sm tabular-nums">{q.slice(0, 4)}</strong>}
-          <button aria-label={q} aria-pressed={quarter === q} onClick={() => setQuarter(quarter === q ? "" : q)}
+          <button aria-label={q} aria-pressed={quarter === q} onClick={() => update({quarter: quarter === q ? "" : q})}
             className="flex min-h-14 cursor-pointer flex-col items-center justify-center rounded-md border border-border bg-surface text-xs aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-[#1a1206] sm:flex-row sm:gap-3">
             <span>{q.slice(-2)}</span><strong className="text-base tabular-nums">{count || "—"}</strong>
           </button>
@@ -48,8 +61,10 @@ export function DeliveryCalendar() {
     <p className="mt-3 text-xs leading-relaxed text-muted">Counts show matching records. A window spanning two quarters appears in both. Select a quarter again to clear it. A dash means no matching record.</p>
     <div className="mt-4 flex items-center justify-between gap-3 border-y border-border py-1 text-sm">
       <p role="status">{entries.length} {entries.length === 1 ? "record" : "records"} · {quarter || "All quarters"}</p>
-      <button className={"min-h-11 cursor-pointer " + link} onClick={reset}>Reset filters</button>
+      <button className={"min-h-11 cursor-pointer " + link} onClick={() => update(unfiltered)}>Reset filters</button>
     </div>
+    </div>
+    <InfrastructureBriefing filters={filters} key={query} />
     {!entries.length && <p className="py-6">No records match these filters. Try another quarter or reset the filters.</p>}
     {entries.map(row => <article key={row.id} id={row.id} className="scroll-mt-24 border-b border-border py-6">
       <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
@@ -64,5 +79,6 @@ export function DeliveryCalendar() {
       <p className="my-3 leading-relaxed">{row.result}</p>
       <ul className="space-y-2 text-sm">{row.refs.map(key => <li key={key}><a className={link} href={evidence[key].url}>{evidence[key].label}</a></li>)}</ul>
     </article>)}
+    <PrintSources filters={filters} />
   </section>;
 }

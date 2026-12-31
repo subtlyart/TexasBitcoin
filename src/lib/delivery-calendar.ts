@@ -85,3 +85,64 @@ export function selectEntries(quarter: string, site: string, status: string) {
   return calendar.filter(row => (!quarter || row.periods.includes(quarter)) &&
     (!site || row.site === site) && (!status || row.status === status));
 }
+
+export const calendarPath = "/texas-ai-delivery-calendar";
+export type Filters = { quarter: string; site: string; status: string };
+export const unfiltered: Filters = { quarter: "", site: "", status: "" };
+export const statusKey = (status: string) => status.toLowerCase().replaceAll(" ", "-");
+
+export function readFilters(search: string): Filters {
+  const query = new URLSearchParams(search);
+  return {
+    quarter: quarters.find(q => q.replace(" ", "-") === query.get("quarter")) ?? "",
+    site: Object.keys(facilities).find(id => id === query.get("project")) ?? "",
+    status: statuses.find(s => statusKey(s) === query.get("status")) ?? "",
+  };
+}
+
+export function briefingPath(filters: Filters) {
+  const params = new URLSearchParams();
+  if (filters.quarter) params.set("quarter", filters.quarter.replace(" ", "-"));
+  if (filters.site) params.set("project", filters.site);
+  if (filters.status) params.set("status", statusKey(filters.status));
+  return calendarPath + (params.size ? "?" + params.toString() : "") + "#briefing";
+}
+
+// Anchor the homepage to the editorial review, even when the clock rolls over.
+const reviewed = new Date(reviewDate);
+const next = new Date(Date.UTC(reviewed.getUTCFullYear(), Math.floor(reviewed.getUTCMonth() / 3) * 3 + 3, 1));
+export const nextQuarter = next.getUTCFullYear() + " Q" + (Math.floor(next.getUTCMonth() / 3) + 1);
+
+export function briefingRows(filters: Filters, url: string) {
+  return selectEntries(filters.quarter, filters.site, filters.status).map(row => ({
+    reviewed: reviewDate, selected_quarter: filters.quarter || "All quarters",
+    record_id: row.id, project: facilities[row.site], milestone: row.title, status: row.status,
+    applicable_quarters: row.periods.join(" | "),
+    forecast_or_filing: row.original, window_outcome_or_announcement: row.latest,
+    evidence_note: row.result,
+    sources: row.refs.map(key => evidence[key].label).join(" | "),
+    source_urls: row.refs.map(key => evidence[key].url).join(" | "),
+    briefing_url: url,
+  }));
+}
+
+// A lead belongs to its exact records, so hiding a project also hides its claims.
+const leads: Record<string, string> = {
+  "helios-first": "Galaxy confirmed the first handover by the end of June. July dates the announcement.",
+  "halls-1-2": "Cipher kept its fourth-quarter target for the first two halls. The open question is when rent actually began.",
+  "halls-3-4": "The window for halls 3 and 4 widened into 2027. The revised schedule alone cannot establish a missed handover.",
+  "hall-5": "Watch for confirmation that the fifth hall began earning rent in the first quarter.",
+  "helios-second": "Watch for the first Phase II handover. The 260 MW figure covers the entire buildout.",
+  "corsicana-first": "Riot gave two dates for one start. Both remain on the calendar until the company clarifies the schedule.",
+  "corsicana-second": "The January target concerns powered pads. Tenant equipment can follow on a different schedule.",
+  "corsicana-third": "The final tranche would complete Riot’s planned pad deliveries. It would leave tenant commissioning to verify.",
+  "halls-1-2,halls-3-4": "Cipher retained the target for the first two halls and widened the window for the next two. Check each rent start separately.",
+  "halls-3-4,hall-5": "Two rent windows now overlap at Barber Lake. Cipher widened the window for halls 3 and 4 while retaining the original quarter for hall 5.",
+  "helios-second,corsicana-first": "Galaxy expects its first Phase II halls. Riot’s first pad delivery may fall in a different quarter depending on which disclosure applies.",
+};
+
+export function briefingLead(entries: Entry[]) {
+  if (!entries.length) return "";
+  return leads[entries.map(row => row.id).join(",")] ??
+    "Follow the dates by obligation. A rent start, a powered pad and a data hall each require different evidence of completion.";
+}

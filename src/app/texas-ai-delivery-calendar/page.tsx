@@ -19,17 +19,19 @@ const schema = {
 };
 
 export default function CalendarPage() {
-  return <article className="mx-auto max-w-4xl px-5 py-12">
+  return <article className="delivery-page mx-auto max-w-4xl px-5 py-12">
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(schema) }} />
-    <a className="text-sm text-accent-soft underline" href="/research#tools">← Mining and grid tools</a>
+    <a className="no-print text-sm text-accent-soft underline" href="/research#tools">← Mining and grid tools</a>
     <header className="mt-7 border-t border-star/60 pt-6">
       <p className="text-xs font-semibold uppercase tracking-widest text-star">Forecasts and outcomes · As of <time dateTime={reviewDate}>{formatIsoDate(reviewDate)}</time></p>
       <h1 className="my-4 font-display text-4xl font-semibold tracking-tight sm:text-6xl">{title}</h1>
       <p id="short-answer" className="text-lg leading-relaxed">{description}</p>
     </header>
     <DeliveryCalendar />
+    <div className="no-print">
     <h2 className="font-display text-2xl font-semibold">How to read the dates</h2>
     <p className="my-3 leading-relaxed">Scheduled means the operator has given a window. Revised marks a changed window. Awaiting confirmation flags conflicting dates or a target that needs follow-up. Delivered requires an explicit handover report. A calendar date passing cannot establish delivery or delay.</p>
     <p className="leading-relaxed">This dated review covers three projects. The counts describe events, not megawatts. To compare power figures, see <a className="text-accent-soft underline" href="/the-megawatt-gap">The Megawatt Gap</a>. For dated source records, see <a className="text-accent-soft underline" href="/mining-ai-milestones">Mining and AI milestones</a>.</p>
+    </div>
   </article>;
 }

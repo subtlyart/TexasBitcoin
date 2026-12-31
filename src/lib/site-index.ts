@@ -51,7 +51,7 @@ export const siteIndex: SiteIndexEntry[] = [
   // The grid
   { title: "Bitcoin Mining & ERCOT", href: "/bitcoin-mining-ercot", wing: "The grid", keywords: "demand response grid" },
   { title: "Texas Large-Load Grid Fees (PUCT 58000)", href: "/puct-58000-large-load-grid-fees", wing: "The grid", keywords: "4CP 12CP 85% minimum billing demand transmission LLMBD 75 MW 25.252" },
-  { title: "Texas AI Infrastructure Delivery Calendar", href: "/texas-ai-delivery-calendar", wing: "The grid", keywords: "AI delivery calendar forecast schedule quarterly 2027 2028 Helios Corsicana Barber Lake" },
+  { title: "Texas AI Infrastructure Delivery Calendar", href: "/texas-ai-delivery-calendar", wing: "The grid", keywords: "Texas AI infrastructure intelligence briefing AI delivery calendar CSV forecast schedule quarterly 2027 2028 Helios Corsicana Barber Lake" },
   { title: "The Megawatt Gap", href: "/the-megawatt-gap", wing: "The grid", keywords: "AI capacity tracker contracted delivered critical IT gross MW power Helios Corsicana Barber Lake" },
   { title: "Texas Bitcoin mining and AI milestones", href: "/mining-ai-milestones", wing: "The grid", keywords: "mining conversion timeline dataset Bitcoin to AI HPC leases delivery capacity construction CSV JSON archive milestones" },
   { title: "Texas Bitcoin Mining Map", href: "/bitcoin-mining-map-texas", wing: "The grid" },

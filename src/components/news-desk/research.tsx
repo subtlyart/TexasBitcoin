@@ -1,3 +1,4 @@
+import { briefingPath, facilities, nextQuarter, reviewDate, selectEntries, unfiltered } from "@/lib/delivery-calendar";
 import Link from "next/link";
 import { ArrowUpRight, Plus } from "lucide-react";
 import { MAP_UPDATED, miningSites, type SiteStatus } from "@/lib/mining-sites";
@@ -31,6 +32,9 @@ const groups = Object.entries(labels).map(([status, title]) => ({
   status, title, sites: miningSites.filter(s => s.status === status),
 }));
 
+const upcoming = selectEntries(nextQuarter, "", "");
+const briefing = briefingPath({ ...unfiltered, quarter: nextQuarter });
+
 export function ResearchDesk() {
   return (
     <section id="research-desk" aria-labelledby="glance" className="scroll-mt-24 border-b border-border pb-6">
@@ -49,6 +53,19 @@ export function ResearchDesk() {
           </Link>
         ))}
       </nav>
+      {upcoming.length > 0 && <section aria-labelledby="ai-outlook" className="border-b border-border py-4">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-3">
+          <h3 className="font-display text-2xl font-semibold" id="ai-outlook">AI infrastructure · {nextQuarter}</h3>
+          <span className="text-xs text-muted">Reviewed <time dateTime={reviewDate}>{shortDate.format(new Date(reviewDate))}</time></span>
+        </div>
+        <ul className="mt-3 grid gap-3 text-sm md:grid-cols-2">
+          {upcoming.map(row => <li className="border-l-2 border-star/60 pl-3" key={row.id}>
+            <p className="font-semibold">{facilities[row.site]} · {row.title}</p>
+            <p className="mt-1 text-muted">{row.status} · {row.original !== row.latest ? row.original + " → " : ""}{row.latest}</p>
+          </li>)}
+        </ul>
+        <a href={briefing} className="mt-1 inline-flex min-h-11 items-center text-sm font-semibold text-accent-soft hover:underline">Read the quarterly briefing →</a>
+      </section>}
 
       <div className="mt-6 grid items-start gap-6 md:grid-cols-2 lg:gap-14">
         <article className="md:py-3">
