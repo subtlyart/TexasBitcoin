@@ -249,6 +249,51 @@ try {
       await page.waitForURL("**/research#history-" + entry.id + "-" + file.date);
     }
   }
+  const mapPath = "/bitcoin-mining-map-texas";
+  const records = await (await page.request.get(new URL(mapPath + "/sites.json", origin).href)).json();
+  const index = await (await page.request.get(new URL("/search-index.json", origin).href)).json();
+  const facility = page.getByLabel("Find a facility");
+  const selected = page.locator('figcaption[aria-label="Selected site"]');
+  await page.goto(new URL(mapPath + "#record-mara-matagorda", origin).href);
+  await page.locator("#interactive-map").scrollIntoViewIfNeeded();
+  await facility.waitFor();
+  assert.equal(await facility.inputValue(), "mara-matagorda");
+  assert.equal(await page.getByLabel("Map year").inputValue(), "2027");
+  for (const site of records.sites) {
+    const href = mapPath + "#record-" + site.id;
+    assert.equal(index.find(item => item.href === href)?.title, site.name);
+    await facility.selectOption(site.id);
+    assert.equal(await selected.locator("p").first().textContent(), site.name);
+    assert.ok((await selected.innerText()).includes(site.mwLabel));
+    assert.ok((await page.locator('.site-map [aria-pressed="true"]').getAttribute("aria-label")).startsWith(site.name + ","));
+    assert.equal(await selected.locator("details a").count(), site.sourceIds.length);
+    assert.equal(await selected.getByText("Full site record").getAttribute("href"), "#" + href.split("#")[1]);
+  }
+  await facility.selectOption("cipher-barber-lake");
+  await page.getByLabel("Site status in").selectOption("ai");
+  await page.evaluate(() => Object.defineProperty(navigator, "clipboard", {
+    value: { writeText: async text => { window.mapLink = text; } },
+  }));
+  await page.getByRole("button", { name: "Copy map link" }).click();
+  await page.getByText("Map link copied.", { exact: false }).first().waitFor();
+  const shared = await page.evaluate(() => window.mapLink);
+  await page.goto(shared);
+  await facility.waitFor();
+  assert.equal(await facility.inputValue(), "cipher-barber-lake");
+  assert.equal(await page.getByLabel("Map year").inputValue(), "2027");
+  assert.equal(await page.getByLabel("Site status in").inputValue(), "ai");
+  await selected.getByText("Compare December 2026 updates").waitFor();
+  await page.keyboard.press("Control+k");
+  const search = page.getByRole("dialog", { name: "Index" });
+  await search.getByText("Facilities", { exact: true }).click();
+  await search.getByRole("textbox").fill("Mitchell County Cipher AI");
+  await search.getByText("Cipher Barber Lake", { exact: true }).waitFor();
+  await search.getByRole("textbox").press("Enter");
+  await page.waitForURL("**/bitcoin-mining-map-texas#record-cipher-barber-lake");
+  await page.locator("#record-cipher-barber-lake").getByText("Show Cipher Barber Lake on the map").click();
+  await facility.waitFor();
+  assert.equal(await facility.inputValue(), "cipher-barber-lake");
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
 } finally {
   await browser.close();
 }

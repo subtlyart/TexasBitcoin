@@ -5,10 +5,13 @@ import { useRouter } from "next/navigation";
 import { Search, X } from "lucide-react";
 import type { SiteIndexEntry } from "@/lib/site-index";
 
+const facility = (item: SiteIndexEntry) => item.href.startsWith("/bitcoin-mining-map-texas#record-");
+
 const FILTERS: { label: string; test: (item: SiteIndexEntry) => boolean }[] = [
   { label: "All", test: () => true },
   { label: "Law & Reserve", test: (item) => item.wing === "Law & policy" || /reserve|law|bill/i.test(item.href) },
   { label: "Grid & Mining", test: (item) => item.wing === "The grid" || /mining|ercot/i.test(item.href) },
+  { label: "Facilities", test: facility },
   { label: "Metro Hub", test: (item) => item.href.startsWith("/events") },
   { label: "Reference", test: (item) => item.wing === "Reference" || item.wing === "History & places" },
   { label: "Glossary", test: (item) => item.href.includes("glossary") },
@@ -17,6 +20,7 @@ const FILTERS: { label: string; test: (item: SiteIndexEntry) => boolean }[] = [
 
 // Short tag per result; Reference-type entries get the cooler tone.
 function tagFor(item: SiteIndexEntry): { label: string; cool: boolean } {
+  if (facility(item)) return { label: "Facility", cool: true };
   if (item.href.startsWith("/research#history-")) return { label: "Archive", cool: true };
   if (item.href.includes("glossary")) return { label: "Glossary", cool: true };
   if (item.href.startsWith("/events")) return { label: "Events", cool: false };
@@ -115,17 +119,18 @@ export function CommandPalette() {
       .filter((item) => {
         const hay = `${item.title} ${item.wing} ${item.keywords ?? ""}`.toLowerCase();
         if (hay.includes(q)) return true;
-        if (!item.href.startsWith("/research#history-")) return false;
+        if (!facility(item) && !item.href.startsWith("/research#history-")) return false;
         const words = hay.split(/[^a-z0-9]+/);
         const terms = q.split(/[^a-z0-9]+/).filter(Boolean);
         return terms.length > 0 && terms.every(term => words.includes(term));
       })
+      .sort((a, b) => Number(b.title.toLowerCase() === q) - Number(a.title.toLowerCase() === q))
       .slice(0, 14);
   }, [query, wingFilter, siteIndex]);
 
   function navigate(entry: SiteIndexEntry) {
     setOpen(false);
-    if (entry.href === "/sources") window.location.assign(entry.href);
+    if (entry.href === "/sources" || facility(entry)) window.location.assign(entry.href);
     else router.push(entry.href);
   }
 
