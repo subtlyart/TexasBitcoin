@@ -36,12 +36,13 @@ const STATUS_COLORS: Record<SiteStatus, string> = {
   historic: "#756f63",
 };
 
-/** Status as of a given map year — sites pivot color the year the GPUs arrive. */
+/** Status as of a given map year — a conversion can precede delivery. */
 function statusAt(site: MiningSite, year: number): SiteStatus {
   if (site.status === "historic") return "historic";
   if (site.status === "announced") return "announced";
   // AI-native campuses never mined — they show their status from the start.
   if (site.aiNative) return site.status;
+  if (site.id === "galaxy-helios" && year === 2025) return "hybrid";
   if (site.pivotYear && year >= site.pivotYear) return site.status;
   return "mining";
 }

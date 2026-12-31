@@ -297,7 +297,7 @@ try {
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   await selected.getByText("Compare this site").click();
   const comparison = page.locator("#site-capacity");
-  const slots = comparison.locator("select");
+  const slots = comparison.getByRole("combobox", { name: /^Facility [123]/ });
   await comparison.locator("article:only-child h3").waitFor({ timeout: 8000 });
   assert.equal(await slots.first().inputValue(), "cipher-barber-lake");
   await slots.nth(1).selectOption("mara-matagorda");
@@ -305,7 +305,7 @@ try {
   const chosen = "cipher-barber-lake,mara-matagorda,galaxy-helios";
   assert.equal(new URL(page.url()).searchParams.get("compare"), chosen);
   await page.reload();
-  await comparison.getByText("Proposed start · approvals pending", { exact: false }).waitFor();
+  await comparison.getByText("No start date confirmed", { exact: false }).waitFor();
   assert.deepEqual(await slots.evaluateAll(nodes => nodes.map(n => n.value)), chosen.split(","));
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   await page.evaluate(() => Object.defineProperty(navigator, "clipboard", {
@@ -326,8 +326,39 @@ try {
     assert.equal(csv.includes("#record-" + item.id), included);
     if (included) assert.ok(csv.includes(item.mwLabel));
   }
+  const timeline = page.locator("#conversion-timeline");
+  await timeline.getByLabel("Timeline sites").selectOption("all");
+  await timeline.getByLabel("Milestone year").selectOption("2026");
+  await timeline.getByLabel("Milestone stage").selectOption("Delivered");
+  assert.equal(await timeline.locator("li").count(), 1);
+  await timeline.getByText("Copy timeline link").click();
+  const timelineLink = await page.evaluate(() => window.comparisonText);
+  assert.equal(new URL(timelineLink).searchParams.get("stage"), "Delivered");
+  assert.equal(new URL(timelineLink).searchParams.get("eventYear"), "2026");
+  assert.equal(new URL(timelineLink).searchParams.has("year"), false);
+  const exported = page.waitForEvent("download");
+  await timeline.getByText("Download milestones CSV").click();
+  const rows = readFileSync(await (await exported).path(), "utf8").trim().split("\r\n");
+  assert.equal(rows.length, 2);
+  assert.ok(rows[1].includes("2026-07") && rows[1].includes("galaxy-completes-phase-i") && rows[1].includes(timelineLink));
+  const target = new URL(timelineLink);
+  await page.goto("about:blank");
+  await page.goto(new URL(target.pathname + target.search + target.hash, origin).href);
+  await timeline.getByText("Galaxy Helios", { exact: true }).first().waitFor();
+  assert.equal(await timeline.locator("li").count(), 1);
+  await timeline.getByLabel("Milestone year").selectOption("2020");
+  assert.ok(await timeline.getByText("Download milestones CSV").isDisabled());
+  await timeline.getByText("Reset timeline").click();
+  assert.equal(await timeline.getByLabel("Timeline sites").inputValue(), "");
   await slots.nth(1).selectOption("");
   assert.equal(await slots.nth(1).inputValue(), "galaxy-helios");
+  await page.goto(new URL(mapPath + "?compare=galaxy-helios#conversion-timeline", origin).href);
+  await timeline.getByText("6 milestones", { exact: false }).waitFor();
+  await page.evaluate(() => document.fonts.ready);
+  await page.waitForFunction(() => {
+    const top = document.getElementById("conversion-timeline").getBoundingClientRect().top;
+    return top >= 0 && top < innerHeight / 2;
+  });
 } finally {
   await browser.close();
 }

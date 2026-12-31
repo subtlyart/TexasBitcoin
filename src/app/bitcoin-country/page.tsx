@@ -22,13 +22,14 @@ const sources = [
   { label: "Riot Platforms · August 2023 operating results", url: "https://www.sec.gov/Archives/edgar/data/1167419/000155837023015517/riot-20230906xex99d1.htm" },
   { label: "Riot Platforms · Third quarter 2026 filing", url: "https://www.sec.gov/Archives/edgar/data/1167419/000110465926122417/riot-20260930x10q.htm" },
   { label: "Galaxy Digital · Third quarter 2026 filing", url: "https://www.sec.gov/Archives/edgar/data/1859392/000185939226000112/glxy-20260930.htm" },
+  { label: "Galaxy · Phase I lease and subsequent option", url: "https://www.galaxy.com/newsroom/galaxy-announces-commitment-with-coreweave" },
 ];
 
 const timeline = [
   ["Nov 2022", "Fort Worth publishes its pilot results", "fort-worth"],
   ["Dec 2022", "Galaxy buys Helios from Argo Blockchain", "helios"],
   ["Aug 2023", "Riot sets a monthly record for power and demand response credits", "rockdale"],
-  ["Apr 2025", "Galaxy signs a 15-year lease with CoreWeave", "helios"],
+  ["Mar 2025", "Galaxy signs a 15-year lease with CoreWeave", "helios"],
   ["Aug 2026", "Riot signs a lease for 191 MW in Rockdale", "rockdale"],
 ];
 
@@ -36,7 +37,7 @@ const org = { "@type": "Organization", name: site.name, url: site.url };
 const schema = {
   "@context": "https://schema.org", "@type": "Article", headline: title,
   description: answer, mainEntityOfPage: url, author: org, publisher: org,
-  datePublished: "2026-12-12", dateModified: "2026-12-12", citation: citations(sources),
+  datePublished: "2026-12-12", dateModified: "2026-12-31", citation: citations(sources),
 };
 
 export default function BitcoinCountry() {
@@ -49,7 +50,7 @@ export default function BitcoinCountry() {
           <p className="text-xs font-semibold uppercase tracking-widest text-accent">Texas industry · Three places</p>
           <h1 className="my-3 font-display text-5xl font-semibold tracking-tight lg:text-7xl">{title}</h1>
           <p id="short-answer" className="text-lg leading-relaxed">{answer}</p>
-          <p className="mt-4 text-sm text-muted">By TexasBitcoin · <time dateTime="2026-12-12">December 12, 2026</time></p>
+          <p className="mt-4 text-sm text-muted">By TexasBitcoin · <time dateTime="2026-12-12">December 12, 2026</time> · Updated <time dateTime="2026-12-31">December 31, 2026</time></p>
         </div>
         <Image src={grid} alt="" className="w-full object-cover max-md:aspect-[3/1]" unoptimized />
       </header>
@@ -81,10 +82,10 @@ export default function BitcoinCountry() {
           <p><Link href="/riot-platforms-bitcoin">Read the Riot Platforms profile</Link> · <Link href="/bitcoin-mining-ercot#curtailment-explorer">Explore curtailment</Link></p>
 
           <h2 id="helios" className="scroll-mt-24">Dickens County and the missing 67 megawatts</h2>
-          <p>Galaxy Digital bought the Helios bitcoin mine from Argo Blockchain in December 2022. In April 2025, Galaxy signed a 15-year lease with CoreWeave. By the third quarter of 2026, Galaxy could describe the first phase in two ways. The campus used about 200 MW of gross power capacity to supply 133 MW of critical IT load. <a href="#source-4">[4]</a></p>
+          <p>Galaxy Digital bought the Helios bitcoin mine from Argo Blockchain in December 2022. Galaxy announced the first 15-year CoreWeave lease in March 2025. In April, CoreWeave exercised an option for additional capacity. <a href="#source-5">[5]</a> By the third quarter of 2026, Galaxy could describe the first phase in two ways. The campus used about 200 MW of gross power capacity to supply 133 MW of critical IT load. <a href="#source-4">[4]</a></p>
           <p>Where did the other 67 MW go? Subtracting the figures tells us how much capacity sits outside the computing load. It tells us little about how much electricity any particular piece of equipment used on a given afternoon. For that, we would need metered consumption over time.</p>
           <p>Now widen the frame. Galaxy assigned another 600 MW of gross capacity to the next two phases. That puts the first three phases at 800 MW together. The same filing lists another 830 MW approved and available for contracts. A reader looking at the whole campus can therefore find more than twice the capacity shown for the first three phases. <a href="#source-4">[4]</a></p>
-          <p>That is why the <Link href="/bitcoin-mining-map-texas#site-capacity">Texas mining map</Link> puts a description beside each capacity figure. Ask what the number covers, who has agreed to use it and when delivery begins.</p>
+          <p>That is why the <Link href="/bitcoin-mining-map-texas?compare=galaxy-helios#conversion-timeline">Texas mining map</Link> puts a description beside each capacity figure. Ask what the number covers, who has agreed to use it and when delivery begins.</p>
           <p><Link href="/galaxy-digital-bitcoin">Read the Galaxy Digital profile</Link> · <Link href="/history-of-bitcoin-in-texas">Follow the statewide timeline</Link></p>
           <p>Compare the lease figures in the <Link href="/texas-bitcoin-by-the-numbers-2026#capacity">2026 annual report</Link>.</p>
           <h2>City records and company filings</h2>

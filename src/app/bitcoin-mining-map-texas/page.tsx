@@ -105,24 +105,6 @@ function MiningCurtailFigure() {
   );
 }
 
-function MiningAiTurnFigure() {
-  const conversions = miningSites.filter(s => s.pivotYear).sort((a,b) => a.pivotYear! - b.pivotYear!);
-  return (
-    <figure className="my-8 border-y border-border py-5">
-      <figcaption className="font-display text-2xl">From mining to computing tenants</figcaption>
-      <p className="mt-2 text-sm text-muted">The year marks the reported transition or first evidence of a change in use. Leased capacity can include projects under construction.</p>
-      <ol className="mt-4 divide-y divide-border">
-        {conversions.map(s => (
-          <li key={s.id} className="grid grid-cols-[3rem_1fr] gap-3 py-3 text-sm">
-            <span className="text-accent-soft">{s.pivotYear}</span>
-            <div><strong>{s.name}</strong> · {s.mwLabel} {s.sourceIds.map(n => <C key={n} n={n} />)}</div>
-          </li>
-        ))}
-      </ol>
-    </figure>
-  );
-}
-
 function MiningQueueFigure() {
   return (
     <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
@@ -443,7 +425,7 @@ export default function MiningMapPage() {
             like Rockdale.
           </p>
 
-          <MiningAiTurnFigure />
+          <p><a href="?scope=all#conversion-timeline">Explore dated milestones across all 13 sites</a> or <a href="?compare=galaxy-helios,cipher-black-pearl,corz-denton#conversion-timeline">compare Helios, Black Pearl and Denton</a>.</p>
 
           <h2>What did Texas&apos;s August 2026 data-center audit change?</h2>
           <p>
