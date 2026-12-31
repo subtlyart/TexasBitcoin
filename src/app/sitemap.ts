@@ -23,6 +23,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const directoryDates = [...meetups, ...conferences, ...cities].map(record => record.last_verified);
   const routes = [
     { path: "/texas-bitcoin-public-records", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-12-23" },
+    { path: "/texas-ai-delivery-calendar", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-12-31" },
     { path: "/the-megawatt-gap", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-12-31" },
     { path: "/mining-ai-milestones", priority: 0.8, changeFrequency: "monthly" as const, lastMod: timeline.metadata.updated },
     { path: "/research", priority: 0.9, changeFrequency: "weekly" as const, lastMod: [watchUpdated, MAP_UPDATED, "2026-12-31"].sort().at(-1)! },
@@ -70,7 +71,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/texas-department-of-banking-bitcoin", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-10-26" },
     { path: "/texas-comptroller-bitcoin", priority: 0.8, changeFrequency: "monthly" as const, lastMod: [watchUpdated, "2026-12-16"].sort().at(-1)! },
     { path: "/ercot-bitcoin", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-12-23" },
-    { path: "/riot-platforms-bitcoin", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-12-12" },
+    { path: "/riot-platforms-bitcoin", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-12-31" },
     { path: "/mara-holdings-bitcoin", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-09-30" },
     { path: "/core-scientific-bitcoin", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-09-30" },
     { path: "/cipher-mining-bitcoin", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-12-23" },

@@ -60,6 +60,7 @@ export default function MegawattGap() {
       <h1 className="my-4 font-display text-5xl font-semibold tracking-tight sm:text-7xl">{title}</h1>
       <p id="short-answer" className="max-w-3xl text-lg leading-relaxed">{description}</p>
     </header>
+    <p className="mt-4"><a className={link} href="/texas-ai-delivery-calendar">Track the quarterly delivery calendar through 2028 →</a></p>
     <MegawattTracker />
     <p className="mb-8 text-sm leading-relaxed text-muted">A megawatt measures power. Gross capacity includes cooling and other equipment. Critical IT capacity covers the computers. The tracker compares public disclosures for three projects and makes no statewide estimate.</p>
     {projects.map((project, i) => {

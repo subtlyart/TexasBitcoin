@@ -1,3 +1,4 @@
+import { corsicanaDates, evidence } from "./delivery-calendar.ts";
 // Texas Bitcoin mining map — the dataset.
 //
 // PHILOSOPHY: Same as the events directory — verified entries only, every
@@ -100,6 +101,7 @@ export const miningSources: MiningSource[] = [
   { id: 42, label: "Galaxy Q2 2025 filing · initial lease and construction", url: "https://www.sec.gov/Archives/edgar/data/1859392/000185939225000031/a424b3-q2202510xq.htm" },
   { id: 43, label: "Galaxy · CoreWeave exercises its first option (April 2025)", url: "https://www.galaxy.com/newsroom/galaxy-announces-commitment-with-coreweave" },
   { id: 44, label: "Galaxy · Phase I delivery (July 2026)", url: "https://www.galaxy.com/newsroom/galaxy-completes-phase-i-of-its-helios-data-center-campus" },
+  { id: 45, ...evidence.pads },
 ];
 
 export const miningSites: MiningSite[] = [
@@ -149,9 +151,9 @@ export const miningSites: MiningSite[] = [
     status: "hybrid",
     pivotYear: 2025,
     story:
-      "Riot’s powered land lease with Anthropic became binding November 4, 2026. Planned delivery of 910 MW of computing capacity starts in June 2027. The 400 MW mining figure describes developed capacity at the September quarter end. These figures overlap.",
-    verified: "2026-12-12",
-    sourceIds: [2, 26, 29],
+      "Riot’s powered land lease with Anthropic became binding November 4, 2026. The lease covers 910 MW of IT capacity. " + corsicanaDates + " The 400 MW mining figure describes developed capacity at the September quarter end. These figures overlap.",
+    verified: "2026-12-31",
+    sourceIds: [2, 26, 29, 45],
   },
   {
     id: "mara-granbury",

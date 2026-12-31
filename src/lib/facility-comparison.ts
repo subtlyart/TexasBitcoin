@@ -59,7 +59,8 @@ const history: Record<string, Entry[]> = {
   ],
   "riot-corsicana": [
     ["txm-012", "2025-01", "Review", "Riot’s January update described AI opportunities alongside 400 MW developed for mining.", 2],
-    ["txm-013", "2026-11-04", "Contracted", "The powered land lease became binding. Delivery of 910 MW of IT capacity was scheduled to start in June 2027.", 29],
+    ["txm-013", "2026-11-04", "Contracted", "The 910 MW powered land lease became binding. The 10-Q projects a June 2027 start, conflicting with the September schedule in the results release.", 29],
+    ["txm-028", "2026-11-04", "Review", "Riot’s results release schedules powered pads for September 2027 (400 MW), January 2028 (200 MW) and July 2028 (310 MW). The 10-Q cites June 2027 for the start.", 45],
   ],
   "mara-granbury": [
     ["txm-014", "2025", "Conversion", "MARA’s annual report described AI inference integration without a separate capacity figure.", 35],

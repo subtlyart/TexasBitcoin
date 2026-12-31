@@ -11,11 +11,11 @@ export const catalog = {
   url: site.url + "/research#data",
 };
 
-function edition(title: string, path: string, updated: string, review: string) {
+function edition(title: string, path: string, updated: string, review: string, revision = "") {
   const url = site.url + path;
   const license = "https://creativecommons.org/licenses/by/4.0/";
   const scope = "TexasBitcoin’s original compilation only. Third-party material is excluded.";
-  const citation = site.name + ". “" + title + ".” Dataset updated " + updated + ". " + url +
+  const citation = site.name + ". “" + title + ".” Dataset updated " + updated + revision + ". " + url +
     " · CC BY 4.0 (" + license + "). " + scope;
   return {
     review,
@@ -46,4 +46,4 @@ export const reserve = edition("Texas Strategic Bitcoin Reserve ledger",
   reportStatus + " as of the " + formatIsoDate(report.last_verified) + " report check.");
 
 export const timeline = edition("Texas Bitcoin mining and AI milestones", "/mining-ai-milestones",
-  MILESTONES_UPDATED, "Dates identify events or disclosures at the precision supported by each source. A report date may differ from the start of operations.");
+  MILESTONES_UPDATED, "Dates identify events or disclosures at the precision supported by each source. A report date may differ from the start of operations.", " (revision 2)");

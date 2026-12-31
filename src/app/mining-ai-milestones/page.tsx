@@ -1,3 +1,4 @@
+import revisionTwo from "../../../public/history/milestones-2026-12-31-v2.json";
 import firstEdition from "../../../public/history/milestones-2026-12-31.json";
 import { changesBetween } from "@/lib/milestone-history";
 import { DatasetCredit } from "@/components/dataset-credit";
@@ -8,13 +9,13 @@ import { formatIsoDate } from "@/lib/money-law";
 
 const { title, url, updated } = dataset;
 // Keep snapshots oldest first. Add the JSON import and both archived formats for each edition.
-const editions = [firstEdition];
+const editions = [{ ...firstEdition, version: firstEdition.updated }, revisionTwo];
 const path = "/mining-ai-milestones";
 const link = "text-accent-soft underline underline-offset-4 hover:text-foreground";
 const map = "/bitcoin-mining-map-texas";
 const schema = {
   "@context": "https://schema.org", "@type": "Dataset", ...timeline.schema,
-  description, version: updated, datePublished: "2026-12-31", isAccessibleForFree: true,
+  description, version: dataset.version, datePublished: "2026-12-31", isAccessibleForFree: true,
   keywords: ["Bitcoin mining", "Texas", "AI data centers", "critical IT load"],
   distribution: [
     { "@type": "DataDownload", contentUrl: url + "/milestones.json", encodingFormat: "application/json" },
@@ -39,6 +40,7 @@ export default function MilestoneDataset() {
         <a download data-action="milestones_csv_click" className="rounded-lg bg-accent px-4 py-3 font-semibold text-[#1a1206]" href={path + "/milestones.csv"}>Download CSV ↓</a>
         <a download data-action="milestones_json_click" className={link} href={path + "/milestones.json"}>Download JSON</a>
         <a className={link} href={map + "?scope=all#conversion-timeline"}>Filter the timeline</a>
+        <a className={link} href="/texas-ai-delivery-calendar">Delivery calendar</a>
         <a className={link} href="#editions">Edition history</a>
       </div>
       <DatasetCredit {...timeline.metadata} review={timeline.review} />
@@ -64,7 +66,7 @@ export default function MilestoneDataset() {
               <h3 className="font-display text-xl font-semibold"><a className="hover:underline" href={map + "?compare=" + row.site_id + "#conversion-timeline"}>{row.facility}</a></h3>
               <p className="text-sm text-muted">{row.stage}</p>
             </div>
-            <div><p>{row.milestone}</p>{row.id === "txm-013" && <a className={"mt-2 block text-sm " + link} href="/the-megawatt-gap#corsicana">Why Riot also lists September 2027 →</a>}<a className={"mt-2 block text-sm [overflow-wrap:anywhere] " + link} href={row.source_url}>{row.source}</a></div>
+            <div><p>{row.milestone}</p>{row.id === "txm-013" && <a className={"mt-2 block text-sm " + link} href="/texas-ai-delivery-calendar#corsicana-first">Compare both Corsicana forecasts →</a>}<a className={"mt-2 block text-sm [overflow-wrap:anywhere] " + link} href={row.source_url}>{row.source}</a></div>
           </article>
         </div>;
       })}
@@ -72,10 +74,11 @@ export default function MilestoneDataset() {
         <h2 className="font-display text-3xl font-semibold">Edition history</h2>
         {editions.map((edition, index) => {
           const changes = index ? changesBetween(editions[index - 1].milestones, edition.milestones) : [];
-          const prefix = "/history/milestones-" + edition.updated;
-          return <article className="mt-5" key={edition.updated} id={"edition-" + edition.updated}>
-            <h3 className="font-semibold">{formatIsoDate(edition.updated)} · {index ? "Revision" : "First edition"}</h3>
+          const prefix = "/history/milestones-" + edition.version;
+          return <article className="mt-5" key={edition.version} id={"edition-" + edition.version}>
+            <h3 className="font-semibold">{formatIsoDate(edition.updated)} · {index ? "Revision " + (index + 1) : "First edition"}</h3>
             <p className="mt-2 max-w-3xl text-muted">{edition.milestones.length} milestones from {new Set(edition.milestones.map(m => m.site_id)).size} facilities.
+              {index === 1 && " This revision records both Corsicana schedules. The second disclosure covers the same lease."}
               {!index && " This baseline preserves the corrected Helios chronology from the map, separating the March 2025 lease from the April option."}</p>
             {index > 0 && <details className="mt-2">
               <summary className="cursor-pointer">{changes.length} changes since the previous edition</summary>
