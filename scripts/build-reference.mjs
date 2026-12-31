@@ -18,6 +18,15 @@ for (const relative of await readdir(dir, { recursive: true })) {
 const origin = "https://texasbitcoin.com";
 const read = (path) => readFile(path, "utf8");
 const escape = (value) => String(value).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&apos;" })[c]);
+// Freeze both formats under a new date when the published records change.
+const milestonePath = "mining-ai-milestones/milestones.";
+const edition = JSON.parse(await read(artifacts.get(milestonePath + "json.body"))).updated;
+for (const ext of ["csv", "json"]) {
+  const snapshot = "public/history/milestones-" + edition + "." + ext;
+  if (await read(snapshot) !== await read(artifacts.get(milestonePath + ext + ".body"))) {
+    throw new Error("Milestone edition differs from " + snapshot + ". Publish a new dated edition.");
+  }
+}
 const pages = new Map();
 const descriptions = new Map();
 const records = new Map();
@@ -45,6 +54,7 @@ const referencePublished = new Map(Object.entries({
   "/texas-online-casino": "2026-12-16",
   "/texas-gambling-bills-2027": "2026-12-16",
   "/where-to-buy-bitcoin-texas": "2026-12-16",
+  "/mining-ai-milestones": "2026-12-31",
   "/research": "2026-12-31",
   "/start-here": "2026-10-13T23:34:04-05:00",
   "/texas-bitcoin-glossary": "2026-10-14T00:25:07-05:00",

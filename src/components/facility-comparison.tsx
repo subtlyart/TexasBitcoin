@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { csvDownload } from "@/lib/csv";
 import { site } from "@/lib/site";
 import { MAP_UPDATED, miningSites, miningSources, STATUS_LABELS, type MiningSite } from "@/lib/mining-sites";
-import { measures, milestones, stages, selection, type Basis } from "@/lib/facility-comparison";
+import { MILESTONES_UPDATED, measures, milestones, stages, selection, type Basis } from "@/lib/facility-comparison";
 
 const path = "/bitcoin-mining-map-texas";
 const defaults = ["riot-rockdale", "bitdeer-rockdale", "riot-corsicana"];
@@ -204,6 +204,7 @@ export function FacilityComparison() {
       <section id="conversion-timeline" className="mt-8 scroll-mt-24 border-t border-border pt-6" aria-labelledby="history-title">
         <h3 id="history-title" className="font-display text-2xl font-semibold">Bitcoin mining and AI timeline</h3>
         <p className="mt-2 text-sm leading-relaxed text-muted">Follow a mine from the first announcement to delivery, or compare it with a purpose-built campus. Dates mark events or reports at the precision available. A lease can cover future phases. Repeated figures can describe the same capacity.</p>
+        <a className={"mt-2 inline-block text-sm " + link} href="/mining-ai-milestones">Full dataset, permanent event links and archived editions →</a>
         <div className="my-4 grid gap-3 text-sm sm:grid-cols-3 [&_select]:mt-1 [&_select]:block [&_select]:min-h-11 [&_select]:w-full [&_select]:rounded-lg [&_select]:border [&_select]:border-border [&_select]:bg-surface [&_select]:px-2">
           <label>Timeline sites
             <select value={filters.scope} onChange={e => filter({ scope: e.target.value })}>
@@ -226,8 +227,8 @@ export function FacilityComparison() {
         <p aria-live="polite" className="text-sm text-muted">{events.length} {events.length === 1 ? "milestone" : "milestones"} · {filters.scope ? "All sites" : "Selected facilities"} · <button className={link} onClick={() => filter(initial)}>Reset timeline</button></p>
         {!events.length && <p className="py-4">No matching milestones. Try another year or stage.</p>}
         <ol className="divide-y divide-border">
-          {events.map(({ record, date, stage, label, sourceId }) => (
-            <li key={record.id + date + stage} className="grid gap-1 py-4 text-sm sm:grid-cols-[7rem_1fr_2fr] sm:gap-4">
+          {events.map(({ id, record, date, stage, label, sourceId }) => (
+            <li key={id} className="grid gap-1 py-4 text-sm sm:grid-cols-[7rem_1fr_2fr] sm:gap-4">
               <span className="font-semibold tabular-nums text-star">{date}</span>
               <a href={"#record-" + record.id} className="font-medium hover:underline">{record.name}</a>
               <div><strong className="mr-2 text-xs uppercase tracking-wide">{stage}</strong>{label}
@@ -239,11 +240,11 @@ export function FacilityComparison() {
         <div className="flex flex-wrap gap-4 text-sm [&>button]:min-h-11">
           <button className={link} onClick={() => copy(timelineUrl, "Timeline link")}>Copy timeline link</button>
           <button disabled={!events.length} className={link + " disabled:opacity-50"} onClick={() => {
-            const filename = "texas-milestones-" + MAP_UPDATED + ".csv";
+            const filename = "texas-milestones-" + MILESTONES_UPDATED + ".csv";
             void save(filename, csvDownload(filename, events.map(m => ({
-              date: m.date, facility: m.record.name, stage: m.stage, milestone: m.label,
+              id: m.id, event_url: site.url + "/mining-ai-milestones#" + m.id, date: m.date, facility: m.record.name, stage: m.stage, milestone: m.label,
               source: sources.get(m.sourceId)!.label, source_url: sources.get(m.sourceId)!.url,
-              dataset_updated: MAP_UPDATED, timeline_url: timelineUrl,
+              dataset_updated: MILESTONES_UPDATED, timeline_url: timelineUrl,
             }))));
           }}>Download milestones CSV</button>
         </div>
