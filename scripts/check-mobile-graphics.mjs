@@ -91,6 +91,9 @@ try {
       const data = await (await page.request.get(new URL("/bitcoin-mining-map-texas/sites.json", page.url()).href)).json();
       const ledger = await (await page.request.get(new URL("/texas-strategic-bitcoin-reserve/ledger.json", page.url()).href)).json();
       const editions = await (await page.request.get(new URL("/history/changes-2026-12.json", page.url()).href)).json();
+      const outlook = desk.getByRole("link", { name: /Read the quarterly briefing/ });
+      const outlookPath = await outlook.getAttribute("href");
+      assert.match(outlookPath, /delivery-calendar\?quarter=2027-Q1#briefing$/);
       const metrics = desk.locator("nav a");
       assert.equal(await metrics.count(), 4);
       assert.ok((await metrics.nth(0).innerText()).includes(new Intl.NumberFormat("en-US", {
@@ -410,10 +413,44 @@ try {
   }
   await board.getByRole("combobox", { name: "Status" }).selectOption("Delivered");
   await board.getByText(/No records match/).waitFor();
+  assert.ok(await board.getByRole("button", { name: "Download CSV" }).isDisabled());
   await board.getByText("Reset filters").click();
   await board.getByRole("combobox", { name: "Status" }).selectOption("Revised");
   assert.equal(await board.locator("article").getAttribute("id"), "halls-3-4");
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  await board.getByRole("button", { name: "2027 Q1" }).click();
+  await board.getByRole("combobox", { name: "Project" }).selectOption("barber-lake");
+  const params = new URL(page.url()).searchParams;
+  assert.equal(params.get("project"), "barber-lake");
+  assert.equal(params.get("quarter"), "2027-Q1");
+  assert.equal(params.get("status"), "revised");
+  await page.goBack();
+  await page.waitForFunction(() => !location.search.includes("project="));
+  assert.equal(await board.getByRole("combobox", { name: "Project" }).inputValue(), "");
+  await page.goForward();
+  await page.waitForFunction(() => location.search.includes("project="));
+  await page.reload();
+  await board.getByRole("button", { name: "2027 Q1", pressed: true }).waitFor();
+  assert.equal(await board.locator("article").getAttribute("id"), "halls-3-4");
+  await page.evaluate(() => Object.defineProperty(navigator, "clipboard", {
+    value: { writeText: async text => { window.brief = text; } },
+  }));
+  await board.getByText("Copy briefing link").click();
+  await board.getByText("Briefing link copied.").waitFor();
+  const brief = new URL(await page.evaluate(() => window.brief));
+  assert.equal(brief.search, new URL(page.url()).search);
+  assert.equal(brief.hash, "#briefing");
+  const briefFile = page.waitForEvent("download");
+  await board.getByRole("button", { name: "Download CSV" }).click();
+  const exportedLines = readFileSync(await (await briefFile).path(), "utf8").trim().split("\r\n");
+  assert.equal(exportedLines.length, 2);
+  assert.ok(exportedLines[1].includes("halls-3-4") && exportedLines[1].includes(brief.href));
+  await page.emulateMedia({ media: "print" });
+  assert.ok(await page.locator("#briefing-title").isVisible());
+  assert.ok(await page.locator('[aria-label="Briefing citations"]').isVisible());
+  assert.equal(await page.locator('[aria-label="Briefing citations"] p').count(), 2);
+  assert.ok(!(await page.locator("#briefing button").first().isVisible()));
+  await page.emulateMedia({ media: "screen" });
 } finally {
   await browser.close();
 }
