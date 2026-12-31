@@ -32,11 +32,12 @@ export default function LedgerPage() {
       <h1 className="my-4 font-display text-4xl font-semibold tracking-tight sm:text-6xl">{title}</h1>
       <p id="short-answer" className="text-lg leading-relaxed">{description}</p>
     </header>
-    <p className="mt-4 text-sm leading-relaxed">December is the first published edition. We reconstructed June and September from selected disclosures public by each quarter end. A completed handover can appear a quarter later if the company announced it after the cutoff.</p>
-    <nav aria-label="Dated editions" className="mt-5 flex flex-wrap gap-4 text-accent-soft underline">
+    <p className="no-print mt-4 text-sm leading-relaxed">December is the first published edition. We reconstructed June and September from selected disclosures public by each quarter end. A completed handover can appear a quarter later if the company announced it after the cutoff.</p>
+    <nav aria-label="Dated editions" className="no-print mt-5 flex flex-wrap gap-4 text-accent-soft underline">
       {editions.map(e => <a key={e.date} href={"#edition-" + e.date}>{formatIsoDate(e.date)}</a>)}
     </nav>
     <ForecastComparison editions={editions} />
+    <div className="no-print">
     <h2 className="font-display text-3xl">Dated editions</h2>
     <p className="mt-2">Each edition has a permanent link and a downloadable record of its sources. For current schedules, open the <a className="text-accent-soft underline" href="/texas-ai-delivery-calendar">delivery calendar</a>.</p>
     {editions.slice().reverse().map(e => <section key={e.date} id={"edition-" + e.date} className="mt-10 scroll-mt-24 border-t border-star pt-5">
@@ -52,5 +53,6 @@ export default function LedgerPage() {
         {r.sources.map(s => <a key={s.url} className="mt-2 block text-accent-soft underline" href={s.url}>{s.label}</a>)}
       </div>)}
     </section>)}
+    </div>
   </article>;
 }

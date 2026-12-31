@@ -458,9 +458,37 @@ try {
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   await page.getByLabel("Operator history").selectOption("corsicana");
   assert.equal(await page.locator("[data-forecast]").count(), 3);
-  await page.getByLabel("Quarter ends").selectOption("1");
+  await page.getByLabel("Quarter ends").selectOption("2026-09-30");
   assert.ok(await page.getByText(/No disclosures for this operator/).isVisible());
   await page.getByLabel("Operator history").selectOption("helios");
+  const ledgerQuery = "?end=2026-09-30&operator=helios";
+  assert.equal(new URL(page.url()).search, ledgerQuery);
+  await page.goBack();
+  await page.getByText(/No disclosures for this operator/).waitFor();
+  await page.goForward();
+  await page.reload({ waitUntil: "networkidle" });
+  assert.equal(await page.locator("[data-forecast]").count(), 2);
+  assert.equal(await page.getByLabel("Operator history").inputValue(), "helios");
+  assert.equal(await page.getByLabel("Quarter ends").inputValue(), "2026-09-30");
+  await page.evaluate(() => Object.defineProperty(navigator, "clipboard", {
+    configurable: true, value: { writeText: async value => { window.ledgerCopy = value; } },
+  }));
+  const ledgerUrl = "https://texasbitcoin.com/forecast-ledger" + ledgerQuery;
+  await page.getByRole("button", { name: "Copy comparison link" }).click();
+  assert.equal(await page.evaluate(() => window.ledgerCopy), ledgerUrl);
+  await page.getByRole("button", { name: "Copy citation" }).click();
+  const citationText = await page.evaluate(() => window.ledgerCopy);
+  assert.ok(citationText.includes("Retrospective") && citationText.endsWith(ledgerUrl));
+  const ledgerDownload = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Download CSV" }).click();
+  const ledgerCSV = readFileSync(await (await ledgerDownload).path(), "utf8").trim().split("\r\n");
+  assert.equal(ledgerCSV.length, 3);
+  assert.ok(ledgerCSV.slice(1).every(line => line.includes(ledgerUrl) && line.includes("Galaxy Helios")));
+  await page.emulateMedia({ media: "print" });
+  assert.ok(await page.locator('[aria-label="Comparison sources"]').isVisible());
+  assert.ok(!(await page.locator("#edition-2026-12-31").isVisible()));
+  assert.ok(!(await page.getByLabel("Quarter ends").isVisible()));
+  await page.emulateMedia({ media: "screen" });
   await page.locator('[data-forecast="helios-first"] a').last().click();
   assert.equal(new URL(page.url()).hash, "#2026-09-30-helios-first");
   for (const date of ["2026-06-30", "2026-09-30", "2026-12-31"]) {
