@@ -1,3 +1,4 @@
+import { EditionHistory } from "@/components/edition-history";
 import { catalog, mining, reserve } from "@/lib/datasets";
 import Link from "next/link";
 import { site } from "@/lib/site";
@@ -71,6 +72,7 @@ export default function ResearchLibrary() {
       <nav aria-label="Library sections" className="my-6 flex flex-wrap gap-x-6 gap-y-3 text-sm">
         <a href="#reports" className={link}>Annual reports</a>
         <a href="#data" className={link}>Current datasets</a>
+        <a href="#history" className={link}>Edition history</a>
         {shelves.map(s => <a key={s.id} href={"#" + s.id} className={link}>{s.title}</a>)}
       </nav>
       <section id="reports" className="scroll-mt-24 border-y border-star/60 bg-surface p-6 sm:p-9">
@@ -93,11 +95,13 @@ export default function ResearchLibrary() {
             <p className="mt-2 text-sm text-muted">{d.edition.review}</p>
             <div className="mt-4 flex flex-wrap gap-4 text-sm">
               <a href={d.href + "#dataset-credit"} className={link}>Cite &amp; reuse</a>
+              <a href={d.edition === mining ? "#history-mining" : "#history-reserve"} className={link}>Compare editions</a>
               {d.files.map(([label, file, action]) => <a key={file} href={d.href + "/" + file} className={link} data-action={action} download>{label}</a>)}
             </div>
           </article>)}
         </div>
       </section>
+      <EditionHistory />
       {shelves.map(s => <section id={s.id} key={s.id} className={section}>
         <h2 className={heading}>{s.title}</h2>
         <ul className="mt-4 grid gap-5 md:grid-cols-3">
