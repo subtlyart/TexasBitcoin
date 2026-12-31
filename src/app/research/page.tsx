@@ -36,6 +36,7 @@ const datasets = [
 
 const shelves = [
   { id: "tools", title: "Mining and grid tools", items: [
+    ["The Megawatt Gap", "/the-megawatt-gap", "Compare contracted IT capacity, gross power and documented handovers at three Texas projects."],
     ["Texas Bitcoin mining calculator", "/bitcoin-mining-calculator-texas", "Compare four power rates or enter your own costs to find a machine’s break-even rate."],
     ["Bitcoin mining and ERCOT", "/bitcoin-mining-ercot", "Test when a mine would shut down and how peak demand affects transmission costs."],
     ["Site capacity records", "/bitcoin-mining-map-texas#site-records", "Check each operator’s reported capacity, project status and source dates."],

@@ -368,6 +368,33 @@ try {
   await page.getByRole("link", { name: "Permanent link for txm-006" }).click();
   await page.waitForURL("**/mining-ai-milestones#txm-006");
   assert.ok((await page.locator("#txm-006").innerText()).includes("133 MW"));
+  await page.goto(new URL("/the-megawatt-gap", origin).href);
+  const tracker = page.getByRole("region", { name: "What does the number cover?" });
+  for (const [label, expected] of [
+    ["Contracted IT", ["526 MW", "910 MW", "207 MW"]],
+    ["Gross power", ["800 MW", "No matching figure", "300 MW"]],
+    ["Delivered IT", ["133 MW", "Unconfirmed", "Unconfirmed"]],
+  ]) {
+    const control = tracker.getByRole("button", { name: label });
+    await control.focus();
+    await control.press("Enter");
+    await tracker.getByRole("button", { name: label, pressed: true }).waitFor();
+    assert.deepEqual(await tracker.locator("strong").allTextContents(), expected);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  }
+  assert.match(await tracker.innerText(), /393 MW in later phases/);
+  assert.match(await tracker.innerText(), /51 MW reported ready/);
+  await tracker.getByText("Riot Corsicana", { exact: false }).click();
+  await page.waitForURL("**/the-megawatt-gap#corsicana");
+  for (const [id, count] of [["helios", 6], ["corsicana", 2], ["barber-lake", 3]]) {
+    const history = page.locator("#" + id + " details");
+    await history.locator("summary").click();
+    assert.equal(await history.locator("li").count(), count);
+    assert.ok(await history.evaluate(el => el.scrollWidth <= el.clientWidth));
+  }
+  const schedule = await page.locator("#corsicana").innerText();
+  assert.ok(schedule.includes("June 2027") && schedule.includes("September 2027"));
+  assert.equal(await page.locator('li[id^="evidence-"] a[href^="https://"]').count(), 8);
 } finally {
   await browser.close();
 }

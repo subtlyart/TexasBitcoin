@@ -205,6 +205,7 @@ export function FacilityComparison() {
         <h3 id="history-title" className="font-display text-2xl font-semibold">Bitcoin mining and AI timeline</h3>
         <p className="mt-2 text-sm leading-relaxed text-muted">Follow a mine from the first announcement to delivery, or compare it with a purpose-built campus. Dates mark events or reports at the precision available. A lease can cover future phases. Repeated figures can describe the same capacity.</p>
         <a className={"mt-2 inline-block text-sm " + link} href="/mining-ai-milestones">Full dataset, permanent event links and archived editions →</a>
+        <p className="mt-2 text-sm"><a className={link} href="/the-megawatt-gap">The Megawatt Gap · Track delivery at Helios, Corsicana and Barber Lake</a></p>
         <div className="my-4 grid gap-3 text-sm sm:grid-cols-3 [&_select]:mt-1 [&_select]:block [&_select]:min-h-11 [&_select]:w-full [&_select]:rounded-lg [&_select]:border [&_select]:border-border [&_select]:bg-surface [&_select]:px-2">
           <label>Timeline sites
             <select value={filters.scope} onChange={e => filter({ scope: e.target.value })}>
