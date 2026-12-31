@@ -23,6 +23,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const directoryDates = [...meetups, ...conferences, ...cities].map(record => record.last_verified);
   const routes = [
     { path: "/texas-bitcoin-public-records", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-12-23" },
+    { path: "/forecast-ledger", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-12-31" },
     { path: "/texas-ai-delivery-calendar", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-12-31" },
     { path: "/the-megawatt-gap", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-12-31" },
     { path: "/mining-ai-milestones", priority: 0.8, changeFrequency: "monthly" as const, lastMod: timeline.metadata.updated },

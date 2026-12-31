@@ -61,7 +61,7 @@ export function InfrastructureBriefing({ filters }: { filters: Filters }) {
         <button disabled={!entries.length} onClick={download}>Download CSV</button>
         <button disabled={!entries.length} onClick={() => window.print()}>Print briefing</button>
       </div>
-      <p className="mt-3 text-xs text-muted">Links reopen these filters with the latest records. Save a CSV or print for a dated copy with sources.</p>
+      <p className="mt-3 text-xs text-muted">Links reopen these filters with the latest records. Save a CSV or print for a dated copy with sources. <a href="/forecast-ledger#edition-2026-12-31" className="text-accent-soft underline">Read the December edition</a> or <a href="/forecast-ledger" className="text-accent-soft underline">compare quarters</a>.</p>
       <p role="status" className="mt-1 text-sm">{feedback}</p>
       {manual && <a className="select-all text-sm underline [overflow-wrap:anywhere]" href={url}>{url}</a>}
     </div>

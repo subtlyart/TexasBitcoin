@@ -1,0 +1,58 @@
+{
+  "date": "2026-09-30",
+  "compiled": "2026-12-31",
+  "edition": "Retrospective",
+  "summary": "Galaxy confirmed the June handover and set a window for its next halls.",
+  "notes": [
+    {
+      "site": "barber-lake",
+      "text": "Cipher expected phased Barber Lake delivery from Q4 2026 through Q1 2027, with initial rent in Q4. The campus schedule does not identify individual hall rent dates.",
+      "source": {
+        "label": "Cipher · September 25, 2026 · Lease amendment",
+        "url": "https://investors.cipherdigital.com/news-releases/news-release-details/cipher-digital-expands-barber-lake-lease-term-20-years/"
+      }
+    }
+  ],
+  "records": [
+    {
+      "site": "helios",
+      "operator": "Galaxy Helios",
+      "id": "helios-first",
+      "title": "Phase I · 133 MW of critical IT",
+      "original": "First half of 2026",
+      "latest": "By June 30, 2026",
+      "result": "Galaxy confirmed delivery to CoreWeave by quarter end. The public announcement followed in July.",
+      "status": "Delivered",
+      "sources": [
+        {
+          "label": "Galaxy · Q3 2025 · Phase I forecast",
+          "url": "https://www.sec.gov/Archives/edgar/data/1859392/000185939225000073/glxy-20250930xpressrelease.htm"
+        },
+        {
+          "label": "Galaxy · July 2026 · Phase II buildout",
+          "url": "https://www.galaxy.com/newsroom/galaxy-completes-phase-i-of-its-helios-data-center-campus"
+        },
+        {
+          "label": "Galaxy · August 5, 2026 · Phase I in service",
+          "url": "https://www.sec.gov/Archives/edgar/data/1859392/000185939226000084/glxy-20260630xpressrelease.htm"
+        }
+      ]
+    },
+    {
+      "site": "helios",
+      "operator": "Galaxy Helios",
+      "id": "helios-second",
+      "title": "Phase II · First data halls",
+      "original": "First half of 2027",
+      "latest": "First half of 2027",
+      "result": "The target covers the first data halls in Phase II. The rest of the phase has no confirmed handover here.",
+      "status": "Scheduled",
+      "sources": [
+        {
+          "label": "Galaxy · July 2026 · Phase II buildout",
+          "url": "https://www.galaxy.com/newsroom/galaxy-completes-phase-i-of-its-helios-data-center-campus"
+        }
+      ]
+    }
+  ]
+}

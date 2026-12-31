@@ -1,0 +1,174 @@
+{
+  "date": "2026-12-31",
+  "compiled": "2026-12-31",
+  "edition": "Published briefing",
+  "summary": "Galaxy narrowed its window. Cipher widened one. Riot gave two start dates.",
+  "notes": [
+    {
+      "site": "corsicana",
+      "text": "The three Corsicana handovers belong to one lease. They cover powered pads, before the tenant installs its computers.",
+      "source": {
+        "label": "Riot · November 4, 2026 · Three-phase schedule",
+        "url": "https://www.riotplatforms.com/riot-platforms-reports-third-quarter-2026-financial-results-and-strategic-highlights/"
+      }
+    }
+  ],
+  "records": [
+    {
+      "site": "helios",
+      "operator": "Galaxy Helios",
+      "id": "helios-first",
+      "title": "Phase I · 133 MW of critical IT",
+      "original": "First half of 2026",
+      "latest": "By June 30, 2026",
+      "result": "Galaxy confirmed delivery to CoreWeave by quarter end. The public announcement followed in July.",
+      "status": "Delivered",
+      "sources": [
+        {
+          "label": "Galaxy · Q3 2025 · Phase I forecast",
+          "url": "https://www.sec.gov/Archives/edgar/data/1859392/000185939225000073/glxy-20250930xpressrelease.htm"
+        },
+        {
+          "label": "Galaxy · October 27, 2026 · Delivery and construction",
+          "url": "https://investor.galaxy.com/news-releases/news-release-details/galaxy-announces-third-quarter-2026-financial-results"
+        },
+        {
+          "label": "Galaxy · July 2026 · Phase II buildout",
+          "url": "https://www.galaxy.com/newsroom/galaxy-completes-phase-i-of-its-helios-data-center-campus"
+        }
+      ]
+    },
+    {
+      "site": "barber-lake",
+      "operator": "Cipher Barber Lake",
+      "id": "halls-1-2",
+      "title": "Halls 1 and 2 · Rent start",
+      "original": "Q4 2026",
+      "latest": "Q4 2026",
+      "result": "The November schedule retained this target. The cited disclosures do not confirm rent commencement for these halls.",
+      "status": "Awaiting confirmation",
+      "sources": [
+        {
+          "label": "Cipher · September 25, 2026 · Lease amendment",
+          "url": "https://investors.cipherdigital.com/news-releases/news-release-details/cipher-digital-expands-barber-lake-lease-term-20-years/"
+        },
+        {
+          "label": "Cipher · November 2, 2026 · Barber Lake schedule, slide 11 (PDF)",
+          "url": "https://investors.cipherdigital.com/static-files/2fbbb1c7-59b4-4f0c-8a01-1868499d05cd#page=11"
+        }
+      ]
+    },
+    {
+      "site": "barber-lake",
+      "operator": "Cipher Barber Lake",
+      "id": "halls-3-4",
+      "title": "Halls 3 and 4 · Rent start",
+      "original": "Q4 2026",
+      "latest": "Q4 2026 through Q1 2027",
+      "result": "Cipher widened the window by one quarter. A rent start for these halls remains unconfirmed in the cited schedule.",
+      "status": "Revised",
+      "sources": [
+        {
+          "label": "Cipher · November 2, 2026 · Barber Lake schedule, slide 11 (PDF)",
+          "url": "https://investors.cipherdigital.com/static-files/2fbbb1c7-59b4-4f0c-8a01-1868499d05cd#page=11"
+        },
+        {
+          "label": "Cipher · September 25, 2026 · Lease amendment",
+          "url": "https://investors.cipherdigital.com/news-releases/news-release-details/cipher-digital-expands-barber-lake-lease-term-20-years/"
+        }
+      ]
+    },
+    {
+      "site": "barber-lake",
+      "operator": "Cipher Barber Lake",
+      "id": "hall-5",
+      "title": "Hall 5 · Rent start",
+      "original": "Q1 2027",
+      "latest": "Q1 2027",
+      "result": "Cipher retained the original quarter. Look for confirmation that rent began on this hall.",
+      "status": "Scheduled",
+      "sources": [
+        {
+          "label": "Cipher · November 2, 2026 · Barber Lake schedule, slide 11 (PDF)",
+          "url": "https://investors.cipherdigital.com/static-files/2fbbb1c7-59b4-4f0c-8a01-1868499d05cd#page=11"
+        },
+        {
+          "label": "Cipher · September 25, 2026 · Lease amendment",
+          "url": "https://investors.cipherdigital.com/news-releases/news-release-details/cipher-digital-expands-barber-lake-lease-term-20-years/"
+        }
+      ]
+    },
+    {
+      "site": "helios",
+      "operator": "Galaxy Helios",
+      "id": "helios-second",
+      "title": "Phase II · First data halls",
+      "original": "First half of 2027",
+      "latest": "Q2 2027",
+      "result": "Galaxy narrowed its forecast in October. The first handover would cover part of a 260 MW IT buildout. The full phase has no delivery date here.",
+      "status": "Scheduled",
+      "sources": [
+        {
+          "label": "Galaxy · July 2026 · Phase II buildout",
+          "url": "https://www.galaxy.com/newsroom/galaxy-completes-phase-i-of-its-helios-data-center-campus"
+        },
+        {
+          "label": "Galaxy · October 27, 2026 · Delivery and construction",
+          "url": "https://investor.galaxy.com/news-releases/news-release-details/galaxy-announces-third-quarter-2026-financial-results"
+        }
+      ]
+    },
+    {
+      "site": "corsicana",
+      "operator": "Riot Corsicana",
+      "id": "corsicana-first",
+      "title": "First powered pads · Conflicting dates",
+      "original": "June 2027 · 10-Q",
+      "latest": "September 2027 · Results release",
+      "result": "Riot’s 10-Q says delivery begins in June 2027. Its same-day results release lists September 2027 for the first 400 MW of powered pads. The start remains unresolved.",
+      "status": "Awaiting confirmation",
+      "sources": [
+        {
+          "label": "Riot · November 4, 2026 · Form 10-Q",
+          "url": "https://www.sec.gov/Archives/edgar/data/1167419/000110465926122417/riot-20260930x10q.htm"
+        },
+        {
+          "label": "Riot · November 4, 2026 · Three-phase schedule",
+          "url": "https://www.riotplatforms.com/riot-platforms-reports-third-quarter-2026-financial-results-and-strategic-highlights/"
+        }
+      ]
+    },
+    {
+      "site": "corsicana",
+      "operator": "Riot Corsicana",
+      "id": "corsicana-second",
+      "title": "Second powered pads · 200 MW",
+      "original": "January 2028",
+      "latest": "January 2028",
+      "result": "Riot expects to hand over powered pads. The tenant is responsible for installing computing equipment.",
+      "status": "Scheduled",
+      "sources": [
+        {
+          "label": "Riot · November 4, 2026 · Three-phase schedule",
+          "url": "https://www.riotplatforms.com/riot-platforms-reports-third-quarter-2026-financial-results-and-strategic-highlights/"
+        }
+      ]
+    },
+    {
+      "site": "corsicana",
+      "operator": "Riot Corsicana",
+      "id": "corsicana-third",
+      "title": "Final powered pads · 310 MW",
+      "original": "July 2028",
+      "latest": "July 2028",
+      "result": "This is the last scheduled tranche of the 910 MW lease. Tenant commissioning requires separate evidence.",
+      "status": "Scheduled",
+      "sources": [
+        {
+          "label": "Riot · November 4, 2026 · Three-phase schedule",
+          "url": "https://www.riotplatforms.com/riot-platforms-reports-third-quarter-2026-financial-results-and-strategic-highlights/"
+        }
+      ]
+    }
+  ]
+}
