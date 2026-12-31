@@ -591,6 +591,8 @@ export default function MiningMapPage() {
                     <C key={n} n={n} />
                   ))}
                 </p>
+                <a className="inline-flex min-h-11 items-center text-sm text-accent-soft underline underline-offset-4"
+                  href={"?facility=" + s.id + "#interactive-map"}>Show {s.name} on the map →</a>
               </div>
             ))}
           </div>

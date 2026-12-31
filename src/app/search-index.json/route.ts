@@ -1,3 +1,4 @@
+import { miningSites, STATUS_LABELS } from "@/lib/mining-sites";
 import editions from "../../../public/history/changes-2026-12.json";
 import { cities, cityPath } from "@/lib/cities";
 import { DISTRICTS } from "@/lib/case-tracker";
@@ -10,6 +11,11 @@ export const dynamic = "force-static";
 export function GET() {
   return Response.json([
     ...siteIndex,
+    ...miningSites.map(s => ({
+      title: s.name, wing: "The grid", href: "/bitcoin-mining-map-texas#record-" + s.id,
+      description: s.location + " · " + STATUS_LABELS[s.status],
+      keywords: [s.operator, s.location, s.status, STATUS_LABELS[s.status], "facility", "site"].join(" "),
+    })),
     ...editions.flatMap(dataset => dataset.files.map(file => {
       const date = new Date(file.date).toLocaleDateString("en-US", { dateStyle: "long", timeZone: "UTC" });
       return {

@@ -6,6 +6,8 @@ import Link from "next/link";
 import { Pause, Play } from "lucide-react";
 import {
   miningSites,
+  miningSources,
+  MAP_UPDATED,
   siteLaw,
   STATUS_LABELS,
   YEAR_MAX,
@@ -48,12 +50,31 @@ function pinRadius(mw: number) {
   return 3 + Math.sqrt(mw) * 0.45;
 }
 
+const defaultYear = Number(MAP_UPDATED.slice(0, 4));
+const sources = new Map(miningSources.map(source => [source.id, source]));
+
+function readView() {
+  const url = new URL(window.location.href);
+  const record = url.hash.startsWith("#record-") ? url.hash.slice(8) : null;
+  const requested = record || url.searchParams.get("facility");
+  const site = miningSites.find(s => s.id === requested);
+  const input = Number(url.searchParams.get("year"));
+  const year = !record && Number.isInteger(input) && input >= YEAR_MIN && input <= YEAR_MAX
+    ? input : Math.max(defaultYear, site?.yearOnline ?? YEAR_MIN);
+  const status = url.searchParams.get("status");
+  const filter: SiteStatus | "all" = !record && status && Object.hasOwn(STATUS_LABELS, status)
+    ? status as SiteStatus : "all";
+  const selected = site?.id ?? (requested || url.searchParams.has("year") ? null : "riot-rockdale");
+  return { year, filter, selected };
+}
+
 export function MiningMap() {
-  // Default to the present; the final scrubber year reveals announced sites.
-  const [filter, setFilter] = useState<SiteStatus | "all">("all");
-  const [year, setYear] = useState(2026);
+  const [initial] = useState(readView);
+  const [filter, setFilter] = useState(initial.filter);
+  const [year, setYear] = useState(initial.year);
+  const [feedback, setFeedback] = useState({ url: "", message: "" });
   const [playing, setPlaying] = useState(false);
-  const [selectedId, setSelectedId] = useState<string | null>("riot-rockdale");
+  const [selectedId, setSelectedId] = useState<string | null>(initial.selected);
   const [hoveredId, setHoveredId] = useState<string | null>(null);
   const timer = useRef<ReturnType<typeof setInterval> | null>(null);
 
@@ -73,29 +94,49 @@ export function MiningMap() {
     };
   }, [playing]);
 
+  useEffect(() => {
+    function restore() {
+      if (!window.location.hash.startsWith("#record-") && window.location.hash !== "#interactive-map") return;
+      const view = readView();
+      setYear(view.year);
+      setFilter(view.filter);
+      setSelectedId(view.selected);
+      setPlaying(false);
+    }
+    window.addEventListener("hashchange", restore);
+    window.addEventListener("popstate", restore);
+    return () => {
+      window.removeEventListener("hashchange", restore);
+      window.removeEventListener("popstate", restore);
+    };
+  }, []);
+
   const visible = useMemo(
     () => miningSites.filter((s) => s.yearOnline <= year && (filter === "all" || statusAt(s, year) === filter)),
     [year, filter]
   );
-  const shownMw = visible.reduce((sum, s) => sum + s.mw, 0);
 
-  // Cumulative capacity online by year — the "gigawatts bloom" curve.
-  const mwByYear = useMemo(() => {
-    const out: { year: number; mw: number }[] = [];
-    for (let y = YEAR_MIN; y <= YEAR_MAX; y++) {
-      out.push({
-        year: y,
-        mw: miningSites
-          .filter((s) => s.yearOnline <= y && (filter === "all" || statusAt(s, y) === filter))
-          .reduce((sum, s) => sum + s.mw, 0),
-      });
+  // Marker sizes mix proposals, leases and operating figures. Only count records.
+  const counts = useMemo(() => Array.from({ length: YEAR_MAX - YEAR_MIN + 1 }, (_, i) => {
+    const year = YEAR_MIN + i;
+    return { year, count: miningSites.filter(s => s.yearOnline <= year &&
+      (filter === "all" || statusAt(s, year) === filter)).length };
+  }), [filter]);
+  const maxCount = Math.max(1, ...counts.map(p => p.count));
+  const selected = visible.find(s => s.id === selectedId);
+  const params = new URLSearchParams({ year: String(year), status: filter });
+  if (selected) params.set("facility", selected.id);
+  const shareUrl = window.location.origin + "/bitcoin-mining-map-texas?" + params + "#interactive-map";
+
+  async function share() {
+    setPlaying(false);
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      setFeedback({ url: shareUrl, message: "Map link copied." });
+    } catch {
+      setFeedback({ url: shareUrl, message: "Select and copy this map link." });
     }
-    return out;
-  }, [filter]);
-  const maxMw = Math.max(1, ...mwByYear.map(p => p.mw));
-
-  const selected = miningSites.find((s) => s.id === selectedId) ?? null;
-  const selectedVisible = selected && visible.includes(selected);
+  }
 
   function togglePlay() {
     if (!playing && year >= YEAR_MAX) setYear(YEAR_MIN);
@@ -112,7 +153,31 @@ export function MiningMap() {
           {Object.entries(STATUS_LABELS).map(([value, label]) => <option value={value} key={value}>{label}</option>)}
         </select>
       </label>
-      <p className="mb-4 text-xs text-muted">The timeline groups sites by year. Marker sizes use the latest capacity labels, including plans and leases. Totals do not measure grid demand.</p>
+      <div className="mb-3 flex flex-wrap items-center gap-2 text-sm">
+        <label className="flex min-w-0 flex-1 flex-col gap-1">
+          Find a facility
+          <select className="min-h-11 w-full min-w-0 rounded-lg border border-border bg-background px-2"
+            value={selected?.id ?? ""} onChange={e => {
+              const site = miningSites.find(s => s.id === e.target.value);
+              setPlaying(false);
+              setSelectedId(site?.id ?? null);
+              if (site && !visible.includes(site)) {
+                setYear(Math.max(year, site.yearOnline));
+                setFilter("all");
+              }
+            }}>
+            <option value="">Select a site</option>
+            {miningSites.map(s => <option value={s.id} key={s.id}>{s.name}</option>)}
+          </select>
+        </label>
+        <button type="button" className="min-h-11 self-end rounded-lg border border-border px-2 text-accent-soft hover:underline" onClick={share}>
+          Copy map link
+        </button>
+      </div>
+      <div role="status" className="text-sm [overflow-wrap:anywhere]">
+        {feedback.url === shareUrl && <>{feedback.message} <span className="select-all">{shareUrl}</span></>}
+      </div>
+      <p className="mb-4 text-xs leading-relaxed text-muted">The timeline counts mapped sites, including proposals in their projected start year. Pin sizes use the latest capacity figures. Operating loads, leases and plans measure different things.</p>
       <div className="flex flex-wrap items-center gap-4">
         <button
           type="button"
@@ -146,23 +211,13 @@ export function MiningMap() {
             {year}
           </span>
           <span className="text-xs text-muted-2 tabular-nums">
-            {visible.length} site{visible.length === 1 ? "" : "s"} ·{" "}
-            {shownMw.toLocaleString("en-US")} MW shown
+            {visible.length} site{visible.length === 1 ? "" : "s"} shown
           </span>
         </div>
       </div>
 
-      {/* Capacity-over-time sparkline — the growth curve under the timeline */}
       <div className="mt-4">
-        <div className="mb-1 flex items-baseline justify-between text-[10px] uppercase tracking-[0.14em] text-muted-2">
-          <span>Capacity of mapped sites</span>
-          <span className="tabular-nums">
-            {(maxMw / 1000).toLocaleString("en-US", {
-              maximumFractionDigits: 1,
-            })}{" "}
-            GW peak shown
-          </span>
-        </div>
+        <p className="mb-1 text-xs text-muted">Sites matching the filter by map year</p>
         <svg
           viewBox="0 0 700 48"
           preserveAspectRatio="none"
@@ -170,34 +225,34 @@ export function MiningMap() {
           aria-labelledby="capacity-curve-title"
           className="h-12 w-full"
         >
-          <title id="capacity-curve-title">{`Mapped site capacity through ${year}: ${shownMw.toLocaleString("en-US")} MW`}</title>
+          <title id="capacity-curve-title">{`Mapped sites in ${year}: ${visible.length}`}</title>
           {(() => {
             const W = 700;
             const H = 48;
             const PAD_T = 5;
             const sx = (yr: number) =>
               ((yr - YEAR_MIN) / (YEAR_MAX - YEAR_MIN)) * W;
-            const sy = (mw: number) => PAD_T + (H - PAD_T) * (1 - mw / maxMw);
-            const line = (pts: { year: number; mw: number }[]) =>
+            const sy = (count: number) => PAD_T + (H - PAD_T) * (1 - count / maxCount);
+            const line = (pts: { year: number; count: number }[]) =>
               pts
                 .map(
                   (p, i) =>
-                    `${i ? "L" : "M"}${sx(p.year).toFixed(1)} ${sy(p.mw).toFixed(1)}`
+                    `${i ? "L" : "M"}${sx(p.year).toFixed(1)} ${sy(p.count).toFixed(1)}`
                 )
                 .join(" ");
-            const upto = mwByYear.filter((p) => p.year <= year);
+            const upto = counts.filter((p) => p.year <= year);
             const curr = upto[upto.length - 1];
             const area =
               `M${sx(YEAR_MIN).toFixed(1)} ${H} ` +
               upto
-                .map((p) => `L${sx(p.year).toFixed(1)} ${sy(p.mw).toFixed(1)}`)
+                .map((p) => `L${sx(p.year).toFixed(1)} ${sy(p.count).toFixed(1)}`)
                 .join(" ") +
               ` L${sx(curr.year).toFixed(1)} ${H} Z`;
             return (
               <>
                 {/* full curve, faint — the whole arc of the story */}
                 <path
-                  d={line(mwByYear)}
+                  d={line(counts)}
                   fill="none"
                   stroke="var(--border)"
                   strokeWidth="1.5"
@@ -213,7 +268,7 @@ export function MiningMap() {
                 />
                 <circle
                   cx={sx(curr.year)}
-                  cy={sy(curr.mw)}
+                  cy={sy(curr.count)}
                   r="3"
                   fill="var(--accent)"
                 />
@@ -388,7 +443,7 @@ export function MiningMap() {
       </div>
 
       {/* Selected site card */}
-      {selected && selectedVisible ? (
+      {selected ? (
         <figcaption aria-label="Selected site" className="mt-4 rounded-xl border border-border bg-background p-5">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <p className="font-display text-lg font-semibold">{selected.name}</p>
@@ -397,12 +452,26 @@ export function MiningMap() {
             </p>
           </div>
           <p className="mt-1 text-sm font-medium text-foreground">
-            {selected.mwLabel} · {STATUS_LABELS[statusAt(selected, year)]}
+            {year} map · {STATUS_LABELS[statusAt(selected, year)]}
+          </p>
+          <p className="mt-2 text-sm">
+            Latest capacity label · {selected.mwLabel}
           </p>
           <p className="mt-2 text-sm leading-relaxed text-muted">{selected.story}</p>
-          <p className="mt-2 text-sm">Sources {selected.sourceIds.map(n => (
-            <a key={n} href={`#ms${n}`} className="mr-2 underline" aria-label={`Source ${n} for ${selected.name}`}>[{n}]</a>
-          ))}</p>
+          <div className="mt-3 flex flex-wrap gap-x-4 text-sm text-accent-soft underline underline-offset-4">
+            <a className="inline-flex min-h-11 items-center" href={"#record-" + selected.id}>Full site record</a>
+            {selected.id === "cipher-barber-lake" &&
+              <a className="inline-flex min-h-11 items-center" href="/research?compare=mining&filter=Operations&field=capacity-context&field=operator-update#history-mining">Compare December 2026 updates</a>}
+          </div>
+          <details className="border-t border-border text-sm">
+            <summary className="cursor-pointer py-3">Supporting documents ({selected.sourceIds.length})</summary>
+            <ul className="space-y-2 pb-3">
+              {selected.sourceIds.map(n => {
+                const source = sources.get(n)!;
+                return <li key={n}><a className="underline underline-offset-4" href={source.url}>[{n}] {source.label}</a></li>;
+              })}
+            </ul>
+          </details>
           {siteLaw[selected.id] && (
             <p className="mt-3 border-t border-border pt-3 text-sm leading-relaxed text-muted">
               <span className="font-medium text-foreground">{siteLaw[selected.id].rule}.</span>{" "}
