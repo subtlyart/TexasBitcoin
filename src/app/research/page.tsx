@@ -36,6 +36,7 @@ const datasets = [
 
 const shelves = [
   { id: "tools", title: "Mining and grid tools", items: [
+    ["The Forecast Ledger", "/forecast-ledger", "Compare quarterly forecasts, revisions and confirmed handovers across three Texas AI projects."],
     ["Texas AI Infrastructure Delivery Calendar", "/texas-ai-delivery-calendar", "Filter quarterly infrastructure briefings through 2028, copy a link or export the records and their sources."],
     ["The Megawatt Gap", "/the-megawatt-gap", "Compare contracted IT capacity, gross power and documented handovers at three Texas projects."],
     ["Texas Bitcoin mining calculator", "/bitcoin-mining-calculator-texas", "Compare four power rates or enter your own costs to find a machine’s break-even rate."],

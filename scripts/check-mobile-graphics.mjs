@@ -451,6 +451,23 @@ try {
   assert.equal(await page.locator('[aria-label="Briefing citations"] p').count(), 2);
   assert.ok(!(await page.locator("#briefing button").first().isVisible()));
   await page.emulateMedia({ media: "screen" });
+
+  await page.goto(new URL("/forecast-ledger", origin).href);
+  await page.waitForLoadState("networkidle");
+  assert.equal(await page.locator("[data-forecast]").count(), 8);
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  await page.getByLabel("Operator history").selectOption("corsicana");
+  assert.equal(await page.locator("[data-forecast]").count(), 3);
+  await page.getByLabel("Quarter ends").selectOption("1");
+  assert.ok(await page.getByText(/No disclosures for this operator/).isVisible());
+  await page.getByLabel("Operator history").selectOption("helios");
+  await page.locator('[data-forecast="helios-first"] a').last().click();
+  assert.equal(new URL(page.url()).hash, "#2026-09-30-helios-first");
+  for (const date of ["2026-06-30", "2026-09-30", "2026-12-31"]) {
+    const path = "/history/forecast-" + date + ".json";
+    const response = await page.request.get(new URL(path, origin).href);
+    assert.deepEqual(await response.body(), readFileSync("public" + path));
+  }
 } finally {
   await browser.close();
 }
