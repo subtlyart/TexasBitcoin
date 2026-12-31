@@ -165,6 +165,13 @@ export function ReserveLedger() {
               <span className="font-semibold text-foreground">{m.title}.</span> {m.summary}{" "}
               <Src url={m.source_url} label={m.source_label} />{" "}
               <span className="text-muted-2">(checked {formatIsoDate(m.last_verified)})</span>
+              {(m.id === "appropriation" || m.id === "biennial-report") && (
+                <a className={src + " block mt-1"} href={m.id === "appropriation"
+                  ? "/research?compare=reserve&filter=Context&field=appropriation-date&field=budget-documentation#history-reserve"
+                  : "/research?compare=reserve&filter=Context&field=reporting-cutoff#history-reserve"}>
+                  Compare December 2026 {m.id === "appropriation" ? "funding records" : "reporting notes"}
+                </a>
+              )}
             </span>
           </li>
         ))}

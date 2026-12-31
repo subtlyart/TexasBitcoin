@@ -583,6 +583,9 @@ export default function MiningMapPage() {
                 </p>
                 <p className="mt-2 text-sm leading-relaxed text-muted">
                   {s.story}{" "}
+                  {s.id === "cipher-barber-lake" && (
+                    <a className="text-accent-soft underline" href="/research?compare=mining&filter=Operations&field=capacity-context&field=operator-update#history-mining">Compare the December 2026 capacity updates</a>
+                  )}{" "}
                   {s.sourceIds.map((n) => (
                     <C key={n} n={n} />
                   ))}
