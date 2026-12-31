@@ -192,6 +192,34 @@ try {
     await panel.getByText(/copy it manually/).waitFor();
     assert.equal(await panel.locator("[data-citation]").textContent(), citation);
   }
+  for (const [path, expected] of [
+    ["/bitcoin-mining-map-texas", ["capacity-context", "operator-update"]],
+    ["/texas-strategic-bitcoin-reserve", ["appropriation-date", "budget-documentation"]],
+    ["/texas-strategic-bitcoin-reserve", ["reporting-cutoff"]],
+  ]) {
+    await page.goto(new URL(path, origin).href);
+    const href = await page.locator('a[href*="field=' + expected[0] + '"]').first().getAttribute("href");
+    await page.goto(new URL(href, origin).href);
+    const panel = page.locator(new URL(href, origin).hash);
+    await panel.locator("details[open]").first().waitFor();
+    assert.deepEqual(await panel.locator("details[open]").evaluateAll(rows => rows.map(row => row.dataset.field)), expected);
+    await page.evaluate(() => Object.defineProperty(navigator, "clipboard", {
+      value: { writeText: async text => { window.shared = text; } },
+    }));
+    await panel.getByRole("button", { name: "Copy comparison link" }).click();
+    assert.equal(await page.evaluate(() => window.shared), "https://texasbitcoin.com" + href);
+  }
+  for (const entry of await manifest.json()) {
+    for (const file of entry.files) {
+      await page.keyboard.press("Control+k");
+      const dialog = page.getByRole("dialog", { name: "Index" });
+      const input = dialog.getByRole("textbox");
+      await input.fill(entry.id + " " + file.date);
+      await dialog.getByText("Archive", { exact: true }).first().waitFor();
+      await input.press("Enter");
+      await page.waitForURL("**/research#history-" + entry.id + "-" + file.date);
+    }
+  }
 } finally {
   await browser.close();
 }

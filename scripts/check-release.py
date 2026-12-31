@@ -1,6 +1,7 @@
 """Verify the public discovery files and editorial assets after deployment."""
 import argparse
 import csv
+import hashlib
 import io
 import json
 import re
@@ -140,6 +141,10 @@ class DatasetPage(HTMLParser):
     def __init__(self, html):
         super().__init__()
         self.schemas = []
+        self.ids = []
+        self.archive = {}
+        self.credits = {}
+        self.edition = None
         self.links = set()
         self.licenses = set()
         self.citation = ""
@@ -149,6 +154,12 @@ class DatasetPage(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
+        if attrs.get("id"):
+            self.ids.append(attrs["id"])
+        if tag == "section":
+            self.edition = attrs.get("id")
+        if self.edition and tag == "a" and "download" in attrs:
+            self.archive[self.edition] = attrs.get("href")
         if tag == "script":
             self.in_schema = attrs.get("type") == "application/ld+json"
         if tag == "p":
@@ -159,12 +170,16 @@ class DatasetPage(HTMLParser):
                 self.licenses.add(attrs.get("href"))
 
     def handle_data(self, data):
+        if self.edition:
+            self.credits[self.edition] = self.credits.get(self.edition, "") + data
         if self.in_schema:
             self.schemas.append(json.loads(data))
         if self.in_citation:
             self.citation += data
 
     def handle_endtag(self, tag):
+        if tag == "section":
+            self.edition = None
         if tag == "script":
             self.in_schema = False
         if tag == "p":
@@ -253,6 +268,29 @@ def check_exports(base, read):
         }, ledger["updated"], item["date"])
     if sum(int(row["reported_cost_usd"]) for row in purchases) != ledger["reported_cost_usd"]:
         raise ValueError("Purchase CSV total differs from reported cost")
+    return library
+
+
+def check_archive(read, library, paths):
+    manifest = "/history/changes-2026-12.json"
+    expected = json.loads((Path(__file__).resolve().parents[1] / "public" / manifest[1:]).read_text())
+    if manifest not in library.links or json.loads(read(manifest)) != expected:
+        raise ValueError("Published edition manifest differs from the release")
+    targets = set()
+    for dataset in expected:
+        for edition in dataset["files"]:
+            anchor = f"history-{dataset['id']}-{edition['date']}"
+            targets.add(ORIGIN + "/research#" + anchor)
+            path = edition["path"]
+            if library.archive.get(anchor) != path or library.ids.count(anchor) != 1:
+                raise ValueError(f"{anchor}: missing or incorrect archive download")
+            if ORIGIN + "/research#" + anchor not in library.credits.get(anchor, ""):
+                raise ValueError(f"{anchor}: incorrect edition citation")
+            if hashlib.sha256(read(path).encode("utf-8")).hexdigest() != edition["sha256"]:
+                raise ValueError(f"{path}: historical file checksum mismatch")
+    if not targets.issubset(paths):
+        raise ValueError(f"Missing archive search results: {targets - paths}")
+    return len(targets)
 
 
 def check(base, revision):
@@ -260,7 +298,7 @@ def check(base, revision):
         with fetch(base + path) as response:
             return response.read().decode("utf-8")
 
-    check_exports(base, read)
+    library = check_exports(base, read)
     directory = read("/llms.txt")
     if revision and f"<!-- Revision: {revision} -->" not in directory:
         raise ValueError(f"/llms.txt does not identify release {revision}")
@@ -287,6 +325,7 @@ def check(base, revision):
         url = ORIGIN + entry["href"].partition("#")[0]
         if url not in timestamps or entry.get("lastmod") != timestamps[url]:
             raise ValueError(f"Search timestamp differs from RSS for {entry['href']}")
+    archives = check_archive(read, library, paths)
     glossary = next(item for item in items if item.findtext("link") == ORIGIN + "/texas-bitcoin-glossary")
     terms = set(re.findall(r'href="([^"]+#term-[^"]+)"', glossary.findtext("description") or ""))
     if not terms or terms != {url for url in paths if "#term-" in url}:
@@ -298,7 +337,7 @@ def check(base, revision):
     if not 45 <= len("".join(answer.text).split()) <= 60:
         raise ValueError(f"{ARTICLE} is missing its 45–60 word answer")
     check_emblems(read)
-    print(f"Verified {len(urls)} canonical entries, {len(entries)} dated search destinations, both dataset citations and exports, both articles, homepage news desk, favicon and Austin flyer.")
+    print(f"Verified {len(urls)} canonical entries, {len(entries)} dated search destinations, {archives} archived editions, both dataset citations and exports, both articles, homepage news desk, favicon and Austin flyer.")
 
 
 if __name__ == "__main__":

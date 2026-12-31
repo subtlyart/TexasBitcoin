@@ -17,6 +17,7 @@ const FILTERS: { label: string; test: (item: SiteIndexEntry) => boolean }[] = [
 
 // Short tag per result; Reference-type entries get the cooler tone.
 function tagFor(item: SiteIndexEntry): { label: string; cool: boolean } {
+  if (item.href.startsWith("/research#history-")) return { label: "Archive", cool: true };
   if (item.href.includes("glossary")) return { label: "Glossary", cool: true };
   if (item.href.startsWith("/events")) return { label: "Events", cool: false };
   const labels: Record<string, string> = {
@@ -113,7 +114,11 @@ export function CommandPalette() {
     return pool
       .filter((item) => {
         const hay = `${item.title} ${item.wing} ${item.keywords ?? ""}`.toLowerCase();
-        return hay.includes(q);
+        if (hay.includes(q)) return true;
+        if (!item.href.startsWith("/research#history-")) return false;
+        const words = hay.split(/[^a-z0-9]+/);
+        const terms = q.split(/[^a-z0-9]+/).filter(Boolean);
+        return terms.length > 0 && terms.every(term => words.includes(term));
       })
       .slice(0, 14);
   }, [query, wingFilter, siteIndex]);

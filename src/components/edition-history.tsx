@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import history from "../../public/history/changes-2026-12.json";
 import { site } from "@/lib/site";
 
@@ -23,6 +23,10 @@ function Value({ value }: { value: unknown }) {
   )}</ul>;
 }
 
+function fieldKey(field: string) {
+  return field.toLowerCase().replaceAll(" ", "-");
+}
+
 function Comparison({ dataset }: { dataset: typeof history[number] }) {
   const [filter, setFilter] = useState("All");
   const [message, setMessage] = useState("");
@@ -30,6 +34,45 @@ function Comparison({ dataset }: { dataset: typeof history[number] }) {
   const changes = dataset.changes.filter(change => filter === "All" || change.category === filter);
   const dates = dataset.files.map(file => date.format(new Date(file.date)));
   const id = "history-" + dataset.id;
+
+  const panel = useRef<HTMLElement>(null);
+  const [fallback, setFallback] = useState("");
+
+  useEffect(() => {
+    function restore() {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("compare") !== dataset.id) return;
+      const category = params.get("filter");
+      setFilter(dataset.changes.find(c => c.category === category)?.category ?? "All");
+      const expanded = new Set(params.getAll("field"));
+      requestAnimationFrame(() => {
+        panel.current?.querySelectorAll("details").forEach(row => {
+          row.open = expanded.has(row.dataset.field ?? "");
+        });
+      });
+    }
+    restore();
+    window.addEventListener("popstate", restore);
+    return () => window.removeEventListener("popstate", restore);
+  }, [dataset]);
+
+  async function share() {
+    const url = new URL("/research", site.url);
+    url.hash = id;
+    url.searchParams.set("compare", dataset.id);
+    url.searchParams.set("filter", filter);
+    panel.current?.querySelectorAll("details[open]").forEach(row => {
+      url.searchParams.append("field", row.getAttribute("data-field")!);
+    });
+    try {
+      await navigator.clipboard.writeText(url.href);
+      setFallback("");
+      setMessage("Comparison link copied.");
+    } catch {
+      setFallback(url.href);
+      setMessage("Select the comparison link to copy it manually.");
+    }
+  }
 
   async function copy(text: string, label: string) {
     try {
@@ -41,7 +84,7 @@ function Comparison({ dataset }: { dataset: typeof history[number] }) {
   }
 
   return (
-    <article id={id} className="mt-8 scroll-mt-24 border-t border-border pt-6">
+    <article ref={panel} id={id} className="mt-8 scroll-mt-24 border-t border-border pt-6">
       <h3 className="font-display text-2xl font-semibold">{dataset.title}</h3>
       <p className="mt-2 max-w-2xl leading-relaxed text-muted">{dataset.summary}</p>
       <div className="mt-5 grid gap-3 sm:grid-cols-2">
@@ -62,18 +105,23 @@ function Comparison({ dataset }: { dataset: typeof history[number] }) {
           );
         })}
       </div>
-      <p role="status" className="text-sm">{message}</p>
+
       <div className="my-4 flex flex-wrap items-center gap-2" role="group" aria-label={"Filter changes for " + dataset.title}>
         {categories.map(category => (
-          <button key={category} type="button" aria-pressed={filter === category} onClick={() => setFilter(category)}
+          <button key={category} type="button" aria-pressed={filter === category} onClick={() => { setFilter(category); setFallback(""); setMessage(""); }}
             className="min-h-11 cursor-pointer rounded-lg border border-border px-3 text-sm aria-pressed:border-accent aria-pressed:bg-accent/10 aria-pressed:text-accent-soft">
             {category}
           </button>
         ))}
         <span aria-live="polite" className="text-sm text-muted">{changes.length} of {dataset.changes.length} fields</span>
       </div>
+      <div className="mb-3 flex flex-wrap items-center gap-x-4 text-sm">
+        <button type="button" className={"min-h-11 cursor-pointer " + link} onClick={share}>Copy comparison link</button>
+        <span role="status">{message}</span>
+        {fallback && <span className="select-all [overflow-wrap:anywhere]">{fallback}</span>}
+      </div>
       {changes.map(change => (
-        <details key={change.field} className="border-t border-border py-3">
+        <details data-field={fieldKey(change.field)} key={change.field} onToggle={() => { setFallback(""); setMessage(""); }} className="border-t border-border py-3">
           <summary className="cursor-pointer font-medium">{change.field}
             <span className="ml-3 text-xs font-normal text-muted">{change.category}</span>
           </summary>
