@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
-import { changes, type Edition } from "../src/lib/forecast-changes.ts";
+import { changes, comparison, comparisonPath, comparisonRows, highlights, type Edition } from "../src/lib/forecast-changes.ts";
 
 const pins = {
   "2026-06-30": "f040f4a606061fe332f2961bf90230f244f7a29d81f443ef880f871f8b92acf4",
@@ -33,4 +33,37 @@ test("Separate revisions, hall detail and one lease with a disputed start", () =
   assert.match(rows.find(c => c.row.id === "corsicana-first")!.label, /Conflicting/);
   assert.match(rows.find(c => c.row.id === "halls-3-4")!.label, /Wider/);
   assert.equal(rows.find(c => c.row.id === "helios-second")!.prior?.latest, "First half of 2027");
+});
+
+const editions = [june, september, december];
+test("Dated comparisons survive new editions and reject unknown filters", () => {
+  const path = comparisonPath(september.date, "helios");
+  const query = new URL(path, "https://texasbitcoin.com").search;
+  const view = comparison(editions, query);
+  assert.equal(view.before.date, june.date);
+  assert.equal(view.rows.length, 2);
+  assert.equal(view.timeline.length, 1);
+  assert.equal(view.timeline[0].points.at(-1)?.date, september.date);
+  assert.equal(comparison(editions, "?operator=unknown&end=2026-06-30").rows.length, 8);
+  assert.equal(comparison(editions, "?operator=corsicana&end=2026-09-30").timeline.length, 0);
+});
+
+test("Count one lease, two window changes and a single disputed start", () => {
+  const counts = (query: string) => highlights(comparison(editions, query)).map(c => c.value);
+  assert.deepEqual(counts(""), [1, 2, 0, 1]);
+  assert.deepEqual(counts("?operator=corsicana"), [1, 0, 0, 1]);
+  assert.deepEqual(counts("?end=2026-09-30"), [0, 0, 1, 0]);
+  assert.deepEqual(counts("?operator=barber-lake"), [0, 1, 0, 0]);
+});
+
+test("Export only matching evidence, including note-only quarters", () => {
+  const rows = comparisonRows(comparison(editions, "?operator=helios&end=2026-09-30"), "link");
+  assert.equal(rows.length, 2);
+  assert.ok(rows.every(r => r.operator === "Galaxy Helios" && r.sources && r.comparison === "link"));
+  assert.ok(rows[0].prior_sources);
+  assert.ok(!JSON.stringify(rows).includes("October"));
+  const notes = comparisonRows(comparison(editions, "?operator=barber-lake&end=2026-09-30"), "link");
+  assert.equal(notes.length, 1);
+  assert.equal(notes[0].title, "Project note");
+  assert.equal(notes[0].milestone, "");
 });
