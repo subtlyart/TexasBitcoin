@@ -1,8 +1,8 @@
+import { catalog, mining, reserve } from "@/lib/datasets";
 import Link from "next/link";
 import { site } from "@/lib/site";
 import { cardImages } from "@/lib/reference-cards";
-import { MAP_UPDATED, miningSites } from "@/lib/mining-sites";
-import { watchUpdated } from "@/lib/reserve-ledger";
+import { miningSites } from "@/lib/mining-sites";
 import { formatIsoDate } from "@/lib/money-law";
 import { jsonLd } from "@/lib/json-ld";
 
@@ -17,12 +17,12 @@ export const metadata = {
 const annual = "/texas-bitcoin-by-the-numbers-2026";
 const datasets = [
   {
-    title: "Texas mining map", href: "/bitcoin-mining-map-texas", date: MAP_UPDATED,
+    title: "Texas mining map", href: "/bitcoin-mining-map-texas", edition: mining,
     summary: `${miningSites.length} sites with operators, capacity definitions and source links. Check each site’s capacity label before comparing megawatts.`,
     files: [["Sites (CSV)", "sites.csv", "map_csv_click"], ["Sites and sources (JSON)", "sites.json", "map_json_click"]],
   },
   {
-    title: "Texas reserve ledger", href: "/texas-strategic-bitcoin-reserve", date: watchUpdated,
+    title: "Texas reserve ledger", href: "/texas-strategic-bitcoin-reserve", edition: reserve,
     summary: "The spreadsheet covers reported purchases. The full ledger also includes custody milestones, reporting dates and an unofficial valuation estimate.",
     files: [["Purchases (CSV)", "purchases.csv", "reserve_csv_click"], ["Full ledger (JSON)", "ledger.json", "reserve_json_click"]],
   },
@@ -51,6 +51,9 @@ const shelves = [
 const entries = [["Texas Bitcoin by the Numbers (2026)", annual], ...datasets.map(d => [d.title, d.href]), ...shelves.flatMap(s => s.items)];
 const schema = {
   "@context": "https://schema.org", "@type": "CollectionPage", name: title, description, url,
+  hasPart: { ...catalog, dataset: datasets.map(({ edition }) => ({
+    "@id": edition.schema["@id"],
+  })) },
   mainEntity: { "@type": "ItemList", itemListElement: entries.map(([name, href], i) => ({
     "@type": "ListItem", name, position: i + 1, url: site.url + href,
   })) },
@@ -84,10 +87,12 @@ export default function ResearchLibrary() {
         <h2 className={heading}>Current datasets</h2>
         <div className="mt-5 grid gap-7 md:grid-cols-2">
           {datasets.map(d => <article key={d.href} className="flex flex-col border-l-2 border-star/60 pl-5">
-            <small className="text-muted">Updated <time dateTime={d.date}>{formatIsoDate(d.date)}</time></small>
+            <small className="text-muted">Updated <time dateTime={d.edition.metadata.updated}>{formatIsoDate(d.edition.metadata.updated)}</time></small>
             <h3 className="my-2 font-display text-2xl font-semibold"><Link href={d.href} className="hover:underline">{d.title} →</Link></h3>
             <p className="grow text-sm leading-relaxed text-muted">{d.summary}</p>
+            <p className="mt-2 text-sm text-muted">{d.edition.review}</p>
             <div className="mt-4 flex flex-wrap gap-4 text-sm">
+              <a href={d.href + "#dataset-credit"} className={link}>Cite &amp; reuse</a>
               {d.files.map(([label, file, action]) => <a key={file} href={d.href + "/" + file} className={link} data-action={action} download>{label}</a>)}
             </div>
           </article>)}

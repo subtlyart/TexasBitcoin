@@ -3,7 +3,6 @@
 import { estimatePosition } from "./reserve-estimate";
 import data from "@/data/reserve-ledger.json";
 
-export const reserveLedgerLicense = "https://creativecommons.org/licenses/by/4.0/";
 
 export interface LedgerLink {
   last_verified: string;

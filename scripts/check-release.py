@@ -134,6 +134,89 @@ def check_emblems(read):
                 raise ValueError("Linked favicon differs from the checked-out release")
 
 
+class DatasetPage(HTMLParser):
+    """Read the server-rendered catalog, citation and linked downloads."""
+
+    def __init__(self, html):
+        super().__init__()
+        self.schemas = []
+        self.links = set()
+        self.licenses = set()
+        self.citation = ""
+        self.in_citation = self.in_schema = False
+        self.feed(html)
+        self.close()
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag == "script":
+            self.in_schema = attrs.get("type") == "application/ld+json"
+        if tag == "p":
+            self.in_citation = attrs.get("data-citation") == "dataset"
+        if tag == "a":
+            self.links.add(attrs.get("href"))
+            if attrs.get("rel") == "license":
+                self.licenses.add(attrs.get("href"))
+
+    def handle_data(self, data):
+        if self.in_schema:
+            self.schemas.append(json.loads(data))
+        if self.in_citation:
+            self.citation += data
+
+    def handle_endtag(self, tag):
+        if tag == "script":
+            self.in_schema = False
+        if tag == "p":
+            self.in_citation = False
+
+    def schema(self, kind):
+        matches = [s for s in self.schemas if isinstance(s, dict) and s.get("@type") == kind]
+        if len(matches) != 1:
+            raise ValueError(f"Expected one {kind}, found {len(matches)}")
+        return matches[0]
+
+
+def check_dataset(page, library, path, data, files):
+    schema = page.schema("Dataset")
+    catalog = library.schema("CollectionPage")["hasPart"]
+    license_url = "https://creativecommons.org/licenses/by/4.0/"
+    catalog_url = ORIGIN + "/research#data"
+    if (catalog["@id"] != catalog_url or schema["includedInDataCatalog"]["@id"] != catalog_url
+            or schema["@id"] not in {d["@id"] for d in catalog["dataset"]}
+            or path + "#dataset-credit" not in library.links or "/research#data" not in page.links):
+        raise ValueError(f"{path}: broken research catalog link")
+    if (schema["license"] != license_url or data["license"] != license_url
+            or license_url not in page.licenses or data["license_scope"] not in schema["creditText"]):
+        raise ValueError(f"{path}: inconsistent compilation license")
+    if (schema["url"] != data["url"] or data["url"].split("#")[0] != ORIGIN + path
+            or schema["name"] != data["title"] or schema["dateModified"] != data["updated"]
+            or schema["creator"]["name"] != data["attribution"]
+            or page.citation != data["citation"]
+            or any(data[k] not in page.citation for k in
+                   ("title", "attribution", "updated", "url", "license", "license_scope"))):
+        raise ValueError(f"{path}: data and citation disagree")
+    expected = [(ORIGIN + path + "/" + files[0], "application/json"),
+                (ORIGIN + path + "/" + files[1], "text/csv")]
+    actual = [(item["contentUrl"], item["encodingFormat"]) for item in schema["distribution"]]
+    if sorted(actual) != sorted(expected) or any(
+            path + "/" + file not in page.links & library.links for file in files):
+        raise ValueError(f"{path}: missing or incorrect dataset downloads")
+
+
+def check_row(row, expected, updated, label):
+    if set(row) != set(expected):
+        raise ValueError(f"{label}: unexpected CSV columns")
+    for key, value in expected.items():
+        # Match the spreadsheet formula protection used by the CSV writer.
+        if isinstance(value, str) and re.match(r"^\s*[=+@-]", value):
+            value = "'" + value
+        if row[key] != ("" if value is None else str(value)):
+            raise ValueError(f"{label}: CSV and JSON disagree on {key}")
+    if datetime.fromisoformat(row["last_verified"]) > datetime.fromisoformat(updated):
+        raise ValueError(f"{label}: verification after dataset update")
+
+
 def check_exports(base, read):
     def rows(path):
         with fetch(base + path) as response:
@@ -141,23 +224,33 @@ def check_exports(base, read):
                 raise ValueError(f"Invalid CSV download headers at {path}")
             return list(csv.DictReader(io.StringIO(response.read().decode("utf-8-sig"), newline=""), strict=True))
 
-    mining = "/bitcoin-mining-map-texas/"
-    data = json.loads(read(mining + "sites.json"))
+    library = DatasetPage(read("/research"))
+    mining = "/bitcoin-mining-map-texas"
+    data = json.loads(read(mining + "/sites.json"))
+    check_dataset(DatasetPage(read(mining)), library, mining, data, ("sites.json", "sites.csv"))
     sources = {item["id"]: item["url"] for item in data["sources"]}
-    for row, item in zip(rows(mining + "sites.csv"), data["sites"], strict=True):
-        if (row["id"] != item["id"] or row["capacity_context"] != item["mwLabel"] or
-                row["source_urls"].split(" | ") != [sources[key] for key in item["sourceIds"]] or
-                row["last_verified"] != item["verified"] or row["citation_url"] != data["url"]):
-            raise ValueError(f"Mining CSV disagrees with JSON for {item['id']}")
+    if len(sources) != len(data["sources"]) or len({s["id"] for s in data["sites"]}) != len(data["sites"]):
+        raise ValueError("Duplicate mining site or source identifier")
+    for row, item in zip(rows(mining + "/sites.csv"), data["sites"], strict=True):
+        check_row(row, {
+            "id": item["id"], "name": item["name"], "operator": item["operator"],
+            "location": item["location"], "latitude": item["lat"], "longitude": item["lng"],
+            "status": data["statuses"][item["status"]], "capacity_context": item["mwLabel"],
+            "map_marker_mw_non_additive": item["mw"], "actual_or_proposed_start_year": item["yearOnline"],
+            "pivot_year": item.get("pivotYear"), "notes": item["story"], "last_verified": item["verified"],
+            "source_urls": " | ".join(sources[key] for key in item["sourceIds"]), "citation_url": data["url"],
+        }, data["updated"], item["id"])
 
-    reserve = "/texas-strategic-bitcoin-reserve/"
-    ledger = json.loads(read(reserve + "ledger.json"))
-    purchases = rows(reserve + "purchases.csv")
+    reserve = "/texas-strategic-bitcoin-reserve"
+    ledger = json.loads(read(reserve + "/ledger.json"))
+    check_dataset(DatasetPage(read(reserve)), library, reserve, ledger, ("ledger.json", "purchases.csv"))
+    purchases = rows(reserve + "/purchases.csv")
     for row, item in zip(purchases, ledger["funds"]["tranches"], strict=True):
-        if (row["purchase_date"] != item["date"] or int(row["reported_cost_usd"]) != item["amount_usd"] or
-                row["source_url"] != item["source_url"] or row["last_verified"] != item["last_verified"] or
-                row["citation_url"] != ledger["url"]):
-            raise ValueError(f"Purchase CSV disagrees with ledger for {item['date']}")
+        check_row(row, {
+            "purchase_date": item["date"], "purchase": item["title"], "reported_cost_usd": item["amount_usd"],
+            "notes": item["summary"], "source": item["source_label"], "source_url": item["source_url"],
+            "last_verified": item["last_verified"], "citation_url": ledger["url"],
+        }, ledger["updated"], item["date"])
     if sum(int(row["reported_cost_usd"]) for row in purchases) != ledger["reported_cost_usd"]:
         raise ValueError("Purchase CSV total differs from reported cost")
 
@@ -205,7 +298,7 @@ def check(base, revision):
     if not 45 <= len("".join(answer.text).split()) <= 60:
         raise ValueError(f"{ARTICLE} is missing its 45–60 word answer")
     check_emblems(read)
-    print(f"Verified {len(urls)} canonical entries, {len(entries)} dated search destinations, both articles, homepage news desk, favicon and Austin flyer.")
+    print(f"Verified {len(urls)} canonical entries, {len(entries)} dated search destinations, both dataset citations and exports, both articles, homepage news desk, favicon and Austin flyer.")
 
 
 if __name__ == "__main__":

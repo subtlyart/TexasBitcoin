@@ -1,5 +1,7 @@
+import { DatasetCredit } from "@/components/dataset-credit";
+import { reserve, reportStatus } from "@/lib/datasets";
 import { Check, Circle, CircleDot } from "lucide-react";
-import { reserveLedgerLicense, watchUpdated, ledger, deployedUsd, undeployedUsd, usd } from "@/lib/reserve-ledger";
+import { watchUpdated, ledger, deployedUsd, undeployedUsd, usd } from "@/lib/reserve-ledger";
 import { formatIsoDate } from "@/lib/money-law";
 import { EligibilityChecker } from "@/components/eligibility-checker";
 import { reserveMilestones } from "@/lib/reserve-milestones";
@@ -17,7 +19,6 @@ function Src({ url, label }: { url: string; label: string }) {
 /** The reserve's living ledger: funds, custody stage, who sits where, and the eligibility test. */
 export function ReserveLedger() {
   const { funds, stages, comptroller, committee, eligibility, office, reporting } = ledger;
-  const reportLabel = { pending: "Publication unconfirmed", published: "Published", late: "Deadline passed · publication unconfirmed" }[reporting.status];
   const deployedPct = Math.min(100, (deployedUsd / funds.appropriated_usd) * 100);
 
   return (
@@ -37,14 +38,8 @@ export function ReserveLedger() {
       <p className="mt-2 text-sm text-muted">
         <a className={src} href="/texas-strategic-bitcoin-reserve/purchases.csv" data-action="reserve_csv_click" download>Download reported purchases (CSV)</a>{" · "}
         <a className={src} href="/texas-strategic-bitcoin-reserve/ledger.json" data-action="reserve_json_click" download>Download ledger and sources (JSON)</a>
-        {" · "}Cite TexasBitcoin, “Reserve ledger,” {formatIsoDate(watchUpdated)},{" "}
-        <a className={src} href="#reserve-ledger">permanent link</a>.
       </p>
-      <p className="mt-2 text-sm text-muted">
-        TexasBitcoin licenses its original compilation under{" "}
-        <a className={src} href={reserveLedgerLicense} rel="license">CC BY 4.0</a>.
-        {" "}Third-party material is excluded.
-      </p>
+      <DatasetCredit {...reserve.metadata} review={reserve.review} />
 
       {/* Funds */}
       <h3 className="mt-5 text-xs font-semibold uppercase tracking-[0.15em] text-accent">
@@ -128,7 +123,7 @@ export function ReserveLedger() {
               {reporting.title} ({reporting.statute})
             </span>
             <span className="rounded-full border border-accent/50 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-accent-soft">
-              {reportLabel}
+              {reportStatus}
             </span>
           </dt>
           <dd className="mt-1">
