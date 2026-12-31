@@ -1,3 +1,4 @@
+import { MILESTONES_UPDATED } from "./facility-comparison";
 import { site } from "./site";
 import { MAP_LAST_VERIFIED, MAP_UPDATED, miningSites } from "./mining-sites";
 import { ledger, watchUpdated } from "./reserve-ledger";
@@ -43,3 +44,6 @@ export const reserve = edition("Texas Strategic Bitcoin Reserve ledger",
   "/texas-strategic-bitcoin-reserve#reserve-ledger", watchUpdated,
   "Holdings cutoff " + formatIsoDate(report.snapshot_date) + ". " +
   reportStatus + " as of the " + formatIsoDate(report.last_verified) + " report check.");
+
+export const timeline = edition("Texas Bitcoin mining and AI milestones", "/mining-ai-milestones",
+  MILESTONES_UPDATED, "Dates identify events or disclosures at the precision supported by each source. A report date may differ from the start of operations.");

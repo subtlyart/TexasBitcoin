@@ -119,7 +119,7 @@ export function CommandPalette() {
       .filter((item) => {
         const hay = `${item.title} ${item.wing} ${item.keywords ?? ""}`.toLowerCase();
         if (hay.includes(q)) return true;
-        if (!facility(item) && !item.href.startsWith("/research#history-")) return false;
+        if (!facility(item) && item.href !== "/mining-ai-milestones" && !item.href.startsWith("/research#history-")) return false;
         const words = hay.split(/[^a-z0-9]+/);
         const terms = q.split(/[^a-z0-9]+/).filter(Boolean);
         return terms.length > 0 && terms.every(term => words.includes(term));

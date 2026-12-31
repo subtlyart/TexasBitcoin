@@ -200,7 +200,7 @@ try {
   const credits = await page.locator('#data a[href$="#dataset-credit"]').evaluateAll(
     links => links.map(link => link.href)
   );
-  assert.equal(new Set(credits).size, 2);
+  assert.equal(new Set(credits).size, 3);
   for (const href of credits) {
     await page.goto(href);
     const panel = page.locator("#dataset-credit");
@@ -359,6 +359,15 @@ try {
     const top = document.getElementById("conversion-timeline").getBoundingClientRect().top;
     return top >= 0 && top < innerHeight / 2;
   });
+  await page.keyboard.press("Control+k");
+  await search.getByRole("textbox").fill("AI mining timeline CSV");
+  await search.getByText("Texas Bitcoin mining and AI milestones", { exact: true }).click();
+  await page.waitForURL("**/mining-ai-milestones");
+  assert.equal(await page.locator('article[id^="txm-"]').count(), 27);
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  await page.getByRole("link", { name: "Permanent link for txm-006" }).click();
+  await page.waitForURL("**/mining-ai-milestones#txm-006");
+  assert.ok((await page.locator("#txm-006").innerText()).includes("133 MW"));
 } finally {
   await browser.close();
 }

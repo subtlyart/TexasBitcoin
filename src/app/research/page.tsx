@@ -1,5 +1,5 @@
 import { EditionHistory } from "@/components/edition-history";
-import { catalog, mining, reserve } from "@/lib/datasets";
+import { catalog, mining, reserve, timeline } from "@/lib/datasets";
 import Link from "next/link";
 import { site } from "@/lib/site";
 import { cardImages } from "@/lib/reference-cards";
@@ -8,7 +8,7 @@ import { formatIsoDate } from "@/lib/money-law";
 import { jsonLd } from "@/lib/json-ld";
 
 const title = "Texas Bitcoin Research Library";
-const description = "Read annual reports, download Texas mining and reserve data, and trace the state’s bitcoin purchases through filings and original reporting.";
+const description = "Read annual reports, download Texas mining, AI and reserve data, and trace the state’s bitcoin purchases through filings and original reporting.";
 const url = site.url + "/research";
 export const metadata = {
   title, description, alternates: { canonical: url },
@@ -21,6 +21,11 @@ const datasets = [
     title: "Texas mining map", href: "/bitcoin-mining-map-texas", edition: mining,
     summary: `${miningSites.length} sites with operators, capacity definitions and source links. Check each site’s capacity label before comparing megawatts.`,
     files: [["Sites (CSV)", "sites.csv", "map_csv_click"], ["Sites and sources (JSON)", "sites.json", "map_json_click"]],
+  },
+  {
+    title: timeline.metadata.title, href: "/mining-ai-milestones", edition: timeline,
+    summary: "Trace a facility from acquisition or proposal through leases, construction and delivery. Each milestone links to its evidence.",
+    files: [["Milestones (CSV)", "milestones.csv", "milestones_csv_click"], ["Milestones (JSON)", "milestones.json", "milestones_json_click"]],
   },
   {
     title: "Texas reserve ledger", href: "/texas-strategic-bitcoin-reserve", edition: reserve,
@@ -87,7 +92,7 @@ export default function ResearchLibrary() {
       </section>
       <section id="data" className="scroll-mt-24 py-9">
         <h2 className={heading}>Current datasets</h2>
-        <div className="mt-5 grid gap-7 md:grid-cols-2">
+        <div className="mt-5 grid gap-7 md:grid-cols-2 lg:grid-cols-3">
           {datasets.map(d => <article key={d.href} className="flex flex-col border-l-2 border-star/60 pl-5">
             <small className="text-muted">Updated <time dateTime={d.edition.metadata.updated}>{formatIsoDate(d.edition.metadata.updated)}</time></small>
             <h3 className="my-2 font-display text-2xl font-semibold"><Link href={d.href} className="hover:underline">{d.title} →</Link></h3>
@@ -95,7 +100,7 @@ export default function ResearchLibrary() {
             <p className="mt-2 text-sm text-muted">{d.edition.review}</p>
             <div className="mt-4 flex flex-wrap gap-4 text-sm">
               <a href={d.href + "#dataset-credit"} className={link}>Cite &amp; reuse</a>
-              <a href={d.edition === mining ? "#history-mining" : "#history-reserve"} className={link}>Compare editions</a>
+              {d.edition === timeline ? <a href="/mining-ai-milestones#editions" className={link}>Edition history</a> : <a href={d.edition === mining ? "#history-mining" : "#history-reserve"} className={link}>Compare editions</a>}
               {d.files.map(([label, file, action]) => <a key={file} href={d.href + "/" + file} className={link} data-action={action} download>{label}</a>)}
             </div>
           </article>)}

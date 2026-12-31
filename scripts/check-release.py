@@ -240,6 +240,24 @@ def check_exports(base, read):
             return list(csv.DictReader(io.StringIO(response.read().decode("utf-8-sig"), newline=""), strict=True))
 
     library = DatasetPage(read("/research"))
+    path = "/mining-ai-milestones"
+    page = DatasetPage(read(path))
+    payload = json.loads(read(path + "/milestones.json"))
+    check_dataset(page, library, path, payload, ("milestones.json", "milestones.csv"))
+    events = payload["milestones"]
+    ids = {event["id"] for event in events}
+    if not events or len(ids) != len(events) or rows(path + "/milestones.csv") != events:
+        raise ValueError("Missing, duplicated or inconsistent milestone records")
+    for event in events:
+        key = event["id"]
+        if (page.ids.count(key) != 1 or event["source_url"] not in page.links
+                or event["event_url"] != ORIGIN + path + "#" + key or event["edition"] != payload["updated"]):
+            raise ValueError("Invalid milestone citation for " + key)
+    for ext in ("csv", "json"):
+        archive = "/history/milestones-" + payload["updated"] + "." + ext
+        if archive not in page.links or read(archive) != read(path + "/milestones." + ext):
+            raise ValueError("Published milestones differ from archived edition " + archive)
+
     mining = "/bitcoin-mining-map-texas"
     data = json.loads(read(mining + "/sites.json"))
     check_dataset(DatasetPage(read(mining)), library, mining, data, ("sites.json", "sites.csv"))
@@ -337,7 +355,7 @@ def check(base, revision):
     if not 45 <= len("".join(answer.text).split()) <= 60:
         raise ValueError(f"{ARTICLE} is missing its 45–60 word answer")
     check_emblems(read)
-    print(f"Verified {len(urls)} canonical entries, {len(entries)} dated search destinations, {archives} archived editions, both dataset citations and exports, both articles, homepage news desk, favicon and Austin flyer.")
+    print(f"Verified {len(urls)} canonical entries, {len(entries)} dated search destinations, {archives} archived editions, the milestone snapshot, all three dataset citations and exports, both articles, homepage news desk, favicon and Austin flyer.")
 
 
 if __name__ == "__main__":
