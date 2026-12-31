@@ -21,11 +21,23 @@ test("comparison URLs preserve order and allow at most three distinct known faci
   assert.deepEqual(selection("unknown,", miningSites), []);
 });
 
-test("timeline distinguishes proposals and purpose-built AI sites from transitions", () => {
+test("every facility has chronological milestones with direct record sources", () => {
   const events = milestones(miningSites);
-  assert.ok(events.every((event, i) => !i || event.year >= events[i - 1].year));
-  const labels = (id: string) => events.filter(e => e.record.id === id).map(e => e.label);
-  assert.deepEqual(labels("mara-matagorda"), ["Proposed start · approvals pending"]);
-  assert.deepEqual(labels("cipher-barber-lake"), ["AI campus enters the map"]);
-  assert.deepEqual(labels("galaxy-helios"), ["Mining site enters the map", "AI transition documented"]);
+  assert.equal(new Set(events.map(m => m.record.id)).size, miningSites.length);
+  for (const [i, m] of events.entries()) {
+    assert.ok(!i || m.date >= events[i - 1].date);
+    assert.ok(m.record.sourceIds.includes(m.sourceId), m.record.id);
+    assert.match(m.date, /^\d{4}(-\d{2}){0,2}$/);
+  }
+});
+
+test("Helios separates preliminary terms, lease, construction and delivery", () => {
+  const stages = (id: string) => milestones(miningSites).filter(e => e.record.id === id)
+    .map(e => [e.date, e.stage]);
+  assert.deepEqual(stages("galaxy-helios"), [
+    ["2022-12", "Acquisition"], ["2024-11", "Announced"], ["2025-03", "Contracted"],
+    ["2025-04", "Announced"], ["2025-06", "Construction"], ["2026-07", "Delivered"],
+  ]);
+  assert.deepEqual(stages("mara-matagorda"), [["2026", "Proposed"]]);
+  assert.deepEqual(stages("cipher-barber-lake").at(-1), ["2026-11-02", "Ready"]);
 });

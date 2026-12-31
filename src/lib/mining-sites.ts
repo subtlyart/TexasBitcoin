@@ -8,7 +8,7 @@
 //
 // Keep the date of the last full review separate from targeted site checks.
 
-export const MAP_UPDATED = "2026-12-23";
+export const MAP_UPDATED = "2026-12-31";
 export const MAP_LAST_VERIFIED = "December 12, 2026";
 
 export type SiteStatus = "mining" | "hybrid" | "ai" | "announced" | "historic";
@@ -95,6 +95,11 @@ export const miningSources: MiningSource[] = [
   { id: 37, label: "ERCOT - Batch Zero Eligibility Verification and Audit Report (December 10, 2026, PDF): 344 loads and 180,072 MW qualified, 18 loads and 11,237 MW disqualified", url: "https://www.ercot.com/files/docs/2026/12/10/Batch_Zero_Verification_and_Audit_Report_2026-12-10-.pdf" },
   { id: 38, label: "ERCOT - Market notice M-E121826-01 (December 18, 2026): approvals to energize resume for base loads that passed verification; withdrawals and reductions through January 29, 2027", url: "https://www.ercot.com/services/comm/mkt_notices/M-E121826-01" },
   { id: 39, label: "AOL - Cipher Digital third quarter 2026 earnings call transcript (November 2, 2026): the ready-for-service notice for the first 51 MW of critical IT load at Barber Lake; the final hall due in the first quarter of 2027", url: "https://www.aol.com/articles/cipher-digital-cifr-q3-2026-165822000.html" },
+  { id: 40, label: "Galaxy annual report · Helios acquisition (December 2022)", url: "https://investor.galaxy.com/static-files/143b862e-c003-4162-9654-3991c8ccafc2#page=27" },
+  { id: 41, label: "Galaxy Q3 2024 results · nonbinding Helios term sheet", url: "https://investor.galaxy.com/static-files/6c06c354-b9cc-46c6-a6c2-924e23921b38#page=1" },
+  { id: 42, label: "Galaxy Q2 2025 filing · initial lease and construction", url: "https://www.sec.gov/Archives/edgar/data/1859392/000185939225000031/a424b3-q2202510xq.htm" },
+  { id: 43, label: "Galaxy · CoreWeave exercises its first option (April 2025)", url: "https://www.galaxy.com/newsroom/galaxy-announces-commitment-with-coreweave" },
+  { id: 44, label: "Galaxy · Phase I delivery (July 2026)", url: "https://www.galaxy.com/newsroom/galaxy-completes-phase-i-of-its-helios-data-center-campus" },
 ];
 
 export const miningSites: MiningSite[] = [
@@ -226,11 +231,11 @@ export const miningSites: MiningSite[] = [
     mwLabel: "800 MW gross for phases I–III · first 133 MW of IT load delivered",
     yearOnline: 2022,
     status: "ai",
-    pivotYear: 2023,
+    pivotYear: 2025,
     story:
       "Galaxy reported over 1.6 GW approved across the campus, including 800 MW for the first three phases. The first 133 MW of computing capacity for CoreWeave used about 200 MW of gross power. A further 393 MW of computing capacity was leased for the next two phases.",
     verified: "2026-12-12",
-    sourceIds: [11, 30],
+    sourceIds: [11, 30, 40, 41, 42, 43, 44],
   },
   {
     id: "hut8-king-mountain",
