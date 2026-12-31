@@ -45,6 +45,7 @@ export default function MilestoneDataset() {
       <section className="mt-8 border-t border-border py-6">
         <h2 className="font-display text-3xl font-semibold">Reading the records</h2>
         <p className="mt-3 max-w-3xl leading-relaxed">At Helios, <a className={link} href="#txm-003">133 MW contracted</a> in March 2025 and <a className={link} href="#txm-006">133 MW delivered</a> in July 2026 describe the same phase. Adding those rows would double the capacity.</p>
+        <p className="mt-3"><a className={link} href="/the-megawatt-gap">The Megawatt Gap · Compare commitments with delivery</a></p>
         <p className="mt-3 max-w-3xl text-sm leading-relaxed text-muted">Cite an event by its ID and edition. Join the site_id field to id in the <a className={link} href={map + "/sites.json"}>facility dataset</a>. Use precision to distinguish years, months and days. Within a year, entries without a month appear first. Their exact order is unknown.</p>
       </section>
       <nav aria-label="Milestone years" className="flex flex-wrap gap-x-5 border-y border-border">
@@ -63,7 +64,7 @@ export default function MilestoneDataset() {
               <h3 className="font-display text-xl font-semibold"><a className="hover:underline" href={map + "?compare=" + row.site_id + "#conversion-timeline"}>{row.facility}</a></h3>
               <p className="text-sm text-muted">{row.stage}</p>
             </div>
-            <div><p>{row.milestone}</p><a className={"mt-2 block text-sm [overflow-wrap:anywhere] " + link} href={row.source_url}>{row.source}</a></div>
+            <div><p>{row.milestone}</p>{row.id === "txm-013" && <a className={"mt-2 block text-sm " + link} href="/the-megawatt-gap#corsicana">Why Riot also lists September 2027 →</a>}<a className={"mt-2 block text-sm [overflow-wrap:anywhere] " + link} href={row.source_url}>{row.source}</a></div>
           </article>
         </div>;
       })}
