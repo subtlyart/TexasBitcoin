@@ -26,6 +26,7 @@ try {
     ["/sources", "main"],
     ["/", "#latest-updates"],
     ["/", "#coverage"],
+    ["/", "#research-desk"],
     ["/about", ".big-tex--hero"],
     ["/history", ".big-tex--hero"],
     ["/start-here", "#merchant-settlement"],
@@ -83,6 +84,34 @@ try {
           assert.ok(box && box.height >= 44 && box.x >= 0 && box.x + box.width <= 375);
         }
       }
+    }
+    if (selector === "#research-desk") {
+      const desk = page.locator(selector);
+      const data = await (await page.request.get(new URL("/bitcoin-mining-map-texas/sites.json", page.url()).href)).json();
+      const ledger = await (await page.request.get(new URL("/texas-strategic-bitcoin-reserve/ledger.json", page.url()).href)).json();
+      const editions = await (await page.request.get(new URL("/history/changes-2026-12.json", page.url()).href)).json();
+      const metrics = desk.locator("nav a");
+      assert.equal(await metrics.count(), 4);
+      assert.ok((await metrics.nth(0).innerText()).includes(new Intl.NumberFormat("en-US", {
+        style: "currency", currency: "USD", notation: "compact", maximumFractionDigits: 2,
+      }).format(ledger.reported_cost_usd)));
+      assert.ok((await metrics.nth(1).innerText()).includes(String(data.sites.length)));
+      assert.ok((await metrics.nth(3).innerText()).includes(String(editions.flatMap(d => d.files).length)));
+      assert.equal(await desk.locator("#site-mix + p time").getAttribute("datetime"), data.updated);
+      const targets = [];
+      for (const group of await desk.locator("details").all()) {
+        await group.locator("summary").press("Enter");
+        assert.equal(await desk.locator("details[open]").count(), 1);
+        for (const anchor of await group.locator("a").all()) {
+          assert.ok(await anchor.isVisible());
+          const box = await anchor.boundingBox();
+          assert.ok(box && box.height >= 44 && box.x >= 0 && box.x + box.width <= 375);
+          targets.push(await anchor.getAttribute("href"));
+        }
+      }
+      assert.deepEqual(targets.sort(), data.sites.map(s => "/bitcoin-mining-map-texas#record-" + s.id).sort());
+      await page.goto(new URL(targets[0], page.url()).href);
+      for (const target of targets) assert.equal(await page.locator("#" + target.split("#")[1]).count(), 1);
     }
     if (path === "/texas-strategic-bitcoin-reserve") {
       const price = page.getByLabel("IBIT price per share (USD)");

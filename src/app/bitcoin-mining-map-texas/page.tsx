@@ -565,7 +565,8 @@ export default function MiningMapPage() {
             {miningSites.map((s) => (
               <div
                 key={s.id}
-                className="rounded-xl border border-border bg-surface p-5"
+                id={"record-" + s.id}
+                className="scroll-mt-24 rounded-xl border border-border bg-surface p-5 target:border-accent"
               >
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <p className="font-semibold">

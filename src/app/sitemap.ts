@@ -14,7 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // to ignore the field). Bump a page's date here when its content materially
   // changes; the case tracker inherits its dataset's generation date.
   // Bump this Texas calendar date for substantive homepage edits outside Latest updates.
-  const homepageRevision = [watchUpdated, "2026-12-23"].sort().at(-1)!;
+  const homepageRevision = [watchUpdated, MAP_UPDATED, "2026-12-31"].sort().at(-1)!;
   const homepageLastMod = editorialUpdates.reduce(
     (latest, update) => update.date > latest ? update.date : latest,
     homepageRevision,
