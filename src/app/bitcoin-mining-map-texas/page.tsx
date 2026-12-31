@@ -1,3 +1,4 @@
+import { FacilityComparison } from "@/components/facility-comparison";
 import { mining as edition } from "@/lib/datasets";
 import { jsonLd } from "@/lib/json-ld";
 import type { Metadata } from "next";
@@ -73,31 +74,6 @@ function C({ n }: { n: number }) {
 }
 
 // mining-figs:start
-// Five figures, one per chapter, generated from lib/mining-sites.ts and the
-// figures the chapters cite (Sept 2026). Server-rendered SVG, no client JS.
-function MiningRankFigure() {
-  const ranked = [...miningSites].sort((a, b) => b.mw - a.mw);
-  return (
-    <figure id="site-capacity" className="my-8 border-y border-border py-5">
-      <figcaption className="font-display text-2xl">Mapped sites by reported capacity</figcaption>
-      <p className="mt-2 text-sm text-muted">Bars share a megawatt scale. The labels distinguish developed, contracted and planned capacity. Each record carries its own check date below.</p>
-      <ol className="mt-4 divide-y divide-border">
-        {ranked.map(s => (
-          <li key={s.id} className="grid gap-1 py-3 sm:grid-cols-2 sm:gap-x-6">
-            <div><strong>{s.name}</strong><p className="text-sm text-muted">{s.location} · {STATUS_LABELS[s.status]}</p></div>
-            <div className="text-sm tabular-nums">
-              {s.mwLabel} {s.sourceIds.map(n => <C key={n} n={n} />)}
-              <div aria-hidden="true" className="mt-2 h-2 bg-surface-2">
-                <div className="h-full bg-accent" style={{ width: `${100 * s.mw / ranked[0].mw}%` }} />
-              </div>
-            </div>
-          </li>
-        ))}
-      </ol>
-    </figure>
-  );
-}
-
 function MiningCurtailFigure() {
   return (
     <figure className="mt-8 overflow-x-auto rounded-xl border border-border bg-surface p-4 sm:p-6">
@@ -367,6 +343,7 @@ export default function MiningMapPage() {
         {/* The map */}
         <div className="mt-10">
           <MapLoader />
+          <FacilityComparison />
           <p className="mt-3 text-sm text-muted">
             Where these sites sit is half the story; when they switch off is the
             other.{" "}
@@ -419,7 +396,6 @@ export default function MiningMapPage() {
             Western Hemisphere.
           </p>
 
-          <MiningRankFigure />
 
           <h2>Why is Bitcoin mining concentrated in West Texas?</h2>
           <p>

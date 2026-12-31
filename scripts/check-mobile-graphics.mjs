@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 // Run against a production build with Chrome installed (or set CHROME_PATH).
 import assert from "node:assert/strict";
@@ -294,6 +295,39 @@ try {
   await facility.waitFor();
   assert.equal(await facility.inputValue(), "cipher-barber-lake");
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  await selected.getByText("Compare this site").click();
+  const comparison = page.locator("#site-capacity");
+  const slots = comparison.locator("select");
+  await comparison.locator("article:only-child h3").waitFor({ timeout: 8000 });
+  assert.equal(await slots.first().inputValue(), "cipher-barber-lake");
+  await slots.nth(1).selectOption("mara-matagorda");
+  await slots.nth(2).selectOption("galaxy-helios");
+  const chosen = "cipher-barber-lake,mara-matagorda,galaxy-helios";
+  assert.equal(new URL(page.url()).searchParams.get("compare"), chosen);
+  await page.reload();
+  await comparison.getByText("Proposed start · approvals pending", { exact: false }).waitFor();
+  assert.deepEqual(await slots.evaluateAll(nodes => nodes.map(n => n.value)), chosen.split(","));
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  await page.evaluate(() => Object.defineProperty(navigator, "clipboard", {
+    value: { writeText: async text => { window.comparisonText = text; } },
+  }));
+  await comparison.getByText("Copy comparison link").click();
+  const permalink = await page.evaluate(() => window.comparisonText);
+  assert.equal(new URL(permalink).searchParams.get("compare"), chosen);
+  await comparison.getByText("Copy citations").click();
+  const citations = await page.evaluate(() => window.comparisonText);
+  const downloaded = page.waitForEvent("download");
+  await comparison.getByText("Download CSV", { exact: false }).click();
+  const csv = readFileSync(await (await downloaded).path(), "utf8");
+  assert.ok(csv.includes(permalink));
+  for (const item of records.sites) {
+    const included = chosen.split(",").includes(item.id);
+    assert.equal(citations.includes("#record-" + item.id), included);
+    assert.equal(csv.includes("#record-" + item.id), included);
+    if (included) assert.ok(csv.includes(item.mwLabel));
+  }
+  await slots.nth(1).selectOption("");
+  assert.equal(await slots.nth(1).inputValue(), "galaxy-helios");
 } finally {
   await browser.close();
 }

@@ -460,6 +460,7 @@ export function MiningMap() {
           <p className="mt-2 text-sm leading-relaxed text-muted">{selected.story}</p>
           <div className="mt-3 flex flex-wrap gap-x-4 text-sm text-accent-soft underline underline-offset-4">
             <a className="inline-flex min-h-11 items-center" href={"#record-" + selected.id}>Full site record</a>
+            <a className="inline-flex min-h-11 items-center" href={"?compare=" + selected.id + "#site-capacity"}>Compare this site</a>
             {selected.id === "cipher-barber-lake" &&
               <a className="inline-flex min-h-11 items-center" href="/research?compare=mining&filter=Operations&field=capacity-context&field=operator-update#history-mining">Compare December 2026 updates</a>}
           </div>
