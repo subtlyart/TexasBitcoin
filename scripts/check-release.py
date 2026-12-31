@@ -251,10 +251,10 @@ def check_exports(base, read):
     for event in events:
         key = event["id"]
         if (page.ids.count(key) != 1 or event["source_url"] not in page.links
-                or event["event_url"] != ORIGIN + path + "#" + key or event["edition"] != payload["updated"]):
+                or event["event_url"] != ORIGIN + path + "#" + key or event["edition"] != payload["version"]):
             raise ValueError("Invalid milestone citation for " + key)
     for ext in ("csv", "json"):
-        archive = "/history/milestones-" + payload["updated"] + "." + ext
+        archive = "/history/milestones-" + payload["version"] + "." + ext
         if archive not in page.links or read(archive) != read(path + "/milestones." + ext):
             raise ValueError("Published milestones differ from archived edition " + archive)
 

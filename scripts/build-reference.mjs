@@ -20,7 +20,7 @@ const read = (path) => readFile(path, "utf8");
 const escape = (value) => String(value).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&apos;" })[c]);
 // Freeze both formats under a new date when the published records change.
 const milestonePath = "mining-ai-milestones/milestones.";
-const edition = JSON.parse(await read(artifacts.get(milestonePath + "json.body"))).updated;
+const edition = JSON.parse(await read(artifacts.get(milestonePath + "json.body"))).version;
 for (const ext of ["csv", "json"]) {
   const snapshot = "public/history/milestones-" + edition + "." + ext;
   if (await read(snapshot) !== await read(artifacts.get(milestonePath + ext + ".body"))) {

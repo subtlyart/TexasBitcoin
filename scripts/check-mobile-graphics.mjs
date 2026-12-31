@@ -363,7 +363,7 @@ try {
   await search.getByRole("textbox").fill("AI mining timeline CSV");
   await search.getByText("Texas Bitcoin mining and AI milestones", { exact: true }).click();
   await page.waitForURL("**/mining-ai-milestones");
-  assert.equal(await page.locator('article[id^="txm-"]').count(), 27);
+  assert.equal(await page.locator('article[id^="txm-"]').count(), 28);
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   await page.getByRole("link", { name: "Permanent link for txm-006" }).click();
   await page.waitForURL("**/mining-ai-milestones#txm-006");
@@ -386,7 +386,7 @@ try {
   assert.match(await tracker.innerText(), /51 MW reported ready/);
   await tracker.getByText("Riot Corsicana", { exact: false }).click();
   await page.waitForURL("**/the-megawatt-gap#corsicana");
-  for (const [id, count] of [["helios", 6], ["corsicana", 2], ["barber-lake", 3]]) {
+  for (const [id, count] of [["helios", 6], ["corsicana", 3], ["barber-lake", 3]]) {
     const history = page.locator("#" + id + " details");
     await history.locator("summary").click();
     assert.equal(await history.locator("li").count(), count);
@@ -395,6 +395,25 @@ try {
   const schedule = await page.locator("#corsicana").innerText();
   assert.ok(schedule.includes("June 2027") && schedule.includes("September 2027"));
   assert.equal(await page.locator('li[id^="evidence-"] a[href^="https://"]').count(), 8);
+  await page.goto(new URL("/texas-ai-delivery-calendar", origin).href);
+  const board = page.getByRole("region", { name: "Explore by quarter" });
+  assert.equal(await board.locator("article").count(), 8);
+  assert.equal(await board.getByRole("group", { name: "Quarter" }).locator("button").count(), 12);
+  await board.getByRole("combobox", { name: "Project" }).selectOption("corsicana");
+  for (const q of ["2027 Q2", "2027 Q3"]) {
+    const button = board.getByRole("button", { name: q });
+    await button.focus();
+    await button.press("Enter");
+    await board.getByRole("button", { name: q, pressed: true }).waitFor();
+    assert.equal(await board.locator("article").count(), 1);
+    assert.equal(await board.locator("article").getAttribute("id"), "corsicana-first");
+  }
+  await board.getByRole("combobox", { name: "Status" }).selectOption("Delivered");
+  await board.getByText(/No records match/).waitFor();
+  await board.getByText("Reset filters").click();
+  await board.getByRole("combobox", { name: "Status" }).selectOption("Revised");
+  assert.equal(await board.locator("article").getAttribute("id"), "halls-3-4");
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
 } finally {
   await browser.close();
 }

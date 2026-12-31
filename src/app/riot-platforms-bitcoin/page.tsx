@@ -1,3 +1,4 @@
+import { corsicanaDates } from "@/lib/delivery-calendar";
 import { jsonLd } from "@/lib/json-ld";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -169,7 +170,7 @@ export default function RiotPlatformsBitcoinPage() {
     publisher: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     mainEntityOfPage: pageUrl,
     datePublished: "2026-09-26",
-    dateModified: "2026-12-12",
+    dateModified: "2026-12-31",
     about: aboutGraph([
       { "@type": "Thing", name: "Bitcoin mining" },
       { "@type": "Corporation", name: "Riot Platforms, Inc.", tickerSymbol: "RIOT" },
@@ -251,7 +252,7 @@ export default function RiotPlatformsBitcoinPage() {
           </p>
           <p className="mt-4 text-sm text-muted-2">
             By {site.name} · Published September 26, 2026 · Updated{" "}
-            {RIOT_LAST_VERIFIED}
+            December 31, 2026 · Full review {RIOT_LAST_VERIFIED}
           </p>
         </header>
 
@@ -590,7 +591,7 @@ export default function RiotPlatformsBitcoinPage() {
 
           <h2>Where does Riot stand today?</h2>
           <p>
-            Riot’s November 4 filing identifies Anthropic as the 191 MW Rockdale tenant. The same filing records a binding agreement for 910 MW of critical IT load at Corsicana, with phased delivery expected to begin in June 2027.<C n={46} /> Follow the sites on the <Link href="/bitcoin-mining-map-texas">mining map</Link>. The place it made is on{" "}
+            Riot’s November 4 filing identifies Anthropic as the 191 MW Rockdale tenant. The same filing records a binding agreement for 910 MW of critical IT load at Corsicana. {corsicanaDates}<C n={46} /><C n={47} /> See the <Link href="/texas-ai-delivery-calendar#corsicana-first">two delivery forecasts</Link>. Follow the sites on the <Link href="/bitcoin-mining-map-texas">mining map</Link>. The place it made is on{" "}
             <Link href="/rockdale-texas-bitcoin">Rockdale, Texas and Bitcoin</Link>;
             the grid that pays it is on{" "}
             <Link href="/ercot-bitcoin">ERCOT and Bitcoin</Link>; the
