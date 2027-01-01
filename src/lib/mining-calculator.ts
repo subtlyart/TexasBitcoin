@@ -63,14 +63,15 @@ export const TEXAS_RATES: RatePoint[] = [
 ];
 
 /**
- * ASIC presets. Specs are the manufacturer's published rated hashrate (TH/s)
- * and wall power (W) at stock — not overclocked, not immersion-tuned. A reader
+ * ASIC presets use published ratings or explicitly identified derived power. A reader
  * can always choose "Custom" and type their own. Prices are rough street
  * figures for new units and age fast; they drive payback only, not profit.
  */
 export interface MinerPreset {
   id: string;
   name: string;
+  source: string;
+  basis: string;
   /** Rated hashrate in TH/s. */
   hashrateTh: number;
   /** Wall power draw in watts. */
@@ -86,13 +87,20 @@ function withEfficiency(m: Omit<MinerPreset, "efficiency">): MinerPreset {
 }
 
 export const MINER_PRESETS: MinerPreset[] = [
-  withEfficiency({ id: "s21xp-hyd", name: "Bitmain Antminer S21 XP Hydro", hashrateTh: 473, watts: 5676, priceUsd: 10_500 }),
-  withEfficiency({ id: "s21xp", name: "Bitmain Antminer S21 XP", hashrateTh: 270, watts: 3645, priceUsd: 6_200 }),
-  withEfficiency({ id: "s21-hyd", name: "Bitmain Antminer S21 Hydro", hashrateTh: 335, watts: 5360, priceUsd: 5_500 }),
-  withEfficiency({ id: "s21pro", name: "Bitmain Antminer S21 Pro", hashrateTh: 234, watts: 3510, priceUsd: 4_400 }),
-  withEfficiency({ id: "s19xp", name: "Bitmain Antminer S19 XP", hashrateTh: 141, watts: 3010, priceUsd: 1_500 }),
-  withEfficiency({ id: "a15pro", name: "Canaan Avalon A15 Pro", hashrateTh: 235, watts: 3620, priceUsd: 4_200 }),
-  withEfficiency({ id: "m66s", name: "MicroBT Whatsminer M66S+", hashrateTh: 318, watts: 5247, priceUsd: 5_000 }),
+  withEfficiency({ id: "s21xp-hyd", name: "Bitmain Antminer S21 XP Hydro", hashrateTh: 473, watts: 5676, priceUsd: 10_500,
+    source: "https://support.bitmain.com/hc/en-us/articles/34523540504857-S21-XP-Hyd-Specification", basis: "Hydro · 35°C" }),
+  withEfficiency({ id: "s21xp", name: "Bitmain Antminer S21 XP", hashrateTh: 270, watts: 3645, priceUsd: 6_200,
+    source: "https://support.bitmain.com/hc/en-us/articles/35383015643673-S21-XP-Specifications", basis: "Air · 25°C" }),
+  withEfficiency({ id: "s21-hyd", name: "Bitmain Antminer S21 Hydro", hashrateTh: 335, watts: 5360, priceUsd: 5_500,
+    source: "https://support.bitmain.com/hc/en-us/articles/26824251926681-S21-Hyd-Specification", basis: "Hydro · 35°C" }),
+  withEfficiency({ id: "s21pro", name: "Bitmain Antminer S21 Pro", hashrateTh: 234, watts: 3510, priceUsd: 4_400,
+    source: "https://support.bitmain.com/hc/en-us/articles/31321354157593-S21-Pro-Specification", basis: "Air · 25°C" }),
+  withEfficiency({ id: "s19xp", name: "Bitmain Antminer S19 XP", hashrateTh: 141, watts: 3031.5, priceUsd: 1_500,
+    source: "https://support.bitmain.com/hc/en-us/articles/8906244096409-S19-XP-Specifications", basis: "Air · 25°C" }),
+  withEfficiency({ id: "a15pro", name: "Canaan Avalon A15Pro 221T", hashrateTh: 221, watts: 3662, priceUsd: 4_200,
+    source: "https://shop.canaan.io/products/avalon-miner-a15pro-221t?VariantsId=10568", basis: "Air · 3,662 W ÷ 221 TH/s gives 16.6 J/TH. Canaan separately lists 16.8 J/TH." }),
+  withEfficiency({ id: "m66s", name: "MicroBT Whatsminer M66S+", hashrateTh: 318, watts: 318 * 17, priceUsd: 5_000,
+    source: "https://www.whatsminer.com/src/views/news_detail.html?id=284&title=MicroBT-Unveiled-WhatsMiner-M6XS+-Series-and-Leads-in-Green-Mining&type=1", basis: "Immersion · Estimated watts at the advertised maximum of 318 TH/s × 17 J/TH." }),
 ];
 
 export interface CalcInputs {
@@ -206,13 +214,17 @@ export interface CalcSource {
   url: string;
 }
 
+function hardwareSource(index: number, id: number) {
+  const miner = MINER_PRESETS[index];
+  return { id, label: miner.name + " · " + miner.basis, url: miner.source };
+}
+
 export const CALC_SOURCES: CalcSource[] = [
   { id: 1, label: "Bitcoin.org — the protocol's fixed block subsidy and the roughly 10-minute (144 blocks/day) target", url: "https://bitcoin.org/bitcoin.pdf" },
   { id: 2, label: "mempool.space — network hashrate series, December 22, 2026 UTC, rounded to the nearest EH/s", url: "https://mempool.space/api/v1/mining/hashrate/1y" },
-  { id: 3, label: "Bitmain — Antminer S21 XP / S21 Pro published hashrate and power specifications", url: "https://www.bitmain.com/" },
-  { id: 4, label: "Canaan — Avalon A15 series product specifications", url: "https://www.canaan.io/" },
-  { id: 5, label: "MicroBT — Whatsminer M66S series specifications", url: "https://www.microbt.com/" },
+  ...[1, 5, 6].map((index, i) => hardwareSource(index, i + 3)),
   { id: 6, label: "U.S. Energy Information Administration — Texas electricity prices by sector (industrial, commercial, residential)", url: "https://www.eia.gov/electricity/state/texas/" },
   { id: 7, label: "TexasBitcoin — Bitcoin Mining and ERCOT: demand response, curtailment credits, and 4CP (why Texas operating economics differ from this baseline)", url: "https://texasbitcoin.com/bitcoin-mining-ercot" },
   { id: 8, label: "mempool.space — Bitcoin price in USD at 00:00 UTC on December 22, 2026", url: "https://mempool.space/api/v1/historical-price?currency=USD&timestamp=1797897600" },
+  ...[0, 2, 3, 4].map((index, i) => hardwareSource(index, i + 9)),
 ];

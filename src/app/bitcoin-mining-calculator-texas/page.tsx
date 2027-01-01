@@ -17,7 +17,7 @@ import { GlossaryProse } from "@/components/glossary-prose";
 
 const pageUrl = `${site.url}/bitcoin-mining-calculator-texas`;
 const PUBLISHED = "2026-10-31";
-const UPDATED = "2026-12-23";
+const UPDATED = "2026-12-31";
 
 export const metadata: Metadata = {
   title: "Texas Bitcoin Mining Profit Calculator",
@@ -162,7 +162,7 @@ export default function MiningCalculatorPage() {
             caveats the generic hashprice calculators leave out.
           </p>
           <p className="mt-4 text-sm text-muted-2">
-            By {site.name} · Published October 31, 2026 · Updated December 23, 2026 · Network inputs from {NETWORK_AS_OF}
+            By {site.name} · Published October 31, 2026 · Updated December 31, 2026 · Network inputs from {NETWORK_AS_OF}
           </p>
         </header>
 
@@ -186,6 +186,7 @@ export default function MiningCalculatorPage() {
         {/* The tool */}
         <div className="mt-8">
           <MiningCalculator />
+          <p className="mt-4 text-sm text-muted">Hardware reviewed December 31, 2026. Prices are editable examples. Efficiency uses watts divided by TH/s. <Link className="text-accent-soft underline" href="/one-megawatt-experiment">Compare fleets on one megawatt →</Link></p>
         </div>
 
         <section aria-labelledby="power-costs" className="mt-10">

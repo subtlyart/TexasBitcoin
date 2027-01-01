@@ -452,6 +452,27 @@ try {
   assert.ok(!(await page.locator("#briefing button").first().isVisible()));
   await page.emulateMedia({ media: "screen" });
 
+  await page.goto(new URL("/one-megawatt-experiment", origin).href);
+  await page.waitForLoadState("networkidle");
+  const floors = page.locator("[data-floor]");
+  assert.equal(await floors.count(), 2);
+  assert.equal(await floors.first().locator('rect[opacity="1"]').count(), 329);
+  assert.equal(await floors.last().locator('rect[opacity="1"]').count(), 274);
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  await page.getByRole("button", { name: /S21 Pro/ }).click();
+  assert.equal(await floors.last().getAttribute("data-floor"), "s21pro");
+  await page.getByLabel("Comparison machine").selectOption("m66s");
+  assert.match(await floors.last().innerText(), /5,406 W/);
+  await page.getByRole("slider", { name: "Full curtailment" }).press("End");
+  assert.match(await floors.last().innerText(), /0 kWh/);
+  await page.getByRole("button", { name: "Reset experiment" }).click();
+  assert.match(await floors.last().innerText(), /73.98/);
+  await page.goto(new URL("/bitcoin-mining-calculator-texas", origin).href);
+  await page.waitForLoadState("networkidle");
+  await page.getByLabel("Machine", { exact: true }).selectOption("s19xp");
+  assert.equal(await page.getByLabel(/Power draw/).inputValue(), "3031.5");
+  assert.match(await page.locator("option:checked").first().innerText(), /3,031.5 W/);
+
   await page.goto(new URL("/the-disappearing-bitcoin-mine", origin).href);
   await page.waitForLoadState("networkidle");
   const minePicker = page.getByRole("group", { name: "Choose a mine" });
