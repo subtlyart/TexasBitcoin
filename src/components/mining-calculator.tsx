@@ -114,22 +114,24 @@ export function MiningCalculator() {
           <div>
             <span className="text-xs font-medium text-muted">Machine</span>
             <select
+              aria-label="Machine"
               value={preset ? presetId : "custom"}
               onChange={(e) => (e.target.value === "custom" ? setPresetId("custom") : choosePreset(e.target.value))}
               className="mt-1 w-full rounded-lg border border-border bg-background px-3 py-2 text-sm text-foreground outline-none focus:border-accent"
             >
               {MINER_PRESETS.map((m) => (
                 <option key={m.id} value={m.id}>
-                  {m.name} — {num(m.hashrateTh)} TH/s · {num(m.watts)} W · {m.efficiency} J/TH
+                  {m.name} — {num(m.hashrateTh)} TH/s · {num(m.watts, Number.isInteger(m.watts) ? 0 : 1)} W · {m.efficiency} J/TH
                 </option>
               ))}
               <option value="custom">Custom machine…</option>
             </select>
+            {preset && <p className="mt-2 text-xs leading-relaxed text-muted">{preset.basis} <a className="text-accent-soft underline" href={preset.source}>Manufacturer specifications</a></p>}
           </div>
 
           <div className="grid grid-cols-2 gap-3">
             <Field label="Hashrate" value={inputs.hashrateTh} onChange={(v) => { setPresetId("custom"); set("hashrateTh", v); }} step={1} suffix="TH/s" />
-            <Field label="Power draw" value={inputs.watts} onChange={(v) => { setPresetId("custom"); set("watts", v); }} step={10} suffix="W" />
+            <Field label="Power draw" value={inputs.watts} onChange={(v) => { setPresetId("custom"); set("watts", v); }} step={0.5} suffix="W" />
           </div>
 
           <div>
