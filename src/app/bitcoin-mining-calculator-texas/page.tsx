@@ -1,3 +1,4 @@
+import { CalculatorFloorLink } from "@/components/mining-lab";
 import { jsonLd } from "@/lib/json-ld";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -186,7 +187,7 @@ export default function MiningCalculatorPage() {
         {/* The tool */}
         <div className="mining-widget mt-8">
           <MiningCalculator />
-          <p className="mt-4 text-sm text-muted">Hardware reviewed December 31, 2026. Prices are editable examples. Efficiency uses watts divided by TH/s. <Link className="text-accent-soft underline" href="/one-megawatt-experiment">Compare fleets on one megawatt →</Link></p>
+          <p className="mt-4 text-sm text-muted">Hardware reviewed December 31, 2026. Prices are editable examples. Efficiency uses watts divided by TH/s. <CalculatorFloorLink /></p>
         </div>
 
         <section aria-labelledby="power-costs" className="mt-10">

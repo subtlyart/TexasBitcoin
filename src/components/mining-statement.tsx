@@ -1,5 +1,6 @@
 "use client";
 
+import { labPath } from "@/lib/mining-lab";
 import { useState } from "react";
 import { csvDownload } from "@/lib/csv";
 import { MINER_PRESETS, NETWORK_AS_OF, type CalcResult } from "@/lib/mining-calculator";
@@ -85,6 +86,7 @@ export function MiningStatement({ scenario, result: r }: { scenario: Scenario; r
       <a href={url} className="hidden break-all text-xs print:block">{url}</a>
     </div>
     <div className="no-print">
+      <a className="mb-3 block text-accent-soft underline" href={labPath(scenario)}>Use these inputs in the Mining Lab →</a>
       <a className="mb-4 inline-block text-accent-soft underline" href={pennyPath(scenario)}>The Price of One Penny · Test this fleet at different rates →</a>
       <div className="flex flex-wrap gap-2 text-sm [&_button]:min-h-11 [&_button]:rounded-lg [&_button]:border [&_button]:border-border [&_button]:px-3">
         <button onClick={copy}>Copy scenario link</button>

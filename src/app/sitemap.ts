@@ -25,6 +25,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/texas-bitcoin-public-records", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-12-23" },
     { path: "/forecast-ledger", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-12-31" },
     { path: "/texas-ai-delivery-calendar", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-12-31" },
+    { path: "/mining-lab", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-12-31" },
     { path: "/the-price-of-one-penny", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-12-31" },
     { path: "/one-megawatt-experiment", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-12-31" },
     { path: "/the-disappearing-bitcoin-mine", priority: 0.8, changeFrequency: "monthly" as const, lastMod: "2026-12-31" },

@@ -1,5 +1,6 @@
 "use client";
 
+import { labPath } from "@/lib/mining-lab";
 import { computeMining, MINER_PRESETS } from "@/lib/mining-calculator";
 import { scenarioPath } from "@/lib/mining-scenario";
 import { atPrice, compare, grid, pennyPath, readTrial, type Trial } from "@/lib/penny";
@@ -77,6 +78,7 @@ export function PennyExperiment() {
       <p className="mt-3 text-sm text-muted">Bitcoin at {dollars(trial.price)} · {base.inputs.poolFeePct}% pool fee · {base.inputs.overheadPct}% cooling share · {base.inputs.uptimePct}% uptime outside {base.inputs.curtailedHours} curtailed hours.</p>
       <div className="mt-5 flex flex-wrap items-center gap-4">
         <button className={button} onClick={() => replaceMiningQuery(pennyPath(base))}>Reset comparison</button>
+      <a className="mb-3 block text-accent-soft underline" href={labPath(base, trial)}>Use these inputs in the Mining Lab →</a>
         <a className="text-accent-soft underline" href={scenarioPath(running)}>Open selected rates in the calculator →</a>
       </div>
     </section>
