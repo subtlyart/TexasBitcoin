@@ -498,6 +498,28 @@ try {
   assert.ok((await operating.innerText()).includes("$897.19"));
   assert.ok(!(await page.getByLabel("Machine", { exact: true }).isVisible()));
   await page.emulateMedia({ media: "screen" });
+  await page.getByRole("link", { name: /The Price of One Penny/ }).click();
+  await page.waitForLoadState("networkidle");
+  assert.ok(await page.getByRole("table", { name: /Daily result by Bitcoin/ }).evaluate(table =>
+    table.scrollWidth <= table.parentElement.clientWidth && table.rows[1].cells[0].offsetHeight < 80));
+  const pennyResult = page.locator('[data-result="daily"]');
+  const pauseResult = page.locator('[data-result="pause"]');
+  assert.equal(await pennyResult.innerText(), "$133.09");
+  assert.match(await pauseResult.innerText(), /6.65 less/);
+  await page.getByRole("button", { name: "+1¢", exact: true }).click();
+  assert.equal(await pennyResult.innerText(), "-$46.35");
+  assert.match(await pauseResult.innerText(), /2.32 more/);
+  await page.getByRole("button", { name: /44,990.00 per BTC at 5¢/ }).click();
+  await page.getByLabel("Credit per avoided MWh").fill("10");
+  await page.reload({ waitUntil: "networkidle" });
+  assert.equal(await pennyResult.innerText(), "$133.09");
+  assert.match(await pauseResult.innerText(), /2.32 more/);
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  await page.getByRole("button", { name: "Reset comparison" }).click();
+  assert.equal(await page.getByLabel("Credit per avoided MWh").inputValue(), "0");
+  await page.getByRole("link", { name: "Open selected rates in the calculator" }).click();
+  await page.waitForLoadState("networkidle");
+  assert.ok((await operating.innerText()).includes("245 × Canaan"));
   await page.getByRole("spinbutton", { name: /^Curtailment/ }).fill("24");
   await page.reload({ waitUntil: "networkidle" });
   assert.ok((await operating.innerText()).includes("Idle fleet"));

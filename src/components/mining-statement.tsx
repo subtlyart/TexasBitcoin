@@ -4,6 +4,7 @@ import { useState } from "react";
 import { csvDownload } from "@/lib/csv";
 import { MINER_PRESETS, NETWORK_AS_OF, type CalcResult } from "@/lib/mining-calculator";
 import { limits, reportRows, scenarioPath, statement, type Scenario } from "@/lib/mining-scenario";
+import { pennyPath } from "@/lib/penny";
 import { site } from "@/lib/site";
 
 const usd = (n: number) => n.toLocaleString("en-US", { style: "currency", currency: "USD" });
@@ -84,6 +85,7 @@ export function MiningStatement({ scenario, result: r }: { scenario: Scenario; r
       <a href={url} className="hidden break-all text-xs print:block">{url}</a>
     </div>
     <div className="no-print">
+      <a className="mb-4 inline-block text-accent-soft underline" href={pennyPath(scenario)}>The Price of One Penny · Test this fleet at different rates →</a>
       <div className="flex flex-wrap gap-2 text-sm [&_button]:min-h-11 [&_button]:rounded-lg [&_button]:border [&_button]:border-border [&_button]:px-3">
         <button onClick={copy}>Copy scenario link</button>
         <button onClick={download}>Download statement CSV</button>
