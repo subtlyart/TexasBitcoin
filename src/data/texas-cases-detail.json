@@ -1,6 +1,590 @@
 {
-  "generated_at": "2026-11-29T05:16:32Z",
+  "generated_at": "2027-01-01T17:13:27Z",
   "cases": {
+    "069af465-2050-4029-b6ca-e28b46523c70": {
+      "metadata": {
+        "district_office": "Northern District of Texas",
+        "usa_name": "Ryan Raybould",
+        "event_type": "plea",
+        "judge_name": null,
+        "judge_title": null,
+        "case_number": null,
+        "max_penalty_text": "up to 20 years in federal prison",
+        "sentence_summary": null,
+        "crypto_assets": "USDT, BTC, XRP, ETH, LTC, TRX, BCH"
+      },
+      "participants": [
+        {
+          "name": "Ryan Raybould",
+          "role": "prosecutor",
+          "title": "U.S. Attorney",
+          "organization": "U.S. Attorney's Office, Northern District of Texas",
+          "location": "Northern District of Texas",
+          "age": null,
+          "nationality": null,
+          "status": null
+        },
+        {
+          "name": "Kristijan Krstic",
+          "role": "defendant",
+          "title": null,
+          "organization": null,
+          "location": "Serbia",
+          "age": null,
+          "nationality": null,
+          "status": "pleaded guilty"
+        },
+        {
+          "name": "R. Joseph Rothrock",
+          "role": "law enforcement",
+          "title": "Special Agent in Charge",
+          "organization": "FBI Dallas",
+          "location": "Dallas",
+          "age": null,
+          "nationality": null,
+          "status": null
+        },
+        {
+          "name": "Xenia Faye Atilano Krstic",
+          "role": "co-conspirator",
+          "title": null,
+          "organization": null,
+          "location": null,
+          "age": null,
+          "nationality": null,
+          "status": null
+        },
+        {
+          "name": "Antonije Stojiljkovic",
+          "role": "defendant",
+          "title": null,
+          "organization": null,
+          "location": null,
+          "age": null,
+          "nationality": null,
+          "status": "sentenced"
+        },
+        {
+          "name": "Jaira David",
+          "role": "defendant",
+          "title": null,
+          "organization": null,
+          "location": null,
+          "age": null,
+          "nationality": null,
+          "status": "sentenced"
+        },
+        {
+          "name": "Haojia Miao",
+          "role": "defendant",
+          "title": null,
+          "organization": null,
+          "location": null,
+          "age": null,
+          "nationality": null,
+          "status": "pleaded guilty"
+        },
+        {
+          "name": "Gary Peckham",
+          "role": "defendant",
+          "title": null,
+          "organization": null,
+          "location": null,
+          "age": null,
+          "nationality": null,
+          "status": "pleaded guilty"
+        },
+        {
+          "name": "Elise Aldendifer",
+          "role": "prosecutor",
+          "title": "Assistant U.S. Attorney",
+          "organization": "U.S. Attorney's Office, Fraud Section",
+          "location": "Northern District of Texas",
+          "age": null,
+          "nationality": null,
+          "status": null
+        },
+        {
+          "name": "Chad Meacham",
+          "role": "prosecutor",
+          "title": "Assistant U.S. Attorney",
+          "organization": "U.S. Attorney's Office, Fraud Section",
+          "location": "Northern District of Texas",
+          "age": null,
+          "nationality": null,
+          "status": null
+        }
+      ],
+      "agencies": [
+        {
+          "agency_name": "United States Attorney's Office for the Northern District of Texas",
+          "abbreviation": null,
+          "role": "prosecution",
+          "office_location": "Dallas, Northern District of Texas",
+          "agents_mentioned": "Ryan Raybould, Elise Aldendifer, Chad Meacham",
+          "contribution": "Prosecuting the case through the Fraud Section; announced the plea agreement"
+        },
+        {
+          "agency_name": "Federal Bureau of Investigation",
+          "abbreviation": "FBI",
+          "role": "investigation",
+          "office_location": "Dallas Field Office",
+          "agents_mentioned": "R. Joseph Rothrock",
+          "contribution": "Conducted the investigation into the international fraud scheme"
+        },
+        {
+          "agency_name": "Adjara Regional Police, Georgia's Ministry of Internal Affairs",
+          "abbreviation": "MIA",
+          "role": "assisting investigation",
+          "office_location": null,
+          "agents_mentioned": null,
+          "contribution": "Assisted the FBI in the investigation"
+        },
+        {
+          "agency_name": "Office of the Prosecutor General of Georgia",
+          "abbreviation": null,
+          "role": "assisting investigation",
+          "office_location": null,
+          "agents_mentioned": null,
+          "contribution": "Assisted the FBI in the investigation"
+        },
+        {
+          "agency_name": "Ministry of Justice of Georgia",
+          "abbreviation": null,
+          "role": "assisting investigation",
+          "office_location": null,
+          "agents_mentioned": null,
+          "contribution": "Assisted the FBI in the investigation"
+        }
+      ],
+      "charges": [
+        {
+          "charge_description": "Conspiracy to commit wire fraud",
+          "statute": null,
+          "severity": null,
+          "max_penalty": "20 years in prison",
+          "fine_amount": null,
+          "defendant": "Kristijan Krstic",
+          "status": "pleaded guilty"
+        },
+        {
+          "charge_description": "Conspiracy to commit wire fraud",
+          "statute": null,
+          "severity": null,
+          "max_penalty": null,
+          "fine_amount": null,
+          "defendant": "Antonije Stojiljkovic",
+          "status": "pleaded guilty; sentenced to 36 months in federal prison, two years of supervised release and ordered to pay $183,000 in restitution"
+        },
+        {
+          "charge_description": "Conspiracy to commit wire fraud",
+          "statute": null,
+          "severity": null,
+          "max_penalty": null,
+          "fine_amount": null,
+          "defendant": "Jaira David",
+          "status": "pleaded guilty; sentenced to 36 months in federal prison, two years of supervised release and ordered to pay $380,000 in restitution"
+        },
+        {
+          "charge_description": "Conspiracy to commit wire fraud",
+          "statute": null,
+          "severity": null,
+          "max_penalty": null,
+          "fine_amount": null,
+          "defendant": "Haojia Miao",
+          "status": "pleaded guilty; pending sentencing"
+        },
+        {
+          "charge_description": "Conspiracy to commit wire fraud",
+          "statute": null,
+          "severity": null,
+          "max_penalty": null,
+          "fine_amount": null,
+          "defendant": "Gary Peckham",
+          "status": "pleaded guilty; scheduled for sentencing on Jan. 7, 2027"
+        }
+      ],
+      "financial_actions": [
+        {
+          "action_type": "forfeiture",
+          "amount": null,
+          "currency": null,
+          "description": "Luxury properties and commercial offices across Serbia (Belgrade and Niš), a two-story villa with a pool in Praia da Luz, Portugal, and four adjacent two-story homes in Halkidiki, Greece",
+          "asset_type": "property",
+          "defendant": "Kristijan Krstic",
+          "status": "ordered"
+        },
+        {
+          "action_type": "forfeiture",
+          "amount": null,
+          "currency": null,
+          "description": "Digital assets seized in Dallas, Texas, across hardware wallets including over 2.2 million Tether (USDT), over 17 Bitcoin (BTC), over 104,000 XRP, Ethereum (ETH), Litecoin (LTC), TRON (TRX) and Bitcoin Cash (BCH)",
+          "asset_type": "cryptocurrency",
+          "defendant": "Kristijan Krstic",
+          "status": "ordered"
+        },
+        {
+          "action_type": "forfeiture",
+          "amount": null,
+          "currency": null,
+          "description": "A red Ferrari FF, a Mercedes-Benz S 350, and dozens of high-end luxury watches including Rolex, Audemars Piguet, Patek Philippe, Hublot, Louis Vuitton, Piaget and Versace timepieces",
+          "asset_type": "vehicles",
+          "defendant": "Kristijan Krstic",
+          "status": "ordered"
+        },
+        {
+          "action_type": "restitution",
+          "amount": "$62,000,000",
+          "currency": "USD",
+          "description": "Restitution owed to victims",
+          "asset_type": "cash",
+          "defendant": "Kristijan Krstic",
+          "status": "ordered"
+        },
+        {
+          "action_type": "restitution",
+          "amount": "$183,000",
+          "currency": "USD",
+          "description": "Restitution ordered as part of sentencing",
+          "asset_type": "cash",
+          "defendant": "Antonije Stojiljkovic",
+          "status": "ordered"
+        },
+        {
+          "action_type": "restitution",
+          "amount": "$380,000",
+          "currency": "USD",
+          "description": "Restitution ordered as part of sentencing",
+          "asset_type": "cash",
+          "defendant": "Jaira David",
+          "status": "ordered"
+        }
+      ],
+      "quotes": [
+        {
+          "quote_text": "For years, Krstic and his co-conspirators hid behind fake identities, fraudulent investment platforms, and international borders while orchestrating a $62 million cryptocurrency and binary-options fraud scheme that victimized investors around the world. They believed distance and deception would shield them from justice. They were wrong. This case sends a clear message to anyone targeting Americans from abroad: there is no safe haven for fraud. We will work with our law enforcement partners around the world to find you, disrupt your schemes, seize your profits, and hold you accountable.",
+          "speaker_name": "Ryan Raybould",
+          "speaker_title": "U.S. Attorney for the Northern District of Texas",
+          "speaker_organization": "United States Attorney's Office, Northern District of Texas",
+          "quote_type": "statement",
+          "context": "Announcing the guilty plea of the scheme's ringleader",
+          "significance": "Emphasizes the prosecution's commitment to pursuing international fraud and warns perpetrators targeting Americans from abroad"
+        },
+        {
+          "quote_text": "The defendant’s guilty plea admits responsibility for an elaborate international investment scheme. By deliberately concealing the truth and exploiting victims’ trust, the defendant and his co-conspirators caused significant financial harm to investors around the world, including here in North Texas. The FBI reminds those who use fraud to enrich themselves at the expense of others that Justice Will Find You. The FBI would like to thank our partners in the Georgian government, Adjara Regional Police, operating under Georgia's Ministry of Internal Affairs (MIA), the Office of the Prosecutor General of Georgia, and the Ministry of Justice of Georgia, for assisting us in this investigation.",
+          "speaker_name": "R. Joseph Rothrock",
+          "speaker_title": "Special Agent in Charge",
+          "speaker_organization": "FBI Dallas",
+          "quote_type": "statement",
+          "context": "Commenting on the defendant's guilty plea and acknowledging international cooperation",
+          "significance": "Highlights the harm to victims, the FBI's enforcement stance, and the role of international partnerships in the investigation"
+        }
+      ]
+    },
+    "d191db56-57d5-47a8-af18-6fa6ab9821a9": {
+      "metadata": {
+        "district_office": "Northern District of Texas",
+        "usa_name": "Ryan Raybould",
+        "event_type": "sentencing",
+        "judge_name": "Mark T. Pittman",
+        "judge_title": "U.S. District Judge",
+        "case_number": null,
+        "max_penalty_text": null,
+        "sentence_summary": "Sentenced to 200 months in federal prison for conspiracy to possess with intent to distribute methamphetamine, to run consecutive to a 121-month sentence in a separate case.",
+        "crypto_assets": null
+      },
+      "participants": [
+        {
+          "name": "Ryan Raybould",
+          "role": "prosecutor",
+          "title": "U.S. Attorney",
+          "organization": "U.S. Attorney's Office, Northern District of Texas",
+          "location": "Northern District of Texas",
+          "age": null,
+          "nationality": null,
+          "status": null
+        },
+        {
+          "name": "Breccia Marie McDermed",
+          "role": "defendant",
+          "title": null,
+          "organization": null,
+          "location": "Fort Worth, Texas",
+          "age": 50,
+          "nationality": null,
+          "status": "sentenced"
+        },
+        {
+          "name": "Trent Dean Gordon",
+          "role": "defendant",
+          "title": null,
+          "organization": null,
+          "location": null,
+          "age": null,
+          "nationality": null,
+          "status": "charged"
+        },
+        {
+          "name": "Mark T. Pittman",
+          "role": "judge",
+          "title": "U.S. District Judge",
+          "organization": "U.S. District Court, Northern District of Texas",
+          "location": "Northern District of Texas",
+          "age": null,
+          "nationality": null,
+          "status": null
+        },
+        {
+          "name": "Christopher R. Wolfe",
+          "role": "judge",
+          "title": "U.S. District Judge",
+          "organization": "U.S. District Court, Western District of Texas",
+          "location": "Western District of Texas",
+          "age": null,
+          "nationality": null,
+          "status": null
+        },
+        {
+          "name": "Joseph B. Tucker",
+          "role": "law enforcement",
+          "title": "Special Agent in Charge",
+          "organization": "Drug Enforcement Administration",
+          "location": null,
+          "age": null,
+          "nationality": null,
+          "status": null
+        },
+        {
+          "name": "Eric B. Chen",
+          "role": "prosecutor",
+          "title": "Assistant U.S. Attorney",
+          "organization": "U.S. Attorney's Office, Fraud and Public Corruption Section",
+          "location": "Northern District of Texas",
+          "age": null,
+          "nationality": null,
+          "status": null
+        }
+      ],
+      "agencies": [
+        {
+          "agency_name": "Drug Enforcement Administration",
+          "abbreviation": "DEA",
+          "role": "investigation",
+          "office_location": "Dallas Division",
+          "agents_mentioned": "Joseph B. Tucker",
+          "contribution": "Investigated the dark web methamphetamine trafficking operation"
+        },
+        {
+          "agency_name": "U.S. Postal Inspection Service",
+          "abbreviation": "USPIS",
+          "role": "investigation",
+          "office_location": null,
+          "agents_mentioned": null,
+          "contribution": "Investigated the case and helped intercept parcels containing methamphetamine shipped through the U.S. mail"
+        },
+        {
+          "agency_name": "United States Attorney's Office for the Northern District of Texas",
+          "abbreviation": null,
+          "role": "prosecution",
+          "office_location": "Northern District of Texas",
+          "agents_mentioned": "Ryan Raybould, Eric B. Chen",
+          "contribution": "Prosecuted the case through the Fraud and Public Corruption Section"
+        }
+      ],
+      "charges": [
+        {
+          "charge_description": "Conspiracy to possess with intent to distribute methamphetamine",
+          "statute": null,
+          "severity": null,
+          "max_penalty": "200 months in federal prison",
+          "fine_amount": null,
+          "defendant": "Breccia Marie McDermed",
+          "status": "convicted and sentenced"
+        }
+      ],
+      "financial_actions": [],
+      "quotes": [
+        {
+          "quote_text": "Even while facing federal sentencing for similar conduct, McDermed chose to return to the dark web and continue flooding communities across the country with methamphetamine. Her decision to expand the conspiracy and involve her own son demonstrates a troubling and reckless disregard for the law. The significant sentence imposed today reflects the seriousness of that decision and the danger these sophisticated online drug trafficking networks pose to communities across the country.",
+          "speaker_name": "Ryan Raybould",
+          "speaker_title": "U.S. Attorney for the Northern District of Texas",
+          "speaker_organization": "United States Attorney's Office, Northern District of Texas",
+          "quote_type": "statement",
+          "context": "Commenting on the sentencing of Breccia Marie McDermed",
+          "significance": "Emphasizes the defendant's disregard for the law by continuing criminal activity while awaiting sentencing and involving her son, justifying the significant sentence."
+        },
+        {
+          "quote_text": "When you buy pills on the dark web, you’re trusting a drug trafficker with your life. The pills sold in this case actually contained methamphetamine, which is why it is important that everyone only take medication prescribed to them by a doctor and dispensed by a licensed pharmacy.",
+          "speaker_name": "Joseph B. Tucker",
+          "speaker_title": "Special Agent in Charge",
+          "speaker_organization": "Drug Enforcement Administration",
+          "quote_type": "statement",
+          "context": "Warning about the dangers of purchasing drugs on the dark web",
+          "significance": "Highlights the public safety danger of the operation, noting the pills were disguised as Adderall but contained methamphetamine."
+        },
+        {
+          "quote_text": "The U.S. Mail is a trusted public service, not a distribution network for drug traffickers. This sentencing sends a clear message that neither the anonymity of the dark web nor the misuse of the nation’s mail system will shield criminals from federal accountability. I commend the dedicated men and women of the U.S. Postal Inspection Service, the Drug Enforcement Administration, and the U.S. Attorney’s Office for their relentless efforts to dismantle this criminal enterprise and protect our communities.",
+          "speaker_name": null,
+          "speaker_title": null,
+          "speaker_organization": "U.S. Postal Inspection Service",
+          "quote_type": "statement",
+          "context": "Commenting on the misuse of the U.S. mail system for drug trafficking",
+          "significance": "Emphasizes that the mail system and dark web anonymity will not protect criminals from federal accountability."
+        }
+      ]
+    },
+    "31d1e33f-0c9e-4079-9229-a3c3f76e2c94": {
+      "metadata": {
+        "district_office": "Northern District of Texas",
+        "usa_name": "Ryan Raybould",
+        "event_type": "indictment",
+        "judge_name": null,
+        "judge_title": null,
+        "case_number": null,
+        "max_penalty_text": "a maximum penalty of five years in prison for investment adviser fraud, 20 years in prison for each count of wire fraud, and 10 years in prison for each count of money laundering",
+        "sentence_summary": null,
+        "crypto_assets": null
+      },
+      "participants": [
+        {
+          "name": "Pavanvarenya Chagarlamudi",
+          "role": "defendant",
+          "title": null,
+          "organization": null,
+          "location": "North Texas",
+          "age": null,
+          "nationality": null,
+          "status": "indicted"
+        },
+        {
+          "name": "Ryan Raybould",
+          "role": "prosecutor",
+          "title": "U.S. Attorney",
+          "organization": "U.S. Attorney's Office for the Northern District of Texas",
+          "location": "Northern District of Texas",
+          "age": null,
+          "nationality": null,
+          "status": null
+        },
+        {
+          "name": "Christopher J. Altemus Jr.",
+          "role": "law enforcement",
+          "title": "Special Agent in Charge",
+          "organization": "IRS Criminal Investigation's Texas Field Office",
+          "location": "Texas",
+          "age": null,
+          "nationality": null,
+          "status": null
+        },
+        {
+          "name": "Douglas B. Brasher",
+          "role": "prosecutor",
+          "title": "Assistant U.S. Attorney",
+          "organization": "U.S. Attorney's Office for the Northern District of Texas",
+          "location": "Northern District of Texas",
+          "age": null,
+          "nationality": null,
+          "status": null
+        },
+        {
+          "name": "Madeleine S. Case",
+          "role": "prosecutor",
+          "title": "Assistant U.S. Attorney",
+          "organization": "U.S. Attorney's Office for the Northern District of Texas",
+          "location": "Northern District of Texas",
+          "age": null,
+          "nationality": null,
+          "status": null
+        }
+      ],
+      "agencies": [
+        {
+          "agency_name": "Internal Revenue Service Criminal Investigation",
+          "abbreviation": "IRS-CI",
+          "role": "investigation, arrest",
+          "office_location": "Texas Field Office",
+          "agents_mentioned": "Christopher J. Altemus Jr.",
+          "contribution": "Conducted the investigation into the cryptocurrency investment fraud and money laundering scheme; federal agents arrested the defendant."
+        },
+        {
+          "agency_name": "United States Attorney's Office for the Northern District of Texas",
+          "abbreviation": null,
+          "role": "prosecution",
+          "office_location": "Northern District of Texas",
+          "agents_mentioned": "Ryan Raybould, Douglas B. Brasher, Madeleine S. Case",
+          "contribution": "Prosecuting the case; announced charges against the defendant."
+        }
+      ],
+      "charges": [
+        {
+          "charge_description": "Investment adviser fraud",
+          "statute": null,
+          "severity": null,
+          "max_penalty": "5 years in prison",
+          "fine_amount": null,
+          "defendant": "Pavanvarenya Chagarlamudi",
+          "status": "indicted"
+        },
+        {
+          "charge_description": "Wire fraud (eleven counts)",
+          "statute": null,
+          "severity": null,
+          "max_penalty": "20 years in prison for each count",
+          "fine_amount": null,
+          "defendant": "Pavanvarenya Chagarlamudi",
+          "status": "indicted"
+        },
+        {
+          "charge_description": "Engaging in monetary transactions involving criminally derived property (four counts)",
+          "statute": null,
+          "severity": null,
+          "max_penalty": "10 years in prison for each count",
+          "fine_amount": null,
+          "defendant": "Pavanvarenya Chagarlamudi",
+          "status": "indicted"
+        }
+      ],
+      "financial_actions": [
+        {
+          "action_type": "forfeiture",
+          "amount": null,
+          "currency": null,
+          "description": "Funds held in accounts associated with the scheme",
+          "asset_type": "funds",
+          "defendant": "Pavanvarenya Chagarlamudi",
+          "status": "pending"
+        },
+        {
+          "action_type": "money judgment",
+          "amount": "$919,861.49",
+          "currency": "USD",
+          "description": "Money judgment of no less than approximately $919,861.49 sought as part of forfeiture allegations",
+          "asset_type": "cash",
+          "defendant": "Pavanvarenya Chagarlamudi",
+          "status": "pending"
+        }
+      ],
+      "quotes": [
+        {
+          "quote_text": "Fraud schemes that prey on trust and community relationships cause significant harm. As alleged, the defendant gained investors' confidence through personal and cultural connections before falsely promoting cryptocurrency investment opportunities and extracting nearly $1 million from victims. Our office and our law enforcement partners are committed to aggressively investigating and prosecuting those who profit through deception.",
+          "speaker_name": "Ryan Raybould",
+          "speaker_title": "United States Attorney for the Northern District of Texas",
+          "speaker_organization": "U.S. Attorney's Office for the Northern District of Texas",
+          "quote_type": "statement",
+          "context": "Announcing the charges against Chagarlamudi for the cryptocurrency investment fraud scheme",
+          "significance": "Summarizes the nature of the alleged fraud and emphasizes the government's commitment to prosecution"
+        },
+        {
+          "quote_text": "Some of the biggest frauds and scams stem from the people you know and trust, who leverage shared affiliations and cultures. Chagarlamudi tapped into both to find investors to sell them an alleged scheme that only had one beneficiary—himself. The women and men of IRS-CI are the best criminal financial investigators in the world, and they partner with equally prolific prosecutors at the U.S. Attorney's Office for the Northern District of Texas. Together, we ensure criminals lose their money and their freedom.",
+          "speaker_name": "Christopher J. Altemus Jr.",
+          "speaker_title": "Special Agent in Charge",
+          "speaker_organization": "IRS Criminal Investigation's Texas Field Office",
+          "quote_type": "statement",
+          "context": "Commenting on the investigation and the defendant's exploitation of trust and cultural connections",
+          "significance": "Highlights how the defendant exploited community trust and underscores the investigative agency's role in the case"
+        }
+      ]
+    },
     "93a6010b-7c95-4b6c-9856-5e7b62cbeaad": {
       "metadata": {
         "district_office": "Northern District of Texas",
@@ -6885,7 +7469,8 @@
         "case_number": "3:25-CV-01920-K",
         "max_penalty_text": null,
         "sentence_summary": null,
-        "crypto_assets": "BTC"
+        "crypto_assets": "BTC",
+        "case_number_source": "extraction"
       },
       "participants": [
         {
@@ -16859,7 +17444,8 @@
         "case_number": "6:20-CR-91-JCB/KNM, 6:20-CR-31-JDK/JDL, 6:21-CR-32-JDK/JDL, 6:21-CR-43-JDK/KNM, 6:22-CR-62-JCB/JDL, 6:22-CR-64-JDK/KNM, 6:22-CR-110-JDK/JDL, 6:22-CR-111-JCB/KNM",
         "max_penalty_text": null,
         "sentence_summary": "Zenobia Walker sentenced to 18 months in federal prison on November 2, 2022; Deependra Bhusal sentenced to 46 months in federal prison on April 6, 2022.",
-        "crypto_assets": "Bitcoin"
+        "crypto_assets": "Bitcoin",
+        "case_number_source": "extraction"
       },
       "participants": [
         {
