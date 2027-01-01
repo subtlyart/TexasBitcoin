@@ -1,3 +1,4 @@
+import { helios } from "@/lib/mine-transitions";
 import { jsonLd } from "@/lib/json-ld";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -49,6 +50,7 @@ const sources = [
       "The Block — Galaxy delivers 133 MW of critical IT load to CoreWeave as Helios bitcoin mine turns AI hub (July 2026): recaps the 2022 purchase as a 180 MW facility bought for $65 million, and describes mining as wound down before the retrofit",
     url: "https://www.theblock.co/post/407396/galaxy-delivers-133-mw-of-critical-it-load-to-coreweave-as-helios-bitcoin-mine-turns-ai-hub",
   },
+  { id: "s5", ...helios.filing },
 ];
 
 const faqs = [
@@ -94,7 +96,7 @@ export default function GalaxyHeliosPage() {
     publisher: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     mainEntityOfPage: pageUrl,
     datePublished: "2026-10-26",
-    dateModified: "2026-10-26",
+    dateModified: "2026-12-31",
   };
 
   const faqJsonLd = {
@@ -149,7 +151,7 @@ export default function GalaxyHeliosPage() {
             the company page that sentence was missing.
           </p>
           <p className="mt-4 text-sm text-muted-2">
-            By {site.name} · Published October 26, 2026 · Updated October 26, 2026
+            By {site.name} · Published October 26, 2026 · Updated December 31, 2026
           </p>
         </header>
 
@@ -255,7 +257,8 @@ export default function GalaxyHeliosPage() {
             a later document saying when those machines left.
           </p>
 
-          <h2>What did Helios deliver on July 6, 2026?</h2>
+          <h2>What did Galaxy announce on {helios.announcement}?</h2>
+          <p>All {helios.load} of Phase I critical IT load were in service {helios.service}.<C n={5} /> The July announcement followed the handover.</p>
           <p>
             Galaxy said the first phase was delivered, and that the campus
             had started earning rent. The July 6, 2026 release — on

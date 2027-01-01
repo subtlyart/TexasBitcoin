@@ -252,6 +252,17 @@ for (const [file, location] of artifacts) {
   const normalize = value => value.replace(/\s+/g, " ").trim();
   const copy = normalize(visible.querySelector("body").text);
   const visibleLinks = new Set(visible.querySelectorAll("a[href]").map(a => new URL(a.getAttribute("href"), origin + path).href));
+  // Check the published copy, including FAQ answers, separately from frozen datasets.
+  if (["/bitcoin-mining-map-texas", "/texas-bitcoin-miners-ai-pivot", "/galaxy-digital-bitcoin",
+    "/mining-ai-milestones", "/the-disappearing-bitcoin-mine"].includes(path)) {
+    if (!copy.includes("by June 30, 2026") || !copy.includes("133 MW") ||
+        ![...visibleLinks].some(url => url.endsWith("/glxy-20260630xpressrelease.htm"))) {
+      errors.push(path + " missing Helios service date, capacity or quarterly evidence");
+    }
+    if (/133 MW[^.]{0,55}(?:in|on) July (?:6, )?2026|on July 6, 2026,? (?:Galaxy|it) delivered|Helios deliver on July/i.test(copy)) {
+      errors.push(path + " confuses the July announcement with the Helios handover");
+    }
+  }
   const checkText = (field, value) => {
     if (typeof value !== "string" || !value || !copy.includes(normalize(value))) errors.push(path + " invisible " + field + ": " + value);
   };

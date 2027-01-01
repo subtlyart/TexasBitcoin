@@ -452,6 +452,23 @@ try {
   assert.ok(!(await page.locator("#briefing button").first().isVisible()));
   await page.emulateMedia({ media: "screen" });
 
+  await page.goto(new URL("/the-disappearing-bitcoin-mine", origin).href);
+  await page.waitForLoadState("networkidle");
+  const minePicker = page.getByRole("group", { name: "Choose a mine" });
+  assert.equal(await page.locator("[data-mine]").count(), 3);
+  for (const name of ["Helios", "Black Pearl", "Rockdale"]) {
+    const button = minePicker.getByRole("button", { name });
+    await button.click();
+    assert.equal(await button.getAttribute("aria-pressed"), "true");
+    assert.equal(await page.locator("[data-mine]").count(), 1);
+    assert.equal(await page.locator("[data-mine] h3").innerText(), name);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  }
+  await minePicker.getByRole("button", { name: "Compare all" }).click();
+  assert.equal(await page.locator("[data-mine]").count(), 3);
+  await page.locator('[data-mine="black-pearl"] a').last().click();
+  assert.equal(new URL(page.url()).hash, "#source-7");
+
   await page.goto(new URL("/forecast-ledger", origin).href);
   await page.waitForLoadState("networkidle");
   assert.equal(await page.locator("[data-forecast]").count(), 8);

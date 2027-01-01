@@ -1,3 +1,4 @@
+import { helios } from "@/lib/mine-transitions";
 import revisionTwo from "../../../public/history/milestones-2026-12-31-v2.json";
 import firstEdition from "../../../public/history/milestones-2026-12-31.json";
 import { changesBetween } from "@/lib/milestone-history";
@@ -46,7 +47,7 @@ export default function MilestoneDataset() {
       <DatasetCredit {...timeline.metadata} review={timeline.review} />
       <section className="mt-8 border-t border-border py-6">
         <h2 className="font-display text-3xl font-semibold">Reading the records</h2>
-        <p className="mt-3 max-w-3xl leading-relaxed">At Helios, <a className={link} href="#txm-003">133 MW contracted</a> in March 2025 and <a className={link} href="#txm-006">133 MW delivered</a> in July 2026 describe the same phase. Adding those rows would double the capacity.</p>
+        <p className="mt-3 max-w-3xl leading-relaxed">At Helios, <a className={link} href="#txm-003">133 MW contracted</a> in March 2025 and <a className={link} href="#txm-006">the July 2026 announcement of delivery</a> describe the same phase. Galaxy had all {helios.load} in service <a className={link} href={helios.filing.url}>{helios.service}</a>. Adding those rows would double the capacity.</p>
         <p className="mt-3"><a className={link} href="/the-megawatt-gap">The Megawatt Gap · Compare commitments with delivery</a></p>
         <p className="mt-3 max-w-3xl text-sm leading-relaxed text-muted">Cite an event by its ID and edition. Join the site_id field to id in the <a className={link} href={map + "/sites.json"}>facility dataset</a>. Use precision to distinguish years, months and days. Within a year, entries without a month appear first. Their exact order is unknown.</p>
       </section>
