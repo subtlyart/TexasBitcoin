@@ -1,8 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { fromFloor, scenarioPath } from "@/lib/mining-scenario";
+import { useMiningQuery, replaceMiningQuery } from "./use-mining-query";
 import { MINER_PRESETS, type MinerPreset } from "@/lib/mining-calculator";
-import { baseline, defaults, fleet, timeline, upgrade } from "@/lib/megawatt-experiment";
+import { baseline, defaults, fleet, floorPath, readFloor, timeline } from "@/lib/megawatt-experiment";
 
 const controls = [
   ["rate", "Electricity rate", 30, 0.5, "¢/kWh"],
@@ -44,11 +45,13 @@ function Floor({ machine, settings, reference }: {
 }
 
 export function MegawattExperiment() {
-  const [machine, setMachine] = useState(upgrade);
-  const [settings, setSettings] = useState(defaults);
+  const { machine, settings, invalid } = readFloor(useMiningQuery());
+  const setMachine = (m: MinerPreset) => replaceMiningQuery(floorPath(m, settings));
+  const setSettings = (next: typeof defaults) => replaceMiningQuery(floorPath(machine, next));
   const a = fleet(baseline, settings), b = fleet(machine, settings);
   const delta = (b.rated / a.rated - 1) * 100;
   return <section className="my-10" aria-labelledby="floor-heading">
+    {invalid && <p role="alert">Incomplete floor link. Showing the starting comparison.</p>}
     <div className="flex flex-wrap items-end justify-between gap-4">
       <h2 className="scroll-mt-24 font-display text-3xl" id="floor-heading">Two floors. One power limit.</h2>
       <label className="grid w-full gap-1 text-sm sm:w-80">Comparison machine
@@ -71,7 +74,7 @@ export function MegawattExperiment() {
     <div className="rounded-xl border border-border p-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h3 className="font-display text-2xl">Change the Texas power scenario</h3>
-        <button className="min-h-11 text-sm text-accent-soft underline" onClick={() => { setSettings(defaults); setMachine(upgrade); }}>Reset experiment</button>
+        <button className="min-h-11 text-sm text-accent-soft underline" onClick={() => replaceMiningQuery("/one-megawatt-experiment")}>Reset experiment</button>
       </div>
       <div className="mt-5 grid gap-x-10 gap-y-4 sm:grid-cols-2">
         {controls.map(([key,label,max,step,unit]) => <label key={key} className="block text-sm">
@@ -81,6 +84,10 @@ export function MegawattExperiment() {
         </label>)}
       </div>
       <p className="text-sm leading-relaxed text-muted">Try four hours of curtailment. The machines stay installed while the daily average falls. Changing the rate alone changes the bill. The starting 4.5¢/kWh is an illustrative contract rate.</p>
+    </div>
+    <div className="mt-6">
+      <a className="inline-block rounded-lg bg-star px-4 py-3 font-semibold text-black" href={scenarioPath(fromFloor(machine, settings))}>From Megawatts to Money →</a>
+      <p className="mt-2 text-sm text-muted">Open the calculator with {b.count} × {short(machine)}, the selected rate, cooling, uptime and curtailment. You can share or export the full statement there.</p>
     </div>
     <h2 className="mt-10 font-display text-3xl">The efficiency timeline</h2>
     <p className="my-3 text-sm leading-relaxed">Select a Bitmain specification to load that machine above. Dates show when Bitmain created each sheet. Shorter bars mean fewer joules per terahash. Hydro and air models use different cooling and test temperatures.</p>

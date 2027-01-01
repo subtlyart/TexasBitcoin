@@ -58,7 +58,7 @@ export const siteIndex: SiteIndexEntry[] = [
   { title: "The Megawatt Gap", href: "/the-megawatt-gap", wing: "The grid", keywords: "AI capacity tracker contracted delivered critical IT gross MW power Helios Corsicana Barber Lake" },
   { title: "Texas Bitcoin mining and AI milestones", href: "/mining-ai-milestones", wing: "The grid", keywords: "mining conversion timeline dataset Bitcoin to AI HPC leases delivery capacity construction CSV JSON archive milestones" },
   { title: "Texas Bitcoin Mining Map", href: "/bitcoin-mining-map-texas", wing: "The grid" },
-  { title: "Texas Bitcoin Mining Calculator", href: "/bitcoin-mining-calculator-texas", wing: "The grid" },
+  { title: "Texas Bitcoin Mining Calculator", href: "/bitcoin-mining-calculator-texas", wing: "The grid", keywords: "From Megawatts to Money operating statement shutdown price mining scenario" },
   { title: "Texas Bitcoin Miners & the AI Pivot", href: "/texas-bitcoin-miners-ai-pivot", wing: "The grid", keywords: "hpc" },
   { title: "Elon Musk, Bitcoin & Energy", href: "/elon-musk-bitcoin-energy", wing: "The grid" },
   { title: "Did Bitcoin Mining Cause the 2021 Blackout?", href: "/did-bitcoin-mining-cause-the-2021-blackout", wing: "The grid", keywords: "uri" },

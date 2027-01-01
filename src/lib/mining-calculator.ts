@@ -9,7 +9,7 @@
 //
 // The model is deliberately an *operating* estimate. It covers the revenue a
 // machine earns from the block subsidy and the cost of the power it draws. It
-// does NOT model transaction fees, cooling and immersion overhead, hosting or
+// does NOT model transaction fees, idle power, hosting or
 // colocation margin, repairs, firmware/pool downtime beyond the uptime slider,
 // hardware depreciation, financing, taxes, or the ERCOT demand-response and
 // curtailment credits that dominate a real Texas miner's economics in a spike
@@ -114,11 +114,22 @@ export interface CalcInputs {
   poolFeePct: number;
   /** Uptime as a percentage (e.g. 98 for 98%). */
   uptimePct: number;
+  /** Share of total site power used by cooling and support. */
+  overheadPct?: number;
+  /** Full daily shutdown hours, applied before uptime. */
+  curtailedHours?: number;
   /** Per-unit hardware cost in USD (0 to skip payback). */
   hardwareCostUsd: number;
   /** Number of identical units. */
   quantity: number;
   network: NetworkAssumptions;
+}
+
+// Both tools assume proportional cooling and no idle draw.
+export function siteLoad(watts: number, quantity: number, overhead: number, uptime: number, curtailed: number) {
+  const siteKW = watts * Math.max(0, quantity) / (1 - overhead / 100) / 1000;
+  const hours = (24 - curtailed) * Math.max(0, Math.min(100, uptime)) / 100;
+  return { siteKW, hours, kWh: siteKW * hours };
 }
 
 export interface CalcResult {
@@ -137,6 +148,8 @@ export interface CalcResult {
   paybackDays: number | null;
   /** Total fleet draw in kW. */
   totalKw: number;
+  hours: number;
+  kwhDay: number;
   periods: {
     day: number;
     week: number;
@@ -154,7 +167,10 @@ export interface CalcResult {
  */
 export function computeMining(inputs: CalcInputs): CalcResult {
   const { network } = inputs;
-  const uptime = Math.max(0, Math.min(100, inputs.uptimePct)) / 100;
+  const { hours, siteKW: totalKw, kWh: kwhDay } = siteLoad(
+    inputs.watts, inputs.quantity, inputs.overheadPct ?? 0, inputs.uptimePct, inputs.curtailedHours ?? 0,
+  );
+  const uptime = hours / 24;
   const poolFee = Math.max(0, inputs.poolFeePct) / 100;
   const qty = Math.max(0, inputs.quantity);
 
@@ -171,13 +187,11 @@ export function computeMining(inputs: CalcInputs): CalcResult {
   const poolFeeDay = grossRevenueDay * poolFee;
 
   // Power. Watts → kW → kWh/day (×24). Uptime scales energy drawn too.
-  const totalKw = (inputs.watts * qty) / 1000;
-  const kwhDay = totalKw * 24 * uptime;
   const powerCostDay = kwhDay * Math.max(0, inputs.electricityRate);
 
   const netProfitDay = grossRevenueDay - poolFeeDay - powerCostDay;
   const marginPct = grossRevenueDay > 0 ? (netProfitDay / grossRevenueDay) * 100 : 0;
-  const totalWatts = inputs.watts * qty * uptime;
+  const totalWatts = totalKw * 1000 * uptime;
   const profitPerWattDay = totalWatts > 0 ? netProfitDay / totalWatts : 0;
 
   // Break-even electricity price: the $/kWh where net profit = 0.
@@ -198,7 +212,7 @@ export function computeMining(inputs: CalcInputs): CalcResult {
     profitPerWattDay,
     breakEvenRate: Math.max(0, breakEvenRate),
     paybackDays,
-    totalKw,
+    totalKw, hours, kwhDay,
     periods: {
       day: netProfitDay,
       week: netProfitDay * 7,
