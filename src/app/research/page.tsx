@@ -38,6 +38,7 @@ const shelves = [
   { id: "tools", title: "Mining and grid tools", items: [
     ["The Forecast Ledger", "/forecast-ledger", "Compare quarterly forecasts, revisions and confirmed handovers across three Texas AI projects."],
     ["Texas AI Infrastructure Delivery Calendar", "/texas-ai-delivery-calendar", "Filter quarterly infrastructure briefings through 2028, copy a link or export the records and their sources."],
+    ["The Price of One Penny", "/the-price-of-one-penny", "Change electricity and Bitcoin prices to see when a Texas mining fleet crosses break-even."],
     ["The One Megawatt Experiment", "/one-megawatt-experiment", "Compare seven mining machines under a fixed power limit and vary cooling, power prices and uptime."],
     ["The Disappearing Bitcoin Mine", "/the-disappearing-bitcoin-mine", "Follow Bitcoin mining equipment through three Texas data center projects."],
     ["The Megawatt Gap", "/the-megawatt-gap", "Compare contracted IT capacity, gross power and documented handovers at three Texas projects."],

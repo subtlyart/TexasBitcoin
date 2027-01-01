@@ -53,6 +53,7 @@ export const siteIndex: SiteIndexEntry[] = [
   { title: "Texas Large-Load Grid Fees (PUCT 58000)", href: "/puct-58000-large-load-grid-fees", wing: "The grid", keywords: "4CP 12CP 85% minimum billing demand transmission LLMBD 75 MW 25.252" },
   { title: "The Forecast Ledger", href: "/forecast-ledger", wing: "The grid", keywords: "Texas AI quarterly briefing archive forecasts deadlines history Galaxy Cipher Riot" },
   { title: "Texas AI Infrastructure Delivery Calendar", href: "/texas-ai-delivery-calendar", wing: "The grid", keywords: "Texas AI infrastructure intelligence briefing AI delivery calendar CSV forecast schedule quarterly 2027 2028 Helios Corsicana Barber Lake" },
+  { title: "The Price of One Penny", href: "/the-price-of-one-penny", wing: "The grid", keywords: "Bitcoin mining costs electricity price heatmap penny break-even curtailment credits" },
   { title: "The One Megawatt Experiment", href: "/one-megawatt-experiment", wing: "The grid", keywords: "Bitcoin mining ASIC fleet efficiency electricity curtailment hashrate S19 S21 one MW" },
   { title: "The Disappearing Bitcoin Mine", href: "/the-disappearing-bitcoin-mine", wing: "The grid", keywords: "Bitcoin mining hashrate ASIC machines relocation retirement AI conversion Helios Black Pearl Rockdale" },
   { title: "The Megawatt Gap", href: "/the-megawatt-gap", wing: "The grid", keywords: "AI capacity tracker contracted delivered critical IT gross MW power Helios Corsicana Barber Lake" },
