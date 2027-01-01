@@ -452,6 +452,30 @@ try {
   assert.ok(!(await page.locator("#briefing button").first().isVisible()));
   await page.emulateMedia({ media: "screen" });
 
+  await page.goto(new URL("/mining-lab", origin).href);
+  await page.waitForLoadState("networkidle");
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  await page.getByRole("combobox", { name: "Practice machine" }).selectOption("s21xp");
+  await page.getByRole("slider", { name: "Practice machine count" }).fill("157");
+  assert.ok(await page.getByText(/Solved. You doubled/).isVisible());
+  await page.getByRole("button", { name: /Break even/ }).click();
+  await page.getByLabel("Your estimate in cents per kWh").fill("5.74");
+  assert.ok(await page.getByText(/Solved. Break-even/).isVisible());
+  await page.getByRole("button", { name: /Switch off/ }).click();
+  await page.getByRole("slider", { name: "Practice electricity rate" }).fill("6");
+  await page.getByRole("button", { name: "Pause", exact: true }).click();
+  assert.ok(await page.getByText("Solved.", { exact: true }).isVisible());
+  await page.getByRole("button", { name: "Save scenario on this device" }).click();
+  await page.getByRole("link", { name: "Edit inputs", exact: true }).click();
+  await page.waitForLoadState("networkidle");
+  await page.getByRole("spinbutton", { name: /^Pool fee/ }).fill("2");
+  await page.getByRole("link", { name: /Use these inputs in the Mining Lab/ }).click();
+  await page.waitForLoadState("networkidle");
+  assert.equal(new URL(page.url()).searchParams.get("poolFeePct"), "2");
+  await page.getByRole("button", { name: "Restore saved scenario" }).click();
+  assert.equal(new URL(page.url()).searchParams.get("poolFeePct"), "1");
+  await page.getByRole("button", { name: "Forget saved scenario" }).click();
+
   await page.goto(new URL("/one-megawatt-experiment", origin).href);
   await page.waitForLoadState("networkidle");
   const floors = page.locator("[data-floor]");

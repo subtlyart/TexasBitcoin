@@ -1,3 +1,4 @@
+import { StoryLinks } from "@/components/mining-lab";
 import { MineComparison } from "@/components/mine-comparison";
 import { citations } from "@/lib/citation";
 import { jsonLd } from "@/lib/json-ld";
@@ -35,6 +36,7 @@ export default function MineStory() {
         <p>By April 2025, Argo reported that deployment at new sites was underway. It also reported machine sales. An agreement gives us a destination. A shipment tells us a machine moved. To say how much Bitcoin mining resumed, we would need operating figures at the other end.<Ref n={3} /></p>
       </div>
     </div>
+    <StoryLinks />
     <MineComparison />
     <div className="mx-auto max-w-3xl space-y-5 text-lg leading-relaxed">
       <h2 className="font-display text-3xl">Where did the hashrate go?</h2>
@@ -46,7 +48,7 @@ export default function MineStory() {
       </aside>
       <p>Rockdale offers a way to check the story against work actually performed. Riot reported an average of 13.2 EH/s there in the third quarter of 2026, down from 14.1 EH/s a year earlier. For the same quarter, Riot reported 15.4 EH/s of deployed capacity at quarter end. The distinction matters. A machine can be installed and still spend part of the summer switched off.<Ref n={8} /></p>
       <p>Take the mining pin off a Texas map and one question remains. Did the machine stop hashing, or did somebody plug it in somewhere else? A map can show us where to start looking. Only the next operator can tell us what happened when the power came back on.</p>
-      <p><a className={link} href="/one-megawatt-experiment">Can fewer machines produce more hashrate? Try the One Megawatt Experiment →</a></p>
+      <p><StoryLinks next /></p>
       <p className="pt-3"><a className={link} href="/the-megawatt-gap">Follow the power in The Megawatt Gap →</a></p>
       <h2 className="border-t border-border pt-6 font-display text-2xl">Sources and limits</h2>
       <p className="text-sm">These three cases follow selected company disclosures through December 31, 2026. They cannot establish a net change in Texas or global hashrate. No calculation here converts a data center lease into lost Bitcoin production.</p>

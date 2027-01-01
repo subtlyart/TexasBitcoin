@@ -4,6 +4,7 @@ import { jsonLd } from "@/lib/json-ld";
 import Link from "next/link";
 import { ArrowRight, Zap, Scale, Layers, Cpu } from "lucide-react";
 import { LoneStar } from "@/components/lone-star";
+import { MiningLabFeature } from "@/components/mining-lab-feature";
 import { NewsDesk } from "@/components/news-desk";
 import { SeamMark } from "@/components/seam-mark";
 import { site } from "@/lib/site";
@@ -68,6 +69,7 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: jsonLd(webPageJsonLd) }}
       />
       <NewsDesk />
+      <MiningLabFeature />
       <section className="border-b border-border bg-surface">
         <div className="mx-auto max-w-6xl px-5 py-20">
         <div className="max-w-2xl">

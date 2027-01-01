@@ -1,9 +1,10 @@
 "use client";
 
-import { fromFloor, scenarioPath } from "@/lib/mining-scenario";
+import { floorContext, labPath } from "@/lib/mining-lab";
+import { scenarioPath } from "@/lib/mining-scenario";
 import { useMiningQuery, replaceMiningQuery } from "./use-mining-query";
 import { MINER_PRESETS, type MinerPreset } from "@/lib/mining-calculator";
-import { baseline, defaults, fleet, floorPath, readFloor, timeline } from "@/lib/megawatt-experiment";
+import { baseline, defaults, fleet, floorPath, readFloor, upgrade, timeline } from "@/lib/megawatt-experiment";
 
 const controls = [
   ["rate", "Electricity rate", 30, 0.5, "¢/kWh"],
@@ -45,9 +46,11 @@ function Floor({ machine, settings, reference }: {
 }
 
 export function MegawattExperiment() {
-  const { machine, settings, invalid } = readFloor(useMiningQuery());
-  const setMachine = (m: MinerPreset) => replaceMiningQuery(floorPath(m, settings));
-  const setSettings = (next: typeof defaults) => replaceMiningQuery(floorPath(machine, next));
+  const query = useMiningQuery();
+  const { machine, settings, invalid } = readFloor(query);
+  const { plan, back, adjusted, suffix } = floorContext(query, machine, settings);
+  const setMachine = (m: MinerPreset) => replaceMiningQuery(floorPath(m, settings) + suffix);
+  const setSettings = (next: typeof defaults) => replaceMiningQuery(floorPath(machine, next) + suffix);
   const a = fleet(baseline, settings), b = fleet(machine, settings);
   const delta = (b.rated / a.rated - 1) * 100;
   return <section className="my-10" aria-labelledby="floor-heading">
@@ -74,7 +77,7 @@ export function MegawattExperiment() {
     <div className="rounded-xl border border-border p-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h3 className="font-display text-2xl">Change the Texas power scenario</h3>
-        <button className="min-h-11 text-sm text-accent-soft underline" onClick={() => replaceMiningQuery("/one-megawatt-experiment")}>Reset experiment</button>
+        <button className="min-h-11 text-sm text-accent-soft underline" onClick={() => replaceMiningQuery(suffix ? floorPath(upgrade, defaults) + suffix : "/one-megawatt-experiment")}>Reset experiment</button>
       </div>
       <div className="mt-5 grid gap-x-10 gap-y-4 sm:grid-cols-2">
         {controls.map(([key,label,max,step,unit]) => <label key={key} className="block text-sm">
@@ -86,7 +89,10 @@ export function MegawattExperiment() {
       <p className="text-sm leading-relaxed text-muted">Try four hours of curtailment. The machines stay installed while the daily average falls. Changing the rate alone changes the bill. The starting 4.5¢/kWh is an illustrative contract rate.</p>
     </div>
     <div className="mt-6">
-      <a className="inline-block rounded-lg bg-star px-4 py-3 font-semibold text-black" href={scenarioPath(fromFloor(machine, settings))}>From Megawatts to Money →</a>
+      {adjusted && <p className="mb-3 text-sm text-muted">This floor fits whole machines under 1 MW. Custom machines use the S21 XP preset initially. Settings use the nearest supported slider values. Changing models uses that model’s example purchase price.</p>}
+      {back && <a className="mb-3 block text-accent-soft underline" href={back}>Return to original lab scenario</a>}
+      <a className="mb-3 block text-accent-soft underline" href={labPath(plan)}>Use this floor in the Mining Lab →</a>
+      <a className="inline-block rounded-lg bg-star px-4 py-3 font-semibold text-black" href={scenarioPath(plan)}>From Megawatts to Money →</a>
       <p className="mt-2 text-sm text-muted">Open the calculator with {b.count} × {short(machine)}, the selected rate, cooling, uptime and curtailment. You can share or export the full statement there.</p>
     </div>
     <h2 className="mt-10 font-display text-3xl">The efficiency timeline</h2>
