@@ -467,6 +467,40 @@ try {
   assert.match(await floors.last().innerText(), /0 kWh/);
   await page.getByRole("button", { name: "Reset experiment" }).click();
   assert.match(await floors.last().innerText(), /73.98/);
+  await page.getByLabel("Comparison machine").selectOption("a15pro");
+  for (const [name, value] of [["Electricity rate", "5"], ["Cooling & support", "10"],
+    ["Uptime outside curtailment", "90"], ["Full curtailment", "4"]]) {
+    await page.getByRole("slider", { name }).fill(value);
+  }
+  await page.reload({ waitUntil: "networkidle" });
+  assert.ok((await floors.last().innerText()).includes("$897.19"));
+  await page.getByRole("link", { name: /From Megawatts to Money/ }).click();
+  await page.waitForLoadState("networkidle");
+  const operating = page.getByRole("region", { name: "Operating statement" });
+  assert.equal(await page.getByLabel("Machine", { exact: true }).inputValue(), "a15pro");
+  assert.ok((await operating.innerText()).includes("245 × Canaan"));
+  assert.ok((await operating.innerText()).includes("$897.19"));
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  await page.getByLabel("Statement period").selectOption("3");
+  assert.ok((await operating.innerText()).includes("$327,474.35"));
+  await page.evaluate(() => Object.defineProperty(navigator, "clipboard", {
+    configurable: true, value: { writeText: async value => { window.scenarioLink = value; } },
+  }));
+  await page.getByRole("button", { name: "Copy scenario link" }).click();
+  const scenarioLink = await page.evaluate(() => window.scenarioLink);
+  assert.equal(scenarioLink, "https://texasbitcoin.com" + new URL(page.url()).pathname + new URL(page.url()).search + "#scenario");
+  const statementFile = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Download statement CSV" }).click();
+  const statementLines = readFileSync(await (await statementFile).path(), "utf8").trim().split("\r\n");
+  assert.equal(statementLines.length, 5);
+  assert.ok(statementLines[1].includes("897.19") && statementLines[1].includes(scenarioLink));
+  await page.emulateMedia({ media: "print" });
+  assert.ok((await operating.innerText()).includes("$897.19"));
+  assert.ok(!(await page.getByLabel("Machine", { exact: true }).isVisible()));
+  await page.emulateMedia({ media: "screen" });
+  await page.getByRole("spinbutton", { name: /^Curtailment/ }).fill("24");
+  await page.reload({ waitUntil: "networkidle" });
+  assert.ok((await operating.innerText()).includes("Idle fleet"));
   await page.goto(new URL("/bitcoin-mining-calculator-texas", origin).href);
   await page.waitForLoadState("networkidle");
   await page.getByLabel("Machine", { exact: true }).selectOption("s19xp");

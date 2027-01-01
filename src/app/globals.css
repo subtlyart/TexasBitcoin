@@ -724,3 +724,25 @@ ol.flyer-list {
   .delivery-page section[aria-label="Briefing citations"] { padding-top: 9pt; }
   .delivery-page section[aria-label="Briefing citations"] p { font-size: 8pt; }
 }
+
+@media print {
+  main:has(.mining-page) > :not(.mining-page),
+  .mining-page > :not(.mining-widget),
+  .mining-widget > :not(#scenario) { display: none !important; }
+  .mining-page, .mining-widget, .mining-page #scenario {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .mining-page, .mining-page * {
+    color: #111 !important;
+    background: transparent !important;
+    border-color: #bbb !important;
+  }
+  .mining-page #scenario section { margin: 0; padding: 0; border: 0; }
+  .mining-page #scenario :is(p, th, td) { font-size: 9pt; line-height: 1.25; }
+  .mining-page #scenario :is(th, td) { padding: 4pt; white-space: normal; overflow-wrap: anywhere; }
+  .mining-page #scenario [role="region"] { overflow: visible; }
+  .mining-page #scenario table { table-layout: fixed; break-inside: avoid; }
+}

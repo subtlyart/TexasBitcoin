@@ -35,7 +35,7 @@ export default function ExperimentPage() {
       <p>Reserve a share of 1,000,000 watts for cooling and support. Divide what remains by rated machine watts and round down. The model scales support power with the active load. It assumes no idle draw. A 10% share means 90% of the site’s power runs miners.</p>
       <p>Operating hours equal the hours left after curtailment multiplied by uptime. Average hashrate is rated output times operating hours divided by 24. One PH/s equals 1,000 TH/s. Daily electricity cost equals site kilowatts times operating hours times the dollar rate per kWh.</p>
       <p>These are illustrative energy costs. Actual machines vary, and the estimate excludes demand charges, curtailment credits, equipment purchases and mining revenue. The floor tiles show counts only. Cooling systems, rack space and electrical margins vary by installation.</p>
-      <p><a className={link} href="/bitcoin-mining-calculator-texas">Estimate mining revenue and break-even power prices →</a></p>
+      <p><a className={link} href="#floor-heading">Adjust the fleet and open its operating statement ↑</a></p>
       <h2 className="pt-4 font-display text-2xl">Manufacturer specifications</h2>
       <p>Reviewed December 31, 2026. Both tools use the same seven presets. The Canaan example uses the documented 221T variant. The MicroBT power estimate uses its advertised maximum hashrate and efficiency.</p>
       <ul className="divide-y divide-border text-sm">{sources.map(s => <li key={s.url} className="py-3"><a className={link} href={s.url}>{s.label}</a></li>)}</ul>

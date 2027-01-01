@@ -138,7 +138,7 @@ export default function MiningCalculatorPage() {
         />
       ))}
 
-      <article className="mx-auto max-w-4xl px-5 py-16">
+      <article className="mining-page mx-auto max-w-4xl px-5 py-16">
         <nav className="text-xs text-muted-2">
           <Link href="/" className="hover:text-accent-soft">
             Home
@@ -184,7 +184,7 @@ export default function MiningCalculatorPage() {
         </div>
 
         {/* The tool */}
-        <div className="mt-8">
+        <div className="mining-widget mt-8">
           <MiningCalculator />
           <p className="mt-4 text-sm text-muted">Hardware reviewed December 31, 2026. Prices are editable examples. Efficiency uses watts divided by TH/s. <Link className="text-accent-soft underline" href="/one-megawatt-experiment">Compare fleets on one megawatt →</Link></p>
         </div>
@@ -272,8 +272,7 @@ export default function MiningCalculatorPage() {
             revenue, subtract the <strong>pool fee</strong> and the cost of the{" "}
             <strong>electricity</strong> drawn (watts, converted to kWh per day,
             times your rate), and what remains is net operating profit. The
-            calculator above runs exactly that math, live, from the numbers you
-            enter.
+            calculator applies uptime to the hours left after curtailment. It divides machine power by the share left after cooling to find total site power. Both energy use and revenue scale with operating hours.
           </p>
 
           <h2>Why does the electricity rate matter more than the machine?</h2>
@@ -298,7 +297,7 @@ export default function MiningCalculatorPage() {
             flatter the result. It leaves out <strong>transaction-fee
             revenue</strong> (small in most blocks, but real), and it leaves out
             the costs that turn a spreadsheet profit into a thinner real one:
-            cooling and immersion overhead, hosting or colocation margin,
+            idle power, hosting or colocation margin,
             repairs, hardware depreciation, financing, and taxes. Most important
             for Texas, it leaves out <strong>demand-response and curtailment
             credits</strong> — the payments ERCOT and power contracts make to
