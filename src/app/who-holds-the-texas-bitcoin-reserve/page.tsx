@@ -37,7 +37,7 @@ export const metadata: Metadata = {
 const faqs = [
   {
     q: "Who is the custodian of the Texas Bitcoin reserve?",
-    a: "The Comptroller has not named one. As of November 19, 2026, the Comptroller's newsroom contains no custodian announcement — the last Bitcoin release is still the May 28, 2026 advisory-committee notice — and HigherGov's mirror of RFP 908-26-1778WS lists the July 10 response deadline as past due and posts no award document. The late-August 2026 target for contract execution has passed. Until a contract executes, the reserve's $10 million sits in the iShares Bitcoin Trust, where BlackRock's ETF custodian holds the underlying coin.",
+    a: "The Comptroller has not named one. As of January 1, 2027, the Comptroller's newsroom contains no custodian announcement, and the SmartBuy awards section for RFP 908-26-1778WS still lists no award. The late-August 2026 target for contract execution has passed. Until a contract executes, the reserve's $10 million sits in the iShares Bitcoin Trust, where BlackRock's ETF custodian holds the underlying coin.",
   },
   {
     q: "Does Texas hold its own Bitcoin keys?",
@@ -45,7 +45,7 @@ const faqs = [
   },
   {
     q: "Who legally controls the Texas Strategic Bitcoin Reserve?",
-    a: "The Texas Comptroller of Public Accounts manages the reserve as a dedicated fund (Fund 1018) held outside the state treasury, advised by a five-member committee the Comptroller sits on and appoints. Since August 1, 2026 that Comptroller is Don Huffines, appointed after Kelly Hancock resigned — but he holds the office only to the unexpired term. In the unofficial November 4, 2026 returns, Sarah Eckhardt (D) led him 51.30% to 46.15% for the full term beginning January 2027, so custody of the reserve, the open procurement, and the committee chairmanship all change hands in January 2027. The custody procurement runs through the Comptroller on behalf of the Texas Treasury Safekeeping Trust Company, the state's investment arm.",
+    a: "The Texas Comptroller of Public Accounts manages the reserve as a dedicated fund (Fund 1018) held outside the state treasury, advised by a five-member committee the Comptroller sits on and appoints. Since January 1, 2027 that Comptroller is Sarah Eckhardt, sworn in after defeating Don Huffines. In the December 4, 2026 certified canvass she received 51.32% to his 46.14%. Custody of the reserve, the open procurement, and the committee chairmanship passed with the office. The custody procurement runs through the Comptroller on behalf of the Texas Treasury Safekeeping Trust Company, the state's investment arm.",
   },
   {
     q: "How will the public see what the reserve holds?",
@@ -237,7 +237,7 @@ function CustodyWatchersFigure() {
 <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">WHO DECIDES, WHO WATCHES · THE SIGNATURE, THE BENCH, AND THE STATUTE</text>
 <rect x="285" y="80" width="240" height="84" rx="10" fill="var(--surface-2)" stroke="var(--accent)" strokeWidth="1.5"/>
 <text x="405" y="102" fontSize="10.5" fontWeight="600" letterSpacing="2" textAnchor="middle" fill="var(--accent)">DECIDES · THE COMPTROLLER</text>
-<text x="405" y="124" fontSize="14" fontWeight="600" textAnchor="middle" fill="var(--foreground)" fontFamily="var(--font-display)">Don Huffines · since Aug 1, 2026</text>
+<text x="405" y="124" fontSize="14" fontWeight="600" textAnchor="middle" fill="var(--foreground)" fontFamily="var(--font-display)">Sarah Eckhardt · since Jan 1, 2027</text>
 <text x="405" y="142" fontSize="10" textAnchor="middle" fill="var(--muted-2)">signs the award · SB 21 § 403.703 custody · Hancock opened the search</text>
 <text x="405" y="156" fontSize="10" textAnchor="middle" fill="var(--muted-2)">on behalf of the Texas Treasury Safekeeping Trust Company</text>
 <rect x="28" y="190" width="370" height="106" rx="10" fill="var(--surface-2)" stroke="var(--star)"/>
@@ -383,12 +383,12 @@ export default function CustodyPage() {
           <ElectionReturnsNote />
           <p className="mt-4 text-sm leading-relaxed text-muted-2">
             <strong>November 3, 2026 general election.</strong>{" "}
-            <Link href="/sarah-eckhardt-bitcoin">Sarah Eckhardt</Link> (D) led Don Huffines (R) for comptroller 5,014,496
-            (51.30%) to 4,511,185 (46.15%), in unofficial returns. The office — and
-            custody of the reserve, the open procurement, and the advisory
-            committee chairmanship — changes hands in January 2027.{" "}
+            <Link href="/sarah-eckhardt-bitcoin">Sarah Eckhardt</Link> (D) led Don Huffines (R) for comptroller 5,034,423
+            (51.32%) to 4,525,984 (46.14%), in the certified canvass. She was sworn in
+            on January 1, 2027. Custody of the reserve, the open procurement, and the advisory
+            committee chairmanship passed with the office.{" "}
             <a
-              href="https://electionresults.sos.state.tx.us/results.html"
+              href="https://www.sos.texas.gov/sites/default/files/form-library/documents/governor-statement-of-canvass-nov-3-2026-general-elec.pdf"
               className="underline"
             >
               Texas Secretary of State results
@@ -617,11 +617,11 @@ export default function CustodyPage() {
             state Bitcoin reserve in his 2022 campaign platform for governor –
             was sworn in on August 1; under SB 21 custody of the reserve and
             the comptroller&apos;s committee seat pass with the office, so the
-            award is his to sign.<C n={10} /><C n={11} /><C n={12} /> Statute
+            award was his to sign. Sarah Eckhardt was sworn in on January 1, 2027, and the award is now hers to sign.<C n={10} /><C n={11} /><C n={12} /> Statute
             adds the second layer of watching: SB 21 requires{" "}
             <strong>biennial public reports</strong> on the fund&apos;s value
             and administration — the{" "}
-            <Link href="/texas-bitcoin-reserve-report">first due December 31, 2026</Link>{" "}
+            <Link href="/texas-bitcoin-reserve-report">first was due December 31, 2026</Link>{" "}
             — and the reserve lives as its own line – Fund
             1018 – in the Comptroller&apos;s manual of accounts.<C n={6} /><C n={9} /><C n={8} />
           </p>

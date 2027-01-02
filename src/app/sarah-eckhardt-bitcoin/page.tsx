@@ -20,7 +20,7 @@ const PAGE_TITLE = "Sarah Eckhardt and Bitcoin: The Senator Who Voted for the Re
 export const metadata: Metadata = {
   title: PAGE_TITLE,
   description:
-    "Sarah Eckhardt's Bitcoin record, sourced: the Texas senator from District 14 who voted yea on Senate Bill 21 (March 6, 2025) creating the Texas Strategic Bitcoin Reserve, then told the Star-Telegram that state funds should go to traditional infrastructure rather than high-risk speculative assets. On November 3, 2026 she defeated Comptroller Don Huffines to become comptroller-elect.",
+    "Sarah Eckhardt's Bitcoin record, sourced: the Texas senator from District 14 who voted yea on Senate Bill 21 (March 6, 2025) creating the Texas Strategic Bitcoin Reserve, then told the Star-Telegram that state funds should go to traditional infrastructure rather than high-risk speculative assets. She was sworn in as comptroller on January 1, 2027.",
   alternates: { canonical: pageUrl },
   openGraph: {
     images: ogImages(PAGE_TITLE, { kicker: "People" }),
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
 const faqs = [
   {
     q: "Who is Sarah Eckhardt?",
-    a: "Sarah Eckhardt is the Democratic Texas senator from District 14, sworn in July 31, 2020. She is from Austin. She was a Travis County attorney, commissioner, and county judge before the Senate. On November 3, 2026 she defeated Comptroller Don Huffines for the term beginning January 2027, making her comptroller-elect.",
+    a: "Sarah Eckhardt is the Texas Comptroller of Public Accounts, sworn in January 1, 2027. She previously represented Texas Senate District 14 from July 31, 2020. She is from Austin. She was a Travis County attorney, commissioner, and county judge before the Senate. On November 3, 2026 she defeated Comptroller Don Huffines for the term that began in January 2027.",
   },
   {
     q: "Did Sarah Eckhardt vote for the Texas Bitcoin reserve?",
@@ -43,15 +43,15 @@ const faqs = [
   },
   {
     q: "Does Sarah Eckhardt support investing state money in Bitcoin?",
-    a: "The two sourced sentences point different ways. She voted yea on the bill that created the state reserve. In a February 14, 2026 Star-Telegram questionnaire, running for comptroller, she said Texas should prioritize traditional infrastructure and human capital rather than high-risk speculative assets. She has not taken the comptroller's oath, so there is not yet a record of what she does with the reserve.",
+    a: "The two sourced sentences point different ways. She voted yea on the bill that created the state reserve. In a February 14, 2026 Star-Telegram questionnaire, running for comptroller, she said Texas should prioritize traditional infrastructure and human capital rather than high-risk speculative assets. She took the comptroller's oath on January 1, 2027. As of that date she had not published a reserve policy.",
   },
   {
     q: "Did Sarah Eckhardt win the 2026 Texas comptroller election?",
-    a: "Yes. In the unofficial November 4, 2026 returns, Sarah Eckhardt (D) led Don Huffines (R) 5,014,496 (51.30%) to 4,511,185 (46.15%); The Texan called the race election night. Huffines remains the appointed comptroller until the January 2027 term.",
+    a: "Yes. The December 4, 2026 certified canvass records Sarah Eckhardt (D) 5,034,423 (51.32%) and Don Huffines (R) 4,525,984 (46.14%). She was sworn in as comptroller on January 1, 2027.",
   },
   {
     q: "Will Sarah Eckhardt control the Texas Bitcoin reserve?",
-    a: "If she takes the office, yes, by statute. Senate Bill 21 says the comptroller has custody of the reserve and sits on its five-member advisory committee. Both pass with the office. She is not yet comptroller. Don Huffines holds the office by appointment until the January 2027 term.",
+    a: "Yes, by statute. Senate Bill 21 says the comptroller has custody of the reserve and sits on its five-member advisory committee. Both passed with the office when she was sworn in on January 1, 2027.",
   },
 ];
 
@@ -193,7 +193,7 @@ function EckhardtReturnsFigure() {
         viewBox="0 0 810 250"
         role="img"
       >
-        <title>{"Unofficial November 4, 2026 returns for Texas comptroller"}</title>
+        <title>{"Certified December 4, 2026 canvass for Texas comptroller"}</title>
         <text
           x="28"
           y="30"
@@ -217,10 +217,10 @@ function EckhardtReturnsFigure() {
         </text>
         <rect x="290" y="58" width={eckW} height="18" rx="3" fill="var(--accent)" />
         <text x="578" y="72" fontSize="11" fontWeight="600" fill="var(--foreground)">
-          5,014,496
+          5,034,423
         </text>
         <text x="670" y="72" fontSize="9.5" fill="var(--muted-2)">
-          51.30%
+          51.32%
         </text>
         <text
           x="278"
@@ -235,10 +235,10 @@ function EckhardtReturnsFigure() {
         </text>
         <rect x="290" y="88" width={huffW} height="18" rx="3" fill="var(--muted-2)" />
         <text x="550" y="102" fontSize="11" fontWeight="600" fill="var(--foreground)">
-          4,511,185
+          4,525,984
         </text>
         <text x="670" y="102" fontSize="9.5" fill="var(--muted-2)">
-          46.15%
+          46.14%
         </text>
         <text
           x="278"
@@ -253,7 +253,7 @@ function EckhardtReturnsFigure() {
         </text>
         <rect x="290" y="118" width="18" height="18" rx="3" fill="var(--border)" />
         <text x="318" y="132" fontSize="11" fontWeight="600" fill="var(--foreground)">
-          185,187
+          185,688
         </text>
         <text x="670" y="132" fontSize="9.5" fill="var(--muted-2)">
           1.89%
@@ -271,7 +271,7 @@ function EckhardtReturnsFigure() {
         </text>
         <rect x="290" y="148" width="10" height="18" rx="3" fill="var(--border)" />
         <text x="310" y="162" fontSize="11" fontWeight="600" fill="var(--foreground)">
-          63,817
+          64,124
         </text>
         <text x="670" y="162" fontSize="9.5" fill="var(--muted-2)">
           0.65%
@@ -283,7 +283,7 @@ function EckhardtReturnsFigure() {
           textAnchor="middle"
           fill="var(--muted-2)"
         >
-          Texas Secretary of State, unofficial returns, November 4, 2026.
+          Governor’s Statement of Canvass, December 4, 2026.
         </text>
         <text
           x="405"
@@ -292,15 +292,13 @@ function EckhardtReturnsFigure() {
           textAnchor="middle"
           fill="var(--muted-2)"
         >
-          Shares computed from those four totals (9,774,685 ballots). The Texan called the
-          race; the table is the figure.
+          Shares computed from those four totals (9,810,219 ballots). The canvass is the figure.
         </text>
       </svg>
       <figcaption className="mt-3 text-xs leading-relaxed text-muted-2">
-        Unofficial November 4 returns. The names and
-        totals are the Secretary of State&apos;s table. The percentages are
-        computed from those four numbers. Huffines remains in office by
-        appointment until January 2027.
+        Certified December 4, 2026 canvass. The names and
+        totals are the Governor’s Statement of Canvass. The percentages are
+        computed from those four numbers. Eckhardt was sworn in on January 1, 2027.
       </figcaption>
     </figure>
   );
@@ -327,7 +325,7 @@ export default function SarahEckhardtBitcoinPage() {
     },
     mainEntityOfPage: pageUrl,
     datePublished: "2026-11-22",
-    dateModified: "2026-12-16",
+    dateModified: "2027-01-01",
     about: aboutGraph([
       { "@type": "Thing", name: "Bitcoin" },
       { "@type": "Person", name: "Sarah Eckhardt" },
@@ -390,11 +388,11 @@ export default function SarahEckhardtBitcoinPage() {
           <ElectionReturnsNote />
           <aside className="mt-5 rounded-xl border border-border bg-surface p-4 text-sm leading-relaxed text-muted">
             <strong>November 3, 2026 general election.</strong>{" "}
-            Sarah Eckhardt (D) led Don Huffines (R) 5,014,496 (51.30%) to 4,511,185
-            (46.15%); V. Alonzo Echavarria-Garza (L) received 185,187 (1.89%) and
-            Shehla Faizi (G) 63,817 (0.65%) in unofficial returns.{" "}
+            Sarah Eckhardt (D) led Don Huffines (R) 5,034,423 (51.32%) to 4,525,984
+            (46.14%); V. Alonzo Echavarria-Garza (L) received 185,688 (1.89%) and
+            Shehla Faizi (G) 64,124 (0.65%) in the certified canvass.{" "}
             <a
-              href="https://electionresults.sos.state.tx.us/results.html"
+              href="https://www.sos.texas.gov/sites/default/files/form-library/documents/governor-statement-of-canvass-nov-3-2026-general-elec.pdf"
               className="underline"
             >
               Texas Secretary of State results
@@ -408,7 +406,7 @@ export default function SarahEckhardtBitcoinPage() {
             roads and people, not high-risk speculative assets. On November 3,
             2026 she won that office. This is the
             sourced record of Sarah Eckhardt and Bitcoin — the vote, the
-            sentence, and the handover that has not happened yet.
+            sentence, and the January 1, 2027 handover.
           </p>
           <p className="mt-4 text-sm text-muted-2">
             By {site.name} · Published November 22, 2026 · Updated{" "}
@@ -421,12 +419,13 @@ export default function SarahEckhardtBitcoinPage() {
             The short answer
           </p>
           <p className="mt-3 leading-relaxed">
-            Sarah Eckhardt is the Texas senator from District 14. She voted yea
-            on Senate Bill 21 on March 6, 2025, creating the Texas Strategic
-            Bitcoin Reserve. In February 2026 she told the Star-Telegram that
-            state funds should go to traditional infrastructure rather than
-            high-risk speculative assets. On November 3, 2026 she defeated
-            Comptroller Don Huffines 5,014,496 to 4,511,185.
+            Sarah Eckhardt is the Texas Comptroller of Public Accounts, sworn in
+            January 1, 2027. She voted yea on Senate Bill 21 on March 6, 2025,
+            creating the Texas Strategic Bitcoin Reserve. In February 2026 she
+            told the Star-Telegram that state funds should go to traditional
+            infrastructure rather than high-risk speculative assets. On
+            November 3, 2026 she defeated Comptroller Don Huffines 5,034,423 to
+            4,525,984.
           </p>
         </div>
 
@@ -457,13 +456,13 @@ export default function SarahEckhardtBitcoinPage() {
               assets.&rdquo;<C n={6} />
             </li>
             <li>
-              Unofficial November 4, 2026 returns from the Secretary of State: Eckhardt 5,014,496 (51.30%), Huffines
-              4,511,185 (46.15%).<C n={7} />
+              December 4, 2026 certified canvass: Eckhardt 5,034,423 (51.32%), Huffines
+              4,525,984 (46.14%).<C n={7} />
             </li>
             <li>
-              The Texan called the race election night and wrote that Eckhardt
-              will be sworn in as comptroller in January 2027. Huffines remains
-              in office by appointment until that term.<C n={8} />
+              The Comptroller’s office says Sarah Eckhardt was sworn in on
+              January 1, 2027. Under SB 21, custody of the reserve and the
+              comptroller’s committee seat pass with the office.<C n={10} />
             </li>
           </ul>
         </div>
@@ -619,25 +618,19 @@ export default function SarahEckhardtBitcoinPage() {
             The matching counterweight the other way: she did not vote no.
           </p>
           <p>
-            What she has not done is take the oath. The Texan called the race on election night and
-            wrote that she will be sworn in in January 2027.<C n={8} /> Until
-            that day,{" "}
-            <Link href="/don-huffines-bitcoin">Don Huffines</Link> remains
-            the appointed comptroller, and the first SB 21 report is due
-            December 31, 2026 under the sitting office.<C n={2} /> This page
-            does not invent a 2027 investment policy from a 2026
-            questionnaire.
+            She took the oath on January 1, 2027.<C n={10} /> The first SB 21
+            report was due December 31, 2026, and publication remained
+            unconfirmed on the handover date.<C n={2} /> This page does not
+            invent a 2027 investment policy from a 2026 questionnaire.
           </p>
 
           <h2>Where does the Eckhardt record stand today?</h2>
           <p>
-            Two sourced acts and a win at the polls. The vote is in the
-            Journal. The sentence is in the voter guide. The totals are on
-            the Secretary of State&apos;s table, 100% of polling locations
-            reporting.<C n={7} /> The next entry is the oath or the first word she speaks as comptroller about the reserve. Until then she
-            is the senator who voted for the fund she may soon have to
-            manage — and the candidate who told voters not to treat that
-            kind of asset as the place for state money.
+            Two sourced acts, a certified win, and the oath. The vote is in the
+            Journal. The sentence is in the voter guide. The totals are in the
+            December 4, 2026 canvass.<C n={7} /> She was sworn in on January 1,
+            2027.<C n={10} /> The next entry is the first word she speaks as
+            comptroller about the reserve.
           </p>
 
           <EckhardtReturnsFigure />

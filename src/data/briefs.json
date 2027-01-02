@@ -1,7 +1,27 @@
 {
   "_doc": "Texas Bitcoin Brief on the homepage (src/components/news-desk/brief.tsx). Contract: schemas/brief.schema.json. Each item needs an ISO as_of_date (the date of the reported claim) and an https source_url; `npm run audit-content` enforces it.",
-  "as_of": "2026-12-22",
+  "as_of": "2027-01-01",
   "items": [
+    {
+      "label": "Reserve · Jan 1",
+      "as_of_date": "2027-01-01",
+      "title": "Sarah Eckhardt takes the desk that holds the reserve",
+      "text": "The Comptroller’s office says Sarah Eckhardt was sworn in on January 1, 2027. Under SB 21, custody of the Strategic Bitcoin Reserve and the comptroller’s committee seat pass with the office.",
+      "source": "Texas Comptroller",
+      "source_url": "https://comptroller.texas.gov/about/media-center/news/20270101-sarah-eckhardt-sworn-in-as-texas-comptroller-of-public-accounts-1798789069737",
+      "guide": "See who holds the reserve",
+      "href": "/who-holds-the-texas-bitcoin-reserve"
+    },
+    {
+      "label": "Reserve · Jan 1",
+      "as_of_date": "2027-01-01",
+      "title": "The first reserve report is past due",
+      "text": "SB 21 required the Comptroller to publish the first biennial reserve report by December 31, 2026. On January 1 the office newsroom and special-reports index still listed no § 403.708 filing.",
+      "source": "Texas Comptroller news releases",
+      "source_url": "https://comptroller.texas.gov/about/media-center/news/",
+      "guide": "Read the report guide",
+      "href": "/texas-bitcoin-reserve-report"
+    },
     {
       "label": "Grid · Dec 17",
       "as_of_date": "2026-12-17",
@@ -11,26 +31,6 @@
       "source_url": "https://interchange.puc.texas.gov/search/filings/?ControlNumber=58000",
       "guide": "Read the rule and test a site",
       "href": "/puct-58000-large-load-grid-fees"
-    },
-    {
-      "label": "Reserve · Dec 9",
-      "as_of_date": "2026-12-09",
-      "title": "Texas’ $10 million investment falls by about half",
-      "text": "The Texas Tribune reports a drop in market value. The size of any realized loss depends on whether the state sold shares and at what price.",
-      "source": "Texas Tribune",
-      "source_url": "https://www.texastribune.org/2026/12/09/texas-bitcoin-fund-loss-hacking-artificial-intelligence/",
-      "guide": "Check the reserve ledger",
-      "href": "/texas-strategic-bitcoin-reserve#reserve-ledger"
-    },
-    {
-      "label": "Grid · Dec 9",
-      "as_of_date": "2026-12-09",
-      "title": "Grid uncertainty affects over 6 GW of mining plans",
-      "text": "CryptoSlate puts more than six gigawatts of proposed expansion in question. That figure measures plans for future capacity, separate from power in use today.",
-      "source": "CryptoSlate",
-      "source_url": "https://cryptoslate.com/bitcoin-miners-have-more-than-6-gw-of-expansion-plans-caught-in-texas-grid-uncertainty/",
-      "guide": "Compare site capacity",
-      "href": "/bitcoin-mining-map-texas#site-capacity"
     },
     {
       "label": "Calendar · Apr 1–4, 2027",

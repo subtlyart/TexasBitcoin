@@ -409,9 +409,11 @@ export default function DanPatrickBitcoinPage() {
             signed SB 21 on June 20, 2025.<C n={10} /> Execution then passed
             to the comptroller&apos;s desk:{" "}
             <Link href="/kelly-hancock-bitcoin">Kelly Hancock</Link> made the
-            first purchase in November 2025, and{" "}
-            <Link href="/don-huffines-bitcoin">Don Huffines</Link> has held
-            the reserve since August 1, 2026. The fund&apos;s mechanics and
+            first purchase in November 2025,{" "}
+            <Link href="/don-huffines-bitcoin">Don Huffines</Link> held
+            the reserve from August 1, 2026, and{" "}
+            <Link href="/sarah-eckhardt-bitcoin">Sarah Eckhardt</Link> has held
+            it since January 1, 2027. The fund&apos;s mechanics and
             current status - the $10 million, the custody transition, the
             advisory committee - live on{" "}
             <Link href="/texas-strategic-bitcoin-reserve">

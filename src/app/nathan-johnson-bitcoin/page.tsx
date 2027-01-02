@@ -35,7 +35,7 @@ export const metadata: Metadata = {
 const faqs = [
   {
     q: "Who is Nathan Johnson?",
-    a: "Nathan Johnson is a Democratic state senator from Dallas who has represented Senate District 16 since January 2019, after unseating Republican Don Huffines in November 2018. A business litigator with a physics degree from Arizona and a law degree from Texas, he sits on the Senate Business and Commerce Committee. In Bitcoin history he authored SB 1929, the 2023 mining-registration law, and led the opposition to private donations in the Texas Strategic Bitcoin Reserve. He is the 2026 Democratic nominee for Texas attorney general.",
+    a: "Nathan Johnson is the 52nd Attorney General of Texas, sworn in January 1, 2027. He previously represented Senate District 16 from January 2019, after unseating Republican Don Huffines in November 2018. A business litigator with a physics degree from Arizona and a law degree from Texas, he sat on the Senate Business and Commerce Committee. In Bitcoin history he authored SB 1929, the 2023 mining-registration law, and led the opposition to private donations in the Texas Strategic Bitcoin Reserve.",
   },
   {
     q: "What does Texas SB 1929 require?",
@@ -50,8 +50,8 @@ const faqs = [
     a: "In committee on February 18, 2025: 'If someone decides to give $10 billion to the state, they're creating a market for themselves' and could 'manipulate the market using the imprimatur of the state. I don't want the state to be a tool of an investor. I would want this to be limited to just state allocations. I don't want billionaire tech bros owning a branch of the state government.' The enacted reserve holds only appropriated state money.",
   },
   {
-    q: "Is Nathan Johnson running for attorney general?",
-    a: "Yes. He announced on July 15, 2025, led the March 3, 2026 Democratic primary with 48.1%, and won the May 26 runoff over Joe Jaworski with 60.5%. In the unofficial November 4, 2026 returns, he led Republican state Senator Mayes Middleton for attorney general. Ken Paxton remains incumbent pending the January 2027 handover.",
+    q: "Did Nathan Johnson win the 2026 attorney general election?",
+    a: "Yes. He announced on July 15, 2025, led the March 3, 2026 Democratic primary with 48.1%, and won the May 26 runoff over Joe Jaworski with 60.5%. In the December 4, 2026 certified canvass, he defeated Republican state Senator Mayes Middleton. He was sworn in as attorney general on January 1, 2027.",
   },
 ];
 
@@ -174,7 +174,7 @@ export default function NathanJohnsonBitcoinPage() {
     publisher: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     mainEntityOfPage: pageUrl,
     datePublished: "2026-09-13",
-    dateModified: "2026-12-16",
+    dateModified: "2027-01-01",
     about: aboutGraph([
       { "@type": "Thing", name: "Bitcoin" },
       { "@type": "Person", name: "Nathan Johnson" },
@@ -238,7 +238,7 @@ export default function NathanJohnsonBitcoinPage() {
           </h1>
           <ElectionReturnsNote />
           <aside className="mt-5 rounded-xl border border-border bg-surface p-4 text-sm leading-relaxed text-muted">
-            <strong>November 3, 2026 general election.</strong> Nathan Johnson (D) led Mayes Middleton (R) 5,133,629 (52.38%) to 4,502,442 (45.94%); Tom Oxford (L) received 165,550 (1.69%).<C n={26} />
+            <strong>November 3, 2026 general election.</strong> Nathan Johnson (D) led Mayes Middleton (R) 5,154,152 (52.40%) to 4,516,516 (45.91%); Tom Oxford (L) received 166,061 (1.69%).<C n={26} />
           </aside>
           <p className="mt-5 text-lg leading-relaxed text-muted">
             The Texas Bitcoin record is usually told as a Republican story,
@@ -251,8 +251,8 @@ export default function NathanJohnsonBitcoinPage() {
             wrote the cap it could not. Two years later he argued the
             donation clause out of the state&apos;s Bitcoin reserve in
             committee, then voted for the reserve on the floor while the
-            senator who would soon buy its coins voted no. He is now the
-            Democratic nominee for attorney general. The registry, the
+            senator who would soon buy its coins voted no. He was sworn in
+            as attorney general on January 1, 2027. The registry, the
             clause, and the roll call are the record.
           </p>
           <p className="mt-4 text-sm text-muted-2">
@@ -267,14 +267,13 @@ export default function NathanJohnsonBitcoinPage() {
             The short answer
           </p>
           <p className="mt-3 leading-relaxed">
-            Nathan Johnson is the Democratic state senator from Dallas who
+            Nathan Johnson is the 52nd Attorney General of Texas, sworn in
+            January 1, 2027. As a Democratic state senator from Dallas he
             authored Senate Bill 1929, the 2023 Texas law requiring Bitcoin
             mining facilities above 75 megawatts to register with the
-            Public Utility Commission. In Senate District 16 since 2019, he
-            led the opposition to private donations in Senate Bill 21, the
-            Texas Strategic Bitcoin Reserve, then voted for the bill on
-            March 6, 2025. He is the 2026 Democratic nominee for Texas
-            attorney general.
+            Public Utility Commission. He led the opposition to private
+            donations in Senate Bill 21, the Texas Strategic Bitcoin
+            Reserve, then voted for the bill on March 6, 2025.
           </p>
         </div>
 
@@ -502,11 +501,11 @@ export default function NathanJohnsonBitcoinPage() {
             can say, accurately, that he fixed the bill&apos;s worst clause
             and then honored the committee&apos;s work; a critic can say
             he narrowed the reserve and then bought it. Third, the exit. He
-            is leaving the chamber to run for{" "}
-            <Link href="/texas-attorney-general-bitcoin">attorney general</Link>
-            , an office whose consumer-protection docket – the kiosk scams the
-            Legislature twice failed to regulate among them – he has not
-            addressed in a campaign about restoring &ldquo;faith and
+            left the chamber and was sworn in as{" "}
+            <Link href="/texas-attorney-general-bitcoin">attorney general</Link>{" "}
+            on January 1, 2027, an office whose consumer-protection docket – the kiosk scams the
+            Legislature twice failed to regulate among them – he did not
+            address in a campaign about restoring &ldquo;faith and
             confidence&rdquo; in the office itself.<C n={19} /><C n={20} />
             <C n={23} />
           </p>
@@ -527,18 +526,14 @@ export default function NathanJohnsonBitcoinPage() {
 
           <h2>Where does the Johnson record stand today?</h2>
           <p>
-            As of September 2026: SB 1929 is law and its rule is in force,
+            As of January 1, 2027: SB 1929 is law and its rule is in force,
             the reserve he narrowed holds ten million dollars of state
-            money and no donations, and he is the Democratic nominee for
-            attorney general – 48.1% in the March 3 primary, 60.5% in the
-            May 26 runoff – against Republican Senator{" "}
-            <Link href="/mayes-middleton-bitcoin">Mayes Middleton</Link>, a
-            Business and Commerce colleague and SB 6 coauthor. On
-            November 3, 2026 Johnson defeated Middleton.<C n={21} /><C n={22} /><C n={26} /> He still holds Senate District 16 pending the handover.<C n={1} /> The 90th Legislature
+            money and no donations, and Johnson is attorney general after
+            defeating Republican Senator{" "}
+            <Link href="/mayes-middleton-bitcoin">Mayes Middleton</Link> on
+            November 3, 2026.<C n={21} /><C n={22} /><C n={26} /><C n={27} /> The 90th Legislature
             convenes January 12, 2027 with the large-load question he named
-            in June 2024 as its central grid fight, and either with him
-            back on Business and Commerce or in the office across the
-            street. The cap that died beside his registry is on{" "}
+            in June 2024 as its central grid fight. The cap that died beside his registry is on{" "}
             <Link href="/lois-kolkhorst-bitcoin">Lois Kolkhorst and Bitcoin</Link>;
             the statute-by-statute record is on{" "}
             <Link href="/texas-bitcoin-law-timeline">

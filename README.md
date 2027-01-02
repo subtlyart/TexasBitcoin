@@ -173,19 +173,18 @@ ELECTION-2026.md               # Nov 3 / Dec 31 same-day update playbook, intern
 
 ## Watchlist
 
-- SB 21 reserve: custodian award (RFP 908-26-1778WS closed July 10; late-August
-  execution target missed, no award as of the November 23 re-verify), then the
-  first statutory report (due 31 Dec). Stamps live in `src/lib/custody.ts`,
-  `reserve.ts`, `hancock.ts`, `huffines.ts`.
-- November 3, 2026 general election – **results published**: the people pages
-  state Eckhardt defeated Huffines (comptroller), Johnson defeated Middleton
-  (AG), and the tracked incumbents (Schwertner, Kolkhorst, Ken King) were
-  re-elected; Mizani took Capriglione's HD-98. County canvasses are complete;
-  the pages note that final statewide certification (the Governor's canvass,
-  November 21 – December 7, 2026) is still pending. **Next:** once the canvass
-  is certified, drop the "certification pending" caveats and cite the official
-  canvass, per `ELECTION-2026.md`.
+- SB 21 reserve: custodian award (RFP 908-26-1778WS closed July 10; no award
+  as of the January 1, 2027 re-verify), then the first statutory report
+  (due 31 Dec 2026; publication unconfirmed). Stamps live in
+  `src/data/reserve-ledger.json`, `src/lib/custody.ts`, `reserve.ts`,
+  `hancock.ts`, `huffines.ts`.
+- November 3, 2026 general election – **certified canvass**: Governor Abbott
+  certified the canvass on December 4, 2026. People pages cite that canvass
+  for Eckhardt/Huffines (comptroller), Johnson/Middleton (AG), and the tracked
+  legislative races. Sarah Eckhardt and Nathan Johnson were sworn in on
+  January 1, 2027.
 - 2027 session bills – `/texas-bitcoin-bills-2027`; pre-filing opened November 9.
+  Rechecked January 1, 2027, including HB 1276 and SB 525.
 
 ### Deployment previews
 

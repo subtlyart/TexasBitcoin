@@ -170,7 +170,7 @@ export default function TexasAttorneyGeneralBitcoinPage() {
     publisher: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     mainEntityOfPage: pageUrl,
     datePublished: "2026-09-25",
-    dateModified: "2026-12-16",
+    dateModified: "2027-01-01",
     about: aboutGraph([
       { "@type": "Thing", name: "Bitcoin" },
       { "@type": "GovernmentOrganization", name: "Office of the Attorney General of Texas" },
@@ -233,7 +233,7 @@ export default function TexasAttorneyGeneralBitcoinPage() {
           </h1>
           <ElectionReturnsNote />
           <aside className="mt-5 rounded-xl border border-border bg-surface p-4 text-sm leading-relaxed text-muted">
-            <strong>November 3, 2026 general election.</strong> Nathan Johnson (D) led Mayes Middleton (R) 5,133,629 (52.38%) to 4,502,442 (45.94%); Tom Oxford (L) received 165,550 (1.69%).<C n={33} />
+            <strong>November 3, 2026 general election.</strong> Nathan Johnson (D) led Mayes Middleton (R) 5,154,152 (52.40%) to 4,516,516 (45.91%); Tom Oxford (L) received 166,061 (1.69%).<C n={33} />
           </aside>
           <p className="mt-5 text-lg leading-relaxed text-muted">
             Every other institution on this site has a position on the
@@ -249,7 +249,7 @@ export default function TexasAttorneyGeneralBitcoinPage() {
             against the miners, and never issued an opinion on what it is
             or sued anyone for stealing it. In a state that lost more than
             a billion dollars to crypto fraud last year, that is the
-            record, and on November 3, 2026 Nathan Johnson was elected the next occupant; Ken Paxton remains in office pending the January 2027 handover.
+            record. On November 3, 2026 Nathan Johnson was elected the next occupant, and he was sworn in on January 1, 2027.
           </p>
           <p className="mt-4 text-sm text-muted-2">
             By {site.name} · Published September 25, 2026 · Updated{" "}
@@ -614,12 +614,12 @@ export default function TexasAttorneyGeneralBitcoinPage() {
 
           <h2>Where does the office stand today?</h2>
           <p>
-            As of September 2026: one crypto suit stayed since April 2025,
+            As of January 1, 2027: one crypto suit stayed since April 2025,
             one records case pending since June 2025, one coalition letter
-            signed, no opinion, no enforcement action, and an occupant
-            leaving for a U.S. Senate race.<C n={5} /><C n={15} />
-            <C n={16} /><C n={29} /> On November 3, 2026 Nathan Johnson defeated Mayes Middleton;
-            Paxton remains in office pending the January 2027 handover. Both
+            signed, no opinion, and no enforcement action from the Paxton
+            years.<C n={5} /><C n={15} />
+            <C n={16} /><C n={29} /> On November 3, 2026 Nathan Johnson defeated Mayes Middleton,
+            and Johnson was sworn in on January 1, 2027.<C n={34} /> Both
             candidates voted for the reserve, and neither stated a position
             on the kiosks, the SEC suit, or the miners&apos; data.<C n={31} /><C n={32} /><C n={33} /> They are on{" "}
             <Link href="/mayes-middleton-bitcoin">Mayes Middleton and Bitcoin</Link>{" "}

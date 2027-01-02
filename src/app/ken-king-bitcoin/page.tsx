@@ -51,7 +51,7 @@ const faqs = [
   },
   {
     q: "Is Ken King on the November 2026 ballot?",
-    a: "Yes. He won the March 3, 2026 Republican primary over Plainview rancher John Browning, 53.9% to 46.1%, after two House colleagues filmed ads against him and Speaker Burrows campaigned for him, and defeated Democrat Heather Wallace on November 3, 2026, 36,488 to 10,259 (78.05% to 21.95%).",
+    a: "Yes. He won the March 3, 2026 Republican primary over Plainview rancher John Browning, 53.9% to 46.1%, after two House colleagues filmed ads against him and Speaker Burrows campaigned for him, and defeated Democrat Heather Wallace on November 3, 2026, 36,530 to 10,282 (78.04% to 21.96%).",
   },
 ];
 
@@ -204,7 +204,7 @@ export default function KenKingBitcoinPage() {
     publisher: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     mainEntityOfPage: pageUrl,
     datePublished: "2026-09-24",
-    dateModified: "2026-12-16",
+    dateModified: "2027-01-01",
     about: aboutGraph([
       { "@type": "Thing", name: "Bitcoin" },
       { "@type": "Person", name: "Ken King" },
@@ -268,7 +268,7 @@ export default function KenKingBitcoinPage() {
           </h1>
           <ElectionReturnsNote />
           <aside className="mt-5 rounded-xl border border-border bg-surface p-4 text-sm leading-relaxed text-muted">
-            <strong>November 3, 2026 general election.</strong> Ken King (R) led Heather Wallace (D) 36,488 (78.05%) to 10,259 (21.95%) in House District 88.<C n={38} />
+            <strong>November 3, 2026 general election.</strong> Ken King (R) led Heather Wallace (D) 36,530 (78.04%) to 10,282 (21.96%) in House District 88.<C n={38} />
           </aside>
           <p className="mt-5 text-lg leading-relaxed text-muted">
             There are two Kings in the Texas Legislature and the large-load
@@ -620,7 +620,7 @@ export default function KenKingBitcoinPage() {
             wrote the bill is on{" "}
             <Link href="/phil-king-bitcoin">Phil King and Bitcoin</Link>; the
             reserve he voted for twice is in the hands of Comptroller{" "}
-            <Link href="/don-huffines-bitcoin">Don Huffines</Link>; the
+            <Link href="/sarah-eckhardt-bitcoin">Sarah Eckhardt</Link>; the
             statute-by-statute record they all sit inside is on{" "}
             <Link href="/texas-bitcoin-law-timeline">
               the Texas Bitcoin law timeline

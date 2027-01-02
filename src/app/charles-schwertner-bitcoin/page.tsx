@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     type: "article",
     title: "Charles Schwertner: The Surgeon Who Wrote the Reserve",
     description:
-      "Abbott signed it, Patrick prioritized it, Hancock bought it, Huffines holds it - Schwertner wrote it. The author's record on the Texas Strategic Bitcoin Reserve, and on the grid bills miners read as a leash.",
+      "Abbott signed it, Patrick prioritized it, Hancock bought it, Eckhardt holds it - Schwertner wrote it. The author's record on the Texas Strategic Bitcoin Reserve, and on the grid bills miners read as a leash.",
     url: pageUrl,
   },
 };
@@ -165,7 +165,7 @@ export default function CharlesSchwertnerBitcoinPage() {
     publisher: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     mainEntityOfPage: pageUrl,
     datePublished: "2026-09-01",
-    dateModified: "2026-12-16",
+    dateModified: "2027-01-01",
     about: aboutGraph([
       { "@type": "Thing", name: "Bitcoin" },
       { "@type": "Person", name: "Charles Schwertner" },
@@ -228,12 +228,12 @@ export default function CharlesSchwertnerBitcoinPage() {
           </h1>
           <ElectionReturnsNote />
           <aside className="mt-5 rounded-xl border border-border bg-surface p-4 text-sm leading-relaxed text-muted">
-            <strong>November 3, 2026 general election.</strong> Charles Schwertner (R) led Paul Thomasson (D) 197,912 (53.30%) to 173,380 (46.70%) in Senate District 5.<C n={25} />
+            <strong>November 3, 2026 general election.</strong> Charles Schwertner (R) led Paul Thomasson (D) 198,746 (53.32%) to 173,989 (46.68%) in Senate District 5.<C n={25} />
           </aside>
           <p className="mt-5 text-lg leading-relaxed text-muted">
             Every other page in this cluster leans on one sentence: Abbott
             signed the reserve, Patrick prioritized it, Hancock bought it,
-            Huffines holds it – and Senator Schwertner wrote it. This is the
+            Eckhardt holds it – and Senator Schwertner wrote it. This is the
             page that sentence was owed. An orthopedic surgeon from
             Georgetown who chairs the committee that owns the Texas grid
             drafted the first funded state Bitcoin reserve in America twice,
@@ -510,12 +510,12 @@ export default function CharlesSchwertnerBitcoinPage() {
 
           <h2>Where does the Schwertner record stand today?</h2>
           <p>
-            As of September 2026: the law is in force, the $10 million is
+            As of January 1, 2027: the law is in force, the $10 million is
             deployed, the custody contract his statute requires is still
             unawarded under Comptroller{" "}
-            <Link href="/don-huffines-bitcoin">Don Huffines</Link>, and the
-            first biennial report the author wrote into § 403.708 is due by
-            December 31 – all tracked on{" "}
+            <Link href="/sarah-eckhardt-bitcoin">Sarah Eckhardt</Link>, and the
+            first biennial report the author wrote into § 403.708 was due by
+            December 31, 2026, with publication unconfirmed – all tracked on{" "}
             <Link href="/who-holds-the-texas-bitcoin-reserve">
               the custody watch
             </Link>

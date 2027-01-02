@@ -16,7 +16,7 @@
 // general (SD-5), when the 90th Legislature files reserve bills (from
 // November 9, 2026), and when the first SB 21 biennial report posts.
 
-export const SCHWERTNER_LAST_VERIFIED = "December 16, 2026";
+export const SCHWERTNER_LAST_VERIFIED = "January 1, 2027";
 
 export interface SchwertnerSource {
   id: number;
@@ -51,7 +51,7 @@ export const schwertnerSources: SchwertnerSource[] = [
   { id: 22, label: "The Center Square - Proposed bill would create Texas Strategic Bitcoin Reserve: committee opposition to the donation clause (February 2025)", url: "https://www.thecentersquare.com/texas/article_54654c7a-f075-11ef-8116-97ce539fa96d.html" },
   { id: 23, label: "Texas Legislature Online - SB 778 (89R) bill history: author Schwertner; filed January 14, 2025; referred to Finance February 7, 2025, no further action", url: "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=SB778" },
   { id: 24, label: "Texas Secretary of State - Important 2026 election dates: November 3, 2026 uniform election; early voting by personal appearance October 19–30, 2026", url: "https://www.sos.texas.gov/elections/voter/important-election-dates.shtml" },
-  { id: 25, label: "Texas Secretary of State — November 3, 2026 general election, unofficial returns at 100% of polling locations reporting (November 4, 2026, 4:59 p.m.): Charles Schwertner (R) led Paul Thomasson (D) in Senate District 5, 197,912 (53.30%) to 173,380 (46.70%).", url: "https://electionresults.sos.state.tx.us/results.html" },
+  { id: 25, label: "Texas Secretary of State — November 3, 2026 general election, certified canvass (Governor’s Statement of Canvass, December 4, 2026): Charles Schwertner (R) led Paul Thomasson (D) in Senate District 5, 198,746 (53.32%) to 173,989 (46.68%).", url: "https://www.sos.texas.gov/sites/default/files/form-library/documents/governor-statement-of-canvass-nov-3-2026-general-elec.pdf" },
 ];
 
 export type SchwertnerTimelineKind = "path" | "grid" | "reserve" | "watch";
@@ -172,7 +172,7 @@ export const schwertnerTimeline: SchwertnerEvent[] = [
     dateLabel: "November 3, 2026",
     title: "The ballot",
     detail:
-      "On November 3, 2026, at 100% of polling locations reporting, Charles Schwertner (R) defeated Paul Thomasson (D) in Senate District 5, 197,912 (53.30%) to 173,380 (46.70%). The 90th Legislature convenes January 12, 2027.",
+      "On November 3, 2026, in the December 4, 2026 certified canvass, Charles Schwertner (R) defeated Paul Thomasson (D) in Senate District 5, 198,746 (53.32%) to 173,989 (46.68%). The 90th Legislature convenes January 12, 2027.",
     kind: "watch",
     sourceIds: [20, 24, 25],
   },

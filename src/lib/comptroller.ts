@@ -27,7 +27,7 @@ import { formatIsoDate } from "@/lib/money-law";
 // posts (due December 31, 2026), and when HB 1056's transactional currency
 // goes live (May 1, 2027).
 
-export const COMPTROLLER_LAST_VERIFIED = "December 16, 2026";
+export const COMPTROLLER_LAST_VERIFIED = "January 1, 2027";
 
 export interface ComptrollerSource {
   id: number;
@@ -54,7 +54,7 @@ export const comptrollerSources: ComptrollerSource[] = [
   { id: 14, label: "Texas Comptroller - Don Huffines Sworn in as Texas Comptroller, Refuses Salary, Calls for Property Tax Relief (August 1, 2026)", url: "https://comptroller.texas.gov/about/media-center/news/20260801-don-huffines-sworn-in-as-texas-comptroller-refuses-salary-calls-for-property-tax-relief-1785512488796" },
   { id: 15, label: "Texas Tribune - Acting Comptroller Kelly Hancock to step down as Texas CFO; Abbott appoints Don Huffines (July 1, 2026)", url: "https://www.texastribune.org/2026/07/01/texas-comptroller-kelly-hancock-resigns-greg-abbott-don-huffines/" },
   { id: 16, label: "Texas Comptroller - Comptroller Glenn Hegar Welcomes Former State Sen. Kelly Hancock to Comptroller's Office (June 19, 2025): chief clerk, to become acting comptroller July 1", url: "https://comptroller.texas.gov/about/media-center/news/20250619-texas-comptroller-glenn-hegar-welcomes-kelly-hancock-to-comptrollers-office-1750300171508" },
-  { id: 17, label: "Texas Comptroller - News releases through November 2026: sales tax, streaming and cloud-storage taxes, school-district reviews, E-Verify - no release on the reserve, a custodian, or the biennial report due December 31, 2026", url: "https://comptroller.texas.gov/about/media-center/news/" },
+  { id: 17, label: "Texas Comptroller - News releases through January 1, 2027: Sarah Eckhardt sworn in; no release on the reserve, a custodian, or the biennial report due December 31, 2026", url: "https://comptroller.texas.gov/about/media-center/news/" },
   { id: 18, label: "Texas Legislature Online - HB 483 (84R) bill summary: the Texas Bullion Depository, signed June 12, 2015, effective June 19, 2015; the comptroller administers the depository and appoints its administrator", url: "https://capitol.texas.gov/billlookup/BillSummary.aspx?LegSess=84R&Bill=HB483" },
   { id: 19, label: "Texas Comptroller - Texas Comptroller's Office Begins Operation of Texas Bullion Depository (June 6, 2018): \"the nation's first state-administered bullion depository is now a reality\"; Hegar its first depositor", url: "https://comptroller.texas.gov/about/media-center/news/20180606-texas-comptrollerand39s-office-begins-operation-of-texas-bullion-depository-1528304460000" },
   { id: 20, label: "Texas Bullion Depository - The creation of the first ever state-authorized bullion depository: HB 483 signed June 12, 2015; the comptroller appoints the administrator; operator Lone Star Tangible Assets; vault at Leander", url: "https://www.texasbulliondepository.gov/the-creation-of-the-first-ever-bullion-depository" },
@@ -70,7 +70,8 @@ export const comptrollerSources: ComptrollerSource[] = [
   { id: 30, label: "Wikipedia - 2026 Texas Comptroller of Public Accounts election: Huffines (R) vs. Sarah Eckhardt (D), November 3, 2026", url: "https://en.wikipedia.org/wiki/2026_Texas_Comptroller_of_Public_Accounts_election" },
   { id: 31, label: "Texas Senate Journal - 89th Legislature, 14th Day (March 6, 2025): CSSB 21 finally passed, Yeas 25, Nays 5 - Hancock among the nays", url: "https://journals.senate.texas.gov/sjrnl/89r/pdf/89RSJ03-06-F.PDF" },
   { id: 32, label: "Texas State Historical Association, Handbook of Texas - State Treasurer: voters abolished the office in November 1995, effective August 31, 1996, and its duties passed to the Comptroller of Public Accounts", url: "https://www.tshaonline.org/handbook/entries/state-treasurer" },
-  { id: 33, label: "Texas Secretary of State — November 3, 2026 general election, unofficial returns at 100% of polling locations reporting (November 4, 2026, 4:59 p.m.): Sarah Eckhardt (D) led Don Huffines (R), 5,014,496 (51.30%) to 4,511,185 (46.15%); V. Alonzo Echavarria-Garza (L) received 185,187 (1.89%) and Shehla Faizi (G) 63,817 (0.65%).", url: "https://electionresults.sos.state.tx.us/results.html" },
+  { id: 33, label: "Texas Secretary of State — November 3, 2026 general election, certified canvass (Governor’s Statement of Canvass, December 4, 2026): Sarah Eckhardt (D) led Don Huffines (R), 5,034,423 (51.32%) to 4,525,984 (46.14%); V. Alonzo Echavarria-Garza (L) received 185,688 (1.89%) and Shehla Faizi (G) 64,124 (0.65%).", url: "https://www.sos.texas.gov/sites/default/files/form-library/documents/governor-statement-of-canvass-nov-3-2026-general-elec.pdf" },
+  { id: 34, label: "Texas Comptroller — Sarah Eckhardt Sworn In as Texas Comptroller of Public Accounts (January 1, 2027)", url: "https://comptroller.texas.gov/about/media-center/news/20270101-sarah-eckhardt-sworn-in-as-texas-comptroller-of-public-accounts-1798789069737" },
 ];
 
 // Status panel - the office's Bitcoin duties, one self-contained row each.
@@ -82,12 +83,12 @@ export interface ComptrollerStatusRow {
 
 export const comptrollerStatus: ComptrollerStatusRow[] = [
   { label: "The office", value: "Comptroller of Public Accounts - the state's chief financial officer, tax collector, revenue estimator, and treasurer, with the Texas Treasury Safekeeping Trust Company under it", sourceIds: [5] },
-  { label: "Holder", value: "Don Huffines since August 1, 2026, by appointment to Kelly Hancock's unexpired term; Sarah Eckhardt defeated him on November 3, 2026, but he remains in office pending the January 2027 term", sourceIds: [14, 33] },
+  { label: "Holder", value: "Sarah Eckhardt since January 1, 2027, after defeating Don Huffines in the November 3, 2026 election. Huffines held the office by appointment from August 1, 2026 until the handover.", sourceIds: [34, 33] },
   { label: "Custody of the reserve", value: "By statute: SB 21 § 403.703 places the Strategic Bitcoin Reserve in the comptroller's custody, outside the treasury, as Fund 1018 held by the Trust Company", sourceIds: [1, 3] },
   { label: "What it holds", value: "$10 million in the iShares Bitcoin Trust, bought in two ~$5 million tranches on November 20 and December 15, 2025, as an explicit placeholder for directly held Bitcoin", sourceIds: [8, 9] },
   { label: "The committee", value: "The comptroller sits on the five-member advisory committee by office and appointed its four outside members on May 28, 2026", sourceIds: [1, 10] },
   { label: "The custodian", value: `Not yet contracted. RFP 908-26-1778WS closed July 10, 2026; the late-August execution target passed with no award as of ${formatIsoDate(rfpCheckedIso)}`, sourceIds: [11, 13] },
-  { label: "The report", value: `First biennial report due by ${formatIsoDate(ledger.reporting.due)} under ${ledger.reporting.statute}, published on the comptroller's website and submitted to the Legislature`, sourceIds: [1] },
+  { label: "The report", value: `First biennial report was due by ${formatIsoDate(ledger.reporting.due)} under ${ledger.reporting.statute}. As of ${formatIsoDate(ledger.reporting.last_verified)}, publication remained unconfirmed.`, sourceIds: [1] },
   { label: "The other reserve", value: "The Texas Bullion Depository, administered by the comptroller since HB 483 (2015), open at Leander since June 6, 2018; the state itself holds no gold there", sourceIds: [18, 19, 21] },
   { label: "Gold as tender", value: "HB 1056 directs the comptroller to stand up a transactional currency backed by depository metal; legal-tender section effective September 1, 2026, the currency by May 1, 2027", sourceIds: [22] },
   { label: "Tax treatment", value: "Texas does not accept Bitcoin for taxes; a June 3, 2025 letter ruling calls it intangible property, not a security or currency, for franchise tax", sourceIds: [23, 26] },
@@ -193,7 +194,7 @@ export const comptrollerTimeline: ComptrollerEvent[] = [
     dateLabel: "November 3 → December 31, 2026",
     title: "The ballot and the report",
     detail:
-      "On November 3, 2026, at 100% of polling locations reporting, Sarah Eckhardt (D) defeated Don Huffines (R), 5,014,496 (51.30%) to 4,511,185 (46.15%); V. Alonzo Echavarria-Garza (L) received 185,187 (1.89%) and Shehla Faizi (G) 63,817 (0.65%). Huffines remains the appointed comptroller pending the January 2027 term; the first SB 21 biennial report is due under the sitting comptroller's name by December 31.",
+      "On November 3, 2026, in the December 4, 2026 certified canvass, Sarah Eckhardt (D) defeated Don Huffines (R), 5,034,423 (51.32%) to 4,525,984 (46.14%); V. Alonzo Echavarria-Garza (L) received 185,688 (1.89%) and Shehla Faizi (G) 64,124 (0.65%). She was sworn in on January 1, 2027. The first SB 21 biennial report was due December 31, 2026; publication remained unconfirmed.",
     kind: "watch",
     sourceIds: [30, 1, 33],
   },

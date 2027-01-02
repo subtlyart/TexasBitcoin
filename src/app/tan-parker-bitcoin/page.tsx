@@ -562,7 +562,7 @@ export default function TanParkerBitcoinPage() {
             January 12, 2027 with his dead bills waiting to be refiled – the
             medium-of-exchange amendment, the provider audits, the kiosks –
             and the reserve he coauthored in the hands of Comptroller{" "}
-            <Link href="/don-huffines-bitcoin">Don Huffines</Link>. The
+            <Link href="/sarah-eckhardt-bitcoin">Sarah Eckhardt</Link>. The
             senator who wrote the reserve is on{" "}
             <Link href="/charles-schwertner-bitcoin">
               Charles Schwertner and Bitcoin

@@ -11,7 +11,7 @@ import { formatIsoDate } from "@/lib/money-law";
 // Re-verify whenever the Comptroller acts, reports, or names the fifth committee
 // member — and bump RESERVE_LAST_VERIFIED and the page's dateModified together.
 
-export const RESERVE_LAST_VERIFIED = "November 23, 2026";
+export const RESERVE_LAST_VERIFIED = "January 1, 2027";
 
 export interface ReserveSource {
   id: number;
@@ -38,8 +38,8 @@ export const reserveSources: ReserveSource[] = [
   { id: 15, label: "Arizona Senate — HB 2749 fact sheet: the fund receives airdrops, staking rewards and interest on reported abandoned digital property; signed May 7, 2025 after the veto of SB 1025", url: "https://www.azleg.gov/legtext/57leg/1R/summary/S.2749GOV.DOCX.htm" },
   { id: 16, label: "Texas Legislature Online — SB 21 (89R), enrolled text: § 403.708 (biennial report: due December 31 of each even-numbered year, published on the comptroller's website and submitted to the legislature; holdings and estimated value as of the last day of the preceding state fiscal biennium; changes disaggregated by cryptocurrency type; actions taken to administer the reserve)", url: "https://capitol.texas.gov/tlodocs/89R/billtext/html/SB00021F.htm" },
   { id: 17, label: "Texas Senate Journal — 89th Legislature, Regular Session, 14th Day (March 6, 2025), p. 423: CSSB 21 passed on third reading, Yeas 25, Nays 5 — Kelly Hancock among the five nays, with Creighton, Gutierrez, Hall, and Nichols", url: "https://journals.senate.texas.gov/sjrnl/89r/pdf/89RSJ03-06-F.PDF" },
-  { id: 18, label: "Texas Comptroller — News releases, reviewed November 19, 2026: no release naming a Strategic Bitcoin Reserve custodian and no biennial report. HigherGov mirror of RFP 908-26-1778WS the same day: July 10 response deadline past due, no award document posted", url: "https://comptroller.texas.gov/about/media-center/news/" },
-  { id: 19, label: "Texas Secretary of State — November 3, 2026 general election, unofficial returns at 100% of polling locations reporting (November 4, 2026, 4:59 p.m.): Sarah Eckhardt (D) led Don Huffines (R), 5,014,496 (51.30%) to 4,511,185 (46.15%); V. Alonzo Echavarria-Garza (L) received 185,187 (1.89%) and Shehla Faizi (G) 63,817 (0.65%).", url: "https://electionresults.sos.state.tx.us/results.html" },
+  { id: 18, label: "Texas Comptroller — News releases, reviewed January 1, 2027: no release naming a Strategic Bitcoin Reserve custodian and no biennial report. The January 1 release records Sarah Eckhardt's swearing-in.", url: "https://comptroller.texas.gov/about/media-center/news/" },
+  { id: 19, label: "Texas Secretary of State — November 3, 2026 general election, certified canvass (Governor’s Statement of Canvass, December 4, 2026): Sarah Eckhardt (D) led Don Huffines (R), 5,034,423 (51.32%) to 4,525,984 (46.14%); V. Alonzo Echavarria-Garza (L) received 185,688 (1.89%) and Shehla Faizi (G) 64,124 (0.65%).", url: "https://www.sos.texas.gov/sites/default/files/form-library/documents/governor-statement-of-canvass-nov-3-2026-general-elec.pdf" },
   { id: 20, label: "Texas Comptroller, IBIT deployment and scope of work (§§1.2 and 2.2)", url: ledger.valuation.deployment_url },
   { id: 21, label: "Nasdaq, historical IBIT trading ranges and closing prices", url: ledger.valuation.history_url },
   { id: 22, label: "iShares Bitcoin Trust ETF, closing price", url: ledger.valuation.source_url },
@@ -100,7 +100,7 @@ export const reserveTimeline: ReserveEvent[] = [
     dateLabel: "Late August 2026",
     title: "Custody contract execution — the move to the keys",
     detail:
-      `The RFP targeted contract execution for late August 2026; the window passed with no award, still unposted as of ${formatIsoDate(rfpCheckedIso)}, and the procurement passed to Comptroller Don Huffines, sworn in August 1. Section 2.2 calls for services to begin within 60 days of signing. The transfer from IBIT to bitcoin needs separate confirmation.`,
+      `The RFP targeted contract execution for late August 2026; the window passed with no award, still unposted as of ${formatIsoDate(rfpCheckedIso)}. The procurement passed to Comptroller Sarah Eckhardt when she was sworn in on January 1, 2027. Section 2.2 calls for services to begin within 60 days of signing. The transfer from IBIT to bitcoin needs separate confirmation.`,
     done: ledger.stages.some(s => s.id === "rfp" && s.state === "done"),
     sourceIds: [8, 9, 20],
   },

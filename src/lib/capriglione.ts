@@ -14,10 +14,10 @@
 // council while still holding his seat, and the reserve he carried spent
 // its first months under water.
 //
-// HD 98 checked December 16, 2026 against Tarrant County's official report.
+// HD 98 checked January 1, 2027 against Tarrant County's official report.
 // Keep the county attribution until the state canvass is independently checked.
 
-export const CAPRIGLIONE_LAST_VERIFIED = "December 16, 2026";
+export const CAPRIGLIONE_LAST_VERIFIED = "January 1, 2027";
 
 export interface CapriglioneSource {
   id: number;
@@ -61,7 +61,7 @@ export const capriglioneSources: CapriglioneSource[] = [
   { id: 28, label: "KERA News - Armin Mizani, Cate Brennan lead race for Texas House District 98 primary (March 4, 2026): Mizani 53.5%, Tate 43%; Brennan 78%", url: "https://www.keranews.org/elections-2026/2026-03-04/armin-mizani-cate-brennan-lead-race-for-texas-house-district-98-primary-here-are-tarrant-election-results" },
   { id: 29, label: "Dallas Morning News - Texas' $10M bitcoin investment slips into the red amid crypto price dive (March 2, 2026): ~$5M on Nov 20, 2025 near $91,000; ~$5M on Dec 15 near $87,000; valued ~$7.8M", url: "https://www.dallasnews.com/business/2026/03/02/texas-10m-bitcoin-investment-slips-into-the-red-amid-crypto-price-dive/" },
   { id: 30, label: "Disruption Banking - Why the Texas Blockchain Council's North American Blockchain Summit Matters (June 9, 2026): November 18–19, 2026, National Medal of Honor Museum, Arlington; Capriglione as President", url: "https://www.disruptionbanking.com/2026/06/09/why-the-texas-blockchain-councils-north-american-blockchain-summit-matters/" },
-  { id: 31, label: "Texas Secretary of State, November 4, 2026 unofficial returns for House District 98. Superseded here by the county report.", url: "https://electionresults.sos.state.tx.us/results.html" },
+  { id: 31, label: "Texas Secretary of State, certified November 3, 2026 canvass for House District 98. The county report remains the HD 98 source used on this page.", url: "https://www.sos.texas.gov/sites/default/files/form-library/documents/governor-statement-of-canvass-nov-3-2026-general-elec.pdf" },
   { id: 32, label: "Tarrant County Elections, November 3, 2026 general election, official cumulative report dated November 17, page 9. House District 98 recorded 86,632 votes.", url: hd98Report },
 ];
 

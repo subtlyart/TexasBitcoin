@@ -175,7 +175,7 @@ export default function GiovanniCapriglioneBitcoinPage() {
     publisher: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     mainEntityOfPage: pageUrl,
     datePublished: "2026-09-13",
-    dateModified: "2026-12-16",
+    dateModified: "2027-01-01",
     about: aboutGraph([
       { "@type": "Thing", name: "Bitcoin" },
       { "@type": "Person", name: "Giovanni Capriglione" },
@@ -553,9 +553,9 @@ export default function GiovanniCapriglioneBitcoinPage() {
             The council scheduled its November 18–19 summit at the National Medal of
             Honor Museum in Arlington with Capriglione as president.<C n={30} /> The reserve he carried is
             in the hands of Comptroller{" "}
-            <Link href="/don-huffines-bitcoin">Don Huffines</Link>, its
-            custodian still unawarded, its first biennial report due
-            December 31 – tracked on{" "}
+            <Link href="/sarah-eckhardt-bitcoin">Sarah Eckhardt</Link>, its
+            custodian still unawarded, its first biennial report past the
+            December 31 deadline with publication unconfirmed – tracked on{" "}
             <Link href="/who-holds-the-texas-bitcoin-reserve">
               the custody watch
             </Link>

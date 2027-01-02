@@ -19,14 +19,14 @@ const pageUrl = `${site.url}/don-huffines-bitcoin`;
 export const metadata: Metadata = {
   title: "Don Huffines: The Citadel Candidate Gets the Keys",
   description:
-    "Don Huffines's Bitcoin record, sourced: the Texas Comptroller sworn in August 1, 2026 who now has statutory custody of the Texas Strategic Bitcoin Reserve - and the only statewide official who proposed a state Bitcoin reserve (January 2022) before the Legislature built one. The 2022 plan, the appointment, the custody window that closed on his watch, and the November ballot.",
+    "Don Huffines's Bitcoin record, sourced: the Texas Comptroller sworn in August 1, 2026 who held statutory custody of the Texas Strategic Bitcoin Reserve until January 1, 2027 - and the only statewide official who proposed a state Bitcoin reserve (January 2022) before the Legislature built one. The 2022 plan, the appointment, the custody window that closed on his watch, and the November ballot.",
   alternates: { canonical: pageUrl },
   openGraph: {
     images: ogImages("Don Huffines: The Citadel Candidate Gets the Keys"),
     type: "article",
     title: "Don Huffines: The Citadel Candidate Gets the Keys",
     description:
-      "He ran for governor in 2022 on making Texas 'the citadel for Bitcoin' and holding state reserves in it. In August 2026 he became the comptroller who holds the reserve - and has yet to say a word about it.",
+      "He ran for governor in 2022 on making Texas 'the citadel for Bitcoin' and holding state reserves in it. In August 2026 he became the comptroller who held the reserve until January 1, 2027 - and has yet to say a word about it.",
     url: pageUrl,
   },
 };
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
 const faqs = [
   {
     q: "Who is Don Huffines?",
-    a: "Don Huffines is the Texas Comptroller of Public Accounts, sworn in on August 1, 2026 after Governor Greg Abbott appointed him to the term Kelly Hancock resigned. A Dallas real-estate developer, he served one term in the Texas Senate (District 16, 2015–2019), ran third in the 2022 Republican primary for governor, and won the March 3, 2026 comptroller primary with about 58%. Under Senate Bill 21 the comptroller has custody of the Texas Strategic Bitcoin Reserve.",
+    a: "Don Huffines was Texas Comptroller of Public Accounts from August 1, 2026, after Governor Greg Abbott appointed him to the term Kelly Hancock resigned, until Sarah Eckhardt was sworn in on January 1, 2027. A Dallas real-estate developer, he served one term in the Texas Senate (District 16, 2015–2019), ran third in the 2022 Republican primary for governor, and won the March 3, 2026 comptroller primary with about 58%. Under Senate Bill 21 the comptroller has custody of the Texas Strategic Bitcoin Reserve.",
   },
   {
     q: "Does Don Huffines support Bitcoin?",
@@ -43,7 +43,7 @@ const faqs = [
   },
   {
     q: "Does Don Huffines control the Texas Bitcoin Reserve?",
-    a: "Yes, by statute. Senate Bill 21 says the comptroller 'has custody of and shall administer and manage the reserve' and makes the comptroller one of the five members of its advisory committee. Both passed to Huffines with the office on August 1, 2026, along with the $10 million iShares Bitcoin Trust position and the open custody-and-liquidity procurement, RFP 908-26-1778WS.",
+    a: "He did, by statute, from August 1, 2026 until the January 1, 2027 handover. Senate Bill 21 says the comptroller 'has custody of and shall administer and manage the reserve' and makes the comptroller one of the five members of its advisory committee. Both passed to Huffines with the office, along with the $10 million iShares Bitcoin Trust position and the open custody-and-liquidity procurement, RFP 908-26-1778WS. Both passed to Sarah Eckhardt when she was sworn in.",
   },
   {
     q: "Has Huffines named a custodian for the Texas Bitcoin reserve?",
@@ -51,7 +51,7 @@ const faqs = [
   },
   {
     q: "Was Don Huffines elected comptroller?",
-    a: "No. He holds the office by gubernatorial appointment to an unexpired term. On November 3, 2026, Sarah Eckhardt (D) defeated him for the full term beginning January 2027, according to the unofficial November 4 returns. He remains the appointed incumbent pending the January 2027 handover; the first SB 21 reserve report is due December 31, 2026 under the sitting comptroller.",
+    a: "No. He held the office by gubernatorial appointment to an unexpired term. On November 3, 2026, Sarah Eckhardt (D) defeated him for the full term beginning January 2027, according to the December 4, 2026 certified canvass. She was sworn in on January 1, 2027. The first SB 21 reserve report was due December 31, 2026; publication remained unconfirmed.",
   },
 ];
 
@@ -168,7 +168,7 @@ export default function DonHuffinesBitcoinPage() {
     publisher: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     mainEntityOfPage: pageUrl,
     datePublished: "2026-09-01",
-    dateModified: "2026-12-16",
+    dateModified: "2027-01-01",
     about: aboutGraph([
       { "@type": "Thing", name: "Bitcoin" },
       { "@type": "Person", name: "Don Huffines" },
@@ -230,7 +230,7 @@ export default function DonHuffinesBitcoinPage() {
           </h1>
           <ElectionReturnsNote />
           <aside className="mt-5 rounded-xl border border-border bg-surface p-4 text-sm leading-relaxed text-muted">
-            <strong>November 3, 2026 general election.</strong> Sarah Eckhardt (D) led Don Huffines (R) 5,014,496 (51.30%) to 4,511,185 (46.15%); V. Alonzo Echavarria-Garza (L) received 185,187 (1.89%) and Shehla Faizi (G) 63,817 (0.65%).<C n={21} />
+            <strong>November 3, 2026 general election.</strong> Sarah Eckhardt (D) led Don Huffines (R) 5,034,423 (51.32%) to 4,525,984 (46.14%); V. Alonzo Echavarria-Garza (L) received 185,688 (1.89%) and Shehla Faizi (G) 64,124 (0.65%).<C n={21} />
           </aside>
           <p className="mt-5 text-lg leading-relaxed text-muted">
             In January 2022 a long-shot candidate for governor published a
@@ -238,7 +238,7 @@ export default function DonHuffinesBitcoinPage() {
             tender, a policy commission, and a portion of the state&apos;s
             reserves held in Bitcoin. He lost. Three years later the
             Legislature built the reserve without him. Then, on August 1,
-            2026, the same man was sworn in as the comptroller who holds it.
+            2026, the same man was sworn in as the comptroller who held it.
             This is the record of Don Huffines: the plan, the office, and the
             one thing the citadel candidate has not yet done with the keys –
             which is say anything at all.
@@ -255,12 +255,13 @@ export default function DonHuffinesBitcoinPage() {
             The short answer
           </p>
           <p className="mt-3 leading-relaxed">
-            Don Huffines is the Texas Comptroller of Public Accounts, sworn in
-            on August 1, 2026 after Governor Greg Abbott appointed him to
-            finish Kelly Hancock&apos;s term. Under Senate Bill 21 the
+            Don Huffines was the Texas Comptroller of Public Accounts from
+            August 1, 2026, after Governor Greg Abbott appointed him to
+            finish Kelly Hancock&apos;s term, until Sarah Eckhardt was sworn in
+            on January 1, 2027. Under Senate Bill 21 the
             comptroller has custody of the Texas Strategic Bitcoin Reserve, so
-            Huffines now manages the state&apos;s $10 million position and the
-            open custodian search. In 2022 he ran for governor on making Texas
+            Huffines managed the state&apos;s $10 million position and the
+            open custodian search during that term. In 2022 he ran for governor on making Texas
             &ldquo;the citadel for Bitcoin,&rdquo; including holding state
             reserves in Bitcoin.
           </p>
@@ -298,12 +299,12 @@ export default function DonHuffinesBitcoinPage() {
             </li>
             <li>
               The first SB 21 report on the reserve&apos;s holdings and
-              administration is due by December 31, 2026.<C n={5} />
+              administration was due by December 31, 2026. Publication remained
+              unconfirmed on January 1, 2027.<C n={5} />
             </li>
             <li>
               On November 3, 2026 Sarah Eckhardt defeated Huffines for the full
-              term beginning January 2027. He remains in office
-              by appointment pending the handover.<C n={21} />
+              term beginning January 2027. She was sworn in on January 1, 2027.<C n={21} />
             </li>
           </ul>
         </div>
@@ -447,7 +448,7 @@ export default function DonHuffinesBitcoinPage() {
             held passed to Huffines automatically on August 1, alongside
             Laurie Dotter, Jamie McAvity, Carla Reyes, and Gary
             Vecchiarelli.<C n={5} /><C n={18} /> Concretely, three decisions
-            now carry his signature. First, <strong>the custodian</strong>:
+            carried his signature while he held the office. First, <strong>the custodian</strong>:
             RFP 908-26-1778WS, issued by the Comptroller on behalf of the
             Texas Treasury Safekeeping Trust Company, closed July 10, 2026,
             with the aim of moving from iShares Bitcoin Trust shares to bitcoin held in the name of the State of Texas.<C n={4} /> Second,{" "}
@@ -499,12 +500,11 @@ export default function DonHuffinesBitcoinPage() {
 
           <h2>Where does the Huffines record stand today?</h2>
           <p>
-            As of November 23, 2026: over three months in office, zero public words
-            on the reserve, three clocks running. The custody award, overdue
-            against its own target, is the near one. On November 3, 2026{" "}
+            As of January 1, 2027: Huffines left office with zero public words
+            on the reserve. The custody award is still unposted. On November 3, 2026{" "}
             <Link href="/sarah-eckhardt-bitcoin">Sarah Eckhardt</Link> defeated Huffines
-            for the full term. December 31
-            is the statutory report, due under the sitting comptroller. The political authors of
+            for the full term, and she was sworn in on January 1, 2027. The December 31
+            statutory report remained unpublished. The political authors of
             the reserve are chronicled in{" "}
             <Link href="/greg-abbott-bitcoin">Greg Abbott and Bitcoin</Link>{" "}
             and{" "}

@@ -45,8 +45,10 @@ export function ReserveStatus() {
         <a className={link} href={direct.source_url}>{direct.title}</a> · {direct.state === "upcoming" ? "Target" : direct.state}.
       </p>
       <p className="mt-2 text-sm leading-relaxed text-muted">
-        <Link className={link} href="/texas-bitcoin-reserve-report">Biennial report</Link> due{" "}
-        <a className={link} href={report.source_url}>{formatIsoDate(report.due)} ({report.statute})</a>.
+        <Link className={link} href="/texas-bitcoin-reserve-report">Biennial report</Link>
+        {report.status === "late" ? " was due " : " due "}
+        <a className={link} href={report.source_url}>{formatIsoDate(report.due)} ({report.statute})</a>
+        {report.status === "late" ? ". Publication remains unconfirmed." : "."}
         {report.status === "published" && <> <a href={report.filing_url} className={link}>Read the filing</a></>}
       </p>
       <div className="mt-4 flex flex-wrap items-baseline justify-between gap-3 text-sm">

@@ -12,9 +12,9 @@
 // The honest counterweight: since taking office he has said nothing about
 // it, and the custody window closed on his watch with no award.
 //
-// Election returns checked December 16, 2026. Recheck custody and the biennial report.
+// Election returns checked January 1, 2027. Recheck custody and the biennial report.
 
-export const HUFFINES_LAST_VERIFIED = "December 16, 2026";
+export const HUFFINES_LAST_VERIFIED = "January 1, 2027";
 
 export interface HuffinesSource {
   id: number;
@@ -46,7 +46,7 @@ export const huffinesSources: HuffinesSource[] = [
   { id: 18, label: "Texas Comptroller - Acting Comptroller Kelly Hancock Names Strategic Bitcoin Reserve Advisory Committee Members and opens the custody RFP (May 28, 2026)", url: "https://comptroller.texas.gov/about/media-center/news/20260528-acting-texas-comptroller-kelly-hancock-names-strategic-bitcoin-reserve-advisory-committee-members-1778774749224" },
   { id: 19, label: "Wikipedia - 2026 Texas Comptroller of Public Accounts election: Huffines (R) vs. Sarah Eckhardt (D), November 3, 2026", url: "https://en.wikipedia.org/wiki/2026_Texas_Comptroller_of_Public_Accounts_election" },
   { id: 20, label: "Texas Secretary of State - Important 2026 election dates: November 3, 2026 uniform election; early voting by personal appearance October 19–30, 2026", url: "https://www.sos.texas.gov/elections/voter/important-election-dates.shtml" },
-  { id: 21, label: "Texas Secretary of State — November 3, 2026 general election, unofficial returns at 100% of polling locations reporting (November 4, 2026, 4:59 p.m.): Sarah Eckhardt (D) led Don Huffines (R), 5,014,496 (51.30%) to 4,511,185 (46.15%); V. Alonzo Echavarria-Garza (L) received 185,187 (1.89%) and Shehla Faizi (G) 63,817 (0.65%).", url: "https://electionresults.sos.state.tx.us/results.html" },
+  { id: 21, label: "Texas Secretary of State — November 3, 2026 general election, certified canvass (Governor’s Statement of Canvass, December 4, 2026): Sarah Eckhardt (D) led Don Huffines (R), 5,034,423 (51.32%) to 4,525,984 (46.14%); V. Alonzo Echavarria-Garza (L) received 185,688 (1.89%) and Shehla Faizi (G) 64,124 (0.65%).", url: "https://www.sos.texas.gov/sites/default/files/form-library/documents/governor-statement-of-canvass-nov-3-2026-general-elec.pdf" },
 ];
 
 export type HuffinesTimelineKind = "path" | "plan" | "office" | "watch";
@@ -149,7 +149,7 @@ export const huffinesTimeline: HuffinesEvent[] = [
     dateLabel: "November 3, 2026",
     title: "The general",
     detail:
-      "On November 3, 2026, at 100% of polling locations reporting, Sarah Eckhardt (D) defeated Don Huffines (R), 5,014,496 (51.30%) to 4,511,185 (46.15%); V. Alonzo Echavarria-Garza (L) received 185,187 (1.89%) and Shehla Faizi (G) 63,817 (0.65%). Huffines remains comptroller by appointment pending the January 2027 term; the reserve's manager lost the office he was appointed to run.",
+      "On November 3, 2026, in the December 4, 2026 certified canvass, Sarah Eckhardt (D) defeated Don Huffines (R), 5,034,423 (51.32%) to 4,525,984 (46.14%); V. Alonzo Echavarria-Garza (L) received 185,688 (1.89%) and Shehla Faizi (G) 64,124 (0.65%). Huffines held the office by appointment until the January 1, 2027 handover; the reserve's manager lost the office he was appointed to run.",
     kind: "office",
     sourceIds: [19, 20, 21],
   },
@@ -158,7 +158,7 @@ export const huffinesTimeline: HuffinesEvent[] = [
     dateLabel: "December 31, 2026",
     title: "The first report",
     detail:
-      "SB 21 requires the comptroller to publish a report on the reserve's holdings, value, and administration by December 31 of each even-numbered year. The first one in the statute's life is due under Huffines's name - whatever November decides.",
+      "SB 21 required the comptroller to publish a report on the reserve's holdings, value, and administration by December 31 of each even-numbered year. The first deadline passed on December 31, 2026, while Huffines still held the office. Publication remained unconfirmed on January 1, 2027.",
     kind: "watch",
     sourceIds: [5],
   },

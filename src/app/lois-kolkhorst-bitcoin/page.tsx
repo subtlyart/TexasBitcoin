@@ -189,7 +189,7 @@ export default function LoisKolkhorstBitcoinPage() {
     publisher: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     mainEntityOfPage: pageUrl,
     datePublished: "2026-09-13",
-    dateModified: "2026-12-16",
+    dateModified: "2027-01-01",
     about: aboutGraph([
       { "@type": "Thing", name: "Bitcoin" },
       { "@type": "Person", name: "Lois Kolkhorst" },
@@ -253,7 +253,7 @@ export default function LoisKolkhorstBitcoinPage() {
           </h1>
           <ElectionReturnsNote />
           <aside className="mt-5 rounded-xl border border-border bg-surface p-4 text-sm leading-relaxed text-muted">
-            <strong>November 3, 2026 general election.</strong> Lois Kolkhorst (R) led Erica Gillum (D) 196,125 (54.30%) to 165,093 (45.70%) in Senate District 18.<C n={26} />
+            <strong>November 3, 2026 general election.</strong> Lois Kolkhorst (R) led Erica Gillum (D) 196,668 (54.26%) to 165,779 (45.74%) in Senate District 18.<C n={26} />
           </aside>
           <p className="mt-5 text-lg leading-relaxed text-muted">
             Every other page in this cluster is someone who moved the asset

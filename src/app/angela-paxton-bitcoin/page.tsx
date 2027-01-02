@@ -561,7 +561,7 @@ export default function AngelaPaxtonBitcoinPage() {
             <C n={36} /> The 90th Legislature convenes January 12, 2027 with
             the work group&apos;s recommendations still mostly unfiled and
             the reserve she voted for in the hands of Comptroller{" "}
-            <Link href="/don-huffines-bitcoin">Don Huffines</Link>. The
+            <Link href="/sarah-eckhardt-bitcoin">Sarah Eckhardt</Link>. The
             member who wrote what she carried is on{" "}
             <Link href="/tan-parker-bitcoin">Tan Parker and Bitcoin</Link>;
             the one who carried the reserve through the House is on{" "}

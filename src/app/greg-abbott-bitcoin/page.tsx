@@ -461,8 +461,8 @@ export default function GregAbbottBitcoinPage() {
             the desk that executes it on{" "}
             <Link href="/kelly-hancock-bitcoin">Kelly Hancock and Bitcoin</Link>{" "}
             - the comptroller who made the first purchase - and{" "}
-            <Link href="/don-huffines-bitcoin">Don Huffines and Bitcoin</Link>,
-            the comptroller who has held it since August 2026. The
+            <Link href="/sarah-eckhardt-bitcoin">Sarah Eckhardt and Bitcoin</Link>,
+            the comptroller who has held it since January 1, 2027. The
             reserve&apos;s full mechanics and current status live on{" "}
             <Link href="/texas-strategic-bitcoin-reserve">
               the Texas Strategic Bitcoin Reserve reference
