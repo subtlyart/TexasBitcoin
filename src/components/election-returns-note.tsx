@@ -2,8 +2,8 @@
 export function ElectionReturnsNote() {
   return (
     <p className="mt-3 text-sm text-muted">
-      The <a className="underline" href="https://electionresults.sos.state.tx.us/results.html">November 4, 2026 returns</a> are unofficial.
-      Texas uses the <a className="underline" href="https://tcss.legis.texas.gov/resources/EL/htm/EL.67.htm#67.014">state canvass</a> for the final count.
+      Governor Greg Abbott certified the <a className="underline" href="https://www.sos.texas.gov/sites/default/files/form-library/documents/governor-statement-of-canvass-nov-3-2026-general-elec.pdf">November 3, 2026 canvass</a> on December 4, 2026.
+      Totals on this page are the certified figures for offices the Governor canvasses.
       See the <a className="underline" href="https://www.sos.texas.gov/elections/research-election-data">Secretary of State’s results archive</a>.
     </p>
   );

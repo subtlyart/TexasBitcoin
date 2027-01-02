@@ -22,7 +22,7 @@
 // attorney general general election and when the 90th Legislature files
 // large-load bills (from November 9, 2026).
 
-export const JOHNSON_LAST_VERIFIED = "December 16, 2026";
+export const JOHNSON_LAST_VERIFIED = "January 1, 2027";
 
 export interface JohnsonSource {
   id: number;
@@ -58,7 +58,8 @@ export const johnsonSources: JohnsonSource[] = [
   { id: 23, label: "Texas Tribune - Texas Democrats answer questions ahead of AG runoff (April 23, 2026): Johnson raised $901,353 and spent $1,230,534 from July 2025 to February 2026; endorsements", url: "https://www.texastribune.org/2026/04/23/texas-2026-attorney-general-democrats-runoff-nathan-johnson-joe-jaworski/" },
   { id: 24, label: "Texas Tribune - State Sen. Nathan Johnson to retain his Texas Senate seat (March 5, 2024): the primary over Rep. Victoria Neave Criado", url: "https://www.texastribune.org/2024/03/05/nathan-johnson-victoria-neave-criado-texas-senate/" },
   { id: 25, label: "Texas Secretary of State - Important 2026 election dates: November 3, 2026 uniform election; early voting by personal appearance October 19–30, 2026", url: "https://www.sos.texas.gov/elections/voter/important-election-dates.shtml" },
-  { id: 26, label: "Texas Secretary of State — November 3, 2026 general election, unofficial returns at 100% of polling locations reporting (November 4, 2026, 4:59 p.m.): Nathan Johnson (D) led Mayes Middleton (R), 5,133,629 (52.38%) to 4,502,442 (45.94%); Tom Oxford (L) received 165,550 (1.69%).", url: "https://electionresults.sos.state.tx.us/results.html" },
+  { id: 26, label: "Texas Secretary of State — November 3, 2026 general election, certified canvass (Governor’s Statement of Canvass, December 4, 2026): Nathan Johnson (D) led Mayes Middleton (R), 5,154,152 (52.40%) to 4,516,516 (45.91%); Tom Oxford (L) received 166,061 (1.69%).", url: "https://www.sos.texas.gov/sites/default/files/form-library/documents/governor-statement-of-canvass-nov-3-2026-general-elec.pdf" },
+  { id: 27, label: "Texas Attorney General — About the Attorney General: Nathan Johnson elected November 3, 2026 and sworn in January 1, 2027", url: "https://www.oag.state.tx.us/about-office" },
 ];
 
 export type JohnsonTimelineKind = "path" | "registry" | "reserve" | "watch";
@@ -186,8 +187,16 @@ export const johnsonTimeline: JohnsonEvent[] = [
     date: "2026-11-03",
     dateLabel: "November 3, 2026",
     title: "General-election returns",
-    detail: "At 100% of polling locations reporting, Nathan Johnson (D) defeated Mayes Middleton (R), 5,133,629 (52.38%) to 4,502,442 (45.94%); Tom Oxford (L) received 165,550 (1.69%).",
+    detail: "In the December 4, 2026 certified canvass, Nathan Johnson (D) defeated Mayes Middleton (R), 5,154,152 (52.40%) to 4,516,516 (45.91%); Tom Oxford (L) received 166,061 (1.69%).",
     kind: "watch",
     sourceIds: [26],
+  },
+  {
+    date: "2027-01-01",
+    dateLabel: "January 1, 2027",
+    title: "The oath",
+    detail: "The Attorney General’s office says Nathan Johnson was sworn in on January 1, 2027 as the 52nd Attorney General of Texas.",
+    kind: "path",
+    sourceIds: [27],
   },
 ];

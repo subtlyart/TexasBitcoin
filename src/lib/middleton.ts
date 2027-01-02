@@ -19,7 +19,7 @@
 // Verified September 25, 2026. Re-verify after the November 3, 2026
 // general election and if he states a position on digital assets.
 
-export const MIDDLETON_LAST_VERIFIED = "December 16, 2026";
+export const MIDDLETON_LAST_VERIFIED = "January 1, 2027";
 
 export interface MiddletonSource {
   id: number;
@@ -67,7 +67,7 @@ export const middletonSources: MiddletonSource[] = [
   { id: 35, label: "Texas Tribune - Texans lost $56.8 million to cryptocurrency kiosk scams (July 8, 2026): about 1,200 victims; Bitcoin Depot's bankruptcy; the 2027 session's consumer-protection fight - neither attorney general nominee quoted", url: "https://www.texastribune.org/2026/07/08/texas-cryptocurrency-kiosk-bitcoin-atm-scam-fraud/" },
   { id: 36, label: "CoinDesk - Crypto PACs spend $9 million in Texas and score wins in both parties (May 27, 2026): Fairshake's Texas spending was in federal runoffs; none tied to the attorney general race", url: "https://www.coindesk.com/policy/2026/05/27/crypto-pacs-spend-usd9-million-in-texas-and-score-wins-in-both-parties" },
   { id: 37, label: "Texas Secretary of State - Important 2026 election dates: November 3, 2026 uniform election; early voting by personal appearance October 19–30, 2026", url: "https://www.sos.texas.gov/elections/voter/important-election-dates.shtml" },
-  { id: 38, label: "Texas Secretary of State — November 3, 2026 general election, unofficial returns at 100% of polling locations reporting (November 4, 2026, 4:59 p.m.): Nathan Johnson (D) led Mayes Middleton (R), 5,133,629 (52.38%) to 4,502,442 (45.94%); Tom Oxford (L) received 165,550 (1.69%).", url: "https://electionresults.sos.state.tx.us/results.html" },
+  { id: 38, label: "Texas Secretary of State — November 3, 2026 general election, certified canvass (Governor’s Statement of Canvass, December 4, 2026): Nathan Johnson (D) led Mayes Middleton (R), 5,154,152 (52.40%) to 4,516,516 (45.91%); Tom Oxford (L) received 166,061 (1.69%).", url: "https://www.sos.texas.gov/sites/default/files/form-library/documents/governor-statement-of-canvass-nov-3-2026-general-elec.pdf" },
 ];
 
 export type MiddletonTimelineKind = "path" | "vote" | "campaign" | "watch";
@@ -178,7 +178,7 @@ export const middletonTimeline: MiddletonEvent[] = [
     dateLabel: "November 3, 2026",
     title: "The ballot",
     detail:
-      "On November 3, 2026, at 100% of polling locations reporting, Nathan Johnson (D) defeated Mayes Middleton (R), 5,133,629 (52.38%) to 4,502,442 (45.94%); Tom Oxford (L) received 165,550 (1.69%). Paxton remains attorney general pending the January 2027 handover.",
+      "On November 3, 2026, in the December 4, 2026 certified canvass, Nathan Johnson (D) defeated Mayes Middleton (R), 5,154,152 (52.40%) to 4,516,516 (45.91%); Tom Oxford (L) received 166,061 (1.69%). Johnson was sworn in as attorney general on January 1, 2027.",
     kind: "watch",
     sourceIds: [2, 37, 38],
   },

@@ -762,6 +762,8 @@ export default function HistoryPage() {
             <Link href="/kelly-hancock-bitcoin">Kelly Hancock</Link>, the
             comptroller who bought the state its first Bitcoin;{" "}
             <Link href="/don-huffines-bitcoin">Don Huffines</Link>, the
+            comptroller who held it from August 2026;{" "}
+            <Link href="/sarah-eckhardt-bitcoin">Sarah Eckhardt</Link>, the
             comptroller who holds it now;{" "}
             <Link href="/ted-cruz-bitcoin">Ted Cruz</Link>, the U.S. senator
             who led the 2021 floor fight and wrote the CBDC ban into law; and{" "}

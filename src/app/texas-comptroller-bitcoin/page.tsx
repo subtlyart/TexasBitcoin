@@ -22,8 +22,8 @@ import { GlossaryProse } from "@/components/glossary-prose";
 import { ReadingRail } from "@/components/reading-rail";
 import { MobileReadingBar } from "@/components/mobile-reading-bar";
 
-const articleUpdated = [watchUpdated, "2026-12-16"].sort().at(-1)!;
-const answer = "The Texas Comptroller administers the Strategic Bitcoin Reserve under Senate Bill 21. The office chairs the advisory committee and can contract with a qualified custodian. The first biennial report is due December 31, 2026. Its holdings snapshot covers August 31, 2025, before the two reported purchases of bitcoin trust shares.";
+const articleUpdated = [watchUpdated, "2027-01-01"].sort().at(-1)!;
+const answer = "The Texas Comptroller administers the Strategic Bitcoin Reserve under Senate Bill 21. The office chairs the advisory committee and can contract with a qualified custodian. Sarah Eckhardt was sworn in on January 1, 2027. The first biennial report was due December 31, 2026, and publication remained unconfirmed. The holdings snapshot is August 31, 2025, before both reported bitcoin-trust purchases.";
 const pageUrl = `${site.url}/texas-comptroller-bitcoin`;
 
 export const metadata: Metadata = {
@@ -49,7 +49,7 @@ const faqs = [
   },
   {
     q: "Who is the Texas Comptroller now?",
-    a: "Don Huffines, sworn in August 1, 2026 after Governor Abbott appointed him to the unexpired term of Kelly Hancock, who had served as acting comptroller since Glenn Hegar left for Texas A&M on July 1, 2025. On November 3, 2026 Sarah Eckhardt (D) defeated Huffines for the full term beginning January 2027 —; he remains the appointed incumbent until the handover. Custody of the reserve passes with the office under SB 21.",
+    a: "Sarah Eckhardt, sworn in January 1, 2027 after defeating Don Huffines in the November 3, 2026 election. Huffines had held the office by appointment from August 1, 2026. Custody of the reserve passes with the office under SB 21.",
   },
   {
     q: "Does Texas accept Bitcoin for taxes?",
@@ -97,7 +97,7 @@ function ComptrollerDutiesFigure() {
   return (
     <figure tabIndex={0} className="mt-8 overflow-x-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded-xl border border-border bg-surface p-4 sm:p-6">
       <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 250" role="img">
-        <title>{"The Comptroller's four Bitcoin duties under SB 21 and their status in November 2026: custody held as an ETF placeholder; the custody contract unawarded after the RFP closed July 10; the advisory committee complete since May 28, 2026; the first biennial report due December 31, 2026."}</title>
+        <title>{"The Comptroller's four Bitcoin duties under SB 21 and their status on January 1, 2027: custody held as an ETF placeholder; the custody contract unawarded after the RFP closed July 10; the advisory committee complete since May 28, 2026; the first biennial report past its December 31, 2026 deadline with publication unconfirmed."}</title>
         <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">THE DESK · WHAT SB 21 MAKES THE COMPTROLLER DO, AND WHERE EACH DUTY STANDS</text>
         {duties.map((d, i) => {
           const x = 28 + i * 190;
@@ -117,7 +117,7 @@ function ComptrollerDutiesFigure() {
         <text x="405" y="240" fontSize="10" textAnchor="middle" fill="var(--muted-2)">SB 21 enrolled text · Manual of Accounts, Fund 1018 · ESBD 908-26-1778WS · Comptroller release, May 28, 2026 · as of September 30, 2026</text>
       </svg>
       <figcaption className="mt-3 text-xs leading-relaxed text-muted-2">
-        The desk. Four sections of one statute, addressed to one office. Two are done, one is half-done, and the one the Legislature will read first is due December 31, 2026. The holder&apos;s name changed once in the middle; the duties did not.
+        The desk. Four sections of one statute, addressed to one office. Two are done, one is half-done, and the one the Legislature will read first was due December 31, 2026. Publication remained unconfirmed on January 1, 2027. The holder&apos;s name changed twice; the duties did not.
       </figcaption>
     </figure>
   );
@@ -135,7 +135,7 @@ function ComptrollerTwoReservesFigure() {
   return (
     <figure tabIndex={0} className="mt-8 overflow-x-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded-xl border border-border bg-surface p-4 sm:p-6">
       <svg className="h-auto w-full min-w-[640px]" viewBox="0 0 810 300" role="img">
-        <title>{"The two hard-asset reserves the Comptroller runs, compared: the Bullion Depository (HB 483 and HB 1056, a private vault at Leander, no state gold, currency due May 2027) and the Strategic Bitcoin Reserve (SB 21, Fund 1018 outside the treasury, reported ETF purchase cost about $10 million, custodian unawarded, report due December 31, 2026)."}</title>
+        <title>{"The two hard-asset reserves the Comptroller runs, compared: the Bullion Depository (HB 483 and HB 1056, a private vault at Leander, no state gold, currency due May 2027) and the Strategic Bitcoin Reserve (SB 21, Fund 1018 outside the treasury, reported ETF purchase cost about $10 million, custodian unawarded, report past due December 31, 2026)."}</title>
         <text x="28" y="30" fontSize="11" fontWeight="600" letterSpacing="2" fill="var(--accent)">TWO RESERVES, ONE DESK · THE DEPOSITORY AND THE BITCOIN RESERVE</text>
         <text x="300" y="62" fontSize="10" fontWeight="600" letterSpacing="1.5" fill="var(--star)">THE BULLION DEPOSITORY</text>
         <text x="560" y="62" fontSize="10" fontWeight="600" letterSpacing="1.5" fill="var(--accent)">THE BITCOIN RESERVE</text>
@@ -237,7 +237,7 @@ export default function TexasComptrollerBitcoinPage() {
           </h1>
           <ElectionReturnsNote />
           <aside className="mt-5 rounded-xl border border-border bg-surface p-4 text-sm leading-relaxed text-muted">
-            <strong>November 3, 2026 general election.</strong> Sarah Eckhardt (D) led Don Huffines (R) 5,014,496 (51.30%) to 4,511,185 (46.15%); V. Alonzo Echavarria-Garza (L) received 185,187 (1.89%) and Shehla Faizi (G) 63,817 (0.65%).<C n={33} />
+            <strong>November 3, 2026 general election.</strong> Sarah Eckhardt (D) led Don Huffines (R) 5,034,423 (51.32%) to 4,525,984 (46.14%); V. Alonzo Echavarria-Garza (L) received 185,688 (1.89%) and Shehla Faizi (G) 64,124 (0.65%).<C n={33} />
           </aside>
           <p className="mt-5 text-lg leading-relaxed text-muted">
             Every other institution on this site regulates, studies, sues,
@@ -603,11 +603,11 @@ export default function TexasComptrollerBitcoinPage() {
 
           <h2>Where does the office stand today?</h2>
           <p>
-            As of November 23, 2026: about $10 million reportedly spent on ETF shares, a committee of
+            As of January 1, 2027: about $10 million reportedly spent on ETF shares, a committee of
             five, a custody solicitation closed since July with no
             award, a legal-tender clause for gold in force, the{" "}
             <Link href="/texas-bitcoin-reserve-report">first biennial report</Link>{" "}
-            due December 31, 2026, and the November 3, 2026 election of Sarah Eckhardt over the appointed comptroller Don Huffines for the January 2027 term.<C n={9} /><C n={10} /><C n={11} /><C n={22} /><C n={33} />
+            past its December 31, 2026 deadline with publication unconfirmed, and Sarah Eckhardt sworn in after defeating Don Huffines.<C n={9} /><C n={10} /><C n={11} /><C n={22} /><C n={33} />
             The 90th Legislature convenes January 12, 2027 with the
             office&apos;s first report on its desk and the question the
             appropriation left open – whether $10 million was the seed or

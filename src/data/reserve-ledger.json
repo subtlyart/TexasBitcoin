@@ -1,19 +1,19 @@
 {
   "_doc": "Texas Strategic Bitcoin Reserve living ledger, rendered at the top of /texas-strategic-bitcoin-reserve. Schema in src/data/README.md; checked by `npm run validate`, outbound links by `npm run check-links`. When the custody contract is awarded, see the 5-line recipe in README.md.",
-  "last_verified": "2026-12-20",
+  "last_verified": "2027-01-01",
   "comptroller": {
-    "name": "Don Huffines",
-    "since": "2026-08-01",
-    "note": "Appointed after Kelly Hancock resigned effective July 31, 2026. Sarah Eckhardt led the November 3, 2026 comptroller race in unofficial returns.",
-    "source_url": "https://comptroller.texas.gov/about/media-center/news/20260801-don-huffines-sworn-in-as-texas-comptroller-refuses-salary-calls-for-property-tax-relief-1785512488796",
-    "source_label": "Texas Comptroller, Don Huffines sworn in (August 1, 2026)",
-    "last_verified": "2026-12-16"
+    "name": "Sarah Eckhardt",
+    "since": "2027-01-01",
+    "note": "Sworn in January 1, 2027 after winning the November 3, 2026 election. Don Huffines held the office by appointment from August 1, 2026 until the handover. Under SB 21, custody of the reserve and the comptroller's committee seat pass with the office.",
+    "source_url": "https://comptroller.texas.gov/about/media-center/news/20270101-sarah-eckhardt-sworn-in-as-texas-comptroller-of-public-accounts-1798789069737",
+    "source_label": "Texas Comptroller, Sarah Eckhardt sworn in (January 1, 2027)",
+    "last_verified": "2027-01-01"
   },
   "committee": {
     "note": "SB 21 gives the comptroller a seat; the other four were named May 28, 2026.",
     "members": [
       {
-        "name": "The Comptroller (Don Huffines)",
+        "name": "The Comptroller (Sarah Eckhardt)",
         "role": "Statutory seat",
         "source_url": "https://comptroller.texas.gov/about/media-center/news/20260528-acting-texas-comptroller-kelly-hancock-names-strategic-bitcoin-reserve-advisory-committee-members-1778774749224",
         "last_verified": "2026-11-23"
@@ -113,10 +113,10 @@
       "title": "Custody RFP closed",
       "date": "2026-07-10",
       "state": "current",
-      "summary": "Bids closed July 10. The awards section listed no award on December 12, 2026.",
+      "summary": "Bids closed July 10. The awards section listed no award on January 1, 2027.",
       "source_url": "https://www.txsmartbuy.gov/esbd/908-26-1778WS",
       "source_label": "Texas SmartBuy ESBD, RFP 908-26-1778WS",
-      "last_verified": "2026-12-12"
+      "last_verified": "2027-01-01"
     },
     {
       "id": "direct",
@@ -158,21 +158,21 @@
   },
   "office": {
     "title": "Comptroller transition",
-    "date": "2026-08-01",
-    "summary": "Don Huffines sworn in after Kelly Hancock, who opened the custody search, resigned effective July 31. Under SB 21, custody of the reserve and the comptroller's committee seat pass with the office.",
-    "source_url": "https://comptroller.texas.gov/about/media-center/news/20260801-don-huffines-sworn-in-as-texas-comptroller-refuses-salary-calls-for-property-tax-relief-1785512488796",
-    "source_label": "Texas Comptroller (August 1, 2026)",
-    "last_verified": "2026-11-23"
+    "date": "2027-01-01",
+    "summary": "Sarah Eckhardt sworn in as Texas Comptroller. Under SB 21, custody of the reserve and the comptroller's committee seat pass with the office. Don Huffines held the desk from August 1, 2026 until the handover.",
+    "source_url": "https://comptroller.texas.gov/about/media-center/news/20270101-sarah-eckhardt-sworn-in-as-texas-comptroller-of-public-accounts-1798789069737",
+    "source_label": "Texas Comptroller (January 1, 2027)",
+    "last_verified": "2027-01-01"
   },
   "reporting": {
     "title": "First biennial report",
     "statute": "§ 403.708",
     "due": "2026-12-31",
-    "status": "pending",
-    "summary": "The holdings and estimated value are measured on the last day of the preceding fiscal biennium. The report also covers changes by cryptocurrency and actions taken to administer the reserve.",
+    "status": "late",
+    "summary": "The December 31, 2026 deadline has passed. As of January 1, 2027, the Comptroller newsroom and special-reports index listed no § 403.708 filing. The holdings and estimated value are measured on the last day of the preceding fiscal biennium. The report also covers changes by cryptocurrency and actions taken to administer the reserve.",
     "source_url": "https://capitol.texas.gov/tlodocs/89R/billtext/html/SB00021F.htm",
     "source_label": "SB 21 (89R) enrolled text, § 403.708",
-    "last_verified": "2026-12-20",
+    "last_verified": "2027-01-01",
     "snapshot_date": "2025-08-31",
     "reconciliation_note": "The § 403.708 holdings cutoff, August 31, 2025, precedes the $10 million appropriation, available from September 1, 2025, and both reported IBIT purchases on November 20 and December 15, 2025. Holdings on the cutoff can read zero; the purchases belong to the report's changes and actions clauses, each with its own date."
   },
@@ -213,9 +213,9 @@
     }
   ],
   "valuation": {
-    "as_of": "2026-12-11",
-    "last_verified": "2026-12-12",
-    "close_usd": 26.28,
+    "as_of": "2026-12-31",
+    "last_verified": "2027-01-01",
+    "close_usd": 27.86,
     "source_url": "https://www.ishares.com/us/products/333011/ishares-bitcoin-trust-etf",
     "history_url": "https://www.nasdaq.com/market-activity/etf/ibit/historical",
     "deployment_url": "https://www.txsmartbuy.gov/core/media/media.nl?id=33060042&c=852252&h=MiyfME4M1h6ttpBAYe5t3WwnFDSKD57rLq0hB2PTEDdjun1C&_xt=.pdf#page=4",
@@ -224,15 +224,15 @@
         "date": "2025-11-20",
         "low": 48.74,
         "high": 51.97,
-        "source_url": "https://api.nasdaq.com/api/quote/IBIT/historical?assetclass=etf&fromdate=2025-11-20&todate=2026-12-11&limit=266",
-        "last_verified": "2026-12-12"
+        "source_url": "https://api.nasdaq.com/api/quote/IBIT/historical?assetclass=etf&fromdate=2025-11-20&todate=2026-12-31&limit=280",
+        "last_verified": "2027-01-01"
       },
       {
         "date": "2025-12-15",
         "low": 48.28,
         "high": 51,
-        "source_url": "https://api.nasdaq.com/api/quote/IBIT/historical?assetclass=etf&fromdate=2025-11-20&todate=2026-12-11&limit=266",
-        "last_verified": "2026-12-12"
+        "source_url": "https://api.nasdaq.com/api/quote/IBIT/historical?assetclass=etf&fromdate=2025-11-20&todate=2026-12-31&limit=280",
+        "last_verified": "2027-01-01"
       }
     ]
   }

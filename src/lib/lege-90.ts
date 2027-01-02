@@ -1,5 +1,5 @@
 // Verified 90(R) filings; bill histories and introduced texts are primary sources.
-export const LEGE90_LAST_VERIFIED = "November 19, 2026";
+export const LEGE90_LAST_VERIFIED = "January 1, 2027";
 
 // Session milestones — the clock the tracker runs on.
 export interface SessionDate {
@@ -79,7 +79,7 @@ export const watchlist: WatchItem[] = [
   {
     title: "The kiosk fight, round three",
     detail:
-      "HB 271, HB 1082, and SB 181 propose three kiosk prohibitions: a Class A misdemeanor, a state jail felony, and a civil penalty tied to revenue. None is law.",
+      "HB 271, HB 1082, and SB 181 propose kiosk prohibitions: a Class A misdemeanor, a state jail felony, and a civil penalty tied to revenue. HB 1276 would add disclosures, a fee refund after a fraud finding, and a $2,000 new-customer daily limit. SB 525 would require warning signs. None is law.",
     precedent:
       "SB 1705 passed the Senate and died on the House calendar; HB 2798 passed the House and died in Senate committee (2025). Two majorities, zero laws, with kiosk-scam losses still running.",
   },
@@ -106,12 +106,12 @@ export const watchlist: WatchItem[] = [
   {
     title: "The reserve's first biennial report",
     detail:
-      "SB 21 requires the Comptroller to report publicly on the fund's value and administration every two years — the first report's timing overlaps the session, and its contents will feed every reserve debate above.",
+      "SB 21 required the Comptroller to report publicly on the fund's value and administration by December 31, 2026. As of January 1, 2027, publication remained unconfirmed. The 90th Legislature convenes January 12 with that filing still outstanding.",
     precedent: "The reporting mandate is in SB 21's enrolled text (2025).",
   },
 ];
 
-// Bills of the 90th: four direct cryptocurrency bills, then five broader measures.
+// Bills of the 90th: six direct cryptocurrency bills, then five broader measures.
 export type BillChamber = "House" | "Senate";
 export type BillStatus =
   | "prefiled"
@@ -155,6 +155,14 @@ export const trackedBills90: TrackedBill[] = [
     summary: "Would prohibit knowingly owning or operating a virtual-currency kiosk in Texas, or allowing one on property under a person's control. An offense would be a state jail felony, and the act would take effect September 1, 2027.", scope: "Direct cryptocurrency", status: "filed",
     statusDetail: "Filed November 12, 2026; not enacted.", lastAction: "2026-11-12",
     historyUrl: "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB1082", textUrl: "https://capitol.texas.gov/tlodocs/90R/billtext/html/HB01082I.htm" },
+  { bill: "HB 1276", chamber: "House", author: "Plesa", title: "Virtual-currency kiosk disclosures and refunds",
+    summary: "Would require kiosk operators to disclose material risks, transaction terms, and a fraud warning; provide a receipt; refund operator fees when a law-enforcement report finds a transaction was fraudulently induced; and cap a new customer at $2,000 a day for the first 72 hours. The act would take effect September 1, 2027, with operator compliance delayed until September 1, 2028.", scope: "Direct cryptocurrency", status: "filed",
+    statusDetail: "Filed November 23, 2026; not enacted.", lastAction: "2026-11-23",
+    historyUrl: "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB1276", textUrl: "https://capitol.texas.gov/tlodocs/90R/billtext/html/HB01276I.htm" },
+  { bill: "SB 525", chamber: "Senate", author: "Rehmet", title: "Virtual-currency kiosk warning signs",
+    summary: "Would require a kiosk operator to post a warning sign on or near each kiosk stating that fraudulent or accidental losses are not recoverable, that virtual-currency transactions are irreversible, and that scammers may use the machines. The act would take effect September 1, 2027.", scope: "Direct cryptocurrency", status: "filed",
+    statusDetail: "Filed December 15, 2026; not enacted.", lastAction: "2026-12-15",
+    historyUrl: "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=SB525", textUrl: "https://capitol.texas.gov/tlodocs/90R/billtext/html/SB00525I.htm" },
   { bill: "HB 734", chamber: "House", author: "Vincent Perez", title: "Data-center development-agreement disclosure",
     summary: "Would require complete public submission of local data-center development agreements, subject to specified attorney-general-approved redactions; its data-center definition includes cryptocurrency mining and blockchain computation.", scope: "Broader computational load", status: "filed",
     statusDetail: "Filed November 9, 2026; not enacted.", lastAction: "2026-11-09",
@@ -210,4 +218,8 @@ export const lege90Sources: Lege90Source[] = [
   { id: 24, label: "Texas Legislature Online — SB 32 (90R), introduced text", url: "https://capitol.texas.gov/tlodocs/90R/billtext/html/SB00032I.htm" },
   { id: 25, label: "Texas Legislature Online — SB 33 (90R), introduced text", url: "https://capitol.texas.gov/tlodocs/90R/billtext/html/SB00033I.htm" },
   { id: 26, label: "Texas Legislature Online — SB 34 (90R), introduced text", url: "https://capitol.texas.gov/tlodocs/90R/billtext/html/SB00034I.htm" },
+  { id: 27, label: "Texas Legislature Online — HB 1276 (90R), history: filed November 23, 2026", url: "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB1276" },
+  { id: 28, label: "Texas Legislature Online — SB 525 (90R), history: filed December 15, 2026", url: "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=SB525" },
+  { id: 29, label: "Texas Legislature Online — HB 1276 (90R), introduced text", url: "https://capitol.texas.gov/tlodocs/90R/billtext/html/HB01276I.htm" },
+  { id: 30, label: "Texas Legislature Online — SB 525 (90R), introduced text", url: "https://capitol.texas.gov/tlodocs/90R/billtext/html/SB00525I.htm" },
 ];

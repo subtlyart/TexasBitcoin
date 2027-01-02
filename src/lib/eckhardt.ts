@@ -5,20 +5,18 @@
 // SB 21 for what the office she is in line to hold controls, the Texas
 // Senate and Legislative Reference Library for who she is, the Fort Worth
 // Star-Telegram questionnaire (body re-read) for her own words on state
-// crypto investment, the Secretary of State unofficial returns for the
-// November 3, 2026 totals, and The Texan for the election-night call.
+// crypto investment, the Governor’s December 4, 2026 canvass for the
+// November 3, 2026 totals, The Texan for the election-night call, and
+// the Comptroller’s January 1, 2027 swearing-in release.
 // Eckhardt is not a silent legislator: she has a sourced sentence and a
-// named vote. She is also not yet the comptroller. The honest
-// counterweight is the tension, not a hedge — yea on the reserve as a
-// senator, then a voter-guide answer that treats crypto as a high-risk
-// speculative asset for state funds. Do not write "won" unless the SOS
-// page says the canvass is official.
+// named vote. The honest counterweight is the tension, not a hedge —
+// yea on the reserve as a senator, then a voter-guide answer that
+// treats crypto as a high-risk speculative asset for state funds.
 //
-// Verified November 22, 2026. Re-verify when the canvass is official,
-// when she takes the oath, and when she first speaks as comptroller
-// about the reserve or the custody award.
+// Verified January 1, 2027. Re-verify when she first speaks as
+// comptroller about the reserve or the custody award.
 
-export const ECKHARDT_LAST_VERIFIED = "December 16, 2026";
+export const ECKHARDT_LAST_VERIFIED = "January 1, 2027";
 
 export interface EckhardtSource {
   id: number;
@@ -69,8 +67,8 @@ export const eckhardtSources: EckhardtSource[] = [
   {
     id: 7,
     label:
-      "Texas Secretary of State — November 3, 2026 general election, unofficial returns at 100% of polling locations reporting (November 4, 2026, 4:59 p.m.): COMPTROLLER OF PUBLIC ACCOUNTS — Sarah Eckhardt (D) 5,014,496; Don Huffines (R) 4,511,185; V. Alonzo Echavarria-Garza (L) 185,187; Shehla Faizi (G) 63,817. Not certified",
-    url: "https://electionresults.sos.state.tx.us/results.html",
+      "Texas Secretary of State — November 3, 2026 general election, certified canvass (Governor’s Statement of Canvass, December 4, 2026): COMPTROLLER OF PUBLIC ACCOUNTS — Sarah Eckhardt (D) 5,034,423; Don Huffines (R) 4,525,984; V. Alonzo Echavarria-Garza (L) 185,688; Shehla Faizi (G) 64,124.",
+    url: "https://www.sos.texas.gov/sites/default/files/form-library/documents/governor-statement-of-canvass-nov-3-2026-general-elec.pdf",
   },
   {
     id: 8,
@@ -83,6 +81,12 @@ export const eckhardtSources: EckhardtSource[] = [
     label:
       "Texas Secretary of State — Important 2026 election dates: November 3, 2026 uniform election",
     url: "https://www.sos.texas.gov/elections/voter/important-election-dates.shtml",
+  },
+  {
+    id: 10,
+    label:
+      "Texas Comptroller — Sarah Eckhardt Sworn In as Texas Comptroller of Public Accounts (January 1, 2027)",
+    url: "https://comptroller.texas.gov/about/media-center/news/20270101-sarah-eckhardt-sworn-in-as-texas-comptroller-of-public-accounts-1798789069737",
   },
 ];
 
@@ -139,17 +143,17 @@ export const eckhardtTimeline: EckhardtEvent[] = [
     dateLabel: "November 3, 2026",
     title: "The general",
     detail:
-      "Secretary of State returns at 100% of polling locations reporting: Sarah Eckhardt (D) 5,014,496 (51.30%); Don Huffines (R) 4,511,185 (46.15%); V. Alonzo Echavarria-Garza (L) 185,187 (1.89%); Shehla Faizi (G) 63,817 (0.65%). The Texan called the race election night. Huffines remains comptroller by appointment until the January 2027 term.",
+      "The December 4, 2026 certified canvass: Sarah Eckhardt (D) 5,034,423 (51.32%); Don Huffines (R) 4,525,984 (46.14%); V. Alonzo Echavarria-Garza (L) 185,688 (1.89%); Shehla Faizi (G) 64,124 (0.65%). The Texan called the race election night. Huffines held the office by appointment until the January 2027 handover.",
     kind: "watch",
     sourceIds: [7, 8, 9],
   },
   {
     date: "2027-01-01",
-    dateLabel: "January 2027",
-    title: "The oath — the next entry",
+    dateLabel: "January 1, 2027",
+    title: "The oath",
     detail:
-      "The Texan writes that Eckhardt will be sworn in as comptroller in January 2027. Under SB 21, custody of the reserve and the comptroller's committee seat pass with the office. This page does not treat that handover as done. The first entry after the oath is whatever she says, or does not say, about the reserve.",
-    kind: "watch",
-    sourceIds: [2, 8],
+      "The Comptroller’s office says Sarah Eckhardt was sworn in on January 1, 2027. Under SB 21, custody of the reserve and the comptroller's committee seat pass with the office. The first entry after the oath is whatever she says, or does not say, about the reserve.",
+    kind: "path",
+    sourceIds: [2, 10],
   },
 ];

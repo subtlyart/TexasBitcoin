@@ -52,7 +52,7 @@ const faqs = [
   },
   {
     q: "Who manages the Texas Strategic Bitcoin Reserve?",
-    a: "The Texas Comptroller of Public Accounts, holding it as a dedicated fund outside the state treasury. Don Huffines has held the office since August 1, 2026; under SB 21 the comptroller has custody of the reserve and a seat on its five-member advisory committee. Acting Comptroller Kelly Hancock named the other four members on May 28, 2026.",
+    a: "The Texas Comptroller of Public Accounts, holding it as a dedicated fund outside the state treasury. Sarah Eckhardt has held the office since January 1, 2027; under SB 21 the comptroller has custody of the reserve and a seat on its five-member advisory committee. Acting Comptroller Kelly Hancock named the other four members on May 28, 2026.",
   },
   {
     q: "What happens if the custody contract keeps slipping?",
@@ -213,7 +213,7 @@ function ReserveNextFigure() {
 <text x="405.0" y="240" fontSize="10.5" textAnchor="middle" fill="var(--muted-2)">the conversion date floats with the award · everything else is on the statute or the calendar</text>
 </svg>
       <figcaption className="text-sm leading-relaxed text-muted lg:mt-3">
-        The service deadline runs from contract execution. The first biennial report is due December 31, 2026, and the 90th Legislature convenes January 12, 2027.
+        The service deadline runs from contract execution. The first biennial report was due December 31, 2026, and the 90th Legislature convenes January 12, 2027.
       </figcaption>
     </figure>
   );
@@ -538,8 +538,10 @@ export default function ReservePage() {
             request for proposals for the custody-and-liquidity partner.
             <C n={5} /> The office itself changed hands on August 1, 2026,
             when <Link href="/don-huffines-bitcoin">Don Huffines</Link> was
-            sworn in after Hancock&apos;s resignation; custody of the reserve,
-            the committee seat, and the pending custody award passed with it.
+            sworn in after Hancock&apos;s resignation, and again on January 1,
+            2027, when <Link href="/sarah-eckhardt-bitcoin">Sarah Eckhardt</Link>{" "}
+            was sworn in; custody of the reserve, the committee seat, and the
+            pending custody award passed with it.
             <C n={10} /> The honest counterweight runs through the executor: as
             a senator, Hancock voted against SB 21 — one of the five nays when
             the Senate passed it 25 to 5 on March 6, 2025 — a day before the

@@ -51,7 +51,7 @@ const faqs = [
   },
   {
     q: "Who manages the Texas Bitcoin Reserve after Hancock?",
-    a: "Don Huffines, sworn in as Texas Comptroller on August 1, 2026 after Governor Abbott appointed him to Hancock's unexpired term. Under Senate Bill 21, custody of the reserve and the comptroller's seat on its advisory committee pass with the office. Huffines inherited the $10 million ETF position with the custodian still unnamed. Sarah Eckhardt (D) defeated him on November 3, 2026 for the full term beginning January 2027. Source: Texas Secretary of State unofficial returns, November 4, 2026.",
+    a: "Sarah Eckhardt, sworn in as Texas Comptroller on January 1, 2027. Don Huffines held the office from August 1, 2026 after Governor Abbott appointed him to Hancock's unexpired term. Under Senate Bill 21, custody of the reserve and the comptroller's seat on its advisory committee pass with the office. Huffines inherited the $10 million ETF position with the custodian still unnamed. Eckhardt defeated him on November 3, 2026. Source: Texas Secretary of State certified canvass, December 4, 2026.",
   },
 ];
 
@@ -167,7 +167,7 @@ export default function KellyHancockBitcoinPage() {
     publisher: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: site.logo } },
     mainEntityOfPage: pageUrl,
     datePublished: "2026-08-28",
-    dateModified: "2026-12-16",
+    dateModified: "2027-01-01",
     about: aboutGraph([
       { "@type": "Thing", name: "Bitcoin" },
       { "@type": "Person", name: "Kelly Hancock" },
@@ -472,7 +472,7 @@ export default function KellyHancockBitcoinPage() {
             advisory committee, and a closed custody solicitation to his name
             - and no custodian.<C n={16} /><C n={18} /> The award he targeted
             for late August is now{" "}
-            <Link href="/don-huffines-bitcoin">Don Huffines</Link>&apos;s to
+            <Link href="/sarah-eckhardt-bitcoin">Sarah Eckhardt</Link>&apos;s to
             make, tracked on{" "}
             <Link href="/who-holds-the-texas-bitcoin-reserve">
               the custody watch

@@ -36,7 +36,7 @@ export const metadata: Metadata = {
 const faqs = [
   {
     q: "When is the first Texas Bitcoin reserve report due?",
-    a: "By December 31, 2026. SB 21 § 403.708 requires the Texas Comptroller to publish on the office's website, and submit to the Legislature, a report by December 31 of each even-numbered year.",
+    a: "By December 31, 2026. SB 21 § 403.708 requires the Texas Comptroller to publish on the office's website, and submit to the Legislature, a report by December 31 of each even-numbered year. As of January 1, 2027, publication remained unconfirmed.",
   },
   {
     q: "What must the Texas Bitcoin reserve report contain?",
@@ -165,8 +165,8 @@ export default function ReserveReportPage() {
             The first Texas Bitcoin reserve report
           </h1>
           <p className="mt-5 text-lg leading-relaxed text-muted">
-            The first statutory account of the Texas Strategic Bitcoin Reserve is
-            due December 31, 2026. Here is what SB 21 § 403.708 requires it to
+            The first statutory account of the Texas Strategic Bitcoin Reserve was
+            due December 31, 2026. Publication remained unconfirmed on January 1, 2027. Here is what SB 21 § 403.708 requires it to
             say, how to read the holdings date, and where the later purchases fit.
           </p>
           <p className="mt-4 text-sm text-muted-2">
@@ -208,7 +208,7 @@ export default function ReserveReportPage() {
           <ul className="mt-3 space-y-2.5 text-sm leading-relaxed text-muted">
             <li>
               SB 21 § 403.708 requires a report by December 31 of each
-              even-numbered year; the first is due December 31, 2026.<C n={1} />
+              even-numbered year; the first was due December 31, 2026. Publication remained unconfirmed on January 1, 2027.<C n={1} />
             </li>
             <li>
               The report must state holdings and value as of the last day of the
@@ -275,7 +275,7 @@ export default function ReserveReportPage() {
 
           <h2>Who has to file it, and when?</h2>
           <p>
-            The duty runs with the office. Don Huffines was sworn in as Comptroller on August 1, 2026.<C n={9} />
+            The duty runs with the office. Don Huffines was sworn in as Comptroller on August 1, 2026, and Sarah Eckhardt was sworn in on January 1, 2027.<C n={9} />
             {" "}The December 31 filing deadline precedes the start of the next regular legislative session
             on January 12, 2027.<C n={12} /> For the custody procurement record, see{" "}
             <Link href="/who-holds-the-texas-bitcoin-reserve">
